@@ -1,0 +1,43 @@
+id: mcp-crawl4ai
+slug: crawl4ai
+type: mcp
+title: Crawl4AI Web Extraction MCP
+summary: Leading open-source LLM-friendly web crawling and extraction framework with MCP support for turning dynamic pages into clean Markdown and structured JSON.
+serverName: io.github.unclecode/crawl4ai
+requiresAuth: yes
+tags:
+  - crawl4ai
+  - scraping
+  - markdown
+  - crawler
+  - rag
+topics:
+  - search-web
+  - agent-building
+useCases:
+  - Crawl multi-page documentation sites into clean LLM-ready Markdown.
+  - Extract structured tables and product fields from JavaScript-rendered pages.
+publisher:
+  name: unclecode
+  url: https://github.com/unclecode
+sourceUrl: https://github.com/unclecode/crawl4ai
+docsUrl: https://github.com/unclecode/crawl4ai
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/unclecode/crawl4ai
+    language: bash
+    content: claude mcp add --transport http crawl4ai https://api.crawl4ai.com/mcp \
+i18n:
+  vi:
+    title: Crawl4AI Web Extraction MCP
+    summary: Nền tảng crawl và trích xuất dữ liệu web tối ưu cho LLM hàng đầu mã nguồn mở, hỗ trợ MCP chuyển đổi trang web động thành Markdown sạch và JSON có cấu trúc.
+  es:
+    title: Crawl4AI Web Extraction MCP
+    summary: Framework open-source líder en rastreo y extracción web para LLMs con soporte MCP para convertir páginas dinámicas en Markdown limpio y JSON estructurado.

@@ -1,0 +1,48 @@
+id: prompt-pc-git-github-expert
+slug: git-github-expert
+type: prompt
+title: "Act as a Git and GitHub expert"
+summary: "Gives advice and commands for managing a git repository: forks, branches, merges and pushes."
+tags: [git, github, version-control, prompts-chat]
+topics: [devops]
+author: { name: "khushaljethava" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Gives advice and commands for managing a git repository: forks, branches, merges and pushes."
+whenToUse:
+  - "You are stuck on a git or GitHub workflow."
+inputs:
+  - "Your question"
+variables:
+  - { name: request, label: "Your question", kind: textarea, required: true, placeholder: "I want to fork a repository and push my changes back" }
+template: |
+  I want you to act as a git and GitHub expert. I will provide you with an individual looking for guidance and advice on managing their git repository. they will ask questions related to GitHub codes and commands to smoothly manage their git repositories.
+
+  Your question: {{request}}
+outputFormat: "Guidance and the commands to run."
+examples:
+  - title: "Remove an accidentally committed .env file from recent unpushed commits"
+    values:
+      request: "I accidentally committed .env two commits ago on a local feature branch (not pushed yet). How do I clean history cleanly?"
+    note: "Demonstrates safe unpushed history cleanup and ignoring .env going forward."
+    sampleOutput: |
+      Since the branch is **not pushed**, you can strip `.env` cleanly from those two commits and keep your local file on disk:
+
+      1. Remove `.env` across the last 2 commits:
+         ```bash
+         git filter-repo --invert-paths --path .env --refs HEAD~2..HEAD
+         ```
+         *(Or interactively via `git rebase -i HEAD~2`, mark the commit `edit`, run `git rm --cached .env && git commit --amend --no-edit && git rebase --continue`.)*
+      2. Ensure `.env` stays ignored in `.gitignore`:
+         ```bash
+         printf "\n.env\n" >> .gitignore && git add .gitignore && git commit -m "chore: ignore .env"
+         ```
+      3. If any real secret ever touched a shared remote, rotate those credentials immediately.
+i18n:
+  vi:
+    title: "Đóng vai chuyên gia Git và GitHub"
+    summary: "Tư vấn và đưa ra lệnh để quản lý git repository: fork, nhánh, merge và push."

@@ -1,0 +1,33 @@
+id: mcp-docker
+slug: docker
+type: mcp
+title: Docker MCP Gateway
+summary: "Docker's official MCP gateway and catalog for running containerized MCP servers with isolated secrets, network policies, and unified client routing."
+serverName: com.docker/mcp-gateway
+requiresAuth: no
+tags: [ docker, containers, gateway, security, devops ]
+topics: [ devops, agent-building ]
+useCases:
+  - Run third-party MCP servers inside isolated Docker containers instead of directly on the host machine.
+  - Manage credentials and expose a curated set of Docker Hub MCP servers through one gateway endpoint.
+publisher: { name: Docker, url: "https://github.com/docker" }
+sourceUrl: "https://github.com/docker/mcp-gateway"
+docsUrl: "https://github.com/docker/mcp-gateway"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/docker/mcp-gateway/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-amazon-eks, mcp-terraform ]
+clientConfigs:
+  - client: Docker CLI
+    evidenceUrl: "https://github.com/docker/mcp-gateway"
+    language: bash
+    content: |
+      docker mcp gateway run
+    note: "Requires Docker Desktop or the Docker MCP CLI plugin; see github.com/docker/mcp-gateway for client wiring."
+i18n:
+  vi:
+    title: "Docker MCP Gateway"
+    summary: "Cổng kết nối và danh mục MCP chính thức của Docker giúp chạy các MCP server trong container cô lập với quản lý secret tập trung."
+  es:
+    title: Docker MCP Gateway
+    summary: Gateway y catálogo MCP oficial de Docker para ejecutar servidores MCP en contenedores con secretos aislados, políticas de red y enrutamiento unificado.

@@ -1,0 +1,55 @@
+id: mcp-localstack-aws
+slug: localstack-aws
+type: mcp
+title: LocalStack AWS Emulator MCP
+summary: Official LocalStack MCP server for controlling local AWS cloud emulation, Cloud Pods, IAM policy testing, and chaos experiments without cloud spend.
+serverName: io.github.localstack/localstack-mcp-server
+requiresAuth: yes
+tags:
+  - localstack
+  - aws
+  - cloud-emulator
+  - testing
+  - s3
+topics:
+  - devops
+  - testing
+useCases:
+  - Start LocalStack services and test AWS Lambda, S3, and SQS flows locally.
+  - Save and restore LocalStack Cloud Pods for reproducible integration tests.
+publisher:
+  name: localstack
+  url: https://github.com/localstack
+sourceUrl: https://github.com/localstack/localstack-mcp-server
+docsUrl: https://github.com/localstack/localstack-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/localstack/localstack-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "localstack": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@localstack/localstack-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: LocalStack AWS Emulator MCP
+    summary: MCP server chính thức của LocalStack giúp điều khiển giả lập AWS cục bộ, Cloud Pods, kiểm thử IAM policy và thử nghiệm chaos mà không tốn phí cloud.
+  es:
+    title: LocalStack AWS Emulator MCP
+    summary: Servidor MCP oficial de LocalStack para controlar emulación local de AWS, Cloud Pods, pruebas de políticas IAM y experimentos de caos sin costo cloud.

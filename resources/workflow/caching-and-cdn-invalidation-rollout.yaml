@@ -1,0 +1,66 @@
+id: wf-caching-and-cdn-invalidation-rollout
+slug: caching-and-cdn-invalidation-rollout
+type: workflow
+title: Design HTTP & Redis caching with safe CDN invalidation
+summary: Model cache keys, Cache-Control directives, Vary headers, Redis TTL stampede protection, and live edge-header checks before rolling out aggressive caching.
+tags: [caching, redis, cdn, http-headers]
+topics: [devops, web-frontend]
+useCases:
+  - Cutting origin database load with Redis caching and CDN edge rules safely.
+  - "Auditing `Cache-Control` and `Vary` headers to prevent leaking user-specific responses at the CDN."
+  - "Verifying cache hit/miss behavior and purge propagation after deployment."
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Improve latency and origin throughput via layered Redis + CDN caching without serving stale or cross-user cached responses.
+prerequisites:
+  - Target public or authenticated routes with measured baseline origin latency.
+  - Access to Redis and CDN edge config (Cloudflare or Vercel).
+steps:
+  - title: Separate public vs personalized routes and design cache keys
+    description: Define explicit cacheability rules, versioned key namespaces, and Vary headers so authenticated cookies never collide in shared CDN caches.
+    resources: [prompt-caching-strategy-design]
+    checks:
+      - "Authenticated or user-specific routes send `Cache-Control: private, no-store` (or equivalent edge bypass)."
+      - Cache keys encode schema version, locale, and tenant scope explicitly.
+  - title: Implement Redis TTL jitter and stampede protection
+    description: Add randomized TTL jitter and single-flight/mutex locks around expensive origin recomputations in Redis.
+    resources: [mcp-redis]
+    checks:
+      - Hot keys use jittered TTLs or `stale-while-revalidate` so expirations do not spike DB load.
+      - Redis outages degrade gracefully to origin rather than failing requests with 500s.
+  - title: Configure CDN rules and tag-based invalidation
+    description: Wire Cloudflare or Vercel cache tags/headers and verify purge hooks trigger deterministically on content mutations.
+    resources: [mcp-cloudflare, mcp-vercel]
+    checks:
+      - Static hashed assets use `immutable` long TTLs while HTML/API feeds use short TTL or tag revalidation.
+      - Tag purge latency and blast radius are verified on staging.
+  - title: Verify live HTTP cache headers with cURL
+    description: Inspect `Cache-Control`, `Vary`, `ETag`, and `CF-Cache-Status` / `X-Vercel-Cache` headers across repeated requests.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Private endpoints never return public CDN cache hits (`HIT`) across different sessions.
+      - Public cacheable routes transition cleanly from `MISS` to `HIT` with expected `Age`.
+outcome: Layered Redis and edge caching with verified isolation for private routes and predictable cache invalidation.
+related: [prompt-caching-strategy-design, mcp-redis, mcp-cloudflare]
+body: |
+  ### Common pitfalls & guardrails
+  - **Shared cache poisoning:** Never set `s-maxage` or `public` on responses that read `Cookie` or `Authorization` headers without explicit edge bypass rules.
+  - **Thundering herds:** Pair short Redis TTLs with `stale-while-revalidate` or single-flight locks so 1,000 concurrent requests do not hit Postgres simultaneously on expiry.
+
+  ```bash
+  curl -sSI https://api.example.com/v1/catalog | grep -iE '^(cache-control|vary|etag|age|cf-cache-status|x-vercel-cache):'
+  ```
+i18n:
+  vi:
+    title: "Thiết kế cache HTTP & Redis kèm kiểm soát xóa cache CDN an toàn"
+    summary: "Thiết kế khóa cache, header Cache-Control/Vary, chống thundering herd trên Redis và kiểm tra trực tiếp header cache tại edge trước khi bật diện rộng."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Lộ dữ liệu giữa người dùng qua CDN:** Tuyệt đối không đặt `public` hoặc `s-maxage` cho route đọc `Cookie` hoặc `Authorization`.
+      - **Bão truy vấn khi hết hạn TTL:** Dùng thêm jitter cho TTL hoặc cơ chế `stale-while-revalidate` để tránh hàng nghìn request dồn về DB cùng lúc.
+
+      ```bash
+      curl -sSI https://api.example.com/v1/catalog | grep -iE '^(cache-control|vary|etag|age|cf-cache-status|x-vercel-cache):'
+      ```

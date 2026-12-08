@@ -1,0 +1,54 @@
+id: prompt-summarize-technical-discussion
+slug: summarize-technical-discussion
+type: prompt
+title: Summarize a technical discussion
+summary: Condenses a design thread or meeting notes into decisions, open questions and owned action items, without adding decisions nobody made.
+tags: [summary, meeting, documentation]
+topics: [documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Turn a long discussion into something the team can act on.
+whenToUse:
+  - A design thread, incident call or planning meeting ended without a clear write-up.
+inputs:
+  - The raw notes or thread text.
+variables:
+  - { name: notes, label: Notes or thread text, kind: textarea, required: true }
+  - { name: length, label: Length, kind: select, required: true, options: [Short, Detailed], defaultValue: Short }
+template: |
+  Summarize the discussion below. Length: {{length}}.
+  Sections: Decisions made (only those explicitly agreed) · Open questions · Action items
+  (owner and due date only if stated, otherwise "unassigned") · Risks raised.
+  If people disagreed and it was not resolved, record it as an open question, not a decision.
+
+  Notes:
+  {{notes}}
+outputFormat: Markdown with four sections.
+examples:
+  - title: "Architecture thread on SSE vs WebSockets for build logs"
+    values:
+      notes: |
+        Ana: Build logs are strictly server->client, so SSE works over HTTP/2 without extra WS upgrade config in Nginx.
+        Ben: Agree on SSE for v1. Should we cap stream lifetime at 15 min so idle tabs reconnect cleanly?
+        Ana: Sounds good, let's do 15 min and ship telemetry on reconnect counts.
+        Ken: Still unsure if mobile Safari background tabs drop SSE before 15 min — someone needs to test before rollout.
+        Ben: Also note Nginx proxy_buffering off is required or events stall.
+      length: "Short"
+    note: "Separates agreed decisions from unresolved questions and marks unowned actions explicitly."
+    sampleOutput: |
+      - **Decisions made**
+        - Use Server-Sent Events (SSE) for v1 build log streaming.
+        - Cap SSE stream lifetime at 15 minutes with automatic reconnect telemetry.
+      - **Open questions**
+        - Does mobile Safari drop backgrounded SSE streams before the 15-minute limit?
+      - **Action items**
+        - Verify mobile Safari background SSE reconnect behavior (Owner: unassigned, Due: unassigned).
+        - Configure Nginx `proxy_buffering off` and reconnect metrics (Owner: unassigned, Due: unassigned).
+      - **Risks raised**
+        - Leaving Nginx response buffering enabled stalls live log events.
+i18n:
+  vi:
+    title: "Tóm tắt một cuộc thảo luận kỹ thuật"
+    summary: "Cô đọng thread thiết kế hoặc ghi chú họp thành quyết định, câu hỏi mở và đầu việc có người phụ trách, không thêm quyết định chưa ai đưa ra."

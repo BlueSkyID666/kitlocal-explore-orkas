@@ -1,0 +1,78 @@
+id: wf-sql-query-plan-and-rls-audit
+slug: sql-query-plan-and-rls-audit
+type: workflow
+title: Audit slow SQL query plans, indexes, and RLS policies
+summary: Inspect PostgreSQL EXPLAIN ANALYZE plans, eliminate sequential scans and N+1 loops, and verify row-level security (RLS) policies before shipping database queries.
+tags: [sql, postgresql, performance, rls]
+topics: [code-review, debugging]
+useCases:
+  - Diagnosing slow endpoints caused by sequential table scans or unindexed foreign keys.
+  - Reviewing Supabase or PostgreSQL Row-Level Security policies for tenant data leaks.
+  - Optimizing composite and partial indexes prior to a high-traffic feature launch.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Cut p95 SQL query latency and verify every multi-tenant table enforces indexed, leak-free RLS policies.
+prerequisites:
+  - Read-only access to a staging or local PostgreSQL database with realistic row counts.
+  - Slow query SQL text or ORM-generated query captured from logs.
+steps:
+  - title: Capture EXPLAIN (ANALYZE, BUFFERS) on realistic data
+    description: Inspect actual vs estimated row counts, buffer reads, and sequential scans on filtered joins before adding any index.
+    resources: [prompt-sql-query-plan-optimizer, mcp-postgresql]
+    checks:
+      - Plan is captured against production-like cardinality, never an empty 10-row dev table.
+      - High-cost sort, hash, or nested-loop nodes are identified with buffer counts.
+  - title: Rewrite N+1 queries and design selective indexes
+    description: Replace per-row ORM queries with batched joins/CTEs and match composite or partial index column order to equality/range predicates.
+    resources: [prompt-sql-query-optimization, prompt-database-schema-review]
+    checks:
+      - Equality predicates precede range/sort columns in composite B-tree indexes.
+      - Indexes on low-cardinality status flags use `WHERE` partial clauses where selective.
+  - title: Audit Row-Level Security (RLS) and policy index backing
+    description: Confirm RLS is enabled on every tenant table and columns referenced inside `USING (...)` / `WITH CHECK (...)` are indexed.
+    resources: [prompt-taste-supabase-rls-guardrails, mcp-supabase]
+    checks:
+      - "`ALTER TABLE ... ENABLE ROW LEVEL SECURITY` is set on every user-scoped table."
+      - Queries under anon and non-owner roles return zero cross-tenant rows.
+  - title: Re-measure query plan and wrap index rollout safely
+    description: Re-run `EXPLAIN (ANALYZE, BUFFERS)` to confirm index usage and schedule production index creation `CONCURRENTLY` without table write locks.
+    resources: [prompt-sql-query-plan-optimizer]
+    checks:
+      - Production DDL uses `CREATE INDEX CONCURRENTLY` outside multi-statement transactions.
+      - Measured buffer reads and execution time improve without regressing write throughput.
+outcome: Verified query plans with selective indexes, zero N+1 loops, and index-backed multi-tenant RLS rules.
+related: [prompt-sql-query-plan-optimizer, prompt-taste-supabase-rls-guardrails, mcp-postgresql]
+body: |
+  ### Common pitfalls & guardrails
+  - **Missing RLS policy indexes:** An RLS filter like `auth.uid() = owner_id` turns every query into a sequential scan unless `owner_id` is indexed.
+  - **Locking live tables:** `CREATE INDEX` without `CONCURRENTLY` blocks writes on large PostgreSQL tables.
+
+  ```sql
+  EXPLAIN (ANALYZE, BUFFERS)
+  SELECT id, status, created_at
+  FROM public.orders
+  WHERE tenant_id = '00000000-0000-0000-0000-000000000001'
+    AND status = 'pending'
+  ORDER BY created_at DESC
+  LIMIT 25;
+  ```
+i18n:
+  vi:
+    title: "Kiểm tra query plan SQL chậm, chỉ mục và chính sách RLS"
+    summary: "Phân tích EXPLAIN ANALYZE trên PostgreSQL, xử lý sequential scan và truy vấn N+1, đồng thời kiểm chứng chính sách Row-Level Security (RLS) trước khi phát hành."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Quên tạo index cho cột trong RLS:** Điều kiện lọc như `auth.uid() = owner_id` sẽ quét toàn bảng nếu `owner_id` chưa được đánh index.
+      - **Khóa ghi bảng đang chạy:** Luôn dùng `CREATE INDEX CONCURRENTLY` ngoài transaction trên bảng lớn.
+
+      ```sql
+      EXPLAIN (ANALYZE, BUFFERS)
+      SELECT id, status, created_at
+      FROM public.orders
+      WHERE tenant_id = '00000000-0000-0000-0000-000000000001'
+        AND status = 'pending'
+      ORDER BY created_at DESC
+      LIMIT 25;
+      ```

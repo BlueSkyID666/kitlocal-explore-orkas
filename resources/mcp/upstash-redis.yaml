@@ -1,0 +1,43 @@
+id: mcp-upstash-redis
+slug: upstash-redis
+type: mcp
+title: Upstash Serverless Redis MCP
+summary: Official Upstash MCP server for provisioning serverless Redis databases, inspecting keys, monitoring throughput, and managing backups.
+serverName: io.github.upstash/mcp-server
+requiresAuth: yes
+tags:
+  - upstash
+  - redis
+  - serverless
+  - cache
+  - kv
+topics:
+  - databases
+  - devops
+useCases:
+  - Provision and inspect Upstash serverless Redis instances from Claude or Cursor.
+  - Check Redis latency metrics, memory usage, and regional replicas.
+publisher:
+  name: upstash
+  url: https://github.com/upstash
+sourceUrl: https://github.com/upstash/mcp-server
+docsUrl: https://github.com/upstash/mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/upstash/mcp-server
+    language: bash
+    content: claude mcp add --scope user --transport http upstash https://mcp.upstash.com/mcp
+i18n:
+  vi:
+    title: Upstash Serverless Redis MCP
+    summary: MCP server chính thức của Upstash để khởi tạo database Redis serverless, kiểm tra key, giám sát lưu lượng và quản lý sao lưu.
+  es:
+    title: Upstash Serverless Redis MCP
+    summary: Servidor MCP oficial de Upstash para aprovisionar bases Redis serverless, inspeccionar claves, monitorear rendimiento y gestionar respaldos.

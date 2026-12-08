@@ -1,0 +1,43 @@
+id: mcp-gitlab
+slug: gitlab
+type: mcp
+title: GitLab MCP Server
+summary: Comprehensive GitLab MCP server exposing 280+ tools for merge requests, code reviews, issues, CI/CD pipelines, wikis, and self-hosted GitLab instances.
+serverName: io.github.zereight/gitlab-mcp
+requiresAuth: yes
+tags:
+  - gitlab
+  - merge-requests
+  - ci-cd
+  - issues
+  - git
+topics:
+  - code-review
+  - devops
+useCases:
+  - Review GitLab merge request diffs, post inline comments, and inspect failing pipelines.
+  - Create issues, milestones, and release notes across GitLab groups.
+publisher:
+  name: zereight
+  url: https://github.com/zereight
+sourceUrl: https://github.com/zereight/gitlab-mcp
+docsUrl: https://github.com/zereight/gitlab-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/zereight/gitlab-mcp
+    language: bash
+    content: claude mcp add gitlab --transport stdio --scope local --env GITLAB_PERSONAL_ACCESS_TOKEN="$GITLAB_PERSONAL_ACCESS_TOKEN" --env GITLAB_API_URL=https://gitlab.com/api/v4 -- zereight-mcp-gitlab
+i18n:
+  vi:
+    title: GitLab MCP Server
+    summary: MCP server GitLab toàn diện với hơn 280 công cụ cho merge request, review code, issue, CI/CD pipeline, wiki và cả GitLab tự lưu trữ.
+  es:
+    title: GitLab MCP Server
+    summary: Servidor MCP completo de GitLab con más de 280 herramientas para merge requests, revisiones de código, issues, pipelines CI/CD, wikis e instancias autoalojadas.

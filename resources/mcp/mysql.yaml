@@ -1,0 +1,42 @@
+id: mcp-mysql
+slug: mysql
+type: mcp
+title: MySQL MCP Server
+summary: Popular MySQL MCP server providing schema inspection and configurable read-only or controlled query execution for Claude, Cursor, and MCP clients.
+serverName: io.github.benborla/mcp-server-mysql
+requiresAuth: yes
+tags:
+  - mysql
+  - sql
+  - database
+  - read-only
+topics:
+  - databases
+  - debugging
+useCases:
+  - Explore MySQL table schemas, indexes, and foreign-key relationships safely.
+  - Run analytical read-only SQL queries during backend debugging.
+publisher:
+  name: benborla
+  url: https://github.com/benborla
+sourceUrl: https://github.com/benborla/mcp-server-mysql
+docsUrl: https://github.com/benborla/mcp-server-mysql
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/benborla/mcp-server-mysql
+    language: bash
+    content: claude mcp add mcp_server_mysql \
+i18n:
+  vi:
+    title: MySQL MCP Server
+    summary: MCP server MySQL phổ biến cung cấp khả năng tra cứu schema và thực thi truy vấn chỉ đọc (hoặc kiểm soát quyền) cho Claude, Cursor và MCP client.
+  es:
+    title: MySQL MCP Server
+    summary: Popular servidor MCP de MySQL que ofrece inspección de esquemas y ejecución de consultas en modo solo lectura o controlado para Claude, Cursor y clientes MCP.

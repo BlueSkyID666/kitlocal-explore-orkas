@@ -1,0 +1,32 @@
+id: mcp-circleci
+slug: circleci
+type: mcp
+title: CircleCI MCP Server
+summary: "CircleCI's official hosted MCP server for inspecting CI/CD pipeline failures, flaky tests, build logs, and config validation directly from editors."
+serverName: com.circleci/mcp
+requiresAuth: yes
+tags: [ circleci, ci-cd, pipelines, testing, logs ]
+topics: [ devops, testing ]
+useCases:
+  - Fetch failing CircleCI job logs and flaky test reports to diagnose CI regressions quickly.
+  - Validate CircleCI workflow configuration changes directly from an AI assistant.
+publisher: { name: CircleCI, url: "https://circleci.com" }
+sourceUrl: "https://github.com/CircleCI-Public/circleci-mcp-cookbook"
+docsUrl: "https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/"
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-github ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://circleci.com/docs/guides/toolkit/circleci-mcp-overview/"
+    language: bash
+    content: |
+      claude mcp add --transport http circleci https://mcp.circleci.com/v1/mcp
+    note: "Connects to CircleCI's hosted remote MCP endpoint using OAuth2 or a personal API token."
+i18n:
+  vi:
+    title: "CircleCI MCP Server"
+    summary: "MCP server chính thức của CircleCI giúp kiểm tra pipeline CI/CD lỗi, test không ổn định, log build và xác thực cấu hình."
+  es:
+    title: CircleCI MCP Server
+    summary: Servidor MCP oficial alojado por CircleCI para investigar fallos en pipelines CI/CD, pruebas inestables, logs de compilación y validación de configuraciones desde el editor.

@@ -1,0 +1,19 @@
+id: lib-fastmcp
+slug: fastmcp
+type: library
+title: "FastMCP"
+summary: "A fast, Pythonic way to build MCP servers and clients."
+tags: [python, mcp, sdk]
+topics: [agent-building]
+publisher: { name: "Prefect", url: "https://github.com/PrefectHQ" }
+docsUrl: "https://github.com/PrefectHQ/fastmcp"
+languages: [Python]
+jobs: [Build MCP servers and clients in Python]
+packages: [{ registry: pypi, name: fastmcp }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "FastMCP"
+    summary: "Cách nhanh, đậm chất Python để xây MCP server và client."

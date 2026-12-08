@@ -1,0 +1,44 @@
+id: mcp-grafana
+slug: grafana
+type: mcp
+title: Grafana MCP Server
+summary: "Grafana's official MCP server for querying Prometheus metrics, Loki logs, dashboards, alerts, and incident timelines from AI assistants."
+serverName: com.grafana/mcp-grafana
+requiresAuth: yes
+tags: [ grafana, prometheus, loki, observability, alerts ]
+topics: [ devops, debugging ]
+useCases:
+  - Query Prometheus PromQL metrics and Loki log streams during live incident triage.
+  - Search Grafana dashboards and active alert rules without leaving your editor.
+publisher: { name: "Grafana Labs", url: "https://github.com/grafana" }
+sourceUrl: "https://github.com/grafana/mcp-grafana"
+docsUrl: "https://grafana.com/docs/"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/grafana/mcp-grafana/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-datadog, mcp-sentry ]
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: "https://github.com/grafana/mcp-grafana"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "grafana": {
+            "command": "uvx",
+            "args": ["mcp-grafana"],
+            "env": {
+              "GRAFANA_URL": "https://your-instance.grafana.net",
+              "GRAFANA_API_KEY": "<YOUR_GRAFANA_SERVICE_ACCOUNT_TOKEN>"
+            }
+          }
+        }
+      }
+    note: "Use a read-only Grafana service account token where possible. KitLocal never stores credentials."
+i18n:
+  vi:
+    title: "Grafana MCP Server"
+    summary: "MCP server chính thức của Grafana hỗ trợ truy vấn chỉ số Prometheus, log Loki, dashboard và cảnh báo sự cố từ trợ lý AI."
+  es:
+    title: Grafana MCP Server
+    summary: Servidor MCP oficial de Grafana para consultar métricas de Prometheus, logs de Loki, paneles, alertas y líneas de tiempo de incidentes.

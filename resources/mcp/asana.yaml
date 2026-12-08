@@ -1,0 +1,43 @@
+id: mcp-asana
+slug: asana
+type: mcp
+title: Asana MCP Server
+summary: Asana's official hosted MCP server giving AI assistants structured access to the Asana Work Graph including tasks, projects, sections, and portfolios.
+serverName: com.asana/mcp
+requiresAuth: yes
+tags:
+  - asana
+  - tasks
+  - project-management
+  - planning
+topics:
+  - agent-building
+  - documentation
+  - productivity
+useCases:
+  - Read project specs, milestones, and task dependencies directly from Asana inside your editor.
+  - Create follow-up tasks or summarize sprint status across Asana portfolios.
+publisher:
+  name: Asana
+  url: https://github.com/Asana
+sourceUrl: https://github.com/Asana/command-mcp
+docsUrl: https://www.asana.com
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-linear
+  - mcp-atlassian
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/Asana/command-mcp
+    language: bash
+    content: |
+      claude mcp add --transport http asana https://mcp.asana.com/v2/mcp
+    note: Official Asana hosted remote MCP endpoint using OAuth.
+i18n:
+  vi:
+    title: Asana MCP Server
+    summary: MCP server chính thức của Asana cho phép trợ lý AI truy cập Work Graph gồm tác vụ, dự án, phân mục và danh mục công việc.
+  es:
+    title: Asana MCP Server
+    summary: "Servidor MCP oficial alojado por Asana que brinda a los asistentes acceso estructurado al Work Graph: tareas, proyectos, secciones y portafolios."

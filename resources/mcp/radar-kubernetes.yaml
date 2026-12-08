@@ -1,0 +1,43 @@
+id: mcp-radar-kubernetes
+slug: radar-kubernetes
+type: mcp
+title: Radar Kubernetes UI & MCP Server
+summary: Open-source Kubernetes topology UI with a built-in MCP server for inspecting live cluster traffic, Helm releases, Flux/ArgoCD syncs, and resource health.
+serverName: io.github.skyhook-io/radar
+requiresAuth: yes
+tags:
+  - kubernetes
+  - k8s
+  - topology
+  - cluster
+  - devops
+topics:
+  - devops
+  - debugging
+useCases:
+  - Visualize and query live Kubernetes service dependencies via MCP.
+  - Debug failing rollouts and GitOps drift directly from Claude Code or Cursor.
+publisher:
+  name: skyhook-io
+  url: https://github.com/skyhook-io
+sourceUrl: https://github.com/skyhook-io/radar
+docsUrl: https://github.com/skyhook-io/radar
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/skyhook-io/radar
+    language: bash
+    content: claude mcp add --transport http radar http://localhost:9280/mcp-readonly
+i18n:
+  vi:
+    title: Radar Kubernetes UI & MCP Server
+    summary: Giao diện topology Kubernetes mã nguồn mở tích hợp sẵn MCP server để kiểm tra lưu lượng cụm, Helm release, đồng bộ Flux/ArgoCD và sức khỏe tài nguyên.
+  es:
+    title: Radar Kubernetes UI & MCP Server
+    summary: Interfaz open-source de topología Kubernetes con servidor MCP integrado para inspeccionar tráfico del clúster, releases Helm, sincronizaciones Flux/ArgoCD y salud.

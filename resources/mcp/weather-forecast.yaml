@@ -1,0 +1,43 @@
+id: mcp-weather-forecast
+slug: weather-forecast
+type: mcp
+title: Weather Forecast 17-Tool MCP
+summary: Free open-source MCP server offering 17 weather, hourly forecast, marine, UV, and air-quality tools with no API key required.
+serverName: io.github.weather-mcp/weather-mcp
+requiresAuth: no
+tags:
+  - weather
+  - forecast
+  - open-meteo
+  - air-quality
+  - no-auth
+topics:
+  - search-web
+  - agent-building
+useCases:
+  - Fetch global forecasts, historical weather, and air-quality metrics keyless.
+  - Enrich travel, logistics, or outdoor planning agents with live weather data.
+publisher:
+  name: weather-mcp
+  url: https://github.com/weather-mcp
+sourceUrl: https://github.com/weather-mcp/weather-mcp
+docsUrl: https://github.com/weather-mcp/weather-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/weather-mcp/weather-mcp
+    language: bash
+    content: claude mcp add weather -- npx -y @dangahagan/weather-mcp@latest
+i18n:
+  vi:
+    title: Weather Forecast 17-Tool MCP
+    summary: MCP server mã nguồn mở miễn phí gồm 17 công cụ dự báo thời tiết, chỉ số UV, chất lượng không khí và dữ liệu biển mà không cần API key.
+  es:
+    title: Weather Forecast 17-Tool MCP
+    summary: Servidor MCP gratuito y open-source con 17 herramientas de clima, pronóstico por hora, condiciones marinas, índice UV y calidad del aire sin clave API.

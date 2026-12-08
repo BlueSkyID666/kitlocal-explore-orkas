@@ -1,0 +1,41 @@
+id: tpl-copilot-instructions-starter
+slug: copilot-instructions-starter
+type: template
+title: GitHub Copilot repository instructions (.github/copilot-instructions.md)
+summary: "Repository-wide .github/copilot-instructions.md starter teaching GitHub Copilot Coding Agent and IDE chat your project structure, build checks, and security guardrails."
+tags: [github-copilot, instructions, repository-rules]
+topics: [agent-building, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+docsUrl: "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+related: [tpl-agents-md-nextjs, tpl-code-review-rules]
+templateKind: project-instructions
+fileName: copilot-instructions.md
+compatibility:
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    note: GitHub Copilot reads repository custom instructions from .github/copilot-instructions.md across IDE and coding agent sessions.
+variables:
+  - { name: repoName, label: Repository name, kind: text, required: true }
+  - { name: buildCheck, label: CI / check command, kind: text, required: true, defaultValue: "npm run lint && npm test" }
+  - { name: securityNotes, label: Security boundaries, kind: textarea, required: false, placeholder: "e.g. Never log auth headers; validate external URLs" }
+content: |
+  # Repository Instructions for {{repoName}}
+
+  ## Build & Test Expectations
+  - Validate changes locally with `{{buildCheck}}`.
+  - Keep unit tests focused and deterministic; do not rely on live external network calls.
+
+  ## Code & Architecture Standards
+  - Reuse shared validation helpers and existing component primitives rather than duplicating utilities.
+  - Preserve existing public types, error handling contracts, and accessibility attributes.
+
+  ## Security Guardrails
+  - Never commit API tokens, `.env` values, or private keys.
+  - {{securityNotes}}
+i18n:
+  vi:
+    title: "Hướng dẫn GitHub Copilot cấp repo (.github/copilot-instructions.md)"
+    summary: "Mẫu .github/copilot-instructions.md toàn repo giúp GitHub Copilot Coding Agent và chat trên IDE nắm rõ cấu trúc, lệnh kiểm tra và ranh giới bảo mật."

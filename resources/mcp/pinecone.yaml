@@ -1,0 +1,58 @@
+id: mcp-pinecone
+slug: pinecone
+type: mcp
+title: Pinecone MCP Server
+summary: Pinecone's official MCP server for searching Pinecone documentation, inspecting vector indexes, upserting records, and running similarity queries.
+serverName: io.pinecone/mcp
+requiresAuth: yes
+tags:
+  - pinecone
+  - vector-database
+  - rag
+  - embeddings
+  - search
+topics:
+  - agent-building
+  - documentation
+  - databases
+useCases:
+  - Inspect Pinecone index namespaces, run test vector queries, and verify RAG retrieval quality.
+  - Look up current Pinecone SDK and API guidance directly from an IDE assistant.
+publisher:
+  name: Pinecone
+  url: https://github.com/pinecone-io
+sourceUrl: https://github.com/pinecone-io/pinecone-mcp
+docsUrl: https://github.com/pinecone-io/pinecone-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/pinecone-io/pinecone-mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-qdrant
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/pinecone-io/pinecone-mcp
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "pinecone": {
+            "command": "npx",
+            "args": ["-y", "@pinecone-database/mcp"],
+            "env": {
+              "PINECONE_API_KEY": "<YOUR_PINECONE_API_KEY>"
+            }
+          }
+        }
+      }
+    note: Use a development or scoped Pinecone API key; KitLocal never stores credentials.
+i18n:
+  vi:
+    title: Pinecone MCP Server
+    summary: MCP server chính thức của Pinecone giúp tra cứu tài liệu, kiểm tra vector index, nạp bản ghi và chạy truy vấn tương đồng.
+  es:
+    title: Pinecone MCP Server
+    summary: Servidor MCP oficial de Pinecone para consultar documentación, inspeccionar índices vectoriales, insertar registros y ejecutar búsquedas por similitud.

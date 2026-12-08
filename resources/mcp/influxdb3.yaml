@@ -1,0 +1,47 @@
+id: mcp-influxdb3
+slug: influxdb3
+type: mcp
+title: InfluxDB 3 Time-Series MCP
+summary: Official InfluxData MCP server for InfluxDB 3 allowing AI assistants to query time-series measurements, inspect buckets, and analyze IoT or metrics data.
+serverName: io.github.influxdata/influxdb3_mcp_server
+requiresAuth: yes
+tags:
+  - influxdb
+  - time-series
+  - metrics
+  - iot
+  - sql
+topics:
+  - databases
+  - devops
+useCases:
+  - Run SQL queries over InfluxDB 3 time-series measurements and sensor telemetry.
+  - Inspect database retention policies, tables, and ingestion health.
+publisher:
+  name: influxdata
+  url: https://github.com/influxdata
+sourceUrl: https://github.com/influxdata/influxdb3_mcp_server
+docsUrl: https://github.com/influxdata/influxdb3_mcp_server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/influxdata/influxdb3_mcp_server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "influxdb3": {
+            "url": "https://archestra.ai/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: InfluxDB 3 Time-Series MCP
+    summary: MCP server chính thức của InfluxData cho InfluxDB 3 giúp trợ lý AI truy vấn dữ liệu chuỗi thời gian, kiểm tra bucket và phân tích dữ liệu IoT/metrics.
+  es:
+    title: InfluxDB 3 Time-Series MCP
+    summary: Servidor MCP oficial de InfluxData para InfluxDB 3 que permite consultar series temporales, inspeccionar buckets y analizar datos de IoT o métricas.

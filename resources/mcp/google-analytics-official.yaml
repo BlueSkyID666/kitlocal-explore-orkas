@@ -1,0 +1,43 @@
+id: mcp-google-analytics-official
+slug: google-analytics-official
+type: mcp
+title: Google Analytics 4 Official MCP
+summary: Official Google Analytics MCP server connecting AI assistants to GA4 properties, real-time traffic reports, custom dimensions, and conversion funnels.
+serverName: io.github.googleanalytics/google-analytics-mcp
+requiresAuth: yes
+tags:
+  - google-analytics
+  - ga4
+  - traffic
+  - conversions
+  - official
+topics:
+  - seo-growth
+  - agent-building
+useCases:
+  - Query GA4 traffic channels, landing pages, and conversion drops directly in Claude.
+  - Inspect GA4 property metadata, custom events, and attribution segments.
+publisher:
+  name: googleanalytics
+  url: https://github.com/googleanalytics
+sourceUrl: https://github.com/googleanalytics/google-analytics-mcp
+docsUrl: https://github.com/googleanalytics/google-analytics-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/googleanalytics/google-analytics-mcp
+    language: bash
+    content: claude mcp add analytics-mcp \
+i18n:
+  vi:
+    title: Google Analytics 4 Official MCP
+    summary: MCP server chính thức của Google Analytics kết nối trợ lý AI với thuộc tính GA4, báo cáo lưu lượng thời gian thực, chiều dữ liệu tùy chỉnh và phễu chuyển đổi.
+  es:
+    title: Google Analytics 4 Official MCP
+    summary: Servidor MCP oficial de Google Analytics que conecta asistentes de IA con propiedades GA4, informes en tiempo real, dimensiones personalizadas y embudos.

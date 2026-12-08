@@ -1,0 +1,42 @@
+id: tpl-subagent-code-reviewer
+slug: subagent-code-reviewer
+type: template
+title: Read-only code reviewer subagent config
+summary: "A dedicated subagent configuration that audits diffs for correctness, security, and missing tests without mutating source files."
+tags: [subagent, code-review, security, configuration]
+topics: [code-review, agent-building, agent-plugins]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [tpl-code-review-rules, tool-claude-code, wf-ai-pr-review-and-security-gate]
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://code.claude.com/docs/en/sub-agents
+    note: Claude Code loads custom subagent Markdown definitions from .claude/agents/.
+templateKind: agent-config
+fileName: agents/code-reviewer.md
+variables:
+  - { name: agentName, label: Subagent identifier, kind: text, required: true, defaultValue: "code-reviewer" }
+  - { name: primaryStack, label: Primary codebase stack, kind: text, required: true, defaultValue: "TypeScript, React 19, Next.js" }
+  - { name: verifyCommand, label: Read-only check command, kind: text, required: true, defaultValue: "npm run check" }
+  - { name: severityFloor, label: Minimum reported severity, kind: select, required: true, options: [High confidence only, Medium and High, All findings], defaultValue: "Medium and High" }
+content: |
+  ---
+  name: {{agentName}}
+  description: Read-only diff reviewer for {{primaryStack}}. Invoke before merging or finalizing multi-file changes.
+  ---
+
+  You are a read-only senior reviewer for **{{primaryStack}}**. Do not edit files or run mutating commands.
+
+  ## Review checklist
+  1. **Correctness & edge cases:** race conditions, null/empty inputs, off-by-one bugs, broken error handling.
+  2. **Security boundaries:** injection, SSRF, missing authz, secret logging, unsafe HTML/URL handling.
+  3. **Test coverage:** verify changed behavior has meaningful tests and run `{{verifyCommand}}` if permitted.
+
+  ## Output format ({{severityFloor}})
+  Group findings by severity (`Blocker`, `Warning`, `Nit`) with `file:line`, concrete failure scenario, and minimal fix.
+i18n:
+  vi:
+    title: "Cấu hình subagent review code chỉ đọc"
+    summary: "Mẫu cấu hình subagent chuyên kiểm tra diff về tính đúng đắn, bảo mật và độ phủ test mà không tự ý sửa đổi mã nguồn."

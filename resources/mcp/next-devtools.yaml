@@ -1,0 +1,43 @@
+id: mcp-next-devtools
+slug: next-devtools
+type: mcp
+title: Next.js DevTools MCP
+summary: Vercel's MCP server that gives coding agents Next.js development tooling and documentation access.
+serverName: io.github.vercel/next-devtools-mcp
+requiresAuth: unknown
+tags: [ nextjs, devtools, react ]
+topics: [ web-frontend, debugging ]
+publisher: { name: Vercel, url: "https://github.com/vercel" }
+docsUrl: "https://nextjs.org/docs/app/guides/mcp"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/vercel/next-devtools-mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: [ prompt-nextjs-boundary-review ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://code.claude.com/docs/en/mcp"
+    language: bash
+    content: |
+      claude mcp add --transport stdio next-devtools -- npx -y next-devtools-mcp
+    note: "Package name taken from the MCP Registry entry; requires Node.js."
+i18n:
+  vi:
+    title: "Next.js DevTools MCP"
+    summary: "MCP server của Vercel, cung cấp cho coding agent công cụ phát triển Next.js và quyền truy cập tài liệu."
+  es:
+    title: Next.js DevTools MCP
+    summary: Servidor MCP de Vercel que brinda a los agentes de programación herramientas de desarrollo y acceso directo a la documentación de Next.js.
+toolsEvidenceUrl: https://github.com/vercel/next-devtools-mcp#tools
+tools:
+  - name: nextjs_index
+    access: read
+    note: Discover running Next.js dev servers and runtime MCP tools.
+  - name: nextjs_call
+    access: unknown
+    note: Invoke a runtime tool exposed by a discovered dev server.
+  - name: nextjs_docs
+    access: read
+    note: Point the agent to version-accurate Next.js documentation.
+  - name: browser_eval
+    access: unknown
+    note: Delegate browser automation verification via agent-browser.

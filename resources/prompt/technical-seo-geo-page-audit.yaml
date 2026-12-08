@@ -1,0 +1,61 @@
+id: prompt-technical-seo-geo-page-audit
+slug: technical-seo-geo-page-audit
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Audit a page for Technical SEO & AI Search Visibility (GEO)
+summary: Review HTML metadata, canonical/hreflang tags, JSON-LD structured data, heading hierarchy, and factual citability so pages rank in search and get cited by AI answers.
+tags: [seo, geo, json-ld, metadata]
+topics: [seo-growth, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Spot concrete technical SEO defects and weak AI-citation signals on a specific page without wading through bloated generic checklists.
+whenToUse:
+  - You are launching a new product, docs, or tool landing page and want metadata and JSON-LD checked before shipping.
+  - A page gets crawled but underperforms in organic clicks or AI answer citations.
+inputs:
+  - Page URL, target search intent, and HTML head / visible copy excerpt.
+variables:
+  - { name: pageUrl, label: Target page URL, kind: text, required: true, placeholder: "https://example.com/tools/json-formatter" }
+  - { name: primaryIntent, label: Primary search & user intent, kind: text, required: true, placeholder: "e.g. Developers searching for a fast privacy-first online JSON formatter" }
+  - { name: pageExcerpt, label: HTML head + visible headings/copy excerpt, kind: textarea, required: true, placeholder: "Paste <title>, meta description, canonical, hreflang, JSON-LD, H1/H2s, and intro copy" }
+  - { name: auditFocus, label: Audit focus, kind: select, required: true, options: [Full SEO + GEO audit, Technical metadata & JSON-LD only, AI citation & content clarity (GEO)], defaultValue: Full SEO + GEO audit }
+template: |
+  You are a technical SEO and AI Search Visibility (GEO) specialist auditing a single page.
+
+  Page URL: {{pageUrl}}
+  Target intent: {{primaryIntent}}
+  Focus: {{auditFocus}}
+
+  Provided HTML / content excerpt:
+  ```html
+  {{pageExcerpt}}
+  ```
+
+  Audit strictly from the provided evidence (never invent metrics or claim crawl facts not shown):
+  1. **Metadata & Indexation:** Check title clarity/length, meta description intent match, self-referencing canonical, `hreflang` symmetry, and Open Graph completeness.
+  2. **Structured Data (JSON-LD):** Verify schema type fit, required properties, and consistency with visible copy.
+  3. **Heading & Answer Structure (GEO):** Assess whether the page states what it does, who it is for, and concrete verifiable specs clearly enough for AI engines to quote accurately.
+  4. **Top 5 Concrete Edits:** Give exact drop-in replacements (improved `<title>`, meta description, or JSON-LD snippet) ordered by highest impact first.
+outputFormat: "Markdown with: (1) Findings grouped by Blocker / High / Medium, (2) Exact copy-ready metadata or JSON-LD fixes, and (3) Missing data needed to complete the audit."
+examples:
+  - title: Developer tool page audit
+    values:
+      pageUrl: https://kitlocal.dev/tools/json-formatter
+      primaryIntent: Format and validate JSON locally in the browser without uploading secrets
+      auditFocus: Full SEO + GEO audit
+      pageExcerpt: "<title>JSON Tool</title>\n<meta name=\"description\" content=\"Format JSON online.\" />\n<h1>JSON Formatter</h1>\n<p>Paste JSON to format it.</p>"
+    note: Flags generic title/description, missing canonical/JSON-LD, and missing privacy-first differentiator.
+    sampleOutput: |
+      ### High-Impact Findings
+      1. **Weak `<title>` & Meta Description (High):** `"JSON Tool"` omits the core differentiator (local browser execution, validation, minification).
+      2. **Missing Canonical & `SoftwareApplication` JSON-LD (High):** Add a self-referencing canonical and structured data declaring `applicationCategory: "DeveloperApplication"` and `offers.price: "0"`.
+      3. **Low AI Citability (Medium):** Add a concise 2-sentence spec noting zero server uploads, large-file handling, and syntax error line reporting.
+related: [skill-open-seo-audit, skill-ai-seo, wf-seo-and-ai-visibility-audit]
+i18n:
+  vi:
+    title: "Kiểm tra SEO kỹ thuật trang & AI Search Visibility (GEO)"
+    summary: "Rà soát thẻ meta, canonical/hreflang, JSON-LD, cấu trúc tiêu đề và độ rõ dữ kiện để trang vừa lên top tìm kiếm vừa dễ được AI trích dẫn."
+

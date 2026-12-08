@@ -1,0 +1,49 @@
+id: mcp-redis
+slug: redis
+type: mcp
+title: Redis MCP Server
+summary: MCP server for inspecting and managing Redis data structures (strings, hashes, lists, streams, JSON, and vector indexes) through natural language.
+serverName: io.redis/mcp-redis
+requiresAuth: yes
+tags:
+  - redis
+  - cache
+  - database
+  - streams
+  - vector
+topics:
+  - devops
+  - debugging
+  - databases
+useCases:
+  - Inspect cache keys, TTLs, Redis streams, and hash structures while debugging latency or stale caches.
+  - Prototype vector index queries and inspect Redis Cloud or local instances.
+publisher:
+  name: Redis
+  url: https://github.com/redis
+sourceUrl: https://github.com/redis/mcp-redis
+docsUrl: https://github.com/redis/mcp-redis
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/redis/mcp-redis/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-mongodb
+  - mcp-neon
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/redis/mcp-redis
+    language: bash
+    content: |
+      claude mcp add --transport stdio redis -- uvx --from redis-mcp-server@latest redis-mcp-server --url redis://localhost:6379/0
+    note: Use a non-production or read-only Redis user before connecting an AI assistant.
+i18n:
+  vi:
+    title: Redis MCP Server
+    summary: MCP server giúp kiểm tra và thao tác với các cấu trúc dữ liệu Redis (string, hash, list, stream, JSON và vector index).
+  es:
+    title: Redis MCP Server
+    summary: Servidor MCP para inspeccionar y gestionar estructuras de datos en Redis (strings, hashes, listas, streams, JSON e índices vectoriales) en lenguaje natural.

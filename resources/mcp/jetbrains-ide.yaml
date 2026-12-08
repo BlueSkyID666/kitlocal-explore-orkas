@@ -1,0 +1,54 @@
+id: mcp-jetbrains-ide
+slug: jetbrains-ide
+type: mcp
+title: JetBrains IDE MCP Server
+summary: Official JetBrains MCP server connecting external AI assistants to IntelliJ IDEA, WebStorm, PyCharm, GoLand, and Rider IDE actions, inspections, and terminals.
+serverName: io.github.JetBrains/mcp-jetbrains
+requiresAuth: unknown
+tags:
+  - jetbrains
+  - intellij
+  - pycharm
+  - webstorm
+  - ide
+topics:
+  - code-review
+  - java-spring
+useCases:
+  - Run JetBrains inspections, symbol searches, and run configurations from Claude Desktop.
+  - Read and edit open IDE files with JetBrains indexing context.
+publisher:
+  name: JetBrains
+  url: https://github.com/JetBrains
+sourceUrl: https://github.com/JetBrains/mcp-jetbrains
+docsUrl: https://github.com/JetBrains/mcp-jetbrains
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/JetBrains/mcp-jetbrains
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "jetbrains": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@jetbrains/mcp-proxy"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: JetBrains IDE MCP Server
+    summary: MCP server chính thức của JetBrains kết nối trợ lý AI bên ngoài với IntelliJ IDEA, WebStorm, PyCharm, GoLand và Rider để dùng bộ kiểm tra code và terminal của IDE.
+  es:
+    title: JetBrains IDE MCP Server
+    summary: Servidor MCP oficial de JetBrains que conecta asistentes externos a acciones, inspecciones y terminales de IntelliJ IDEA, WebStorm, PyCharm, GoLand y Rider.

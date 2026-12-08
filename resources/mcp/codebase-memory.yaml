@@ -1,0 +1,55 @@
+id: mcp-codebase-memory
+slug: codebase-memory
+type: mcp
+title: Codebase Memory Graph MCP
+summary: Local code intelligence MCP server that indexes entire repositories, call graphs, docs, and infra configs into a fast queryable graph for coding agents.
+serverName: io.github.DeusData/codebase-memory-mcp
+requiresAuth: yes
+tags:
+  - code-intel
+  - knowledge-graph
+  - ast
+  - architecture
+  - local
+topics:
+  - code-review
+  - agent-building
+useCases:
+  - Trace cross-module call graphs and symbol impact before refactoring.
+  - Cut agent token usage by querying structural codebase facts instead of grepping raw files.
+publisher:
+  name: DeusData
+  url: https://github.com/DeusData
+sourceUrl: https://github.com/DeusData/codebase-memory-mcp
+docsUrl: https://github.com/DeusData/codebase-memory-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/DeusData/codebase-memory-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "codebase-memory": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "codebase-memory-mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Codebase Memory Graph MCP
+    summary: MCP server phân tích mã nguồn cục bộ lập chỉ mục toàn bộ repository, đồ thị lời gọi hàm, tài liệu và cấu hình hạ tầng thành đồ thị truy vấn siêu nhanh cho coding agent.
+  es:
+    title: Codebase Memory Graph MCP
+    summary: Servidor MCP local de inteligencia de código que indexa repositorios completos, grafos de llamadas, documentación e infraestructura en un grafo consultable rápido.

@@ -1,0 +1,34 @@
+id: skill-huggingface-gradio
+slug: huggingface-gradio
+type: skill
+title: Hugging Face Gradio Apps
+summary: "Practical patterns for building interactive Python web interfaces, ML demos, custom layouts, event listeners, and chat apps with Gradio."
+tags: [gradio, python, ui, ml, demo, huggingface]
+topics: [web-frontend, agent-building]
+publisher: { name: "Hugging Face", url: "https://github.com/huggingface" }
+repoUrl: "https://github.com/huggingface/skills"
+path: skills/huggingface-gradio
+ref: main
+docsUrl: "https://github.com/huggingface/skills/tree/main/skills/huggingface-gradio"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/huggingface/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when scaffolding or updating Gradio blocks, components, event handlers, or chatbot UIs in Python.
+  - Use when preparing interactive ML demos for local execution or Hugging Face Spaces.
+howToGet: |
+  1. Open `skills/huggingface-gradio` in `huggingface/skills`.
+  2. Copy the folder into your project's skills directory.
+  3. Read `SKILL.md` to confirm target Gradio version conventions.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+related: [skill-hf-cli, skill-huggingface-datasets]
+i18n:
+  vi:
+    title: "Hugging Face Gradio Apps"
+    summary: "Mẫu xây dựng giao diện web tương tác bằng Python và Gradio cho bản demo ML, bố cục khối, sự kiện và ứng dụng chat."

@@ -1,0 +1,55 @@
+id: mcp-discourse-forum
+slug: discourse-forum
+type: mcp
+title: Discourse Forum Official MCP
+summary: Official Discourse MCP server enabling AI assistants to search forum topics, read technical discussions, and interact with Discourse communities.
+serverName: io.github.discourse/discourse-mcp
+requiresAuth: yes
+tags:
+  - discourse
+  - forum
+  - community
+  - topics
+  - knowledge
+topics:
+  - documentation
+  - productivity
+useCases:
+  - Search Discourse developer forums for bug workarounds and RFC decisions.
+  - Summarize unanswered community support threads for maintainers.
+publisher:
+  name: discourse
+  url: https://github.com/discourse
+sourceUrl: https://github.com/discourse/discourse-mcp
+docsUrl: https://github.com/discourse/discourse-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/discourse/discourse-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "discourse": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@discourse/mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Discourse Forum Official MCP
+    summary: MCP server chính thức của Discourse giúp trợ lý AI tìm kiếm chủ đề diễn đàn, đọc thảo luận kỹ thuật và tương tác với cộng đồng Discourse.
+  es:
+    title: Discourse Forum Official MCP
+    summary: Servidor MCP oficial de Discourse para buscar temas en foros, leer discusiones técnicas e interactuar con comunidades Discourse.

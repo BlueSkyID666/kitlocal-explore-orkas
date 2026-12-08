@@ -1,0 +1,34 @@
+id: skill-stripe-docs
+slug: stripe-docs
+type: skill
+title: "Stripe Docs & API Reference"
+summary: "Official Stripe skill for reading, searching, and fetching docs.stripe.com documentation and API reference content inside coding agents."
+tags: [stripe, stripe-docs, api-reference, documentation, payments]
+topics: [documentation, finance-commerce]
+publisher: { name: "Stripe", url: "https://github.com/stripe" }
+repoUrl: "https://github.com/stripe/ai"
+path: providers/agent-plugins/plugin/skills/stripe-docs
+ref: main
+docsUrl: "https://github.com/stripe/ai/tree/main/providers/agent-plugins/plugin/skills/stripe-docs"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/stripe/ai/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-07
+editorialUpdatedAt: 2026-12-07
+conditions:
+  - "Use when reading, searching, or looking up official Stripe documentation or API reference pages."
+  - "Prefer over generic curl or WebFetch calls when fetching docs.stripe.com or gated Stripe documentation."
+howToGet: |
+  1. Install directly with `npx skills add stripe/ai --skill stripe-docs` or open `providers/agent-plugins/plugin/skills/stripe-docs` in `stripe/ai`.
+  2. Copy the full skill folder (including any bundled references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-docs)."
+  - agent: codex
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-docs)."
+related: [skill-stripe-best-practices, skill-stripe-connect-recommend, skill-stripe-apps, mcp-stripe]
+i18n:
+  vi:
+    title: "Tra cứu tài liệu & API Stripe (Stripe Docs)"
+    summary: "Skill chính thức từ Stripe giúp tìm kiếm, đọc và tải tài liệu docs.stripe.com cùng tài liệu tham chiếu API ngay trong coding agent."

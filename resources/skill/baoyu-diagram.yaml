@@ -1,0 +1,34 @@
+id: skill-baoyu-diagram
+slug: baoyu-diagram
+type: skill
+title: Baoyu diagram design
+summary: Choose a diagram for a technical idea and tune its theme so the
+  structure stays easy to read in light and dark contexts.
+tags:
+  - diagrams
+  - visual-design
+topics:
+  - image-visual
+publisher:
+  name: JimLiu
+  url: https://github.com/JimLiu
+repoUrl: https://github.com/JimLiu/baoyu-skills
+path: skills/baoyu-diagram
+ref: main
+docsUrl: https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-diagram/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/JimLiu/baoyu-skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You need to visualize relationships or a process before making final artwork.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Thiết kế sơ đồ với Baoyu
+    summary: Chọn sơ đồ phù hợp với ý tưởng kỹ thuật và chỉnh giao diện để cấu trúc
+      dễ đọc ở cả nền sáng lẫn tối.

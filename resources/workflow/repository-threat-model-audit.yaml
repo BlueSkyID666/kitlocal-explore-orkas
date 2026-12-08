@@ -1,0 +1,64 @@
+id: wf-repository-threat-model-audit
+slug: repository-threat-model-audit
+type: workflow
+title: Threat-model a repository and harden critical boundaries
+summary: Map trust boundaries, scan dependency and code risks, and prioritize concrete security mitigations grounded in your actual codebase.
+tags:
+  - threat-model
+  - appsec
+  - snyk
+  - security-audit
+topics:
+  - code-review
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Produce an actionable, codebase-specific threat model and close the highest-impact security gaps before launch.
+prerequisites:
+  - Access to the repository routes, auth middleware, infrastructure config, and dependency lockfiles.
+  - Clarity on what sensitive data the application handles or intentionally avoids storing.
+steps:
+  - title: Enumerate assets, entry points, and trust boundaries
+    description: Map every external entry point (API routes, webhooks, file uploads, third-party fetches) and document where untrusted input crosses trust boundaries.
+    resources:
+      - skill-security-threat-model
+    checks:
+      - Every public endpoint, webhook, and background worker is accounted for.
+      - Data flows distinguish client-side state from server-persisted records.
+  - title: Scan dependencies and code-level vulnerability patterns
+    description: Combine dependency scanning with targeted code review across SSRF, auth bypass, injection, deserialization, and secret leakage vectors.
+    resources:
+      - mcp-snyk
+      - skill-security-best-practices
+    checks:
+      - Critical and high CVEs in direct dependencies have upgrade or mitigation plans.
+      - Outbound network requests enforce hostname validation, timeouts, and byte limits.
+  - title: Prioritize mitigations and add regression tests
+    description: Rank findings by exploitability and impact, implement fixes for blockers, and add security regression tests plus lint guardrails.
+    resources:
+      - prompt-pc-cyber-security-specialist
+    checks:
+      - Every blocker mitigation has an automated test asserting the attack fails.
+      - Residual accepted risks are documented with an owner and review date.
+outcome: A grounded repository threat model, patched high-severity boundaries, and automated security regression coverage.
+related:
+  - skill-security-threat-model
+  - skill-security-best-practices
+  - mcp-snyk
+i18n:
+  vi:
+    title: Lập mô hình mối đe dọa (Threat Model) và gia cố ranh giới bảo mật
+    summary: Vẽ bản đồ ranh giới tin cậy của kho mã, quét lỗ hổng phụ thuộc và mã nguồn, rồi ưu tiên xử lý kèm test hồi quy bảo mật.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Audit theo mẫu chung chung:** Lần theo luồng dữ liệu không tin cậy từ đầu vào HTTP/tệp tới điểm thực thi thay vì liệt kê lý thuyết.
+      - **Lỗ hổng SSRF ở server fetcher:** Luôn kiểm tra IP phân giải chống dải nội bộ/loopback và giới hạn dung lượng phản hồi.
+useCases:
+  - Threat-modeling a repository's trust boundaries, outbound fetchers, and auth surfaces.
+  - Producing concrete mitigations for SSRF, XSS, injection, and secret-exposure paths.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Checkbox-only audits:** Trace actual untrusted data flows from HTTP/file input to sink rather than listing generic OWASP headlines.
+  - **Unbounded outbound requests:** Ensure server-side URL fetchers validate resolved IPs against private/loopback CIDRs and cap response bytes.

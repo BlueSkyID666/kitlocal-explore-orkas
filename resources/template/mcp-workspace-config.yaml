@@ -1,0 +1,49 @@
+id: tpl-mcp-workspace-config
+slug: mcp-workspace-config
+type: template
+title: Workspace .mcp.json starter configuration
+summary: "Project-scoped MCP configuration file connecting safe local stdio servers with explicit placeholders instead of hardcoded secrets."
+tags: [mcp, json, configuration, claude-code, cursor]
+topics: [agent-building, agent-plugins]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+docsUrl: "https://modelcontextprotocol.io/docs"
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://code.claude.com/docs/en/mcp
+    note: Claude Code reads project-scoped .mcp.json using standard mcpServers JSON format.
+  - agent: gemini-cli
+    evidenceUrl: https://geminicli.com/docs/tools/mcp-server/
+    note: Gemini CLI supports the same mcpServers object shape in .gemini/settings.json.
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/extend-copilot-chat-with-mcp
+    note: Compatible mcpServers stdio configuration for GitHub Copilot IDE MCP setups.
+related: [mcp-context7, mcp-playwright, tool-claude-code, tool-grok-build]
+templateKind: agent-config
+fileName: mcp.json
+variables:
+  - { name: serverKey, label: Server alias, kind: text, required: true, defaultValue: "docs-lookup" }
+  - { name: runnerCommand, label: Package runner, kind: select, required: true, options: [npx, uvx, bunx], defaultValue: npx }
+  - { name: packageIdentifier, label: MCP package identifier, kind: text, required: true, defaultValue: "@upstash/context7-mcp" }
+  - { name: envVarName, label: Environment variable name, kind: text, required: true, defaultValue: "API_TOKEN" }
+content: |
+  {
+    "mcpServers": {
+      "{{serverKey}}": {
+        "command": "{{runnerCommand}}",
+        "args": [
+          "-y",
+          "{{packageIdentifier}}"
+        ],
+        "env": {
+          "{{envVarName}}": "<SET_IN_LOCAL_ENV>"
+        }
+      }
+    }
+  }
+i18n:
+  vi:
+    title: "Cấu hình khởi đầu mcp.json cấp dự án"
+    summary: "Tệp cấu hình MCP cấp workspace kết nối stdio server cục bộ an toàn với biến giữ chỗ rõ ràng thay vì ghi cứng khóa bí mật."

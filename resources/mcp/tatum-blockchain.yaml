@@ -1,0 +1,55 @@
+id: mcp-tatum-blockchain
+slug: tatum-blockchain
+type: mcp
+title: Tatum Multi-Chain Blockchain MCP
+summary: Official Tatum MCP server offering unified RPC access, wallet balance lookups, and blockchain data across 100+ networks including Bitcoin and Ethereum.
+serverName: io.github.tatumio/blockchain-mcp
+requiresAuth: yes
+tags:
+  - tatum
+  - bitcoin
+  - ethereum
+  - blockchain
+  - rpc
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Query unified blockchain data across Bitcoin, Ethereum, Solana, and Tron.
+  - Inspect wallet transactions and exchange rates through Tatum APIs.
+publisher:
+  name: tatumio
+  url: https://github.com/tatumio
+sourceUrl: https://github.com/tatumio/blockchain-mcp
+docsUrl: https://github.com/tatumio/blockchain-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/tatumio/blockchain-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "tatum-blockchain": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@tatumio/blockchain-mcp"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: Tatum Multi-Chain Blockchain MCP
+    summary: MCP server chính thức của Tatum cung cấp quyền truy cập RPC thống nhất, tra cứu số dư ví và dữ liệu chuỗi khối trên hơn 100 mạng gồm Bitcoin và Ethereum.
+  es:
+    title: Tatum Multi-Chain Blockchain MCP
+    summary: Servidor MCP oficial de Tatum que ofrece acceso RPC unificado, consulta de saldos y datos blockchain en más de 100 redes, incluyendo Bitcoin y Ethereum.

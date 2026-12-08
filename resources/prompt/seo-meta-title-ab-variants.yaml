@@ -1,0 +1,79 @@
+id: prompt-seo-meta-title-ab-variants
+slug: seo-meta-title-ab-variants
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+  - Gemini 2.5 Pro
+title: Write non-clickbait SEO title and meta description variants
+summary: Generate 5 clear, character-bounded `<title>` and `<meta
+  name='description'>` candidates emphasizing verifiable specs and user
+  outcomes.
+tags:
+  - seo
+  - copywriting
+  - metadata
+topics:
+  - seo-growth
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Improve organic CTR while staying strictly under pixel/character
+  truncation limits.
+whenToUse:
+  - Launching new tools, collection pages, or product templates.
+inputs:
+  - Page subject, exact differentiator, and target query.
+variables:
+  - name: pageSubject
+    label: Page subject & URL
+    kind: text
+    required: true
+    placeholder: Online JWT Decoder (/tools/jwt-decoder)
+  - name: primaryKeyword
+    label: Primary target query
+    kind: text
+    required: true
+    placeholder: jwt decoder online local
+  - name: proofPoints
+    label: Verifiable proof points
+    kind: text
+    required: true
+    placeholder: 100% browser-only, inspects header/payload claims, verifies
+      HS256/RS256 locally
+template: >-
+  Write 5 non-clickbait SEO title + meta description pairs for {{pageSubject}}
+  targeting `{{primaryKeyword}}`.
+
+
+  Real product facts to reflect:
+
+  {{proofPoints}}
+
+
+  Constraints: keep `<title>` <= 58 chars (excluding brand suffix if appended)
+  and `<meta description>` 120–155 chars. Show exact character counts next to
+  each variant.
+outputFormat: Numbered list of 5 variants with character counts and recommended winner.
+examples:
+  - title: Local JWT decoder metadata
+    values:
+      pageSubject: JWT Decoder tool
+      primaryKeyword: jwt decoder online
+      proofPoints: Client-side only (zero token upload), decodes claims, inspects
+        exp/nbf timestamps
+    note: Highlights zero-upload privacy advantage clearly in SERP snippet.
+    sampleOutput: >-
+      1. **Title (52 chars):** `JWT Decoder — Inspect & Verify Tokens Locally in
+      Browser`
+         **Description (142 chars):** `Decode JWT headers, payloads, and expiration timestamps privately in your browser. Zero server uploads or signup required.`
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Viết biến thể thẻ Title và Meta Description chuẩn SEO không giật tít
+    summary: Tạo 5 phương án tiêu đề và mô tả ngắn gọn trong giới hạn ký tự, nêu bật
+      thông số thật thay vì câu chữ chung chung.

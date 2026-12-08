@@ -1,0 +1,55 @@
+id: mcp-dexpaprika-defi
+slug: dexpaprika-defi
+type: mcp
+title: DexPaprika DEX & DeFi Analytics MCP
+summary: Official CoinPaprika DexPaprika MCP server delivering real-time decentralized exchange (DEX) token prices, liquidity pools, and multi-chain swap volume.
+serverName: io.github.coinpaprika/dexpaprika-mcp
+requiresAuth: yes
+tags:
+  - defi
+  - dex
+  - tokens
+  - liquidity
+  - coinpaprika
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Inspect DEX liquidity pools, 24h swap volume, and token prices across major chains.
+  - Compare on-chain DEX token pricing and pool depth without needing API keys.
+publisher:
+  name: coinpaprika
+  url: https://github.com/coinpaprika
+sourceUrl: https://github.com/coinpaprika/dexpaprika-mcp
+docsUrl: https://github.com/coinpaprika/dexpaprika-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/coinpaprika/dexpaprika-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "dexpaprika": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "dexpaprika-mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: DexPaprika DEX & DeFi Analytics MCP
+    summary: MCP server chính thức DexPaprika của CoinPaprika cung cấp giá token sàn DEX thời gian thực, thanh khoản pool và khối lượng giao dịch đa chuỗi.
+  es:
+    title: DexPaprika DEX & DeFi Analytics MCP
+    summary: Servidor MCP oficial de CoinPaprika DexPaprika con precios en tiempo real de tokens en DEX, pools de liquidez y volumen de swaps multicadena.

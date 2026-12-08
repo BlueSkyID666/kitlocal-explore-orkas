@@ -1,0 +1,39 @@
+id: mcp-globalping
+slug: globalping
+type: mcp
+title: jsDelivr Globalping Network MCP
+summary: Official jsDelivr Globalping remote MCP server enabling AI assistants to run ping, traceroute, dig/DNS, MTR, and HTTP measurements from global probe locations.
+serverName: io.github.jsdelivr/globalping-mcp-server
+requiresAuth: yes
+tags:
+  - globalping
+  - ping
+  - traceroute
+  - dns
+  - networking
+topics:
+  - devops
+  - debugging
+useCases:
+  - Debug regional DNS propagation, CDN routing, and latency from global probes.
+  - Run MTR and HTTP checks across US, EU, and Asia nodes during outages.
+publisher:
+  name: jsdelivr
+  url: https://github.com/jsdelivr
+sourceUrl: https://github.com/jsdelivr/globalping-mcp-server
+docsUrl: https://github.com/jsdelivr/globalping-mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/jsdelivr/globalping-mcp-server
+    language: bash
+    content: claude mcp add --transport http globalping https://mcp.globalping.dev/mcp
+i18n:
+  vi:
+    title: jsDelivr Globalping Network MCP
+    summary: MCP server từ xa chính thức của jsDelivr Globalping giúp trợ lý AI chạy ping, traceroute, dig/DNS, MTR và kiểm tra HTTP từ hàng trăm điểm đo toàn cầu.
+  es:
+    title: jsDelivr Globalping Network MCP
+    summary: Servidor MCP remoto oficial de jsDelivr Globalping para ejecutar ping, traceroute, dig/DNS, MTR y pruebas HTTP desde sondas distribuidas por todo el mundo.

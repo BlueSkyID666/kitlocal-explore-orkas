@@ -1,0 +1,94 @@
+id: prompt-image-isometric-3d-icon-kit
+slug: image-isometric-3d-icon-kit
+type: prompt
+title: Consistent isometric 3D icon kit
+summary: Specify one projection, material, palette and lighting setup for a multi-icon system.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Specify one projection, material, palette and lighting setup for a multi-icon system.
+inputs:
+  - Icon objects
+  - Material
+  - Palette
+variables:
+  - name: subjects
+    label: Icon objects
+    kind: select
+    required: true
+    options:
+      - Calendar, folder, timer, archive box
+      - Bookmark, receipt, shield, inbox
+    defaultValue: Calendar, folder, timer, archive box
+  - name: surface
+    label: Material
+    kind: select
+    required: true
+    options:
+      - Matte clay
+      - Frosted glass with opaque edges
+    defaultValue: Matte clay
+  - name: palette
+    label: Palette
+    kind: select
+    required: true
+    options:
+      - Cobalt, periwinkle and cream
+      - Teal, slate and pale mint
+    defaultValue: Cobalt, periwinkle and cream
+template: >
+  Write a kit specification for four separate icons. Fix the orthographic isometric projection, key-light
+  direction, camera height, object footprint and shadow softness across the set. Assign one material and
+  a limited palette. Keep each object recognizable at small sizes with no text or busy textures.
+
+
+  Inputs
+
+  Icon objects: {{subjects}}
+
+  Material: {{surface}}
+
+  Palette: {{palette}}
+
+
+  Return one shared style preamble and one short object instruction per icon.
+outputFormat: one shared style preamble and one short object instruction per icon.
+examples:
+  - title: Clay office kit
+    values:
+      subjects: Calendar, folder, timer, archive box
+      surface: Matte clay
+      palette: Cobalt, periwinkle and cream
+    sampleOutput: >-
+      Shared: 30° isometric axes, matte clay, soft key from upper left, equal 70% footprints on cream.
+
+      Calendar: cobalt grid and two rings. Folder: periwinkle tab over a cobalt body. Timer: plain cream
+      dial and single cobalt hand. Archive: cobalt lid, thin periwinkle seam. Keep shadows the same
+      length.
+    previewAsset: /explore/previews/image-isometric-3d-icon-kit.svg
+  - title: Glass utility kit
+    values:
+      subjects: Bookmark, receipt, shield, inbox
+      surface: Frosted glass with opaque edges
+      palette: Teal, slate and pale mint
+    sampleOutput: >-
+      Shared: orthographic isometric, frosted teal glass and solid slate edges, one upper-left key, pale
+      mint canvas.
+
+      Bookmark: a clear notch. Receipt: a simple scalloped edge. Shield: wide raised rim. Inbox: a single
+      paper plane above the tray. Reserve equal padding for each silhouette.
+i18n:
+  vi:
+    title: Bộ icon 3D đẳng trắc nhất quán
+    summary: Xác định cùng phép chiếu, vật liệu, bảng màu và ánh sáng cho một bộ icon.

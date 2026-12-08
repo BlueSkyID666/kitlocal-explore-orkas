@@ -1,0 +1,36 @@
+id: skill-smixs-image-direction
+slug: smixs-image-direction
+type: skill
+title: AI image direction
+summary: Write an image brief that separates subject, composition and lighting
+  so each creative choice can be revised on its own.
+tags:
+  - image-generation
+  - art-direction
+topics:
+  - image-visual
+author: Serge Shima
+sourceUrl: https://github.com/smixs/visual-skills/blob/main/image/SKILL.md
+publisher:
+  name: Serge Shima
+  url: https://github.com/smixs
+repoUrl: https://github.com/smixs/visual-skills
+path: image
+ref: main
+docsUrl: https://github.com/smixs/visual-skills/blob/main/image/SKILL.md
+license:
+  spdxId: CC-BY-4.0
+  name: Creative Commons Attribution 4.0 International
+  url: https://creativecommons.org/licenses/by/4.0/
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You need alternative image directions for the same creative brief.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Định hướng hình ảnh AI
+    summary: Soạn yêu cầu tạo ảnh tách chủ thể, bố cục và ánh sáng để chỉnh từng lựa
+      chọn sáng tạo riêng.

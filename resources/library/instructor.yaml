@@ -1,0 +1,24 @@
+id: lib-instructor
+slug: instructor
+type: library
+title: Instructor
+summary: "Lightweight library for extracting validated, type-safe structured outputs from LLMs using Pydantic in Python and Zod in TypeScript."
+tags: [python, typescript, structured-output, llm, validation]
+topics: [agent-building, web-frontend]
+publisher: { name: 567-labs, url: "https://github.com/567-labs" }
+sourceUrl: "https://github.com/567-labs/instructor"
+docsUrl: "https://python.useinstructor.com"
+websiteUrl: "https://python.useinstructor.com"
+license: MIT
+languages: [Python, TypeScript]
+jobs: [Extract schema-validated structured JSON objects with automatic retries]
+packages:
+  - { registry: pypi, name: instructor }
+  - { registry: npm, name: "@instructor-ai/instructor" }
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [lib-pydantic-ai, lib-openai-node]
+i18n:
+  vi:
+    title: "Instructor"
+    summary: "Thư viện gọn nhẹ giúp trích xuất đầu ra có cấu trúc và kiểm tra kiểu dữ liệu từ LLM bằng Pydantic (Python) hoặc Zod (TypeScript)."

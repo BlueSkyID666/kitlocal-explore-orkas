@@ -1,0 +1,21 @@
+id: mcp-figma
+slug: figma
+type: mcp
+title: "Figma MCP Server"
+summary: "Figma's MCP server: brings Figma design context into an AI assistant so it can help implement designs."
+serverName: com.figma.mcp/mcp
+requiresAuth: unknown
+tags: [ design, frontend, figma ]
+topics: [ web-frontend, agent-building ]
+publisher: { name: "Figma", url: "https://github.com/figma" }
+docsUrl: "https://github.com/figma/mcp-server-guide"
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "Figma MCP Server"
+    summary: "MCP server của Figma: đưa ngữ cảnh thiết kế Figma vào trợ lý AI để hỗ trợ hiện thực hóa thiết kế."
+  es:
+    title: Figma MCP Server
+    summary: Servidor MCP oficial de Figma que lleva el contexto de diseño de Figma al asistente de IA para ayudar a implementar interfaces con precisión.

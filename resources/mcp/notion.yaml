@@ -1,0 +1,41 @@
+id: mcp-notion
+slug: notion
+type: mcp
+title: Notion MCP Server
+summary: Notion's official hosted MCP server enabling AI assistants to search workspace pages, read databases, and draft structured documentation.
+serverName: com.notion/mcp
+requiresAuth: yes
+tags:
+  - notion
+  - docs
+  - wiki
+  - knowledge-base
+topics:
+  - documentation
+  - agent-building
+  - productivity
+useCases:
+  - Search internal engineering RFCs, runbooks, and product specs stored in Notion.
+  - Draft or update structured documentation pages without leaving your coding workflow.
+publisher:
+  name: Notion
+  url: https://www.notion.so
+docsUrl: https://developers.notion.com/guides/mcp/overview
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-linear
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://developers.notion.com/guides/mcp/overview
+    language: bash
+    content: |
+      claude mcp add --transport http notion https://mcp.notion.com/mcp
+    note: Connects to Notion's official hosted remote MCP endpoint using OAuth workspace authorization.
+i18n:
+  vi:
+    title: Notion MCP Server
+    summary: MCP server chính thức của Notion cho phép trợ lý AI tìm kiếm trang workspace, đọc database và soạn thảo tài liệu có cấu trúc.
+  es:
+    title: Notion MCP Server
+    summary: Servidor MCP oficial alojado por Notion para buscar páginas del espacio de trabajo, leer bases de datos y redactar documentación estructurada.

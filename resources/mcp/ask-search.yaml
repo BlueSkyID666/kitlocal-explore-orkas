@@ -1,0 +1,37 @@
+id: mcp-ask-search
+slug: ask-search
+type: mcp
+title: Ask-Search Self-Hosted MCP
+summary: Self-hosted web search CLI and MCP server designed for AI agents with clean page extraction and configurable search backends.
+serverName: io.github.ythx-101/ask-search
+requiresAuth: yes
+tags:
+  - web-search
+  - self-hosted
+  - cli
+  - extraction
+topics:
+  - search-web
+  - agent-building
+useCases:
+  - Provide lightweight self-hosted web search to local CLI coding agents.
+  - Fetch concise, token-efficient web excerpts during research tasks.
+publisher:
+  name: ythx-101
+  url: https://github.com/ythx-101
+sourceUrl: https://github.com/ythx-101/ask-search
+docsUrl: https://github.com/ythx-101/ask-search
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Ask-Search Self-Hosted MCP
+    summary: CLI và MCP server tìm kiếm web tự lưu trữ thiết kế riêng cho AI agent với trích xuất nội dung gọn nhẹ và backend tìm kiếm linh hoạt.
+  es:
+    title: Ask-Search Self-Hosted MCP
+    summary: CLI y servidor MCP autoalojado de búsqueda web para agentes de IA, con extracción limpia de páginas y motores de búsqueda configurables.

@@ -1,0 +1,31 @@
+id: skill-cloudflare-deploy
+slug: cloudflare-deploy
+type: skill
+title: Cloudflare Deploy
+summary: "Guides coding agents through setting up, configuring, and deploying web apps and APIs to Cloudflare Workers, Pages, and companion platform services."
+tags: [cloudflare, workers, pages, deployment, edge]
+topics: [devops, web-frontend]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/cloudflare-deploy
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/cloudflare-deploy"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/cloudflare-deploy/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when provisioning or deploying a project to Cloudflare Workers, Cloudflare Pages, or related edge bindings.
+  - Use to verify Wrangler configuration and deployment steps before publishing to production.
+howToGet: |
+  1. Open `skills/.curated/cloudflare-deploy` in `openai/skills`.
+  2. Copy the folder into your project's skills directory.
+  3. Inspect `SKILL.md` to confirm Wrangler CLI prerequisites and target account settings.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-deploy-to-vercel, mcp-cloudflare]
+i18n:
+  vi:
+    title: "Cloudflare Deploy"
+    summary: "Hướng dẫn agent cấu hình và triển khai ứng dụng web, API lên Cloudflare Workers, Pages và các dịch vụ biên đi kèm."

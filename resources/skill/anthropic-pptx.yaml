@@ -1,0 +1,34 @@
+id: skill-anthropic-pptx
+slug: anthropic-pptx
+type: skill
+title: "PowerPoint Decks (.pptx) Skill"
+summary: "Official Anthropic skill for creating, editing, and visually inspecting PowerPoint `.pptx` slide decks, layouts, speaker notes, and themes."
+tags: [pptx, powerpoint, slides, anthropic, presentations]
+topics: [productivity, image-visual]
+publisher: { name: "Anthropic", url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/pptx
+ref: main
+docsUrl: "https://github.com/anthropics/skills/tree/main/skills/pptx"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/pptx/LICENSE.txt", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when building pitch decks, executive presentations, or editing existing `.pptx` / `.potx` templates."
+  - "Use when converting slide layouts into visually verified PowerPoint files with clean typography and charts."
+howToGet: |
+  1. Install directly with `npx skills add anthropics/skills --skill pptx` or open `skills/pptx` in `anthropics/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/pptx)."
+  - agent: codex
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/pptx)."
+related: [skill-anthropic-docx, skill-anthropic-pdf, skill-anthropic-xlsx]
+i18n:
+  vi:
+    title: "Tạo & chỉnh sửa PowerPoint (.pptx) từ Anthropic"
+    summary: "Kỹ năng chính thức của Anthropic để tạo, chỉnh sửa và kiểm tra trực quan bài thuyết trình PowerPoint `.pptx`, bố cục slide, ghi chú và theme."

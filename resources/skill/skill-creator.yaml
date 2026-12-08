@@ -1,0 +1,32 @@
+id: skill-skill-creator
+slug: skill-creator
+type: skill
+title: Skill Creator
+summary: Guides an agent through creating, editing and evaluating Agent Skills, including benchmarking a skill and tuning its description so it triggers reliably.
+tags: [agent-skills, authoring, evals]
+topics: [agent-building]
+publisher: { name: Anthropic, url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/skill-creator
+ref: main
+docsUrl: "https://code.claude.com/docs/en/skills"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+conditions:
+  - Use when you want to create a new skill from scratch or improve an existing one.
+  - Use when you want to test or benchmark how well a skill triggers and performs.
+howToGet: |
+  1. Open the source folder linked above (`skills/skill-creator` in the anthropics/skills repository).
+  2. Copy the **whole folder**, not just SKILL.md: a skill can include scripts, references and assets that SKILL.md relies on.
+  3. Place it where your agent loads skills. For Claude Code this is `.claude/skills/skill-creator/` in a project or `~/.claude/skills/skill-creator/` for all projects (see the Claude Code skills documentation).
+  4. Read SKILL.md and any scripts before enabling them: KitLocal does not install skills or run their scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://code.claude.com/docs/en/skills"
+    note: Documented skills folder format; check the skill's own notes for other environments.
+related: [wf-create-agent-skill]
+i18n:
+  vi:
+    title: "Skill Creator"
+    summary: "Hướng dẫn agent tạo, chỉnh sửa và đánh giá Agent Skill, gồm đo hiệu quả skill và tinh chỉnh mô tả để skill được kích hoạt ổn định."

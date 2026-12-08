@@ -1,0 +1,46 @@
+id: prompt-kubernetes-manifest-hardening
+slug: kubernetes-manifest-hardening
+type: prompt
+title: Harden a Kubernetes Deployment manifest
+summary: Reviews Kubernetes YAML manifests for missing resource limits, privileged security contexts, fragile probes, single-replica rollout risk, and secret handling gaps.
+tags: [kubernetes, k8s, yaml, security, devops]
+topics: [devops, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Catch reliability and Pod Security Standards violations in Kubernetes manifests before applying them to production clusters.
+whenToUse:
+  - Reviewing a new Deployment, StatefulSet, or Helm-rendered YAML manifest for production readiness.
+  - Hardening workloads to comply with Kubernetes Restricted Pod Security Standards.
+inputs:
+  - The Kubernetes YAML manifest and workload characteristics (stateless HTTP API, queue worker, batch job).
+variables:
+  - { name: workloadType, label: Workload type, kind: select, required: true, options: [Stateless HTTP service, Background queue worker, CronJob / batch task], defaultValue: "Stateless HTTP service" }
+  - { name: manifest, label: Kubernetes YAML manifest, kind: textarea, required: true, placeholder: "Paste Deployment / Service / CronJob YAML" }
+template: |
+  Audit this Kubernetes manifest for a **{{workloadType}}**.
+
+  Check and report findings for:
+  1. **Pod & Container SecurityContext**: `runAsNonRoot`, `allowPrivilegeEscalation: false`, `readOnlyRootFilesystem: true`, `capabilities.drop: ["ALL"]`, `seccompProfile`, and `automountServiceAccountToken`.
+  2. **Resource Requests & Limits**: CPU/memory requests vs limits, OOMKill risk, and ephemeral storage bounds.
+  3. **Health & Graceful Shutdown**: `startupProbe`, `readinessProbe`, `livenessProbe`, `terminationGracePeriodSeconds`, and `preStop` hooks where needed.
+  4. **Availability & Rollouts**: `replicas`, `PodDisruptionBudget`, `topologySpreadConstraints` or anti-affinity, and `rollingUpdate` surge/unavailable settings.
+  5. **Image & Secret Hygiene**: Pinned image tag/digest, `imagePullPolicy`, and avoiding plaintext secrets in `env`.
+
+  Output a concise findings list followed by a hardened YAML patch. Preserve existing names, namespaces, and ports from the input.
+
+  ```yaml
+  {{manifest}}
+  ```
+outputFormat: "Severity-grouped findings, hardened YAML manifest, and companion PodDisruptionBudget/NetworkPolicy suggestions."
+examples:
+  - title: Harden a minimal web Deployment
+    values:
+      workloadType: "Stateless HTTP service"
+      manifest: "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web-api\nspec:\n  replicas: 1\n  selector:\n    matchLabels: { app: web-api }\n  template:\n    metadata:\n      labels: { app: web-api }\n    spec:\n      containers:\n        - name: api\n          image: myorg/web-api:latest\n          ports: [{ containerPort: 8080 }]"
+    note: Flags latest tag, missing securityContext, missing probes/resources, and single replica.
+i18n:
+  vi:
+    title: "Gia cố bảo mật và độ tin cậy cho Kubernetes manifest"
+    summary: "Rà soát YAML Kubernetes về securityContext, giới hạn tài nguyên, readiness/liveness probe, tắt máy êm và độ sẵn sàng khi rollout."

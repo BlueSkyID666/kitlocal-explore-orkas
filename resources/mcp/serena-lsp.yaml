@@ -1,0 +1,53 @@
+id: mcp-serena-lsp
+slug: serena-lsp
+type: mcp
+title: Serena Semantic Code MCP
+summary: Widely adopted semantic coding MCP toolkit powered by Language Server Protocol (LSP) for symbol-level definitions, references, and surgical code editing across 20+ languages.
+serverName: io.github.oraios/serena
+requiresAuth: no
+tags:
+  - lsp
+  - semantic-search
+  - refactoring
+  - coding-agent
+  - ide
+topics:
+  - code-review
+  - agent-building
+useCases:
+  - Navigate symbol definitions, call sites, and rename refactors with full LSP accuracy.
+  - Give terminal coding agents IDE-grade semantic understanding without reading whole files.
+publisher:
+  name: oraios
+  url: https://github.com/oraios
+sourceUrl: https://github.com/oraios/serena
+docsUrl: https://github.com/oraios/serena
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/oraios/serena
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "serena": {
+            "command": "uvx",
+            "args": [
+              "--from",
+              "git+https://github.com/oraios/serena",
+              "serena",
+              "start-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Runs locally via uvx without external API keys.
+i18n:
+  vi:
+    title: Serena Semantic Code MCP
+    summary: Bộ công cụ MCP lập trình ngữ nghĩa cực phổ biến dùng Language Server Protocol (LSP) để tìm định nghĩa, tham chiếu và sửa code chính xác ở cấp ký hiệu trên hơn 20 ngôn ngữ.
+  es:
+    title: Serena Semantic Code MCP
+    summary: Kit MCP de codificación semántica impulsado por Language Server Protocol (LSP) para definiciones, referencias y edición quirúrgica por símbolos en más de 20 lenguajes.

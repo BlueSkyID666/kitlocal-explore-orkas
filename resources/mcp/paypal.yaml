@@ -1,0 +1,59 @@
+id: mcp-paypal
+slug: paypal
+type: mcp
+title: PayPal MCP Server
+summary: PayPal's official MCP server from the PayPal Agent Toolkit for managing invoices, orders, subscriptions, payments, and disputes via PayPal APIs.
+serverName: com.paypal/mcp
+requiresAuth: yes
+tags:
+  - paypal
+  - payments
+  - billing
+  - ecommerce
+  - api
+topics:
+  - agent-building
+  - finance-commerce
+useCases:
+  - Test PayPal sandbox orders, invoices, and refund flows from an AI coding assistant.
+  - Inspect payment and subscription states while building checkout integrations.
+publisher:
+  name: PayPal
+  url: https://github.com/paypal
+sourceUrl: https://github.com/paypal/agent-toolkit
+docsUrl: https://github.com/paypal/agent-toolkit
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/paypal/agent-toolkit/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-stripe
+  - mcp-shopify-dev
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/paypal/agent-toolkit
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "paypal": {
+            "command": "npx",
+            "args": ["-y", "@paypal/mcp", "--tools=all"],
+            "env": {
+              "PAYPAL_ACCESS_TOKEN": "<YOUR_SANDBOX_ACCESS_TOKEN>",
+              "PAYPAL_ENVIRONMENT": "SANDBOX"
+            }
+          }
+        }
+      }
+    note: Start with PAYPAL_ENVIRONMENT=SANDBOX and restrict --tools to only the operations you need.
+i18n:
+  vi:
+    title: PayPal MCP Server
+    summary: MCP server chính thức trong PayPal Agent Toolkit giúp quản lý hóa đơn, đơn hàng, gói đăng ký và thanh toán qua PayPal API.
+  es:
+    title: PayPal MCP Server
+    summary: Servidor MCP oficial del PayPal Agent Toolkit para gestionar facturas, pedidos, suscripciones, pagos y disputas a través de las APIs de PayPal.

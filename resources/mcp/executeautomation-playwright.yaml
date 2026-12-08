@@ -1,0 +1,43 @@
+id: mcp-executeautomation-playwright
+slug: executeautomation-playwright
+type: mcp
+title: ExecuteAutomation Playwright MCP
+summary: Feature-rich Playwright MCP server supporting browser UI automation, REST API testing, screenshot capture, and Playwright test code generation.
+serverName: io.github.executeautomation/mcp-playwright
+requiresAuth: yes
+tags:
+  - playwright
+  - e2e
+  - api-testing
+  - codegen
+  - browser
+topics:
+  - testing
+  - web-frontend
+useCases:
+  - Automate cross-browser UI tests and generate reusable Playwright test scripts.
+  - Combine HTTP API assertions with browser UI checks in one MCP server.
+publisher:
+  name: executeautomation
+  url: https://github.com/executeautomation
+sourceUrl: https://github.com/executeautomation/mcp-playwright
+docsUrl: https://github.com/executeautomation/mcp-playwright
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/executeautomation/mcp-playwright
+    language: bash
+    content: claude mcp add --transport stdio playwright npx @executeautomation/playwright-mcp-server
+i18n:
+  vi:
+    title: ExecuteAutomation Playwright MCP
+    summary: MCP server Playwright giàu tính năng hỗ trợ tự động hóa giao diện trình duyệt, kiểm thử REST API, chụp ảnh màn hình và sinh mã kiểm thử Playwright.
+  es:
+    title: ExecuteAutomation Playwright MCP
+    summary: Servidor MCP completo de Playwright con automatización UI del navegador, pruebas de APIs REST, capturas de pantalla y generación de código de pruebas.

@@ -1,0 +1,86 @@
+id: wf-ai-pr-review-and-security-gate
+slug: ai-pr-review-and-security-gate
+type: workflow
+title: Run an automated PR review & security gate before merge
+summary: Combine structured code review rules, Semgrep static security scanning, and concise PR summaries so risky defects never slip into main.
+tags:
+  - pr-review
+  - security
+  - semgrep
+  - quality-gate
+topics:
+  - code-review
+  - devops
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Catch correctness bugs, injection risks, and missing test coverage on every pull request before asking teammates for review.
+prerequisites:
+  - A focused feature branch with a clean git diff against the base branch.
+  - Local access to run your test runner and static analysis tools.
+steps:
+  - title: Apply repository review standards to the diff
+    description: Check the diff against explicit team review rules covering correctness, edge cases, error handling, and scope discipline.
+    resources:
+      - tpl-code-review-rules
+      - skill-requesting-code-review
+    checks:
+      - Unrelated formatting or out-of-scope refactors are removed from the diff.
+      - Every public API or schema change is explicitly called out.
+  - title: Run static security and vulnerability checks
+    description: Scan changed files with Semgrep and review auth checks, input validation, secret handling, and SSRF/XSS boundaries.
+    resources:
+      - mcp-semgrep
+      - skill-security-best-practices
+    checks:
+      - Zero high-severity Semgrep findings or hardcoded secrets remain.
+      - New endpoints enforce authentication, authorization, and body size caps.
+  - title: Publish an evidence-backed PR description
+    description: Summarize intent, key changes, verification commands run, and known risks so human reviewers can focus on design decisions.
+    resources:
+      - prompt-pr-description
+      - tpl-pull-request-template
+    checks:
+      - PR body lists exact commands run and screenshots for any UI change.
+      - Every open trade-off or follow-up item is clearly linked.
+outcome: A clean, security-checked pull request with reproducible verification evidence that cuts review turnaround time in half.
+related:
+  - skill-security-best-practices
+  - mcp-semgrep
+  - prompt-pr-description
+i18n:
+  vi:
+    title: Chạy cổng review PR & kiểm tra bảo mật tự động trước khi merge
+    summary: Kết hợp bộ quy tắc review code, quét bảo mật tĩnh Semgrep và tóm tắt PR có bằng chứng kiểm chứng để chặn lỗi rủi ro trước khi vào main.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Diff quá nhiễu:** Tách thay đổi format hoặc cập nhật lockfile sang commit riêng để reviewer và Semgrep tập trung vào logic chính.
+      - **Tắt cảnh báo không lý do:** Bắt buộc ghi rõ lý do bằng comment mỗi khi tắt một rule kiểm tra tĩnh.
+
+      ```yaml
+      rules:
+        - id: require-bounded-request-json
+          patterns:
+            - pattern: await $REQ.json()
+          message: "Use readJsonBodyCapped() instead of unbounded request.json()."
+          languages: [typescript]
+          severity: ERROR
+      ```
+useCases:
+  - Running automated static security and diff hygiene checks before requesting human PR review.
+  - Catching SSRF, XSS, or missing auth guards on new API routes early.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Reviewing noisy diffs:** Split mechanical formatting or lockfile bumps out of feature PRs so reviewers and Semgrep focus on behavioral changes.
+  - **Ignoring suppressed findings:** Require an inline justification comment whenever a static analysis rule is suppressed.
+
+  ```yaml
+  rules:
+    - id: require-bounded-request-json
+      patterns:
+        - pattern: await $REQ.json()
+      message: "Use readJsonBodyCapped() instead of unbounded request.json()."
+      languages: [typescript]
+      severity: ERROR
+  ```

@@ -1,0 +1,51 @@
+id: mcp-okf-agent-memory
+slug: okf-agent-memory
+type: mcp
+title: OKF Git-Native Agent Memory MCP
+summary: Git-native persistent memory MCP server storing structured agent knowledge alongside your repository so memory stays versioned, reviewable, and team-shareable.
+serverName: io.github.okf-memory/okf-agent-memory
+requiresAuth: yes
+tags:
+  - memory
+  - git
+  - versioned
+  - coding-agent
+  - local
+topics:
+  - agent-building
+  - code-review
+useCases:
+  - Commit project conventions and incident lessons as versioned agent memory.
+  - Keep shared codebase context consistent across teammates and branches.
+publisher:
+  name: okf-memory
+  url: https://github.com/okf-memory
+sourceUrl: https://github.com/okf-memory/okf-agent-memory
+docsUrl: https://github.com/okf-memory/okf-agent-memory
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/okf-memory/okf-agent-memory
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "okf-agent-memory": {
+            "url": "https://img.shields.io/badge/MCP"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: OKF Git-Native Agent Memory MCP
+    summary: MCP server bộ nhớ dài hạn chuẩn Git lưu trữ tri thức agent ngay cùng kho mã nguồn để dễ quản lý phiên bản, review và chia sẻ trong nhóm.
+  es:
+    title: OKF Git-Native Agent Memory MCP
+    summary: Servidor MCP de memoria persistente nativa en Git que guarda el conocimiento del agente junto al repositorio para mantenerlo versionado, revisable y compartible.

@@ -1,0 +1,89 @@
+id: prompt-seo-content-refresh-plan
+slug: seo-content-refresh-plan
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Audit decaying pages and plan targeted SEO content refreshes
+summary: Diagnose why an existing article or landing page lost impressions and
+  propose surgical updates to outdated commands, missing tables, and weak
+  intros.
+tags:
+  - seo
+  - content-refresh
+  - analytics
+topics:
+  - seo-growth
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Recover declining organic pages faster than rewriting from scratch.
+whenToUse:
+  - An older tutorial or comparison page drops from positions 1-3 due to stale
+    APIs.
+inputs:
+  - Page copy summary, search console signals, and new product facts.
+variables:
+  - name: pageUrl
+    label: Existing page URL
+    kind: text
+    required: true
+    placeholder: https://example.com/blog/nextjs-caching
+  - name: signals
+    label: Observed drop / search query gaps
+    kind: textarea
+    required: true
+    placeholder: High impressions for Next.js 16 caching, low CTR, 2024 examples
+      still reference deprecated flags.
+  - name: currentCopy
+    label: Key existing headings & outdated notes
+    kind: textarea
+    required: true
+    placeholder: Covers Next 14 fetch cache defaults; omits new explicit opt-in behavior.
+template: >-
+  Review {{pageUrl}} for a targeted content refresh.
+
+
+  Performance signals:
+
+  {{signals}}
+
+
+  Current copy summary:
+
+  {{currentCopy}}
+
+
+  Do NOT rewrite healthy sections. Specify exact surgical edits: (1)
+  Version/fact corrections, (2) Title & meta CTR improvements, (3) Missing
+  comparison table or FAQ block, and (4) Verification steps before updating
+  `dateModified`.
+outputFormat: Prioritized refresh diff checklist grouped by Quick Wins vs
+  Structural Additions.
+examples:
+  - title: Framework guide refresh
+    values:
+      pageUrl: https://example.com/guides/app-router-cache
+      signals: Queries now ask about Next.js 16 explicit caching; current CTR dropped
+        from 4.2% to 1.8%.
+      currentCopy: Assumes GET route handlers cache automatically without opt-in.
+    note: Updates title year/version accuracy without inventing fake benchmark stats.
+    sampleOutput: >-
+      1. **CTR Title Fix:** Update title to reflect Next.js 16 explicit caching
+      semantics.
+
+      2. **Truthful Diff Table:** Add 2-column table comparing v14 defaults vs
+      v16 explicit directives.
+
+      3. **Guardrail:** Only update visible `editorialUpdatedAt` after verifying
+      code snippets.
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Đánh giá các trang sụt giảm traffic và lập kế hoạch cập nhật nội dung
+    summary: Xác định nguyên nhân bài viết giảm hiển thị và đề xuất chỉnh sửa cụ thể
+      phần mở bài, bảng dữ liệu và thông tin lỗi thời.

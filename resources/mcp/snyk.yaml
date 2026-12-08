@@ -1,0 +1,49 @@
+id: mcp-snyk
+slug: snyk
+type: mcp
+title: Snyk MCP Server
+summary: Snyk's built-in CLI MCP server for scanning dependencies, source code, containers, and IaC manifests for security vulnerabilities inside coding agents.
+serverName: io.snyk/mcp
+requiresAuth: yes
+tags:
+  - snyk
+  - security
+  - vulnerability
+  - sast
+  - sca
+topics:
+  - code-review
+  - devops
+  - security
+useCases:
+  - Run Snyk open-source dependency and SAST code scans before committing AI-generated changes.
+  - Surface CVE details and remediation upgrade paths directly inside an IDE agent loop.
+publisher:
+  name: Snyk
+  url: https://snyk.io
+docsUrl: https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-semgrep
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://docs.snyk.io/agent-security/agentic-security-with-snyk-studio/getting-started-with-snyk-studio
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "snyk": {
+            "command": "snyk",
+            "args": ["mcp", "-t", "stdio", "--experimental"]
+          }
+        }
+      }
+    note: Requires Snyk CLI installed and authenticated locally (snyk auth).
+i18n:
+  vi:
+    title: Snyk MCP Server
+    summary: MCP server tích hợp trong Snyk CLI giúp quét lỗ hổng bảo mật thư viện, mã nguồn, container và IaC ngay trong agent lập trình.
+  es:
+    title: Snyk MCP Server
+    summary: Servidor MCP integrado en la CLI de Snyk para escanear dependencias, código fuente, contenedores y manifiestos IaC en busca de vulnerabilidades de seguridad.

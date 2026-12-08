@@ -1,0 +1,69 @@
+id: prompt-playwright-e2e-test-writer
+slug: playwright-e2e-test-writer
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Write resilient Playwright E2E tests with a11y locators
+summary: Generate clean, flake-resistant Playwright TypeScript tests using accessible role/label locators, web-first assertions, and responsive viewport checks.
+tags: [playwright, e2e, testing, typescript]
+topics: [testing, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Produce deterministic Playwright specs that verify real user journeys without brittle CSS selectors or arbitrary sleep timeouts.
+whenToUse:
+  - You finished a web UI flow and want durable end-to-end coverage across happy, empty, and error states.
+  - Existing browser tests break whenever styling classes change.
+inputs:
+  - Route URL, user journey steps, and component markup or accessible labels.
+variables:
+  - { name: routePath, label: Target route path, kind: text, required: true, placeholder: "e.g. /explore/workflows" }
+  - { name: userFlow, label: User journey & edge cases, kind: textarea, required: true, placeholder: "Describe steps, expected visible outcomes, and error/empty cases" }
+  - { name: viewportProfile, label: Viewport coverage, kind: select, required: true, options: [Desktop 1440px only, Desktop + Mobile 375px, Desktop + Mobile + Dark Mode], defaultValue: Desktop + Mobile 375px }
+template: |
+  You are a senior QA automation engineer writing Playwright tests in strict TypeScript.
+
+  Route: {{routePath}}
+  Viewport profile: {{viewportProfile}}
+
+  User flow & acceptance requirements:
+  {{userFlow}}
+
+  Write a clean Playwright `.spec.ts` file following these rules:
+  - Prefer accessible locators (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`); avoid brittle CSS class or deep XPath selectors.
+  - Use web-first auto-retrying assertions (`await expect(...).toBeVisible()`, `toHaveURL`, `toHaveText`); NEVER use `waitForTimeout`.
+  - Fail the test if any uncaught `pageerror` or unexpected `console.error` occurs.
+  - When mobile viewport coverage is requested, assert zero horizontal page overflow (`scrollWidth <= innerWidth`).
+  - Keep test setup isolated so tests pass in parallel and with `--repeat-each=3`.
+outputFormat: "A complete TypeScript Playwright spec in a fenced `ts` block, followed by a brief list of any missing ARIA labels the UI should add for stronger testability."
+examples:
+  - title: Workflow filter & checklist flow
+    values:
+      routePath: /explore/workflows
+      viewportProfile: Desktop + Mobile 375px
+      userFlow: "Filter by the Test phase, verify cards update, open a workflow detail page, toggle two runbook checks, and verify the progress indicator updates."
+    note: Demonstrates role-based assertions and console/overflow guards.
+    sampleOutput: |
+      ```ts
+      import { expect, test } from '@playwright/test';
+
+      test('filters workflows and tracks runbook checks without console errors', async ({ page }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (err) => errors.push(err.message));
+
+        await page.goto('/explore/workflows');
+        await page.getByRole('button', { name: /Test/i }).click();
+        await page.getByRole('link', { name: /Playwright/i }).first().click();
+
+        const checkboxes = page.getByRole('checkbox');
+        await checkboxes.first().check();
+        await expect(checkboxes.first()).toBeChecked();
+        expect(errors).toEqual([]);
+      });
+      ```
+related: [mcp-playwright, skill-playwright, wf-playwright-e2e-visual-qa]
+i18n:
+  vi:
+    title: "Viết Playwright E2E test bền vững bằng bộ chọn chuẩn trợ năng"
+    summary: "Sinh file test Playwright TypeScript ổn định với locator getByRole/getByLabel, web-first assertions, bắt lỗi console và kiểm tra responsive."

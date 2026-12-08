@@ -1,0 +1,42 @@
+id: mcp-n8n-workflows
+slug: n8n-workflows
+type: mcp
+title: n8n Workflow Automation MCP
+summary: Leading n8n MCP server giving Claude, ChatGPT, and Cursor deep knowledge of 500+ n8n nodes to build, validate, and manage n8n automation workflows.
+serverName: io.github.czlonkowski/n8n-mcp
+requiresAuth: yes
+tags:
+  - n8n
+  - workflows
+  - automation
+  - nodes
+  - webhooks
+topics:
+  - agent-building
+  - devops
+useCases:
+  - Generate valid n8n workflow JSONs with accurate node schemas and expressions.
+  - Audit and deploy automations directly to your self-hosted n8n instance.
+publisher:
+  name: czlonkowski
+  url: https://github.com/czlonkowski
+sourceUrl: https://github.com/czlonkowski/n8n-mcp
+docsUrl: https://github.com/czlonkowski/n8n-mcp
+license:
+  spdxId: MIT
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/czlonkowski/n8n-mcp
+    language: bash
+    content: claude mcp add --transport http n8n-mcp https://<your-n8n-domain>/mcp-server/http
+i18n:
+  vi:
+    title: n8n Workflow Automation MCP
+    summary: MCP server n8n hàng đầu trang bị cho Claude, ChatGPT và Cursor kiến thức về hơn 500 node n8n để thiết kế, kiểm tra và quản lý workflow tự động hóa.
+  es:
+    title: n8n Workflow Automation MCP
+    summary: Servidor MCP líder para n8n que brinda a Claude, ChatGPT y Cursor conocimiento profundo de más de 500 nodos para crear, validar y gestionar flujos de automatización.

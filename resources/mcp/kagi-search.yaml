@@ -1,0 +1,42 @@
+id: mcp-kagi-search
+slug: kagi-search
+type: mcp
+title: Kagi Search & Summarizer MCP
+summary: Official Kagi MCP server combining ad-free Kagi Web Search and Universal Summarizer for high-signal research inside AI assistants.
+serverName: io.github.kagisearch/kagimcp
+requiresAuth: yes
+tags:
+  - kagi
+  - web-search
+  - summarizer
+  - ad-free
+topics:
+  - search-web
+  - documentation
+useCases:
+  - Run high-signal, spam-filtered web searches using Kagi Search API.
+  - Summarize long technical articles, papers, and videos via Kagi Summarizer.
+publisher:
+  name: kagisearch
+  url: https://github.com/kagisearch
+sourceUrl: https://github.com/kagisearch/kagimcp
+docsUrl: https://github.com/kagisearch/kagimcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/kagisearch/kagimcp
+    language: bash
+    content: claude mcp add kagi https://mcp.kagi.com/mcp --transport http --client-id 393794653092071821 --scope user
+i18n:
+  vi:
+    title: Kagi Search & Summarizer MCP
+    summary: MCP server chính thức của Kagi kết hợp công cụ tìm kiếm không quảng cáo Kagi Search và Universal Summarizer cho nghiên cứu chất lượng cao.
+  es:
+    title: Kagi Search & Summarizer MCP
+    summary: Servidor MCP oficial de Kagi que combina búsqueda web sin anuncios y Universal Summarizer para investigación de alta señal en asistentes de IA.

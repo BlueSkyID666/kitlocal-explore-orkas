@@ -1,0 +1,51 @@
+id: mcp-lightning-faucet-wallet
+slug: lightning-faucet-wallet
+type: mcp
+title: Lightning Faucet Bitcoin Wallet MCP
+summary: MCP server giving AI agents a scoped Bitcoin Lightning wallet to send, receive, and verify micro-payments with spending limits.
+serverName: io.github.lightningfaucet/lightning-wallet-mcp
+requiresAuth: yes
+tags:
+  - bitcoin
+  - lightning
+  - wallet
+  - agent-payments
+  - sats
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Equip autonomous agents with a budget-capped Bitcoin Lightning wallet.
+  - Test Lightning invoice flows and micro-payment integrations during development.
+publisher:
+  name: lightningfaucet
+  url: https://github.com/lightningfaucet
+sourceUrl: https://github.com/lightningfaucet/lightning-wallet-mcp
+docsUrl: https://github.com/lightningfaucet/lightning-wallet-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/lightningfaucet/lightning-wallet-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "lightning-faucet-wallet": {
+            "url": "https://lightningfaucet.com/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Lightning Faucet Bitcoin Wallet MCP
+    summary: MCP server cấp cho AI agent ví Bitcoin Lightning có giới hạn chi tiêu để gửi, nhận và xác minh thanh toán vi mô bằng sats.
+  es:
+    title: Lightning Faucet Bitcoin Wallet MCP
+    summary: Servidor MCP que otorga a los agentes una cartera Bitcoin Lightning acotada para enviar, recibir y verificar micropagos con límites de gasto.

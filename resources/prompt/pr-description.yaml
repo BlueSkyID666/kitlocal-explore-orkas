@@ -1,0 +1,66 @@
+id: prompt-pr-description
+slug: pr-description
+type: prompt
+title: Write a pull request description
+summary: Produces a clear pull request description (what, why, how to verify, risks) from your change notes, without inventing details you did not provide.
+tags: [pull-request, documentation, git]
+topics: [code-review, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Make reviewers' first minute productive by stating intent, scope and how to verify the change.
+whenToUse:
+  - You finished a change and need a description that reviewers can act on.
+inputs:
+  - Your own bullet notes or the diff summary, and any ticket reference.
+variables:
+  - { name: notes, label: Change notes or diff summary, kind: textarea, required: true }
+  - { name: ticket, label: Ticket or issue reference, kind: text, required: false }
+  - { name: riskLevel, label: Risk level, kind: select, required: true, options: [Low, Medium, High], defaultValue: Low }
+template: |
+  Write a pull request description from the notes below. Use only facts present in the notes;
+  if something important is missing (for example how to test it), add it under "Open questions"
+  instead of inventing it.
+
+  Ticket: {{ticket}}
+  Self-assessed risk: {{riskLevel}}
+
+  Sections: Summary (2-3 sentences, the why first) · Changes (bullets) · How to verify
+  (steps a reviewer can follow) · Risks and rollback · Open questions.
+
+  Notes:
+  {{notes}}
+outputFormat: Markdown with the five sections above.
+examples:
+  - title: "Cap JSON request body size on webhook route"
+    values:
+      notes: |
+        - Added 256 KB body limit helper readJsonBodyCapped(req, 262144) in src/app/api/webhooks/route.ts
+        - Returns HTTP 413 Payload Too Large when Content-Length or streamed bytes exceed cap
+        - Added unit test verifying 300 KB payload gets 413
+      ticket: "SEC-418"
+      riskLevel: "Low"
+    note: "Turns terse bullet notes into the five reviewer-ready sections and flags missing verification details honestly."
+    sampleOutput: |
+      ## Summary
+      Caps incoming JSON webhook payloads at 256 KB to prevent unbounded request body buffering before parsing (SEC-418). Payloads exceeding the limit now fail fast with HTTP `413 Payload Too Large`.
+
+      ## Changes
+      - Updated `src/app/api/webhooks/route.ts` to read request bodies via `readJsonBodyCapped(req, 262144)`.
+      - Returned HTTP `413` when either `Content-Length` or streamed bytes exceed 256 KB.
+      - Added a unit test covering a 300 KB payload rejection.
+
+      ## How to verify
+      - Run the webhook route unit test suite and confirm the 300 KB test case returns `413`.
+
+      ## Risks and rollback
+      - **Risk (Low):** Legitimate webhook payloads larger than 256 KB will be rejected with `413`.
+      - **Rollback:** Revert the commit on `src/app/api/webhooks/route.ts`.
+
+      ## Open questions
+      - Have full lint/type-check/integration tests run cleanly, and have typical production webhook sizes been checked against 256 KB?
+i18n:
+  vi:
+    title: "Viết mô tả pull request"
+    summary: "Tạo mô tả pull request rõ ràng (cái gì, vì sao, cách kiểm chứng, rủi ro) từ ghi chú thay đổi của bạn, không bịa thêm chi tiết."

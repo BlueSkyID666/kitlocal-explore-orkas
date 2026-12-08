@@ -1,0 +1,34 @@
+id: skill-web-accessibility-audit
+slug: web-accessibility-audit
+type: skill
+title: Web accessibility audit
+summary: Review a web flow with keyboard and screen-reader checks, then write a
+  reproducible accessibility backlog.
+tags:
+  - accessibility
+  - wcag
+topics:
+  - vibe-coding-ui
+publisher:
+  name: addyosmani
+  url: https://github.com/addyosmani
+repoUrl: https://github.com/addyosmani/web-quality-skills
+path: skills/accessibility
+ref: main
+docsUrl: https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You want to verify focus, names and text contrast before releasing a feature.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Kiểm tra khả năng tiếp cận web
+    summary: Kiểm tra luồng web bằng bàn phím và trình đọc màn hình, sau đó lập danh
+      sách lỗi có thể tái hiện.

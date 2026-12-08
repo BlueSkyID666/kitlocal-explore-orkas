@@ -1,0 +1,87 @@
+id: prompt-svg-lottie-logo-intro
+slug: svg-lottie-logo-intro
+type: prompt
+title: Programmatic logo reveal with SVG or Lottie
+summary: Animate an original mark with a short timing curve and a stable reduced-motion state.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Animate an original mark with a short timing curve and a stable reduced-motion state.
+inputs:
+  - Mark
+  - Implementation
+  - Timing
+variables:
+  - name: mark
+    label: Mark
+    kind: select
+    required: true
+    options:
+      - Three connected dots forming a small arc
+      - Simple leaf outline with a wordmark
+    defaultValue: Three connected dots forming a small arc
+  - name: medium
+    label: Implementation
+    kind: select
+    required: true
+    options:
+      - SVG and CSS
+      - Lottie animation data
+    defaultValue: SVG and CSS
+  - name: time
+    label: Timing
+    kind: select
+    required: true
+    options:
+      - 1.2 seconds, quiet settle
+      - 0.8 seconds, single draw
+    defaultValue: 1.2 seconds, quiet settle
+template: >
+  Plan a logo reveal that keeps the viewBox and container dimensions stable. Define path drawing, stagger
+  and final pose from the mark geometry. Supply a clear static frame for reduced-motion preference and a
+  descriptive accessible name only when the mark carries meaning. Keep the logo still after the reveal.
+
+
+  Inputs
+
+  Mark: {{mark}}
+
+  Implementation: {{medium}}
+
+  Timing: {{time}}
+
+
+  Return a timing table and an implementation matching the chosen medium, with a reduced-motion example.
+outputFormat: a timing table and an implementation matching the chosen medium, with a reduced-motion example.
+examples:
+  - title: Dot arc
+    values:
+      mark: Three connected dots forming a small arc
+      medium: SVG and CSS
+      time: 1.2 seconds, quiet settle
+    sampleOutput: "0–450 ms: draw a single curved path using dash offset from pathLength to zero. 150–750 ms:
+      fade the three filled dots in 120 ms apart. 750–1200 ms: hold the finished mark. CSS reduced-motion
+      sets opacity to 1, stroke-dashoffset to 0 and animation to none."
+    previewAsset: /explore/previews/svg-lottie-logo-intro.svg
+  - title: Leaf wordmark
+    values:
+      mark: Simple leaf outline with a wordmark
+      medium: Lottie animation data
+      time: 0.8 seconds, single draw
+    sampleOutput: Use a 24 fps Lottie timeline with 20 frames. Frames 0–12 trim the leaf path from 0% to
+      100%. Frames 10–16 reveal the wordmark with opacity only. Hold to frame 19 and stop. When motion is
+      reduced, show a static image of frame 19.
+i18n:
+  vi:
+    title: Hiệu ứng mở logo bằng SVG hoặc Lottie
+    summary: Tạo hiệu ứng cho biểu trưng tự thiết kế với nhịp ngắn và trạng thái tĩnh khi giảm chuyển động.

@@ -1,0 +1,22 @@
+id: lib-anthropic-sdk-ts
+slug: anthropic-sdk-typescript
+type: library
+title: Anthropic TypeScript SDK
+summary: "Official TypeScript SDK for Claude models supporting Messages streaming, tool use, extended thinking, prompt caching, and batch processing."
+tags: [typescript, javascript, anthropic, claude, sdk]
+topics: [web-frontend, agent-building]
+publisher: { name: Anthropic, url: "https://github.com/anthropics" }
+sourceUrl: "https://github.com/anthropics/anthropic-sdk-typescript"
+docsUrl: "https://docs.anthropic.com/en/api/client-sdks"
+license: MIT
+languages: [TypeScript, JavaScript]
+platforms: [Node.js, Bun, Deno, Edge]
+jobs: [Integrate Claude Messages, streaming, tool use and prompt caching in TypeScript]
+packages: [{ registry: npm, name: "@anthropic-ai/sdk" }]
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [lib-ai-sdk, tool-claude-code]
+i18n:
+  vi:
+    title: "Anthropic TypeScript SDK"
+    summary: "SDK TypeScript chính thức cho các mô hình Claude, hỗ trợ Messages streaming, gọi công cụ, prompt caching và xử lý theo lô."

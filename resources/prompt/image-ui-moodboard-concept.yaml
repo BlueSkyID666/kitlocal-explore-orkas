@@ -1,0 +1,104 @@
+id: prompt-image-ui-moodboard-concept
+slug: image-ui-moodboard-concept
+type: prompt
+title: UI moodboard and art direction frame
+summary: Build a design direction around palette, type, materials and a few interface reference tiles.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Build a design direction around palette, type, materials and a few interface reference tiles.
+inputs:
+  - Product
+  - Mood
+  - Palette
+  - Board layout
+variables:
+  - name: product
+    label: Product
+    kind: select
+    required: true
+    options:
+      - Neighborhood library mobile app
+      - Workshop booking web app
+    defaultValue: Neighborhood library mobile app
+  - name: mood
+    label: Mood
+    kind: select
+    required: true
+    options:
+      - Calm and bookish
+      - Practical and welcoming
+    defaultValue: Calm and bookish
+  - name: palette
+    label: Palette
+    kind: select
+    required: true
+    options:
+      - Ink blue, parchment, moss
+      - Forest, chalk, terracotta
+    defaultValue: Ink blue, parchment, moss
+  - name: layout
+    label: Board layout
+    kind: select
+    required: true
+    options:
+      - Four-tile mobile moodboard
+      - Four-tile desktop moodboard
+    defaultValue: Four-tile mobile moodboard
+template: >
+  Plan an art-direction sheet with separate tiles for palette, type pairing, material and interface
+  balance. Tie each choice to the product context. Include one simple component silhouette that suggests
+  density without inventing finished UI copy or implying an interactive screen. Describe a transition
+  from the reference board to actual design tokens.
+
+
+  Inputs
+
+  Product: {{product}}
+
+  Mood: {{mood}}
+
+  Palette: {{palette}}
+
+  Board layout: {{layout}}
+
+
+  Return a four-tile board specification and a short imagery prompt.
+outputFormat: a four-tile board specification and a short imagery prompt.
+examples:
+  - title: Library moodboard
+    values:
+      product: Neighborhood library mobile app
+      mood: Calm and bookish
+      palette: Ink blue, parchment, moss
+      layout: Four-tile mobile moodboard
+    sampleOutput: "Palette: ink blue, parchment, moss. Pair a bookish serif heading with a clear humanist
+      sans for metadata. Put paper fibers and a linen edge into one material tile only. On the last tile
+      show a narrow outline of two hold cards and a simple search field. Use ink blue for text and
+      reserve moss for a status accent."
+    previewAsset: /explore/previews/image-ui-moodboard-concept.svg
+  - title: Workshop moodboard
+    values:
+      product: Workshop booking web app
+      mood: Practical and welcoming
+      palette: Forest, chalk, terracotta
+      layout: Four-tile desktop moodboard
+    sampleOutput: Use forest for booking actions, chalk as the base and terracotta for detail. Pair a firm
+      slab title with a clear sans. Put a worn workbench texture on a separate material tile. The fourth
+      tile shows a low-density list with date and availability columns. Keep decorative colors separate
+      from status tokens.
+i18n:
+  vi:
+    title: Moodboard giao diện và định hướng mỹ thuật
+    summary: Dựng định hướng thiết kế từ màu sắc, chữ, chất liệu và vài ô tham chiếu giao diện.

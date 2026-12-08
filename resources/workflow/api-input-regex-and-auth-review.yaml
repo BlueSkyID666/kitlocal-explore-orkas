@@ -1,0 +1,66 @@
+id: wf-api-input-regex-and-auth-review
+slug: api-input-regex-and-auth-review
+type: workflow
+title: Audit API input validation, regex ReDoS risks, and auth boundaries
+summary: Review HTTP and GraphQL endpoints for missing body size caps, catastrophic regex backtracking (ReDoS), SSRF vectors, and broken object-level authorization.
+tags: [security, regex, redos, input-validation]
+topics: [code-review, debugging]
+useCases:
+  - Hardening public REST, Next.js Route Handlers, or GraphQL APIs before security sign-off.
+  - Eliminating nested regex quantifiers that could hang Node.js event loops on adversarial input.
+  - Verifying authentication, ownership checks, and normalized error responses across routes.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Eliminate input-parsing DoS, regex ReDoS, SSRF, and authorization bypasses across every public API handler.
+prerequisites:
+  - List of API routes, request schemas, and custom validation regular expressions.
+  - Local test runner or Semgrep rules available to verify fixes.
+steps:
+  - title: Audit body limits, schema bounds, and error contracts
+    description: Verify every route enforces explicit JSON/payload byte caps, string length bounds, and sanitized 4xx error responses.
+    resources: [prompt-api-error-contract-normalizer, skill-security-best-practices]
+    checks:
+      - Zero routes call unbounded `request.json()` without a size limit or schema check.
+      - Internal stack traces, SQL errors, and secret headers never appear in API responses.
+  - title: Audit every custom regex for ReDoS backtracking
+    description: Inspect regular expressions running on user-supplied strings for nested quantifiers, overlapping alternations, or missing max-length guards.
+    resources: [prompt-regex-redos-audit]
+    checks:
+      - All input strings are length-capped before regex evaluation.
+      - Linear-time anchored patterns replace ambiguous `(.+)+` or `(a|aa)+` constructs.
+  - title: Check auth, object ownership, and Semgrep rules
+    description: Scan handlers with Semgrep and review GraphQL depth/complexity caps, SSRF URL allowlists, and object-level tenant checks.
+    resources: [mcp-semgrep, prompt-graphql-schema-review, prompt-security-threat-checklist]
+    checks:
+      - Every mutation verifies authenticated session plus resource ownership (no IDOR).
+      - Outbound URL fetchers reject private/loopback IP ranges and follow redirects safely.
+  - title: Lock down regression tests for adversarial inputs
+    description: Add unit tests covering oversized payloads, long non-matching regex strings, and unauthorized tenant IDs.
+    resources: [skill-security-best-practices]
+    checks:
+      - Adversarial regex test completes in under 5 ms on 10,000-char inputs.
+      - Unauthorized cross-tenant requests consistently return 401/403/404.
+outcome: Hardened API boundaries with linear-time validation regexes, capped request parsing, and verified ownership enforcement.
+related: [prompt-regex-redos-audit, skill-security-best-practices, mcp-semgrep]
+body: |
+  ### Common pitfalls & guardrails
+  - **Catastrophic backtracking:** Even short patterns like `^([a-z0-9]+-?)+$` can stall single-threaded JS runtimes on long invalid suffixes. Use bounded repetition or non-overlapping groups.
+  - **Missing pre-checks:** Enforce `input.length <= maxLen` before calling `RegExp.test()`.
+
+  ```regex
+  ^[a-z0-9]+(?:-[a-z0-9]+){0,15}$
+  ```
+i18n:
+  vi:
+    title: "Kiểm tra validation đầu vào API, lỗi ReDoS regex và rào chắn xác thực"
+    summary: "Rà soát endpoint HTTP/GraphQL để chặn payload quá khổ, lỗi lặp lùi regex (ReDoS), lỗ hổng SSRF và thiếu kiểm tra quyền sở hữu dữ liệu."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Lặp lùi hàm mũ (ReDoS):** Ngay cả biểu thức ngắn như `^([a-z0-9]+-?)+$` vẫn có thể làm treo event loop Node.js với chuỗi dài không khớp ở cuối. Hãy giới hạn số lần lặp và tách nhóm không chồng lấn.
+      - **Kiểm tra độ dài trước khi match:** Luôn chặn `input.length <= maxLen` trước khi gọi `RegExp.test()`.
+
+      ```regex
+      ^[a-z0-9]+(?:-[a-z0-9]+){0,15}$
+      ```

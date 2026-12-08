@@ -1,0 +1,34 @@
+id: skill-huggingface-spaces
+slug: huggingface-spaces
+type: skill
+title: "Hugging Face Spaces Deployment"
+summary: "Build, deploy, and debug ML apps on Hugging Face Spaces using Gradio, Docker, or Static SDKs, ZeroGPU, secrets, and hardware upgrades."
+tags: [huggingface, spaces, gradio, zerogpu, deployment]
+topics: [devops, agent-building]
+publisher: { name: "Hugging Face", url: "https://github.com/huggingface" }
+repoUrl: "https://github.com/huggingface/skills"
+path: skills/huggingface-spaces
+ref: main
+docsUrl: "https://github.com/huggingface/skills/tree/main/skills/huggingface-spaces"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/huggingface/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when creating or troubleshooting a Gradio, Docker, or Static Hugging Face Space."
+  - "Use when configuring ZeroGPU decorators, Space README frontmatter, persistent storage, or secrets."
+howToGet: |
+  1. Install directly with `npx skills add huggingface/skills --skill huggingface-spaces` or open `skills/huggingface-spaces` in `huggingface/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: "Published in official `huggingface/skills` (skills/huggingface-spaces)."
+  - agent: codex
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: "Published in official `huggingface/skills` (skills/huggingface-spaces)."
+related: [skill-huggingface-gradio, skill-hf-cli, skill-huggingface-transformers-js]
+i18n:
+  vi:
+    title: "Triển khai ứng dụng trên Hugging Face Spaces"
+    summary: "Xây dựng, triển khai và gỡ lỗi ứng dụng ML trên Hugging Face Spaces với Gradio, Docker hoặc Static SDK, ZeroGPU, secrets và cấu hình phần cứng."

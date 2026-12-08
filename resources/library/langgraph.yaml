@@ -1,0 +1,19 @@
+id: lib-langgraph
+slug: langgraph
+type: library
+title: "LangGraph"
+summary: "A low-level orchestration framework for building stateful, long-running agents as graphs."
+tags: [python, agents, orchestration]
+topics: [agent-building]
+publisher: { name: "LangChain", url: "https://github.com/langchain-ai" }
+docsUrl: "https://github.com/langchain-ai/langgraph"
+languages: [Python]
+jobs: [Orchestrate stateful multi-step agents as graphs]
+packages: [{ registry: pypi, name: langgraph }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "LangGraph"
+    summary: "Framework điều phối mức thấp để xây agent có trạng thái, chạy lâu dưới dạng đồ thị."

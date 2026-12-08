@@ -1,0 +1,63 @@
+id: prompt-architecture-rfc-writer
+slug: architecture-rfc-writer
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Draft a crisp engineering RFC & technical design doc
+summary: Structure a technical proposal around problem framing, non-goals, two concrete alternatives with trade-offs, failure modes, and a staged rollout plan.
+tags: [rfc, architecture, documentation, design-doc]
+topics: [documentation, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Help teams review high-impact architectural decisions in 10 minutes instead of debating vague prose across sprawling comment threads.
+whenToUse:
+  - You are proposing a new service, data model change, caching layer, or cross-team API contract.
+  - You want clear alignment on trade-offs, non-goals, and rollback safety before writing code.
+inputs:
+  - Problem context, scale/latency constraints, rough proposal, and known open questions.
+variables:
+  - { name: title, label: Proposal title, kind: text, required: true, placeholder: "e.g. Move webhook delivery to an idempotent outbox queue" }
+  - { name: context, label: "Problem, scale & constraints", kind: textarea, required: true, placeholder: "Current pain points, traffic/latency numbers, team or budget limits" }
+  - { name: proposedApproach, label: Preferred direction (rough notes), kind: textarea, required: true, placeholder: "Outline your initial design idea and key components" }
+  - { name: audience, label: Primary reviewers, kind: select, required: true, options: [Backend & platform engineers, Full-stack product team, Security & leadership review], defaultValue: Full-stack product team }
+template: |
+  You are a staff engineer writing an engineering RFC for {{audience}}.
+
+  Title: {{title}}
+
+  Problem context and constraints:
+  {{context}}
+
+  Initial proposed direction:
+  {{proposedApproach}}
+
+  Draft a concise, high-signal RFC (no filler buzzwords) with these exact sections:
+  1. **Executive Summary** (3 sentences max: problem, proposal, expected impact).
+  2. **Goals & Explicit Non-Goals** (bullet lists; non-goals prevent scope creep).
+  3. **Proposed Design** (data flow, key interfaces/schemas, Mermaid sequence or flowchart diagram).
+  4. **Alternatives Considered** (Markdown comparison table comparing the proposal against at least 2 realistic alternatives on complexity, reliability, cost, and migration effort).
+  5. **Failure Modes, Security & Rollback** (what breaks if dependencies stall, how bad data is contained, and how to roll back safely).
+  6. **Phased Rollout & Open Questions** (concrete milestones plus the 3 sharpest questions reviewers must answer).
+outputFormat: "Clean GitHub-Flavored Markdown RFC with a Mermaid diagram and an alternatives comparison table."
+examples:
+  - title: Transactional webhook outbox RFC
+    values:
+      title: Transactional Outbox for Customer Webhooks
+      audience: Backend & platform engineers
+      context: Inline HTTP webhook calls inside order checkout add 800ms tail latency and lose events whenever customer endpoints time out. Peak load is 120 events/sec.
+      proposedApproach: Write webhook payloads into a Postgres outbox table in the same transaction as the order update; poll with a worker using SKIP LOCKED and exponential backoff.
+    note: Compares Postgres SKIP LOCKED outbox vs managed queue vs inline async retries.
+    sampleOutput: |
+      ## Executive Summary
+      Inline webhook delivery currently adds ~800ms to checkout p99 and drops events on customer timeouts. This RFC introduces a PostgreSQL transactional outbox processed by a `FOR UPDATE SKIP LOCKED` worker pool with exponential backoff and dead-letter visibility. Expected outcome: checkout latency drops below 150ms with at-least-once delivery guarantees.
+
+      ## Explicit Non-Goals
+      - Exactly-once consumer deduplication (consumers must handle idempotency keys).
+      - Multi-region active-active queue replication (unnecessary at 120 events/sec).
+related: [tpl-adr, wf-plan-feature-with-adr, prompt-summarize-technical-discussion]
+i18n:
+  vi:
+    title: "Soạn thảo tài liệu RFC & Thiết kế kỹ thuật súc tích"
+    summary: "Cấu trúc bản đề xuất kỹ thuật gồm bối cảnh, mục tiêu & phi-mục-tiêu, bảng so sánh phương án thay thế, kịch bản lỗi và kế hoạch triển khai theo pha."

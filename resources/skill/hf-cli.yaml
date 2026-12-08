@@ -1,0 +1,34 @@
+id: skill-hf-cli
+slug: hf-cli
+type: skill
+title: Hugging Face Hub CLI
+summary: "Operational reference for the modern `hf` command-line tool covering authentication, local cache management, downloading or uploading models and datasets, and Hub jobs."
+tags: [huggingface, cli, ml, models, datasets]
+topics: [devops, agent-building]
+publisher: { name: "Hugging Face", url: "https://github.com/huggingface" }
+repoUrl: "https://github.com/huggingface/skills"
+path: skills/hf-cli
+ref: main
+docsUrl: "https://github.com/huggingface/skills/tree/main/skills/hf-cli"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/huggingface/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when downloading, uploading, or managing models, datasets, Spaces, or inference jobs with the `hf` CLI.
+  - Use when migrating scripts away from the legacy `huggingface-cli` binary.
+howToGet: |
+  1. Open `skills/hf-cli` in `huggingface/skills`.
+  2. Copy the folder into your agent's skills directory.
+  3. Inspect `SKILL.md` and ensure the `hf` CLI is installed and authenticated if uploading artifacts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+related: [skill-huggingface-datasets, skill-huggingface-gradio]
+i18n:
+  vi:
+    title: "Hugging Face Hub CLI"
+    summary: "Tài liệu tác nghiệp cho công cụ dòng lệnh `hf` mới để xác thực, quản lý cache, tải hoặc đẩy mô hình, bộ dữ liệu và tác vụ trên Hugging Face Hub."

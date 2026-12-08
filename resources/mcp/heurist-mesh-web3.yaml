@@ -1,0 +1,51 @@
+id: mcp-heurist-mesh-web3
+slug: heurist-mesh-web3
+type: mcp
+title: Heurist Mesh Web3 Intelligence MCP
+summary: Official Heurist Mesh MCP server connecting AI agents to specialized Web3 tools for token security checks, whale tracking, and blockchain analytics.
+serverName: io.github.heurist-network/heurist-mesh-mcp-server
+requiresAuth: yes
+tags:
+  - web3
+  - smart-contracts
+  - security
+  - defi
+  - analytics
+topics:
+  - crypto-web3
+  - security
+useCases:
+  - Run smart contract and token risk checks before interacting with DeFi protocols.
+  - Aggregate multi-chain wallet activity and market intelligence via Heurist Mesh.
+publisher:
+  name: heurist-network
+  url: https://github.com/heurist-network
+sourceUrl: https://github.com/heurist-network/heurist-mesh-mcp-server
+docsUrl: https://github.com/heurist-network/heurist-mesh-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/heurist-network/heurist-mesh-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "heurist-mesh": {
+            "url": "https://glama.ai/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Heurist Mesh Web3 Intelligence MCP
+    summary: MCP server chính thức của Heurist Mesh cung cấp bộ công cụ AI Web3 chuyên sâu cho kiểm tra bảo mật token, theo dõi cá voi và phân tích blockchain.
+  es:
+    title: Heurist Mesh Web3 Intelligence MCP
+    summary: Servidor MCP oficial de Heurist Mesh que conecta agentes con herramientas Web3 especializadas para auditoría de tokens, seguimiento de ballenas y analítica blockchain.

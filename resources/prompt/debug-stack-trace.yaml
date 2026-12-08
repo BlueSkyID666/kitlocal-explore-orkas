@@ -1,0 +1,65 @@
+id: prompt-debug-stack-trace
+slug: debug-stack-trace
+type: prompt
+title: Diagnose a stack trace
+summary: Turns a stack trace plus a short description of what you were doing into ranked hypotheses, the first checks to run for each, and what extra evidence would settle it.
+tags: [debugging, stack-trace, troubleshooting]
+topics: [debugging]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Move from a wall of stack frames to a short list of testable hypotheses.
+whenToUse:
+  - An exception appears and the cause is not obvious from the top frame.
+  - You want a disciplined checklist instead of guessing.
+inputs:
+  - The full stack trace, including "Caused by" sections.
+  - What you were doing, what changed recently, and whether it is reproducible.
+variables:
+  - { name: stackTrace, label: Stack trace, kind: textarea, required: true }
+  - { name: situation, label: What were you doing / what changed, kind: textarea, required: true }
+  - { name: language, label: Language or runtime, kind: text, required: false, placeholder: "e.g. Java 21 / Spring Boot, Node 22" }
+  - { name: reproducible, label: Reproducible, kind: select, required: true, options: [Always, Sometimes, Once, Unknown], defaultValue: Unknown }
+template: |
+  Help me diagnose this error. Runtime: {{language}}. Reproducible: {{reproducible}}.
+
+  What I was doing / what changed:
+  {{situation}}
+
+  Stack trace:
+  ```
+  {{stackTrace}}
+  ```
+
+  Respond with:
+  1. A one-sentence reading of what the exception says (not a guess about the cause).
+  2. Up to four hypotheses ranked by likelihood. For each: why the trace supports it, and the
+     single quickest check that would confirm or rule it out.
+  3. The extra evidence you would ask for (logs, versions, inputs) if none of the checks settle it.
+  4. Only then, a suggested fix for the most likely hypothesis.
+  Mark anything you are unsure about as "unverified". Do not claim a root cause you cannot see.
+outputFormat: A numbered Markdown answer following the four sections above.
+examples:
+  - title: "Webhook handler TypeError on optional metadata object"
+    values:
+      stackTrace: |
+        TypeError: Cannot read properties of undefined (reading 'id')
+            at handleInvoicePaid (src/webhooks/stripe.ts:42:31)
+            at processWebhook (src/webhooks/router.ts:19:12)
+      situation: "Deployed minor Stripe API version bump in staging; some test events succeed, others throw."
+      language: "Node 22 / TypeScript"
+      reproducible: "Sometimes"
+    note: "Illustrates separating direct observation from ranked hypotheses and naming the fastest confirming check."
+    sampleOutput: |
+      1. **Exception reading:** At `src/webhooks/stripe.ts:42`, an object evaluated to `undefined` when attempting to read its `.id` property inside `handleInvoicePaid`.
+      2. **Ranked hypotheses:**
+         - **H1 (Highest): Webhook payload shape changed after the Stripe API bump.** *Support:* Error coincides with the API version bump and fails selectively by event variant. *Quickest check:* Inspect line 42 (`src/webhooks/stripe.ts:42`) against a failing event fixture JSON.
+         - **H2: Certain test events omit an optional field (e.g., `subscription` on one-off invoices).** *Support:* Some webhook events succeed while others throw. *Quickest check:* Log `event.type` and missing key on caught failures in staging.
+         - **H3: Custom payload sanitizer/parser strips empty nested objects before `handleInvoicePaid`.** *Support:* `processWebhook` (`router.ts:19`) transforms payload upstream. *Quickest check:* Compare raw request body vs argument passed to `handleInvoicePaid`.
+      3. **Extra evidence needed:** Lines 35–48 of `src/webhooks/stripe.ts` and one failing event JSON payload (event type + API version header).
+      4. **Suggested fix (unverified until H1/H2 confirmed):** Add a schema check (`zod` or explicit guard) for the nullable nested field and skip or log cleanly when inapplicable.
+i18n:
+  vi:
+    title: "Chẩn đoán stack trace"
+    summary: "Biến stack trace và mô tả ngắn về việc bạn đang làm thành các giả thuyết xếp hạng, phép kiểm tra nhanh nhất cho từng giả thuyết và bằng chứng cần bổ sung."

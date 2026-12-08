@@ -1,0 +1,38 @@
+id: mcp-crypto-indicators
+slug: crypto-indicators
+type: mcp
+title: Crypto Technical Indicators MCP
+summary: MCP server providing cryptocurrency technical analysis indicators (RSI, MACD, Bollinger Bands, EMA, ATR) and structured trend signals.
+serverName: io.github.kukapay/crypto-indicators-mcp
+requiresAuth: unknown
+tags:
+  - crypto
+  - indicators
+  - rsi
+  - macd
+  - trading
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Compute RSI, MACD, and volatility bands on live BTC and ETH candles.
+  - Combine multi-timeframe technical indicators with on-chain context.
+publisher:
+  name: kukapay
+  url: https://github.com/kukapay
+sourceUrl: https://github.com/kukapay/crypto-indicators-mcp
+docsUrl: https://github.com/kukapay/crypto-indicators-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Crypto Technical Indicators MCP
+    summary: MCP server tính toán các chỉ báo phân tích kỹ thuật crypto (RSI, MACD, Bollinger Bands, EMA, ATR) và tín hiệu xu hướng cho AI agent.
+  es:
+    title: Crypto Technical Indicators MCP
+    summary: Servidor MCP que calcula indicadores técnicos de criptomonedas (RSI, MACD, bandas de Bollinger, EMA, ATR) y señales estructuradas de tendencia.

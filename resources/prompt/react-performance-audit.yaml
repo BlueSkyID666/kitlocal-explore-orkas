@@ -1,0 +1,49 @@
+id: prompt-react-performance-audit
+slug: react-performance-audit
+type: prompt
+title: Audit React component rendering and effect overhead
+summary: Reviews React components and hooks for unnecessary re-renders, unstable memo dependencies, effect waterfalls, derived-state bugs, and large bundle imports.
+tags: [react, performance, hooks, frontend, rendering]
+topics: [web-frontend, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Identify real rendering bottlenecks and effect anti-patterns in React code without adding pointless micro-optimizations.
+whenToUse:
+  - A table, editor, or interactive dashboard feels sluggish while typing or filtering.
+  - Reviewing complex hooks that combine `useEffect`, state updates, and async fetches.
+inputs:
+  - Component or custom hook code, React version, and the user interaction that feels slow.
+variables:
+  - { name: reactVersion, label: React version, kind: text, required: false, defaultValue: "19" }
+  - { name: symptom, label: Observed symptom, kind: text, required: false, placeholder: "e.g. input lag when list has 1,000 rows" }
+  - { name: code, label: Component or hook code, kind: textarea, required: true, placeholder: "Paste React component / hook code" }
+template: |
+  Audit this React {{reactVersion}} code for rendering performance and effect hygiene.
+  Observed symptom: {{symptom}}
+
+  Check specifically for:
+  1. Derived values stored in state + synced via `useEffect` (causing double renders).
+  2. Expensive computations or large list filtering on every keystroke without `useDeferredValue`, `useTransition`, or virtualization.
+  3. Broad context subscriptions or unstable object/callback props triggering cascading subtree renders.
+  4. Async `useEffect` race conditions, missing cleanup/AbortController, or duplicate fetches.
+  5. Heavy synchronous imports that can be split dynamically.
+
+  Only recommend memoization (`useMemo`/`useCallback`/`React.memo`) when the profiling impact is concrete; avoid cargo-cult wrappers. Provide minimal diffs and a Profiler measurement checklist.
+
+  ```tsx
+  {{code}}
+  ```
+outputFormat: "Prioritized findings (High / Medium / Low), minimal code diffs, and React DevTools Profiler checks to confirm improvement."
+examples:
+  - title: Input lag on filtered table
+    values:
+      reactVersion: "19"
+      symptom: "Typing in search box stalls for ~150ms on 3,000 rows"
+      code: "function UserTable({ rows }) { const [q, setQ] = useState(''); const [filtered, setFiltered] = useState(rows); useEffect(() => { setFiltered(rows.filter(r => r.name.includes(q))); }, [q, rows]); return <><input value={q} onChange={e => setQ(e.target.value)} />{filtered.map(r => <Row key={r.id} row={r} />)}</>; }"
+    note: Removes redundant filtered state/effect, recommends useDeferredValue and row virtualization.
+i18n:
+  vi:
+    title: "Kiểm tra hiệu năng render và hook trong React"
+    summary: "Rà soát component và hook React để tìm re-render thừa, effect trùng lặp, state dẫn xuất gây render hai lần và import nặng trên client."

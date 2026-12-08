@@ -1,0 +1,84 @@
+id: wf-typescript-strict-incremental-migration
+slug: typescript-strict-incremental-migration
+type: workflow
+title: Plan and execute an incremental TypeScript strict migration
+summary: Enable strict mode module by module without huge risky diffs by tightening tsconfig, isolating unknown boundaries, and banning new type escapes.
+tags: [typescript, strict-mode, migration, refactoring]
+topics: [web-frontend, code-review]
+useCases:
+  - "Upgrading a legacy JavaScript or loose TypeScript repo toward `strict: true`."
+  - "Removing `any` and non-null assertions (`!`) from API boundaries and shared state."
+  - "Setting up a strictness ratchet so new files never reintroduce unsafe casts."
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: "Reach full TypeScript `strict: true` and `noUncheckedIndexedAccess` incrementally via small, zero-regression PRs."
+prerequisites:
+  - Working `tsc --noEmit` script and existing unit test suite.
+  - List of highest-churn modules or external data boundaries to harden first.
+steps:
+  - title: Baseline compiler errors with a strict tsconfig overlay
+    description: Create a secondary `tsconfig.strict.json` extending your base config to count errors by folder without breaking daily CI yet.
+    resources: [prompt-typescript-strict-migration]
+    checks:
+      - Baseline error count per directory is recorded before touching code.
+      - Strict flags include `strict`, `noUncheckedIndexedAccess`, and `exactOptionalPropertyTypes` where viable.
+  - title: Harden JSON, URL, and API boundaries with unknown
+    description: Replace implicit `any` at `fetch`, `JSON.parse`, and URL param boundaries with explicit `unknown` parsers and discriminated unions.
+    resources: [tpl-typescript-boundary-rules, prompt-taste-strict-typescript-boundaries]
+    checks:
+      - Every external payload is narrowed via type guards or schema validation before property access.
+      - Zero new `as any`, `@ts-ignore`, or non-null `!` assertions are introduced.
+  - title: Refactor module batches with behavioral invariants intact
+    description: Burn down one folder per PR, replacing unsafe index lookups with explicit bounds checks and safe fallbacks.
+    resources: [prompt-typescript-strict-refactor]
+    checks:
+      - Runtime behavior for null/missing keys is preserved or covered by new unit tests.
+      - Migrated directories are moved into the strict `include` list immediately.
+  - title: Verify type-check and lock down lint guardrails
+    description: "Run both base and strict `tsc --noEmit` plus unit tests, then turn on ESLint bans for `no-explicit-any` on migrated paths."
+    resources: [skill-verification-before-completion]
+    checks:
+      - Both `tsconfig.json` and `tsconfig.strict.json` pass with exit code 0.
+      - Migrated folders have zero ESLint type-safety suppressions.
+outcome: "Incremental `strict: true` TypeScript adoption with validated external boundaries and an enforced lint ratchet."
+related: [prompt-typescript-strict-migration, tpl-typescript-boundary-rules, prompt-typescript-strict-refactor]
+body: |
+  ### Common pitfalls & guardrails
+  - **Runtime regressions from `!` removal:** Never blindly swap `arr[0]!` for `arr[0]` without deciding whether missing items should throw, return `null`, or fallback cleanly.
+  - **Big-bang PRs:** Keep each migration PR under 300 changed lines so reviewers verify narrowing logic instead of skimming mechanical edits.
+
+  ```json
+  {
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+      "strict": true,
+      "noUncheckedIndexedAccess": true,
+      "noImplicitOverride": true,
+      "useUnknownInCatchVariables": true
+    },
+    "include": ["src/lib/boundaries/**/*.ts", "src/app/api/**/*.ts"]
+  }
+  ```
+i18n:
+  vi:
+    title: "Lập kế hoạch và chuyển đổi TypeScript sang strict mode từng bước"
+    summary: "Bật strict mode theo từng module mà không tạo PR khổng lồ bằng cách dùng cấu hình tsconfig phân tầng, chuẩn hóa unknown ở biên dữ liệu và khóa lỗ hổng kiểu mới."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Lỗi runtime khi bỏ `!`:** Không tự động thay `arr[0]!` mà không xác định rõ trường hợp rỗng sẽ trả `null`, fallback hay ném lỗi có kiểm soát.
+      - **PR quá lớn:** Giữ mỗi đợt chuyển đổi theo từng thư mục nhỏ (dưới 300 dòng diff) để dễ review logic thu hẹp kiểu.
+
+      ```json
+      {
+        "extends": "./tsconfig.json",
+        "compilerOptions": {
+          "strict": true,
+          "noUncheckedIndexedAccess": true,
+          "noImplicitOverride": true,
+          "useUnknownInCatchVariables": true
+        },
+        "include": ["src/lib/boundaries/**/*.ts", "src/app/api/**/*.ts"]
+      }
+      ```

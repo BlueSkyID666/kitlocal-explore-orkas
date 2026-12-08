@@ -1,0 +1,55 @@
+id: mcp-figma-context-framely
+slug: figma-context-framely
+type: mcp
+title: Framelink Figma Context MCP
+summary: Community-standard Figma Context MCP server that strips noise from Figma API payloads and delivers crisp layout, spacing, typography, and token context to coding agents.
+serverName: io.github.GLips/Figma-Context-MCP
+requiresAuth: yes
+tags:
+  - figma
+  - design-to-code
+  - ui
+  - layout
+  - cursor
+topics:
+  - vibe-coding-ui
+  - web-frontend
+useCases:
+  - Convert Figma frames into accurate React and Tailwind CSS implementations.
+  - Extract typography, color variables, and auto-layout constraints with low token usage.
+publisher:
+  name: GLips
+  url: https://github.com/GLips
+sourceUrl: https://github.com/GLips/Figma-Context-MCP
+docsUrl: https://github.com/GLips/Figma-Context-MCP
+license:
+  spdxId: MIT
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/GLips/Figma-Context-MCP
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "Framelink MCP for Figma": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "figma-developer-mcp",
+              "--figma-api-key=YOUR-KEY",
+              "--stdio"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Framelink Figma Context MCP
+    summary: MCP server Figma tiêu chuẩn cộng đồng giúp lọc nhiễu dữ liệu Figma API và truyền chính xác bố cục, khoảng cách, kiểu chữ và design token cho coding agent.
+  es:
+    title: Framelink Figma Context MCP
+    summary: Servidor MCP comunitario estándar de contexto Figma que limpia el ruido de la API de Figma y entrega layout, espaciado, tipografía y tokens claros a agentes de código.

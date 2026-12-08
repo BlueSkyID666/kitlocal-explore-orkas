@@ -1,0 +1,37 @@
+id: mcp-datadog
+slug: datadog
+type: mcp
+title: Datadog MCP Server
+summary: "Datadog's official MCP integration for investigating APM traces, logs, monitors, SLOs, and infrastructure metrics inside AI coding workflows."
+serverName: com.datadoghq/mcp
+requiresAuth: yes
+tags: [ datadog, apm, logs, monitoring, observability ]
+topics: [ debugging, devops ]
+useCases:
+  - Correlate failing API endpoints with Datadog APM traces and recent error logs.
+  - Check triggered Datadog monitors and incident context while writing a fix.
+publisher: { name: Datadog, url: "https://www.datadoghq.com" }
+docsUrl: "https://docs.datadoghq.com/mcp_server/setup/"
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-grafana, mcp-sentry ]
+clientConfigs:
+  - client: MCP Client (OAuth)
+    evidenceUrl: "https://docs.datadoghq.com/mcp_server/setup/"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "datadog": {
+            "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp"
+          }
+        }
+      }
+    note: "Verify your Datadog site domain (US1, EU1, etc.) in the official Datadog MCP setup documentation."
+i18n:
+  vi:
+    title: "Datadog MCP Server"
+    summary: "Tích hợp MCP chính thức của Datadog giúp điều tra APM trace, log, monitor, SLO và chỉ số hạ tầng ngay trong quy trình lập trình AI."
+  es:
+    title: Datadog MCP Server
+    summary: Integración MCP oficial de Datadog para investigar trazas APM, logs, monitores, SLOs y métricas de infraestructura dentro de flujos de desarrollo con IA.

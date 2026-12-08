@@ -1,0 +1,52 @@
+id: mcp-next-ai-drawio
+slug: next-ai-drawio
+type: mcp
+title: Next AI Draw.io Diagram MCP
+summary: Massively popular AI diagramming tool and MCP server for creating, editing, and exporting draw.io architecture diagrams, flowcharts, and cloud topologies.
+serverName: io.github.DayuanJiang/next-ai-draw-io
+requiresAuth: unknown
+tags:
+  - drawio
+  - diagrams
+  - architecture
+  - flowcharts
+  - aws
+topics:
+  - image-visual
+  - documentation
+useCases:
+  - Generate editable draw.io system architecture and AWS/GCP cloud diagrams from code.
+  - Iteratively refine sequence diagrams and ERDs via natural language.
+publisher:
+  name: DayuanJiang
+  url: https://github.com/DayuanJiang
+sourceUrl: https://github.com/DayuanJiang/next-ai-draw-io
+docsUrl: https://github.com/DayuanJiang/next-ai-draw-io
+license:
+  spdxId: Apache-2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/DayuanJiang/next-ai-draw-io
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "drawio": {
+            "command": "npx",
+            "args": [
+              "@next-ai-drawio/mcp-server@latest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Next AI Draw.io Diagram MCP
+    summary: Công cụ vẽ sơ đồ AI kiêm MCP server cực kỳ phổ biến giúp tạo, chỉnh sửa và xuất sơ đồ kiến trúc, lưu đồ và topology đám mây chuẩn draw.io.
+  es:
+    title: Next AI Draw.io Diagram MCP
+    summary: Herramienta muy popular de diagramación con IA y servidor MCP para crear, editar y exportar diagramas de arquitectura, flujos y topologías cloud en draw.io.

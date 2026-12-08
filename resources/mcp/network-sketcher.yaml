@@ -1,0 +1,43 @@
+id: mcp-network-sketcher
+slug: network-sketcher
+type: mcp
+title: Cisco Network Sketcher MCP
+summary: Cisco open-source network topology design tool with a local MCP server for generating L1/L2/L3 architecture diagrams and IP plans.
+serverName: io.github.cisco-open/network-sketcher
+requiresAuth: unknown
+tags:
+  - cisco
+  - networking
+  - topology
+  - diagrams
+  - l1-l3
+topics:
+  - devops
+  - image-visual
+useCases:
+  - Generate structured enterprise network topologies and VLAN diagrams via AI.
+  - Audit subnet layouts and switch connections from structured definitions.
+publisher:
+  name: cisco-open
+  url: https://github.com/cisco-open
+sourceUrl: https://github.com/cisco-open/network-sketcher
+docsUrl: https://github.com/cisco-open/network-sketcher
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/cisco-open/network-sketcher
+    language: bash
+    content: claude mcp add network-sketcher -- python "/path/to/network-sketcher/network-sketcher_local_mcp/ns_mcp_server.py"
+i18n:
+  vi:
+    title: Cisco Network Sketcher MCP
+    summary: Công cụ thiết kế sơ đồ mạng mã nguồn mở của Cisco kèm MCP server cục bộ giúp dựng sơ đồ kiến trúc mạng L1/L2/L3 và bảng quy hoạch IP.
+  es:
+    title: Cisco Network Sketcher MCP
+    summary: Herramienta open-source de Cisco para diseño de topologías de red con servidor MCP local para generar diagramas de arquitectura L1/L2/L3 y planes IP.

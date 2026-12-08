@@ -1,0 +1,88 @@
+id: wf-build-and-ship-mcp-server
+slug: build-and-ship-mcp-server
+type: workflow
+title: Design, build and test a custom MCP server
+summary: Build a Model Context Protocol server from tool schema design through local stdio/HTTP testing, input validation, and client config verification.
+tags:
+  - mcp
+  - typescript
+  - agent-tools
+  - workflow
+topics:
+  - agent-building
+  - devops
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Deliver a safe, well-typed MCP server with tight tool schemas, clear error messages, and verified IDE client configuration.
+prerequisites:
+  - Node.js or Python runtime matching your chosen MCP SDK.
+  - Clear boundaries on which operations are read-only versus mutating.
+steps:
+  - title: Define narrow tool contracts and error shapes
+    description: Specify each MCP tool's JSON Schema inputs, pagination caps, timeout limits, and structured error payloads before writing handlers.
+    resources:
+      - skill-mcp-builder
+      - mcp-context7
+    checks:
+      - Every external parameter is schema-validated with explicit max lengths and bounds.
+      - Read-only and destructive tools are clearly separated and annotated.
+  - title: Implement handlers with the official SDK
+    description: Wire up the TypeScript or Python MCP SDK transport (stdio or Streamable HTTP), keeping logging on stderr so stdout stays valid JSON-RPC.
+    resources:
+      - lib-mcp-typescript-sdk
+    checks:
+      - Zero stray stdout console logs corrupt JSON-RPC framing.
+      - Secrets stay in environment variables and are never echoed in errors.
+  - title: Smoke-test tool calls and client configs
+    description: Exercise happy paths, invalid payloads, and timeout behavior, then verify the exact client configuration snippet in your coding agent.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - Tool discovery, valid invocations, and validation errors all pass automated tests.
+      - Client setup snippet works cleanly without undocumented flags.
+outcome: A tested MCP server with strict input validation, reliable transport framing, and copy-ready client setup instructions.
+related:
+  - skill-mcp-builder
+  - lib-mcp-typescript-sdk
+  - wf-create-agent-skill
+i18n:
+  vi:
+    title: Thiết kế, xây dựng và kiểm thử MCP Server tùy chỉnh
+    summary: Xây dựng máy chủ Model Context Protocol từ khâu thiết kế schema tool, triển khai SDK stdio/HTTP, kiểm soát đầu vào tới kiểm thử cấu hình client.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Hỏng framing stdout:** Với MCP chạy qua stdio, chỉ một lệnh `console.log()` cũng làm vỡ luồng JSON-RPC—luôn đẩy log chẩn đoán sang `stderr`.
+      - **Gộp quyền đọc/ghi:** Tách riêng tool chỉ đọc và tool có tác động ghi dữ liệu, gắn nhãn cảnh báo rõ ràng.
+
+      ```json
+      {
+        "mcpServers": {
+          "custom-ops": {
+            "command": "node",
+            "args": ["./dist/server.js"],
+            "env": { "API_TOKEN": "<YOUR_SCOPED_TOKEN>" }
+          }
+        }
+      }
+      ```
+useCases:
+  - Exposing an internal service, database, or CLI cleanly to AI coding agents over MCP.
+  - Hardening stdio JSON-RPC framing and parameter bounds on a custom MCP tool server.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Stdout log corruption:** On stdio MCP servers, even one `console.log()` breaks JSON-RPC framing—always route diagnostics to `stderr`.
+  - **Over-broad write tools:** Separate read-only inspection tools from mutating tools and mark destructive flags explicitly.
+
+  ```json
+  {
+    "mcpServers": {
+      "custom-ops": {
+        "command": "node",
+        "args": ["./dist/server.js"],
+        "env": { "API_TOKEN": "<YOUR_SCOPED_TOKEN>" }
+      }
+    }
+  }
+  ```

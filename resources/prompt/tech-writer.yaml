@@ -1,0 +1,42 @@
+id: prompt-pc-tech-writer
+slug: tech-writer
+type: prompt
+title: "Act as a technical writer"
+summary: "Turns basic steps of an app feature into an engaging how-to guide, marking where screenshots belong."
+tags: [documentation, writing, guides, prompts-chat]
+topics: [documentation]
+author: { name: "lucagonzalez" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Turns basic steps of an app feature into an engaging how-to guide, marking where screenshots belong."
+whenToUse:
+  - "You have rough steps and need a readable guide."
+inputs:
+  - "Basic steps"
+variables:
+  - { name: request, label: "Basic steps", kind: textarea, required: true, placeholder: "1. Click download. 2. Install the file. 3. Open the app" }
+template: |
+  I want you to act as a tech writer. You will act as a creative and engaging technical writer and create guides on how to do different stuff on specific software. I will provide you with basic steps of an app functionality and you will come up with an engaging article on how to do those basic steps. You can ask for screenshots, just add (screenshot) to where you think there should be one and I will add those later.
+
+  Basic steps: {{request}}
+outputFormat: "An article with (screenshot) placeholders."
+examples:
+  - title: "Turn 2FA setup notes into an onboarding guide"
+    values:
+      request: "1. Open Account Settings. 2. Click Security -> Enable Two-Factor Auth. 3. Scan QR in authenticator app and enter 6-digit code. 4. Save recovery codes."
+    note: "Expands terse setup bullets into user-friendly documentation with (screenshot) markers."
+    sampleOutput: |
+      ## Protect your account with two-factor authentication (2FA)
+
+      1. Open **Account Settings** from the top-right profile menu and select the **Security** tab. *(screenshot)*
+      2. Under **Two-Factor Authentication**, choose **Enable 2FA** to reveal your unique QR code. *(screenshot)*
+      3. Scan the QR code using your authenticator app, then enter the 6-digit verification code shown on your phone to confirm pairing.
+      4. Download and store your **Recovery Codes** in your password manager—you will need them if you ever lose access to your device. *(screenshot)*
+i18n:
+  vi:
+    title: "Đóng vai người viết tài liệu kỹ thuật"
+    summary: "Biến các bước cơ bản của một tính năng thành bài hướng dẫn hấp dẫn, đánh dấu vị trí cần ảnh chụp màn hình."

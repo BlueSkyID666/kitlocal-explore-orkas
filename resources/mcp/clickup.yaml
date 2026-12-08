@@ -1,0 +1,50 @@
+id: mcp-clickup
+slug: clickup
+type: mcp
+title: ClickUp Workspace MCP Server
+summary: Open-source ClickUp MCP server connecting coding agents to ClickUp spaces, folders, lists, tasks, comments, and time tracking.
+serverName: io.github.taazkareem/clickup
+requiresAuth: yes
+tags:
+  - clickup
+  - tasks
+  - project-management
+  - sprints
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Sync coding tasks, PR links, and status updates directly into ClickUp lists.
+  - Break down product specs into ClickUp subtasks with assignees and due dates.
+publisher:
+  name: taazkareem
+  url: https://github.com/taazkareem
+sourceUrl: https://github.com/taazkareem/clickup-mcp-server
+docsUrl: https://github.com/taazkareem/clickup-mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npm)
+    evidenceUrl: https://github.com/taazkareem/clickup-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "clickup": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@taazkareem/clickup-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Package published on the Official MCP Registry.
+i18n:
+  vi:
+    title: ClickUp Workspace MCP Server
+    summary: MCP server mã nguồn mở cho ClickUp giúp coding agent kết nối với space, thư mục, danh sách, task, bình luận và chấm công trên ClickUp.
+  es:
+    title: ClickUp Workspace MCP Server
+    summary: Servidor MCP open-source de ClickUp que conecta agentes de código con espacios, carpetas, listas, tareas, comentarios y registro de tiempo.

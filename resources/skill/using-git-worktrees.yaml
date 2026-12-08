@@ -1,0 +1,34 @@
+id: skill-using-git-worktrees
+slug: using-git-worktrees
+type: skill
+title: Using Git Worktrees
+summary: "Structured workflow for isolating parallel feature branches or risky refactors in separate git worktrees so the primary checkout stays clean."
+tags: [git, worktree, branching, isolation, workflow]
+topics: [devops, agent-building]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/using-git-worktrees
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use before executing a multi-step implementation plan that should not disturb uncommitted work in your main checkout.
+  - Use when running multiple coding agents concurrently against the same repository.
+howToGet: |
+  1. Open `skills/using-git-worktrees` in `obra/superpowers`.
+  2. Copy the folder into your project's skills directory.
+  3. Check `SKILL.md` for directory conventions and cleanup steps before enabling it.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+related: [skill-dispatching-parallel-agents, mcp-git]
+i18n:
+  vi:
+    title: "Using Git Worktrees"
+    summary: "Quy trình cô lập nhánh tính năng hoặc tái cấu trúc rủi ro bằng git worktree để giữ thư mục làm việc chính luôn sạch."

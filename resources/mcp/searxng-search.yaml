@@ -1,0 +1,55 @@
+id: mcp-searxng-search
+slug: searxng-search
+type: mcp
+title: SearXNG Private Web Search MCP
+summary: Privacy-first MCP server connecting Claude, Cursor, and coding agents to your self-hosted SearXNG metasearch instance with URL reading support.
+serverName: io.github.ihor-sokoliuk/mcp-searxng
+requiresAuth: yes
+tags:
+  - searxng
+  - privacy
+  - web-search
+  - self-hosted
+  - metasearch
+topics:
+  - search-web
+  - security
+useCases:
+  - Give coding agents private, zero-tracking web search via self-hosted SearXNG.
+  - Fetch and summarize web articles without relying on paid search APIs.
+publisher:
+  name: ihor-sokoliuk
+  url: https://github.com/ihor-sokoliuk
+sourceUrl: https://github.com/ihor-sokoliuk/mcp-searxng
+docsUrl: https://github.com/ihor-sokoliuk/mcp-searxng
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npm)
+    evidenceUrl: https://github.com/ihor-sokoliuk/mcp-searxng
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "searxng-search": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "mcp-searxng"
+            ]
+          }
+        }
+      }
+    note: Package published on the Official MCP Registry.
+i18n:
+  vi:
+    title: SearXNG Private Web Search MCP
+    summary: MCP server ưu tiên quyền riêng tư kết nối Claude, Cursor và coding agent với máy chủ metasearch SearXNG tự lưu trữ, kèm đọc nội dung URL.
+  es:
+    title: SearXNG Private Web Search MCP
+    summary: Servidor MCP centrado en la privacidad que conecta Claude, Cursor y agentes con tu instancia autoalojada de metabúsqueda SearXNG con lectura de URLs.

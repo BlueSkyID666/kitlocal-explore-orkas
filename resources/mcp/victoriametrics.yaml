@@ -1,0 +1,43 @@
+id: mcp-victoriametrics
+slug: victoriametrics
+type: mcp
+title: VictoriaMetrics Time-Series MCP
+summary: Official VictoriaMetrics MCP server for executing MetricsQL/PromQL queries, inspecting active alerts, and analyzing high-cardinality infrastructure metrics.
+serverName: io.github.VictoriaMetrics/mcp-victoriametrics
+requiresAuth: yes
+tags:
+  - victoriametrics
+  - metricsql
+  - promql
+  - monitoring
+  - sre
+topics:
+  - devops
+  - debugging
+useCases:
+  - Query high-volume Kubernetes and host metrics with MetricsQL.
+  - Audit alerting rules and metric cardinality spikes during incidents.
+publisher:
+  name: VictoriaMetrics
+  url: https://github.com/VictoriaMetrics
+sourceUrl: https://github.com/VictoriaMetrics/mcp-victoriametrics
+docsUrl: https://github.com/VictoriaMetrics/mcp-victoriametrics
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/VictoriaMetrics/mcp-victoriametrics
+    language: bash
+    content: claude mcp add victoriametrics \
+i18n:
+  vi:
+    title: VictoriaMetrics Time-Series MCP
+    summary: MCP server chính thức của VictoriaMetrics hỗ trợ chạy truy vấn MetricsQL/PromQL, xem cảnh báo đang bật và phân tích chỉ số hạ tầng quy mô lớn.
+  es:
+    title: VictoriaMetrics Time-Series MCP
+    summary: Servidor MCP oficial de VictoriaMetrics para ejecutar consultas MetricsQL/PromQL, revisar alertas activas y analizar métricas de infraestructura de alta cardinalidad.

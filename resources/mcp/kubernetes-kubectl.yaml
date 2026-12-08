@@ -1,0 +1,43 @@
+id: mcp-kubernetes-kubectl
+slug: kubernetes-kubectl
+type: mcp
+title: Kubectl Kubernetes MCP Server
+summary: TypeScript MCP server wrapping kubectl and Helm workflows so AI agents can inspect clusters, stream pod logs, port-forward services, and diagnose deployments.
+serverName: io.github.Flux159/mcp-server-kubernetes
+requiresAuth: unknown
+tags:
+  - kubernetes
+  - kubectl
+  - k8s
+  - helm
+  - pods
+topics:
+  - devops
+  - debugging
+useCases:
+  - Diagnose failing Kubernetes deployments and inspect pod logs without leaving the IDE.
+  - Verify cluster contexts, ConfigMaps, and Helm chart values.
+publisher:
+  name: Flux159
+  url: https://github.com/Flux159
+sourceUrl: https://github.com/Flux159/mcp-server-kubernetes
+docsUrl: https://github.com/Flux159/mcp-server-kubernetes
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/Flux159/mcp-server-kubernetes
+    language: bash
+    content: claude mcp add kubernetes -- npx mcp-server-kubernetes
+i18n:
+  vi:
+    title: Kubectl Kubernetes MCP Server
+    summary: MCP server TypeScript bao bọc quy trình kubectl và Helm giúp AI agent kiểm tra cụm, đọc log pod, port-forward và chẩn đoán deployment.
+  es:
+    title: Kubectl Kubernetes MCP Server
+    summary: Servidor MCP en TypeScript sobre kubectl y Helm para inspeccionar clústeres, transmitir logs de pods, hacer port-forward y diagnosticar despliegues.

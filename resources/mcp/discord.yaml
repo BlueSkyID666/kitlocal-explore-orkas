@@ -1,0 +1,43 @@
+id: mcp-discord
+slug: discord
+type: mcp
+title: Discord Bot & Server MCP
+summary: Open-source Discord MCP server for reading channels and threads, posting messages, managing roles, and moderating community servers via a Discord bot.
+serverName: io.github.SaseQ/discord-mcp
+requiresAuth: yes
+tags:
+  - discord
+  - channels
+  - bot
+  - community
+  - moderation
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Summarize support threads and bug reports from community Discord channels.
+  - Post release announcements and manage Discord forum channels.
+publisher:
+  name: SaseQ
+  url: https://github.com/SaseQ
+sourceUrl: https://github.com/SaseQ/discord-mcp
+docsUrl: https://github.com/SaseQ/discord-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/SaseQ/discord-mcp
+    language: bash
+    content: claude mcp add discord-mcp --transport http http://localhost:8085/mcp
+i18n:
+  vi:
+    title: Discord Bot & Server MCP
+    summary: MCP server Discord mã nguồn mở hỗ trợ đọc kênh/luồng thảo luận, gửi tin nhắn, quản lý vai trò và điều phối máy chủ cộng đồng qua Discord bot.
+  es:
+    title: Discord Bot & Server MCP
+    summary: Servidor MCP open-source de Discord para leer canales e hilos, publicar mensajes, gestionar roles y moderar servidores mediante un bot de Discord.

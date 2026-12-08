@@ -1,0 +1,34 @@
+id: skill-azure-aks-troubleshooting
+slug: azure-aks-troubleshooting
+type: skill
+title: "Azure AKS Kubernetes Debugging"
+summary: "Evidence-first, read-only troubleshooting workflow from Microsoft for Azure Kubernetes Service (AKS) pod crashes, OOMKilled, and networking."
+tags: [azure, aks, kubernetes, microsoft, debugging]
+topics: [devops, debugging]
+publisher: { name: "Microsoft", url: "https://github.com/microsoft" }
+repoUrl: "https://github.com/microsoft/skills"
+path: .github/plugins/aks-skills/skills/aks-troubleshooting
+ref: main
+docsUrl: "https://github.com/microsoft/skills/tree/main/.github/plugins/aks-skills/skills/aks-troubleshooting"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/microsoft/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when investigating live Azure Kubernetes Service (AKS) CrashLoopBackOff, Pending, OOMKilled, or ImagePullBackOff pods."
+  - "Use when gathering read-only cluster events, node pressure metrics, and DNS/networking diagnostics before making changes."
+howToGet: |
+  1. Install directly with `npx skills add microsoft/skills --skill aks-troubleshooting` or open `.github/plugins/aks-skills/skills/aks-troubleshooting` in `microsoft/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/microsoft/skills"
+    note: "Published in official `microsoft/skills` (.github/plugins/aks-skills/skills/aks-troubleshooting)."
+  - agent: codex
+    evidenceUrl: "https://github.com/microsoft/skills"
+    note: "Published in official `microsoft/skills` (.github/plugins/aks-skills/skills/aks-troubleshooting)."
+related: [mcp-azure, wf-harden-docker-and-kubernetes-release]
+i18n:
+  vi:
+    title: "Gỡ lỗi Azure AKS Kubernetes (Microsoft)"
+    summary: "Quy trình gỡ lỗi chỉ đọc theo bằng chứng từ Microsoft cho Azure Kubernetes Service (AKS): pod crash, OOMKilled, Pending và sự cố mạng."

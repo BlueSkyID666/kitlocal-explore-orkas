@@ -1,0 +1,57 @@
+id: wf-onboard-to-a-codebase
+slug: onboard-to-a-codebase
+type: workflow
+title: Get productive in an unfamiliar codebase
+summary: "A workflow for understanding a new repository: read the map, trace one real flow, then make a first small change with tests."
+tags:
+  - onboarding
+  - legacy
+  - learning
+topics:
+  - documentation
+  - debugging
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+goal: Build a working mental model of a repository quickly and make a safe first contribution.
+prerequisites:
+  - The repository builds and its tests run locally.
+steps:
+  - title: Read the map
+    description: Read the README, the top-level layout and any architecture or decision records; list what you still do not understand.
+    resources:
+      - tpl-adr
+    checks:
+      - You can name the main modules and what each one owns.
+  - title: Trace one real flow
+    description: Pick one user-visible behavior and follow it from entry point to storage, asking for an explanation of any code you cannot follow.
+    resources:
+      - prompt-explain-legacy-code
+    checks:
+      - You can explain the flow without opening the code.
+  - title: Make a small change
+    description: Fix a tiny issue or add a test, then open a pull request with a clear description.
+    resources:
+      - prompt-pr-description
+      - tpl-pull-request-template
+    checks:
+      - The change is covered by a test and is easy to review.
+outcome: A reviewed first contribution and notes about the codebase you can share with the next newcomer.
+related:
+  - prompt-explain-legacy-code
+i18n:
+  vi:
+    title: Làm quen nhanh với codebase lạ
+    summary: "Quy trình hiểu một repository mới: đọc bản đồ, lần theo một luồng thật, rồi thực hiện thay đổi nhỏ đầu tiên kèm test."
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Sửa code trước khi đọc nơi gọi:** Lần theo caller, file test và registry cấu hình trước để tránh viết trùng helper có sẵn.
+      - **Chưa kiểm tra môi trường test:** Chạy thử một bài test đơn lẻ ngay đầu phiên để xác nhận toolchain hoạt động ổn.
+useCases:
+  - Understanding an unfamiliar repository's entrypoints, state boundaries, and test suite quickly.
+  - Mapping data flow before making your first bug fix or feature PR.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Editing before reading call sites:** Trace callers, tests, and config registries first so local fixes do not duplicate existing helpers.
+  - **Ignoring test conventions:** Run one scoped test file early to verify your local environment before editing source code.

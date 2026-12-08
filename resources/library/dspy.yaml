@@ -1,0 +1,22 @@
+id: lib-dspy
+slug: dspy
+type: library
+title: DSPy
+summary: "Declarative framework from Stanford NLP for programming—rather than manually prompting—modular language model pipelines and optimizers."
+tags: [python, llm, agents, rag, evaluation]
+topics: [agent-building, testing]
+publisher: { name: Stanford NLP, url: "https://github.com/stanfordnlp" }
+sourceUrl: "https://github.com/stanfordnlp/dspy"
+docsUrl: "https://dspy.ai"
+websiteUrl: "https://dspy.ai"
+license: MIT
+languages: [Python]
+jobs: [Compose and optimize modular LLM signatures, RAG pipelines and evaluators]
+packages: [{ registry: pypi, name: dspy }]
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [lib-llama-index, lib-pydantic-ai]
+i18n:
+  vi:
+    title: "DSPy"
+    summary: "Framework khai báo từ Stanford NLP giúp lập trình và tối ưu hóa pipeline mô hình ngôn ngữ dạng module thay vì tinh chỉnh chuỗi prompt thủ công."

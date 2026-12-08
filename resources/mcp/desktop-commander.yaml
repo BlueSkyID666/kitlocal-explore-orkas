@@ -1,0 +1,54 @@
+id: mcp-desktop-commander
+slug: desktop-commander
+type: mcp
+title: Desktop Commander Terminal & FS MCP
+summary: Massively popular local MCP server giving Claude Desktop and MCP clients interactive terminal sessions, process control, ripgrep search, and surgical file diff editing.
+serverName: io.github.wonderwhy-er/DesktopCommanderMCP
+requiresAuth: yes
+tags:
+  - terminal
+  - shell
+  - filesystem
+  - diff-edit
+  - desktop
+topics:
+  - devops
+  - agent-building
+useCases:
+  - Run long-lived dev servers, build scripts, and interactive CLI tools from Claude Desktop.
+  - Search and apply targeted multi-line diffs across local repositories.
+publisher:
+  name: wonderwhy-er
+  url: https://github.com/wonderwhy-er
+sourceUrl: https://github.com/wonderwhy-er/DesktopCommanderMCP
+docsUrl: https://github.com/wonderwhy-er/DesktopCommanderMCP
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/wonderwhy-er/DesktopCommanderMCP
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "desktop-commander": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@wonderwhy-er/desktop-commander@latest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Desktop Commander Terminal & FS MCP
+    summary: MCP server cục bộ cực kỳ phổ biến cấp cho Claude Desktop và MCP client phiên terminal tương tác, quản lý tiến trình, tìm kiếm nhanh và chỉnh sửa diff tệp chính xác.
+  es:
+    title: Desktop Commander Terminal & FS MCP
+    summary: Servidor MCP local muy popular que dota a Claude Desktop y clientes MCP de sesiones interactivas de terminal, control de procesos, búsqueda ripgrep y edición por diffs.

@@ -1,0 +1,88 @@
+id: wf-observability-alert-and-oncall-runbook
+slug: observability-alert-and-oncall-runbook
+type: workflow
+title: Set up SLO burn-rate alerts & an actionable on-call runbook
+summary: Turn noisy threshold alerts into multi-window SLO burn-rate rules across Sentry, Grafana, or Datadog paired with a 5-minute on-call triage runbook.
+tags: [observability, on-call, runbook, slo]
+topics: [devops, debugging, documentation]
+useCases:
+  - Replacing noisy CPU/error-spike pages with actionable customer-impact SLO alerts.
+  - Writing a concise 5-minute triage runbook linked directly from every alert rule.
+  - Standardizing incident escalation and rollback signals across on-call rotations.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Ensure every paging alert signals genuine user impact and links directly to a tested 5-minute triage and rollback runbook.
+prerequisites:
+  - Defined availability or latency SLI for the target service.
+  - Access to Sentry, Grafana, or Datadog dashboards and alert rules.
+steps:
+  - title: Audit alert noise and correlate error telemetry
+    description: Review recent false-positive pages across Sentry, Grafana, and Datadog to filter out transient client disconnects and non-actionable spikes.
+    resources: [mcp-sentry, mcp-grafana, mcp-datadog]
+    checks:
+      - Every paging alert maps to user-facing availability, latency, or data-integrity degradation.
+      - Minimum request volume guards prevent night-time pages on 1-request 5xx blips.
+  - title: Define multi-window SLO burn-rate alert rules
+    description: Configure fast-burn (page) and slow-burn (ticket) rules in YAML with explicit dashboard and runbook annotations.
+    resources: [mcp-grafana, mcp-datadog]
+    checks:
+      - Alert rule includes `summary`, `runbook_url`, `dashboard_url`, and explicit severity labels.
+      - Burn-rate windows align with monthly error budget targets.
+  - title: Generate a 5-minute on-call triage & rollback runbook
+    description: Document first-5-minute dashboard checks, top failure modes, safe feature-flag/rollback steps, and escalation thresholds.
+    resources: [prompt-incident-runbook-generator, tpl-incident-report]
+    checks:
+      - Placeholder variables (`<NAMESPACE>`, `<SERVICE>`) are marked clearly with zero hardcoded secrets.
+      - Rollback steps include pre-checks before destructive commands.
+  - title: Tabletop-test the runbook with a fresh engineer
+    description: Walk an engineer unfamiliar with the service through a simulated alert to confirm every query, link, and recovery check works.
+    resources: [skill-systematic-debugging]
+    checks:
+      - Unfamiliar engineer locates logs, top failure mode, and rollback trigger under 5 minutes.
+      - Incident template link is pre-wired for post-mitigation follow-up.
+outcome: Low-noise SLO burn-rate alerts paired with a tabletop-tested 5-minute on-call runbook.
+related: [prompt-incident-runbook-generator, mcp-sentry, mcp-grafana]
+body: |
+  ### Common pitfalls & guardrails
+  - **Alerts without actions:** If an alert fires and the only response is "wait and see", downgrade it to a dashboard metric or Slack digest instead of paging an engineer.
+  - **Zero-traffic false alarms:** Always pair ratio alerts with a minimum request-rate guard (`rate(http_requests_total[5m]) > 1`).
+
+  ```yaml
+  groups:
+    - name: checkout-slo-alerts
+      rules:
+        - alert: CheckoutHighErrorBurnRate
+          expr: (sum(rate(http_requests_total{service="checkout",status=~"5.."}[5m])) / sum(rate(http_requests_total{service="checkout"}[5m]))) > 0.02
+          for: 5m
+          labels:
+            severity: page
+            team: platform
+          annotations:
+            summary: "Checkout 5xx error burn rate exceeds 2% over 5m"
+            runbook_url: "https://internal.example.com/runbooks/checkout-5xx"
+  ```
+i18n:
+  vi:
+    title: "Thiết lập cảnh báo SLO burn-rate & sổ tay trực on-call 5 phút"
+    summary: "Chuyển cảnh báo ngưỡng gây nhiễu thành rule SLO burn-rate đa cửa sổ trên Sentry, Grafana hoặc Datadog, gắn kèm runbook xử lý nhanh trong 5 phút đầu."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Cảnh báo không có hành động xử lý:** Nếu cảnh báo nổ mà trực ban chỉ có thể chờ tự hết, hãy hạ xuống mức thống kê hàng ngày thay vì đánh thức người trực.
+      - **Báo giả khi lưu lượng thấp:** Luôn kèm ngưỡng lưu lượng tối thiểu để tránh 1–2 request lỗi lúc nửa đêm kích hoạt page.
+
+      ```yaml
+      groups:
+        - name: checkout-slo-alerts
+          rules:
+            - alert: CheckoutHighErrorBurnRate
+              expr: (sum(rate(http_requests_total{service="checkout",status=~"5.."}[5m])) / sum(rate(http_requests_total{service="checkout"}[5m]))) > 0.02
+              for: 5m
+              labels:
+                severity: page
+                team: platform
+              annotations:
+                summary: "Checkout 5xx error burn rate exceeds 2% over 5m"
+                runbook_url: "https://internal.example.com/runbooks/checkout-5xx"
+      ```

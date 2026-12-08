@@ -1,0 +1,23 @@
+id: lib-openai-node
+slug: openai-node
+type: library
+title: OpenAI Node / TypeScript SDK
+summary: "Official TypeScript and JavaScript client library for the OpenAI Responses, Chat Completions, Realtime, Images, and Embeddings APIs."
+tags: [typescript, javascript, openai, sdk, llm]
+topics: [web-frontend, agent-building]
+publisher: { name: OpenAI, url: "https://github.com/openai" }
+sourceUrl: "https://github.com/openai/openai-node"
+docsUrl: "https://github.com/openai/openai-node"
+websiteUrl: "https://developers.openai.com/api/docs"
+license: Apache-2.0
+languages: [TypeScript, JavaScript]
+platforms: [Node.js, Bun, Deno, Edge]
+jobs: [Call OpenAI text, structured output, tool-calling and streaming APIs in TypeScript]
+packages: [{ registry: npm, name: openai }]
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [lib-ai-sdk, lib-openai-agents-python]
+i18n:
+  vi:
+    title: "OpenAI Node / TypeScript SDK"
+    summary: "Thư viện client TypeScript và JavaScript chính thức cho các API Responses, Chat, Realtime, Images và Embeddings của OpenAI."

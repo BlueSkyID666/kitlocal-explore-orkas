@@ -1,0 +1,34 @@
+id: skill-cloudflare-durable-objects
+slug: cloudflare-durable-objects
+type: skill
+title: "Cloudflare Durable Objects"
+summary: "Build, debug, and review Cloudflare Durable Objects for strongly consistent state, WebSockets, SQLite storage, alarms, and edge coordination."
+tags: [cloudflare, durable-objects, workers, stateful, edge]
+topics: [devops, databases]
+publisher: { name: "Cloudflare", url: "https://github.com/cloudflare" }
+repoUrl: "https://github.com/cloudflare/skills"
+path: skills/durable-objects
+ref: main
+docsUrl: "https://github.com/cloudflare/skills/tree/main/skills/durable-objects"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/cloudflare/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when designing or debugging Cloudflare Durable Objects classes, RPC methods, SQLite storage, or alarms."
+  - "Use when coordinating real-time rooms, rate limiters, or Hibernatable WebSockets on Cloudflare Workers."
+howToGet: |
+  1. Install directly with `npx skills add cloudflare/skills --skill durable-objects` or open `skills/durable-objects` in `cloudflare/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/durable-objects)."
+  - agent: codex
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/durable-objects)."
+related: [mcp-cloudflare, skill-cloudflare-deploy, skill-cloudflare-agents-sdk]
+i18n:
+  vi:
+    title: "Cloudflare Durable Objects"
+    summary: "Xây dựng, gỡ lỗi và rà soát Cloudflare Durable Objects cho trạng thái nhất quán mạnh, WebSockets, lưu trữ SQLite, alarm và điều phối tại biên."

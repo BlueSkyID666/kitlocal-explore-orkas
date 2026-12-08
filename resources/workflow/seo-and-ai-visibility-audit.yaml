@@ -1,0 +1,73 @@
+id: wf-seo-and-ai-visibility-audit
+slug: seo-and-ai-visibility-audit
+type: workflow
+title: Run a technical SEO & AI Search Visibility (GEO) audit
+summary: Crawl live pages, validate canonical/hreflang/JSON-LD parity, check Core Web Vitals, and optimize high-intent pages for both search engines and AI citations.
+tags:
+  - seo
+  - geo
+  - json-ld
+  - growth
+topics:
+  - seo-growth
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Uncover the few highest-leverage technical SEO and AI citation fixes that grow qualified organic traffic without vanity busywork.
+prerequisites:
+  - Production site URL plus access to sitemap, robots.txt, and analytics/Search Console data if available.
+  - List of 5–10 priority commercial or documentation landing pages.
+steps:
+  - title: Crawl priority pages and verify indexation fundamentals
+    description: Inspect `robots.txt`, XML sitemap coverage, HTTP status codes, canonical tags, and multilingual `hreflang` symmetry across priority pages.
+    resources:
+      - mcp-firecrawl
+      - skill-open-seo-audit
+    checks:
+      - Every indexable page has a self-referencing canonical URL and valid `hreflang` alternates.
+      - Query-parameter filter URLs are cleanly excluded or marked `nofollow`/`noindex`.
+  - title: Audit structured data, clarity, and AI citation readiness (GEO)
+    description: Review JSON-LD schemas (`BreadcrumbList`, `SoftwareApplication`, `FAQPage`), direct answer structure, and concrete evidence that AI answer engines can cite.
+    resources:
+      - skill-ai-seo
+    checks:
+      - JSON-LD blocks validate with zero syntax issues or mismatched URLs.
+      - Key pages lead with verifiable facts, comparison tables, and clear entity definitions.
+  - title: Verify rendering speed and prioritize top 5 fixes
+    description: Measure mobile LCP/CLS on key landing templates in Chrome DevTools and rank remediation actions by expected traffic impact versus engineering effort.
+    resources:
+      - mcp-chrome-devtools
+      - skill-web-performance-audit
+    checks:
+      - Findings cite live observed URLs and concrete metrics rather than generic advice.
+      - Action plan is narrowed to the top 3–5 highest-ROI engineering changes.
+outcome: A prioritized, evidence-backed SEO & GEO remediation plan verified against live crawled pages and structured data.
+related:
+  - skill-open-seo-audit
+  - skill-ai-seo
+  - mcp-firecrawl
+i18n:
+  vi:
+    title: Kiểm tra Technical SEO & khả năng hiển thị AI Search (GEO)
+    summary: Crawl trang thực tế, kiểm tra canonical/hreflang/JSON-LD, đo Core Web Vitals và tối ưu các trang trọng yếu cho cả Google lẫn câu trả lời AI.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Sót thẻ `noindex` ngoài ý muốn:** Kiểm tra trực tiếp HTML và HTTP header thực tế sau khi build thay vì chỉ xem cấu hình.
+      - **Chặn nhầm bot tìm kiếm:** Rà soát `robots.txt` để chắc chắn các trang tài liệu công khai được phép thu thập dữ liệu.
+
+      ```bash
+      curl -sSI https://example.com/sitemap.xml
+      ```
+useCases:
+  - Auditing technical SEO, indexability, and AI answer-engine citations for a product site.
+  - Checking robots.txt, sitemap parity, canonicals, and structured schema before launch.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Accidental `noindex` leaks:** Inspect actual rendered HTML headers and `<meta name="robots">` rather than trusting framework config alone.
+  - **Blocked AI/search crawlers:** Verify `robots.txt` intentionally allows target search and answer-engine bots on public docs and tool pages.
+
+  ```bash
+  curl -sSI https://example.com/sitemap.xml
+  ```

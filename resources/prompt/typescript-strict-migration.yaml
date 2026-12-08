@@ -1,0 +1,44 @@
+id: prompt-typescript-strict-migration
+slug: typescript-strict-migration
+type: prompt
+title: Eliminate any and unsafe assertions in TypeScript
+summary: Refactors TypeScript modules to replace `any`, non-null assertions (`!`), and unsafe `as` casts with `unknown`, type guards, and discriminated unions.
+tags: [typescript, strict, refactoring, type-safety, types]
+topics: [code-review, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Strengthen runtime and compile-time safety at external data boundaries without weakening tsconfig or ESLint rules.
+whenToUse:
+  - "Turning on `strict: true` or `noUncheckedIndexedAccess` on a legacy module."
+  - Cleaning up `JSON.parse`, `fetch`, `postMessage`, or `localStorage` boundaries that currently use `any` or blind type assertions.
+inputs:
+  - The TypeScript file or snippet plus whether runtime validation (Zod or plain TypeScript guards) is preferred.
+variables:
+  - { name: guardStyle, label: Validation preference, kind: select, required: true, options: [Plain TypeScript type guards (zero deps), Zod schema validation], defaultValue: "Plain TypeScript type guards (zero deps)" }
+  - { name: code, label: TypeScript code to tighten, kind: textarea, required: true, placeholder: "Paste TypeScript code containing any, !, or unsafe casts" }
+template: |
+  Refactor this TypeScript code to remove `any`, non-null assertions (`!`), and unvalidated `as` casts while preserving runtime behavior.
+  Validation preference: {{guardStyle}}
+
+  Guidelines:
+  1. Treat external data (`JSON.parse`, network JSON, `postMessage`, storage, URL params) as `unknown` and narrow with explicit runtime checks.
+  2. Replace ambiguous optional-flag bags with discriminated unions where state transitions become clearer.
+  3. Preserve public exported function signatures unless a bug makes narrowing necessary (call out any signature change explicitly).
+  4. Never add `@ts-ignore`, `@ts-expect-error`, or `eslint-disable` comments.
+
+  ```ts
+  {{code}}
+  ```
+outputFormat: "Refactored TypeScript code followed by a short summary of each unsafe boundary fixed and any edge cases now guarded."
+examples:
+  - title: Narrow a Worker message handler
+    values:
+      guardStyle: "Plain TypeScript type guards (zero deps)"
+      code: "function onMessage(e: MessageEvent) { const data = e.data as any; if (data.ok) render(data.result!); else showError(data.error); }"
+    note: Replaces `as any` and `!` with a discriminated union and runtime type predicate.
+i18n:
+  vi:
+    title: "Loại bỏ any và ép kiểu không an toàn trong TypeScript"
+    summary: "Tái cấu trúc mã TypeScript để thay `any`, toán tử `!` và `as` không kiểm tra bằng `unknown`, type guard và discriminated union an toàn."

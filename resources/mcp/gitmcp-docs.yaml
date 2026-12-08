@@ -1,0 +1,50 @@
+id: mcp-gitmcp-docs
+slug: gitmcp-docs
+type: mcp
+title: GitMCP Remote Docs Server
+summary: Free open-source remote MCP server that turns any GitHub repository or GitHub Pages site into up-to-date, hallucination-free documentation tools.
+serverName: io.github.idosal/git-mcp
+requiresAuth: unknown
+tags:
+  - git
+  - github
+  - documentation
+  - remote
+  - open-source
+topics:
+  - documentation
+  - code-review
+useCases:
+  - Connect any open-source GitHub repo to your IDE by pointing MCP to gitmcp.io.
+  - Search library READMEs, docs, and source code without cloning locally.
+publisher:
+  name: idosal
+  url: https://github.com/idosal
+sourceUrl: https://github.com/idosal/git-mcp
+docsUrl: https://github.com/idosal/git-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/idosal/git-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "gitmcp": {
+            "url": "https://gitmcp.io/{owner}/{repo}"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: GitMCP Remote Docs Server
+    summary: MCP server từ xa miễn phí, mã nguồn mở giúp biến mọi kho GitHub hoặc trang GitHub Pages thành nguồn tài liệu cập nhật, giảm ảo giác cho coding agent.
+  es:
+    title: GitMCP Remote Docs Server
+    summary: Servidor MCP remoto gratuito y open-source que convierte cualquier repositorio de GitHub o sitio GitHub Pages en documentación actualizada libre de alucinaciones.

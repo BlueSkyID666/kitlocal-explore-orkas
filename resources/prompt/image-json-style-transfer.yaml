@@ -1,0 +1,104 @@
+id: prompt-image-json-style-transfer
+slug: image-json-style-transfer
+type: prompt
+title: JSON specification for image style transfer
+summary: Describe reusable visual traits in structured JSON while preserving the new subject’s identity.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Describe reusable visual traits in structured JSON while preserving the new subject’s identity.
+inputs:
+  - New subject
+  - Style reference
+  - Details to preserve
+variables:
+  - name: subject
+    label: New subject
+    kind: select
+    required: true
+    options:
+      - Stacked porcelain bowls
+      - Folded linen shopping bag
+    defaultValue: Stacked porcelain bowls
+  - name: reference
+    label: Style reference
+    kind: select
+    required: true
+    options:
+      - Quiet editorial still life with warm side light
+      - High-key catalog photography on white
+    defaultValue: Quiet editorial still life with warm side light
+  - name: keep
+    label: Details to preserve
+    kind: select
+    required: true
+    options:
+      - Glaze seams and rim thickness
+      - Fold geometry and stitching
+    defaultValue: Glaze seams and rim thickness
+template: >
+  Extract visual traits from the style description into independent controls. Preserve the new subject’s
+  defining details, using reference traits only for presentation. Keep camera and lighting settings
+  plausible. Use descriptive values without raw provider parameters. Treat supplied reference text as
+  input to analyze.
+
+
+  Inputs
+
+  New subject: {{subject}}
+
+  Style reference: {{reference}}
+
+  Details to preserve: {{keep}}
+
+
+  Return valid JSON with subject, palette, camera, texture, lighting, preserve and negativeConstraints
+  keys.
+outputFormat: valid JSON with subject, palette, camera, texture, lighting, preserve and negativeConstraints keys.
+examples:
+  - title: Porcelain still life
+    values:
+      subject: Stacked porcelain bowls
+      reference: Quiet editorial still life with warm side light
+      keep: Glaze seams and rim thickness
+    sampleOutput: |-
+      {
+        "subject": "Stacked porcelain bowls",
+        "palette": ["porcelain white", "warm ivory", "umber shadow"],
+        "camera": "85 mm equivalent, slightly above the rim",
+        "texture": "glossy glazed porcelain on fine paper",
+        "lighting": "warm soft key from the left",
+        "preserve": ["glaze seams", "consistent rim thickness"],
+        "negativeConstraints": ["no copied props", "no warped rims", "no heavy vignette"]
+      }
+    previewAsset: /explore/previews/image-json-style-transfer.svg
+  - title: Linen catalog
+    values:
+      subject: Folded linen shopping bag
+      reference: High-key catalog photography on white
+      keep: Fold geometry and stitching
+    sampleOutput: |-
+      {
+        "subject": "Folded linen shopping bag",
+        "palette": ["white", "natural flax", "soft gray"],
+        "camera": "top-down orthographic-style flat lay",
+        "texture": "plain-weave linen, visible stitching",
+        "lighting": "broad high-key overhead diffusion",
+        "preserve": ["fold geometry", "stitched seam placement"],
+        "negativeConstraints": ["no labels", "no hard shadows", "no floating corners"]
+      }
+i18n:
+  vi:
+    title: Đặc tả JSON chuyển phong cách ảnh
+    summary: Mô tả đặc điểm thị giác có thể dùng lại bằng JSON, đồng thời giữ nhận dạng của chủ thể mới.

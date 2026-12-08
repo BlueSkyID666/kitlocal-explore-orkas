@@ -1,0 +1,54 @@
+id: mcp-okta-identity
+slug: okta-identity
+type: mcp
+title: Okta Identity & IAM MCP Server
+summary: Official self-hosted Okta MCP server for auditing users, group memberships, SSO app assignments, and identity policies.
+serverName: io.github.okta/okta-mcp-server
+requiresAuth: yes
+tags:
+  - okta
+  - iam
+  - sso
+  - identity
+  - rbac
+topics:
+  - security
+  - devops
+useCases:
+  - Audit Okta group memberships, inactive accounts, and app assignments.
+  - Inspect SSO and MFA policy configurations during IAM reviews.
+publisher:
+  name: okta
+  url: https://github.com/okta
+sourceUrl: https://github.com/okta/okta-mcp-server
+docsUrl: https://github.com/okta/okta-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/okta/okta-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "okta-identity": {
+            "command": "uvx",
+            "args": [
+              "okta-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: Okta Identity & IAM MCP Server
+    summary: MCP server tự lưu trữ chính thức của Okta hỗ trợ kiểm toán người dùng, phân nhóm, quyền truy cập ứng dụng SSO và chính sách định danh.
+  es:
+    title: Okta Identity & IAM MCP Server
+    summary: Servidor MCP oficial autoalojado de Okta para auditar usuarios, pertenencia a grupos, asignaciones de apps SSO y políticas de identidad.

@@ -1,0 +1,34 @@
+id: skill-web-design-guidelines
+slug: web-design-guidelines
+type: skill
+title: Web Design Guidelines
+summary: "Structured UI audit checklist for checking web interfaces against accessibility, keyboard navigation, focus states, layout resilience, and interaction best practices."
+tags: [ui, ux, accessibility, a11y, audit, vercel]
+topics: [web-frontend, code-review]
+publisher: { name: "Vercel Labs", url: "https://github.com/vercel-labs" }
+repoUrl: "https://github.com/vercel-labs/agent-skills"
+path: skills/web-design-guidelines
+ref: main
+docsUrl: "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when auditing new UI screens for accessibility, contrast, focus management, or responsive behavior.
+  - Use before shipping user-facing forms, modals, or toolbars.
+howToGet: |
+  1. Open `skills/web-design-guidelines` in `vercel-labs/agent-skills`.
+  2. Copy the folder into your project's skills directory.
+  3. Read `SKILL.md` to confirm which checklist rules apply to your stack.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Published in `vercel-labs/agent-skills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Published in `vercel-labs/agent-skills`.
+related: [skill-frontend-design, prompt-pc-accessibility-auditor]
+i18n:
+  vi:
+    title: "Web Design Guidelines"
+    summary: "Danh sách kiểm tra giao diện web về khả năng tiếp cận (a11y), điều hướng bàn phím, trạng thái focus và độ bền bố cục."

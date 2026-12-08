@@ -1,0 +1,56 @@
+id: mcp-linkedin-mcp
+slug: linkedin-mcp
+type: mcp
+title: LinkedIn Profile & Jobs MCP
+summary: Open-source LinkedIn MCP server enabling AI assistants to research company pages, inspect public profiles, and search job listings.
+serverName: io.github.stickerdaniel/linkedin-mcp-server
+requiresAuth: yes
+tags:
+  - linkedin
+  - recruiting
+  - jobs
+  - profiles
+  - networking
+topics:
+  - productivity
+  - search-web
+useCases:
+  - Research target companies and open engineering roles during job search prep.
+  - Summarize structured profile and company facts before outreach.
+publisher:
+  name: stickerdaniel
+  url: https://github.com/stickerdaniel
+sourceUrl: https://github.com/stickerdaniel/linkedin-mcp-server
+docsUrl: https://github.com/stickerdaniel/linkedin-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/stickerdaniel/linkedin-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-server-linkedin": {
+            "command": "uvx",
+            "args": [
+              "mcp-server-linkedin@latest"
+            ],
+            "env": {
+              "UV_HTTP_TIMEOUT": "300"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: LinkedIn Profile & Jobs MCP
+    summary: MCP server mã nguồn mở cho LinkedIn giúp trợ lý AI tìm hiểu trang công ty, xem hồ sơ công khai và tìm kiếm tin tuyển dụng.
+  es:
+    title: LinkedIn Profile & Jobs MCP
+    summary: Servidor MCP open-source de LinkedIn para investigar páginas de empresas, revisar perfiles públicos y buscar ofertas laborales.

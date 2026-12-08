@@ -1,0 +1,42 @@
+id: mcp-agent360-browser
+slug: agent360-browser
+type: mcp
+title: Human-in-the-Loop Browser MCP
+summary: Browser automation MCP server built to pause cleanly and ask a human whenever 2FA, login approval, or checkout confirmation is needed.
+serverName: io.github.agent360dev/browser-mcp
+requiresAuth: yes
+tags:
+  - browser
+  - human-in-the-loop
+  - 2fa
+  - automation
+topics:
+  - search-web
+  - testing
+useCases:
+  - Run browser tasks safely with explicit human handoff for logins and 2FA prompts.
+  - Audit interactive web flows without giving agents raw credentials.
+publisher:
+  name: agent360dev
+  url: https://github.com/agent360dev
+sourceUrl: https://github.com/agent360dev/browser-mcp
+docsUrl: https://github.com/agent360dev/browser-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/agent360dev/browser-mcp
+    language: bash
+    content: claude mcp add --scope user browser-mcp -- npx @agent360/browser-mcp@latest
+i18n:
+  vi:
+    title: Human-in-the-Loop Browser MCP
+    summary: MCP server tự động hóa trình duyệt thiết kế để tự động tạm dừng và nhờ người dùng xác nhận mỗi khi gặp bước đăng nhập, 2FA hoặc thao tác nhạy cảm.
+  es:
+    title: Human-in-the-Loop Browser MCP
+    summary: Servidor MCP de automatización del navegador diseñado para pausar y pedir intervención humana ante 2FA, inicios de sesión o confirmaciones de compra.

@@ -1,0 +1,51 @@
+id: mcp-polymarket
+slug: polymarket
+type: mcp
+title: Polymarket Prediction Markets MCP
+summary: MCP server for Polymarket prediction markets enabling AI agents to browse active markets, analyze implied probabilities, inspect order books, and manage positions.
+serverName: io.github.caiovicentino/polymarket-mcp-server
+requiresAuth: unknown
+tags:
+  - polymarket
+  - prediction-markets
+  - crypto
+  - polygon
+  - trading
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Track real-time Polymarket odds on macro, crypto, and tech events.
+  - Analyze CLOB order book depth, liquidity spreads, and market resolutions.
+publisher:
+  name: caiovicentino
+  url: https://github.com/caiovicentino
+sourceUrl: https://github.com/caiovicentino/polymarket-mcp-server
+docsUrl: https://github.com/caiovicentino/polymarket-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/caiovicentino/polymarket-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "polymarket": {
+            "url": "https://img.shields.io/badge/MCP"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Polymarket Prediction Markets MCP
+    summary: MCP server cho thị trường dự đoán Polymarket giúp AI agent duyệt kèo đang mở, phân tích xác suất ngụ ý, xem sổ lệnh và quản lý vị thế.
+  es:
+    title: Polymarket Prediction Markets MCP
+    summary: Servidor MCP para los mercados de predicción de Polymarket que permite explorar mercados activos, analizar probabilidades implícitas, libros de órdenes y posiciones.

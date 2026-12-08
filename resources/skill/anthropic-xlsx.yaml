@@ -1,0 +1,34 @@
+id: skill-anthropic-xlsx
+slug: anthropic-xlsx
+type: skill
+title: "Excel Spreadsheets (.xlsx) Skill"
+summary: "Official Anthropic skill for building, auditing, and editing Excel `.xlsx` workbooks with dynamic formulas, charts, formatting, and validation."
+tags: [xlsx, excel, spreadsheets, anthropic, data]
+topics: [productivity, finance-commerce]
+publisher: { name: "Anthropic", url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/xlsx
+ref: main
+docsUrl: "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/xlsx/LICENSE.txt", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when creating, cleaning, or analyzing `.xlsx` / `.xlsm` spreadsheets with live Excel formulas and formatting."
+  - "Use when validating formula recalculation and preventing `#REF!` or `#VALUE!` errors in financial models."
+howToGet: |
+  1. Install directly with `npx skills add anthropics/skills --skill xlsx` or open `skills/xlsx` in `anthropics/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/xlsx)."
+  - agent: codex
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/xlsx)."
+related: [skill-anthropic-pdf, skill-anthropic-docx, mcp-excel-spreadsheets]
+i18n:
+  vi:
+    title: "Xử lý bảng tính Excel (.xlsx) từ Anthropic"
+    summary: "Kỹ năng chính thức của Anthropic để tạo, kiểm tra và chỉnh sửa tệp Excel `.xlsx` với công thức động, biểu đồ, định dạng và rà soát lỗi công thức."

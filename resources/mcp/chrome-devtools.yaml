@@ -1,0 +1,90 @@
+id: mcp-chrome-devtools
+slug: chrome-devtools
+type: mcp
+title: Chrome DevTools MCP
+summary: "Lets an AI assistant drive and inspect a live Chrome browser through DevTools: performance traces, network, console and screenshots."
+serverName: io.github.ChromeDevTools/chrome-devtools-mcp
+requiresAuth: unknown
+tags:
+  - chrome
+  - devtools
+  - debugging
+  - performance
+topics:
+  - debugging
+  - web-frontend
+  - testing
+  - search-web
+publisher:
+  name: Chrome DevTools
+  url: https://github.com/ChromeDevTools
+docsUrl: https://github.com/ChromeDevTools/chrome-devtools-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://code.claude.com/docs/en/mcp
+    language: bash
+    content: |
+      claude mcp add --transport stdio chrome-devtools -- npx -y chrome-devtools-mcp
+    note: Package name taken from the MCP Registry entry; requires Node.js and Chrome.
+i18n:
+  vi:
+    title: Chrome DevTools MCP
+    summary: "Cho trợ lý AI điều khiển và kiểm tra trình duyệt Chrome đang chạy qua DevTools: performance trace, network, console và ảnh chụp màn hình."
+  es:
+    title: Chrome DevTools MCP
+    summary: "Permite que un asistente de IA controle e inspeccione un navegador Chrome real mediante DevTools: trazas de rendimiento, red, consola y capturas."
+toolsEvidenceUrl: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md
+tools:
+  - name: list_pages
+    access: read
+    note: List open pages in Chrome DevTools.
+  - name: take_snapshot
+    access: read
+    note: Capture accessibility tree snapshot with uid targets.
+  - name: take_screenshot
+    access: read
+    note: Capture screenshot of a page or element.
+  - name: list_console_messages
+    access: read
+    note: List console logs collected from the selected page.
+  - name: list_network_requests
+    access: read
+    note: List network requests since navigation.
+  - name: get_network_request
+    access: read
+    note: Inspect headers and bodies of a captured request.
+  - name: lighthouse_audit
+    access: read
+    note: Run Lighthouse accessibility, SEO, and best-practices audit.
+  - name: navigate_page
+    access: write
+    note: Navigate, reload, or go back/forward in the selected tab.
+  - name: new_page
+    access: write
+    note: Open a new Chrome tab to a URL.
+  - name: close_page
+    access: write
+    note: Close a tab by pageId.
+  - name: click
+    access: write
+    note: Click an element identified by snapshot uid.
+  - name: fill
+    access: write
+    note: Fill or select an option on a form element.
+  - name: fill_form
+    access: write
+    note: Fill multiple form elements together.
+  - name: upload_file
+    access: write
+    note: Attach a file to an upload element.
+  - name: evaluate_script
+    access: exec
+    note: Execute a JavaScript function inside the selected page.

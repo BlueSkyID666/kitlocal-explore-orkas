@@ -1,0 +1,38 @@
+id: mcp-dune-analytics
+slug: dune-analytics
+type: mcp
+title: Dune Analytics On-Chain SQL MCP
+summary: MCP server bridging Dune Analytics queries and datasets to AI agents for custom on-chain SQL analytics across Bitcoin, Ethereum, and Solana.
+serverName: io.github.kukapay/dune-analytics-mcp
+requiresAuth: yes
+tags:
+  - dune
+  - onchain
+  - sql
+  - analytics
+  - crypto
+topics:
+  - crypto-web3
+  - databases
+useCases:
+  - Fetch latest Dune Analytics query results and CSV tables into AI workflows.
+  - Analyze Bitcoin, Ethereum, and DeFi protocol metrics from community Dune dashboards.
+publisher:
+  name: kukapay
+  url: https://github.com/kukapay
+sourceUrl: https://github.com/kukapay/dune-analytics-mcp
+docsUrl: https://github.com/kukapay/dune-analytics-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Dune Analytics On-Chain SQL MCP
+    summary: MCP server kết nối Dune Analytics với AI agent để chạy truy vấn SQL on-chain trên dữ liệu Bitcoin, Ethereum và Solana.
+  es:
+    title: Dune Analytics On-Chain SQL MCP
+    summary: Servidor MCP que conecta consultas y datasets de Dune Analytics a agentes de IA para analítica SQL on-chain en Bitcoin, Ethereum y Solana.

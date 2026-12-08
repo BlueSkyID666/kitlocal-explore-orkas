@@ -1,0 +1,66 @@
+id: prompt-agent-tool-schema-designer
+slug: agent-tool-schema-designer
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Design strict MCP & function-calling tool schemas
+summary: Convert a backend capability into ergonomic, strict JSON Schema tool definitions with safe bounds, crisp descriptions, and clear error hints for AI agents.
+tags: [mcp, json-schema, function-calling, agents]
+topics: [agent-building, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Prevent coding agents from hallucinating parameter names, passing unbounded queries, or looping on vague tool errors.
+whenToUse:
+  - You are authoring an MCP server or LLM tool-calling integration and want schemas models use reliably on the first try.
+  - Agents repeatedly pass invalid arguments or ask for overly broad payloads from an existing tool.
+inputs:
+  - Capability description, backend endpoints or actions, and safety/rate limits.
+variables:
+  - { name: capability, label: Backend capability or API actions, kind: textarea, required: true, placeholder: "e.g. Search issues, get issue details, add a comment in a project tracker" }
+  - { name: protocol, label: Target protocol, kind: select, required: true, options: [Model Context Protocol (MCP), OpenAI / Anthropic tool calling, Both (portable JSON Schema)], defaultValue: Model Context Protocol (MCP) }
+  - { name: constraints, label: Security & pagination constraints, kind: text, required: false, defaultValue: "Max 50 items per page, read-only by default, explicit confirmation for writes" }
+template: |
+  You are an API and agent-tooling architect designing tool schemas for {{protocol}}.
+
+  Capabilities to expose:
+  {{capability}}
+
+  Constraints: {{constraints}}
+
+  Design a minimal, high-ergonomics set of tools:
+  1. Combine chatty low-level endpoints into task-oriented tools where appropriate, while keeping read and write actions cleanly separated.
+  2. Emit strict JSON Schema (`additionalProperties: false`, enums, `minLength`/`maxLength`, numeric `minimum`/`maximum`, and concise parameter descriptions that prevent guesswork).
+  3. Include annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) for MCP safety transparency.
+  4. Define a structured, model-friendly error payload showing how the agent can recover without retrying blindly.
+outputFormat: "Markdown containing a JSON Schema code block for the tool definitions, followed by a brief rationale on naming, pagination bounds, and error recovery."
+examples:
+  - title: Issue tracker read + comment tools
+    values:
+      capability: Search project issues by status/assignee, inspect a single issue with recent comments, and post a reply comment.
+      protocol: Model Context Protocol (MCP)
+      constraints: Max 25 issues per page, comment body capped at 4000 chars, no issue deletion.
+    note: Separates read tools from the write action with explicit MCP safety annotations.
+    sampleOutput: |
+      ```json
+      {
+        "name": "search_issues",
+        "description": "Search project issues by text, status, or assignee. Returns compact summaries; call get_issue for full body and comments.",
+        "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true },
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": { "type": "string", "maxLength": 120 },
+            "status": { "type": "string", "enum": ["open", "in_progress", "closed"] },
+            "limit": { "type": "integer", "minimum": 1, "maximum": 25, "default": 10 }
+          }
+        }
+      }
+      ```
+related: [skill-mcp-builder, wf-build-and-ship-mcp-server, lib-mcp-typescript-sdk]
+i18n:
+  vi:
+    title: "Thiết kế JSON Schema chặt chẽ cho MCP & Function Calling Tool"
+    summary: "Chuyển năng lực backend thành bộ tool JSON Schema chuẩn xác cho AI agent: giới hạn phân trang rõ ràng, annotation an toàn và mã lỗi tự phục hồi."

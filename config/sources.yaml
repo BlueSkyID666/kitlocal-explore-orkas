@@ -1,0 +1,441 @@
+# Sync sources. Each entry attaches provider metadata to one resource. Adding a source of an
+# EXISTING adapter (github-repo, github-skill, mcp-registry, npm) is data only.
+# A brand-new kind of provider needs a new adapter in the CLI (code).
+#
+# schedule: hourly | 3h | daily  (the workflow runs `sync --schedule <x>`; see README)
+# mcp-registry
+- { id: src-mcp-github, adapter: mcp-registry, resource: mcp-github, schedule: hourly, params: { name: io.github.github/github-mcp-server } }
+- { id: src-mcp-playwright, adapter: mcp-registry, resource: mcp-playwright, schedule: hourly, params: { name: io.github.microsoft/playwright-mcp } }
+- { id: src-mcp-context7, adapter: mcp-registry, resource: mcp-context7, schedule: hourly, params: { name: io.github.upstash/context7 } }
+- { id: src-mcp-next-devtools, adapter: mcp-registry, resource: mcp-next-devtools, schedule: hourly, params: { name: io.github.vercel/next-devtools-mcp } }
+- { id: src-mcp-chrome-devtools, adapter: mcp-registry, resource: mcp-chrome-devtools, schedule: hourly, params: { name: io.github.ChromeDevTools/chrome-devtools-mcp } }
+- { id: src-mcp-terraform, adapter: mcp-registry, resource: mcp-terraform, schedule: hourly, params: { name: io.github.hashicorp/terraform-mcp-server } }
+# github-skill
+- { id: src-skill-creator, adapter: github-skill, resource: skill-skill-creator, schedule: 3h, params: { repo: anthropics/skills, path: skills/skill-creator, ref: main } }
+- { id: src-skill-mcp-builder, adapter: github-skill, resource: skill-mcp-builder, schedule: 3h, params: { repo: anthropics/skills, path: skills/mcp-builder, ref: main } }
+- { id: src-skill-webapp-testing, adapter: github-skill, resource: skill-webapp-testing, schedule: 3h, params: { repo: anthropics/skills, path: skills/webapp-testing, ref: main } }
+- { id: src-skill-frontend-design, adapter: github-skill, resource: skill-frontend-design, schedule: 3h, params: { repo: anthropics/skills, path: skills/frontend-design, ref: main } }
+# github-repo (tools and libraries)
+- { id: src-tool-claude-code, adapter: github-repo, resource: tool-claude-code, schedule: 3h, params: { repo: anthropics/claude-code } }
+- { id: src-tool-codex, adapter: github-repo, resource: tool-codex-cli, schedule: 3h, params: { repo: openai/codex } }
+- { id: src-tool-cline, adapter: github-repo, resource: tool-cline, schedule: 3h, params: { repo: cline/cline } }
+- { id: src-tool-aider, adapter: github-repo, resource: tool-aider, schedule: 3h, params: { repo: Aider-AI/aider } }
+- { id: src-lib-spring-ai, adapter: github-repo, resource: lib-spring-ai, schedule: 3h, params: { repo: spring-projects/spring-ai } }
+- { id: src-lib-langchain4j, adapter: github-repo, resource: lib-langchain4j, schedule: 3h, params: { repo: langchain4j/langchain4j } }
+- { id: src-lib-mcp-java-sdk, adapter: github-repo, resource: lib-mcp-java-sdk, schedule: 3h, params: { repo: modelcontextprotocol/java-sdk } }
+- { id: src-lib-ai-sdk, adapter: github-repo, resource: lib-ai-sdk, schedule: 3h, params: { repo: vercel/ai } }
+- { id: src-lib-mcp-ts-sdk, adapter: github-repo, resource: lib-mcp-typescript-sdk, schedule: 3h, params: { repo: modelcontextprotocol/typescript-sdk } }
+# npm (package metadata, daily)
+- { id: npm-ai-sdk, adapter: npm, resource: lib-ai-sdk, schedule: daily, params: { package: ai } }
+- { id: npm-mcp-ts-sdk, adapter: npm, resource: lib-mcp-typescript-sdk, schedule: daily, params: { package: "@modelcontextprotocol/sdk" } }
+# added from verified GitHub / MCP Registry lookups
+- { id: src-mcp-supabase, adapter: mcp-registry, resource: mcp-supabase, schedule: hourly, params: { name: com.supabase/mcp } }
+- { id: src-mcp-stripe, adapter: mcp-registry, resource: mcp-stripe, schedule: hourly, params: { name: com.stripe/mcp } }
+- { id: src-mcp-cloudflare, adapter: mcp-registry, resource: mcp-cloudflare, schedule: hourly, params: { name: com.cloudflare.mcp/mcp } }
+- { id: src-mcp-figma, adapter: mcp-registry, resource: mcp-figma, schedule: hourly, params: { name: com.figma.mcp/mcp } }
+- { id: src-mcp-mongodb, adapter: mcp-registry, resource: mcp-mongodb, schedule: hourly, params: { name: io.github.mongodb-js/mongodb-mcp-server } }
+- { id: src-mcp-atlassian, adapter: mcp-registry, resource: mcp-atlassian, schedule: hourly, params: { name: com.atlassian/atlassian-mcp-server } }
+- { id: src-tool-gemini-cli, adapter: github-repo, resource: tool-gemini-cli, schedule: 3h, params: { repo: google-gemini/gemini-cli } }
+- { id: src-tool-continue, adapter: github-repo, resource: tool-continue, schedule: 3h, params: { repo: continuedev/continue } }
+- { id: src-tool-crush, adapter: github-repo, resource: tool-crush, schedule: 3h, params: { repo: charmbracelet/crush } }
+- { id: src-lib-langchain, adapter: github-repo, resource: lib-langchain, schedule: 3h, params: { repo: langchain-ai/langchain } }
+- { id: src-lib-langgraph, adapter: github-repo, resource: lib-langgraph, schedule: 3h, params: { repo: langchain-ai/langgraph } }
+- { id: src-lib-llama-index, adapter: github-repo, resource: lib-llama-index, schedule: 3h, params: { repo: run-llama/llama_index } }
+- { id: src-lib-pydantic-ai, adapter: github-repo, resource: lib-pydantic-ai, schedule: 3h, params: { repo: pydantic/pydantic-ai } }
+- { id: src-lib-openai-agents-python, adapter: github-repo, resource: lib-openai-agents-python, schedule: 3h, params: { repo: openai/openai-agents-python } }
+- { id: src-lib-mcp-python-sdk, adapter: github-repo, resource: lib-mcp-python-sdk, schedule: 3h, params: { repo: modelcontextprotocol/python-sdk } }
+- { id: src-lib-fastmcp, adapter: github-repo, resource: lib-fastmcp, schedule: 3h, params: { repo: PrefectHQ/fastmcp } }
+# Curated Phase S skill sources
+- { id: src-skill-stitch-remotion, adapter: github-skill, resource: skill-stitch-remotion, schedule: daily, params: { repo: google-labs-code/stitch-skills, path: plugins/stitch-build/skills/remotion, ref: main } }
+- { id: src-skill-brag-launch-video, adapter: github-skill, resource: skill-brag-launch-video, schedule: daily, params: { repo: latent-spaces/brag, path: skills/brag, ref: main } }
+- { id: src-skill-huashu-motion, adapter: github-skill, resource: skill-huashu-motion, schedule: daily, params: { repo: alchaincyf/huashu-motion, path: skills/huashu-motion, ref: main } }
+- { id: src-skill-smixs-visual-director, adapter: github-skill, resource: skill-smixs-visual-director, schedule: daily, params: { repo: smixs/visual-skills, path: video, ref: main } }
+- { id: src-skill-smixs-image-direction, adapter: github-skill, resource: skill-smixs-image-direction, schedule: daily, params: { repo: smixs/visual-skills, path: image, ref: main } }
+- { id: src-skill-baoyu-diagram, adapter: github-skill, resource: skill-baoyu-diagram, schedule: daily, params: { repo: JimLiu/baoyu-skills, path: skills/baoyu-diagram, ref: main } }
+- { id: src-skill-diagram-design, adapter: github-skill, resource: skill-diagram-design, schedule: daily, params: { repo: cathrynlavery/diagram-design, path: skills/diagram-design, ref: main } }
+- { id: src-skill-stitch-dashboard, adapter: github-skill, resource: skill-stitch-dashboard, schedule: daily, params: { repo: google-labs-code/stitch-skills, path: plugins/stitch-build/skills/react-vite-dashboard, ref: main } }
+- { id: src-skill-stitch-design-md, adapter: github-skill, resource: skill-stitch-design-md, schedule: daily, params: { repo: google-labs-code/stitch-skills, path: plugins/stitch-utilities/skills/design-md, ref: main } }
+- { id: src-skill-shadcn-component-workflow, adapter: github-skill, resource: skill-shadcn-component-workflow, schedule: daily, params: { repo: shadcn-ui/ui, path: skills/shadcn, ref: main } }
+- { id: src-skill-web-accessibility-audit, adapter: github-skill, resource: skill-web-accessibility-audit, schedule: daily, params: { repo: addyosmani/web-quality-skills, path: skills/accessibility, ref: main } }
+- { id: src-skill-web-performance-audit, adapter: github-skill, resource: skill-web-performance-audit, schedule: daily, params: { repo: addyosmani/web-quality-skills, path: skills/performance, ref: main } }
+- { id: src-skill-open-seo-audit, adapter: github-skill, resource: skill-open-seo-audit, schedule: daily, params: { repo: Ryze-AI-Adgent/open-seo-mcp-skills, path: skills/seo-audit, ref: main } }
+- { id: src-skill-claude-automation-recommender, adapter: github-skill, resource: skill-claude-automation-recommender, schedule: daily, params: { repo: anthropics/claude-plugins-official, path: plugins/claude-code-setup/skills/claude-automation-recommender, ref: main } }
+- { id: src-skill-animation-performance, adapter: github-skill, resource: skill-animation-performance, schedule: daily, params: { repo: emilkowalski/skills, path: skills/animation-performance, ref: main } }
+
+# github-repo (MCP servers — stars & repo telemetry)
+- { id: gh-mcp-amazon-eks, adapter: github-repo, resource: mcp-amazon-eks, schedule: daily, params: { repo: awslabs/mcp } }
+- { id: gh-mcp-asana, adapter: github-repo, resource: mcp-asana, schedule: daily, params: { repo: Asana/command-mcp } }
+- { id: gh-mcp-atlassian, adapter: github-repo, resource: mcp-atlassian, schedule: daily, params: { repo: atlassian/atlassian-mcp-server } }
+- { id: gh-mcp-auth0, adapter: github-repo, resource: mcp-auth0, schedule: daily, params: { repo: auth0/auth0-mcp-server } }
+- { id: gh-mcp-aws, adapter: github-repo, resource: mcp-aws, schedule: daily, params: { repo: awslabs/mcp } }
+- { id: gh-mcp-azure, adapter: github-repo, resource: mcp-azure, schedule: daily, params: { repo: microsoft/mcp } }
+- { id: gh-mcp-blender, adapter: github-repo, resource: mcp-blender, schedule: daily, params: { repo: ahujasid/mcp-for-blender } }
+- { id: gh-mcp-brave-search, adapter: github-repo, resource: mcp-brave-search, schedule: daily, params: { repo: brave/brave-search-mcp-server } }
+- { id: gh-mcp-browserbase, adapter: github-repo, resource: mcp-browserbase, schedule: daily, params: { repo: browserbase/mcp-server-browserbase } }
+- { id: gh-mcp-chrome-devtools, adapter: github-repo, resource: mcp-chrome-devtools, schedule: daily, params: { repo: ChromeDevTools/chrome-devtools-mcp } }
+- { id: gh-mcp-circleci, adapter: github-repo, resource: mcp-circleci, schedule: daily, params: { repo: CircleCI-Public/circleci-mcp-cookbook } }
+- { id: gh-mcp-clickhouse, adapter: github-repo, resource: mcp-clickhouse, schedule: daily, params: { repo: ClickHouse/mcp-clickhouse } }
+- { id: gh-mcp-cloudflare, adapter: github-repo, resource: mcp-cloudflare, schedule: daily, params: { repo: cloudflare/mcp-server-cloudflare } }
+- { id: gh-mcp-context7, adapter: github-repo, resource: mcp-context7, schedule: daily, params: { repo: upstash/context7 } }
+- { id: gh-mcp-docker, adapter: github-repo, resource: mcp-docker, schedule: daily, params: { repo: docker/mcp-gateway } }
+- { id: gh-mcp-duckdb, adapter: github-repo, resource: mcp-duckdb, schedule: daily, params: { repo: teaguesterling/duckdb_mcp } }
+- { id: gh-mcp-elasticsearch, adapter: github-repo, resource: mcp-elasticsearch, schedule: daily, params: { repo: elastic/mcp-server-elasticsearch } }
+- { id: gh-mcp-exa, adapter: github-repo, resource: mcp-exa, schedule: daily, params: { repo: exa-labs/exa-mcp-server } }
+- { id: gh-mcp-fetch, adapter: github-repo, resource: mcp-fetch, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-figma, adapter: github-repo, resource: mcp-figma, schedule: daily, params: { repo: figma/mcp-server-guide } }
+- { id: gh-mcp-filesystem, adapter: github-repo, resource: mcp-filesystem, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-firebase, adapter: github-repo, resource: mcp-firebase, schedule: daily, params: { repo: firebase/firebase-tools } }
+- { id: gh-mcp-firecrawl, adapter: github-repo, resource: mcp-firecrawl, schedule: daily, params: { repo: firecrawl/firecrawl-mcp-server } }
+- { id: gh-mcp-git, adapter: github-repo, resource: mcp-git, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-github, adapter: github-repo, resource: mcp-github, schedule: daily, params: { repo: github/github-mcp-server } }
+- { id: gh-mcp-godot, adapter: github-repo, resource: mcp-godot, schedule: daily, params: { repo: Coding-Solo/godot-mcp } }
+- { id: gh-mcp-grafana, adapter: github-repo, resource: mcp-grafana, schedule: daily, params: { repo: grafana/mcp-grafana } }
+- { id: gh-mcp-memory, adapter: github-repo, resource: mcp-memory, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-mongodb, adapter: github-repo, resource: mcp-mongodb, schedule: daily, params: { repo: mongodb-js/mongodb-mcp-server } }
+- { id: gh-mcp-netlify, adapter: github-repo, resource: mcp-netlify, schedule: daily, params: { repo: netlify/mcp } }
+- { id: gh-mcp-next-devtools, adapter: github-repo, resource: mcp-next-devtools, schedule: daily, params: { repo: vercel/next-devtools-mcp } }
+- { id: gh-mcp-paypal, adapter: github-repo, resource: mcp-paypal, schedule: daily, params: { repo: paypal/agent-toolkit } }
+- { id: gh-mcp-pinecone, adapter: github-repo, resource: mcp-pinecone, schedule: daily, params: { repo: pinecone-io/pinecone-mcp } }
+- { id: gh-mcp-planetscale, adapter: github-repo, resource: mcp-planetscale, schedule: daily, params: { repo: planetscale/mcp-server } }
+- { id: gh-mcp-playwright, adapter: github-repo, resource: mcp-playwright, schedule: daily, params: { repo: microsoft/playwright-mcp } }
+- { id: gh-mcp-postgresql, adapter: github-repo, resource: mcp-postgresql, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-posthog, adapter: github-repo, resource: mcp-posthog, schedule: daily, params: { repo: PostHog/mcp } }
+- { id: gh-mcp-prisma, adapter: github-repo, resource: mcp-prisma, schedule: daily, params: { repo: prisma/mcp } }
+- { id: gh-mcp-qdrant, adapter: github-repo, resource: mcp-qdrant, schedule: daily, params: { repo: qdrant/mcp-server-qdrant } }
+- { id: gh-mcp-redis, adapter: github-repo, resource: mcp-redis, schedule: daily, params: { repo: redis/mcp-redis } }
+- { id: gh-mcp-semgrep, adapter: github-repo, resource: mcp-semgrep, schedule: daily, params: { repo: semgrep/semgrep } }
+- { id: gh-mcp-sentry, adapter: github-repo, resource: mcp-sentry, schedule: daily, params: { repo: getsentry/toolkit } }
+- { id: gh-mcp-sequential-thinking, adapter: github-repo, resource: mcp-sequential-thinking, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-shopify-dev, adapter: github-repo, resource: mcp-shopify-dev, schedule: daily, params: { repo: Shopify/shopify-ai-toolkit } }
+- { id: gh-mcp-slack, adapter: github-repo, resource: mcp-slack, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-snowflake, adapter: github-repo, resource: mcp-snowflake, schedule: daily, params: { repo: Snowflake-Labs/mcp } }
+- { id: gh-mcp-stripe, adapter: github-repo, resource: mcp-stripe, schedule: daily, params: { repo: stripe/ai } }
+- { id: gh-mcp-supabase, adapter: github-repo, resource: mcp-supabase, schedule: daily, params: { repo: supabase/mcp } }
+- { id: gh-mcp-tavily, adapter: github-repo, resource: mcp-tavily, schedule: daily, params: { repo: tavily-ai/tavily-mcp } }
+- { id: gh-mcp-terraform, adapter: github-repo, resource: mcp-terraform, schedule: daily, params: { repo: hashicorp/terraform-mcp-server } }
+- { id: gh-mcp-time, adapter: github-repo, resource: mcp-time, schedule: daily, params: { repo: modelcontextprotocol/servers } }
+- { id: gh-mcp-twilio, adapter: github-repo, resource: mcp-twilio, schedule: daily, params: { repo: twilio-labs/mcp } }
+- { id: gh-mcp-unity, adapter: github-repo, resource: mcp-unity, schedule: daily, params: { repo: CoplayDev/unity-mcp } }
+- { id: gh-mcp-webflow, adapter: github-repo, resource: mcp-webflow, schedule: daily, params: { repo: webflow/mcp-server } }
+- { id: gh-mcp-zapier, adapter: github-repo, resource: mcp-zapier, schedule: daily, params: { repo: zapier/mcp } }
+# github-repo (SEO plugin/skill priority)
+- { id: gh-plugin-akii-seo-optimizer, adapter: github-repo, resource: plugin-akii-seo-optimizer, schedule: daily, params: { repo: akii-technologies-ltd/akii-seo-ai-search-optimizer } }
+- { id: gh-skill-akii-seo-audit, adapter: github-repo, resource: skill-akii-seo-audit, schedule: daily, params: { repo: akii-technologies-ltd/akii-seo-ai-search-optimizer } }
+# github-repo (plugins & curated skills — stars & repo telemetry)
+- { id: gh-plugin-claude-feature-dev, adapter: github-repo, resource: plugin-claude-feature-dev, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-plugin-claude-hookify, adapter: github-repo, resource: plugin-claude-hookify, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-plugin-claude-plugin-dev, adapter: github-repo, resource: plugin-claude-plugin-dev, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-plugin-claude-pr-review-toolkit, adapter: github-repo, resource: plugin-claude-pr-review-toolkit, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-plugin-claude-security-guidance, adapter: github-repo, resource: plugin-claude-security-guidance, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-plugin-gemini-code-review-extension, adapter: github-repo, resource: plugin-gemini-code-review-extension, schedule: daily, params: { repo: gemini-cli-extensions/code-review } }
+- { id: gh-plugin-gemini-security-extension, adapter: github-repo, resource: plugin-gemini-security-extension, schedule: daily, params: { repo: gemini-cli-extensions/security } }
+- { id: gh-skill-ai-seo, adapter: github-repo, resource: skill-ai-seo, schedule: daily, params: { repo: coreyhaines31/marketingskills } }
+- { id: gh-skill-animation-performance, adapter: github-repo, resource: skill-animation-performance, schedule: daily, params: { repo: emilkowalski/skills } }
+- { id: gh-skill-baoyu-diagram, adapter: github-repo, resource: skill-baoyu-diagram, schedule: daily, params: { repo: JimLiu/baoyu-skills } }
+- { id: gh-skill-brag-launch-video, adapter: github-repo, resource: skill-brag-launch-video, schedule: daily, params: { repo: latent-spaces/brag } }
+- { id: gh-skill-brainstorming, adapter: github-repo, resource: skill-brainstorming, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-claude-automation-recommender, adapter: github-repo, resource: skill-claude-automation-recommender, schedule: daily, params: { repo: anthropics/claude-plugins-official } }
+- { id: gh-skill-cli-creator, adapter: github-repo, resource: skill-cli-creator, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-cloudflare-deploy, adapter: github-repo, resource: skill-cloudflare-deploy, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-deploy-to-vercel, adapter: github-repo, resource: skill-deploy-to-vercel, schedule: daily, params: { repo: vercel-labs/agent-skills } }
+- { id: gh-skill-diagram-design, adapter: github-repo, resource: skill-diagram-design, schedule: daily, params: { repo: cathrynlavery/diagram-design } }
+- { id: gh-skill-dispatching-parallel-agents, adapter: github-repo, resource: skill-dispatching-parallel-agents, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-frontend-design, adapter: github-repo, resource: skill-frontend-design, schedule: daily, params: { repo: anthropics/skills } }
+- { id: gh-skill-gh-address-comments, adapter: github-repo, resource: skill-gh-address-comments, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-gh-fix-ci, adapter: github-repo, resource: skill-gh-fix-ci, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-hf-cli, adapter: github-repo, resource: skill-hf-cli, schedule: daily, params: { repo: huggingface/skills } }
+- { id: gh-skill-huashu-motion, adapter: github-repo, resource: skill-huashu-motion, schedule: daily, params: { repo: alchaincyf/huashu-motion } }
+- { id: gh-skill-huggingface-datasets, adapter: github-repo, resource: skill-huggingface-datasets, schedule: daily, params: { repo: huggingface/skills } }
+- { id: gh-skill-huggingface-gradio, adapter: github-repo, resource: skill-huggingface-gradio, schedule: daily, params: { repo: huggingface/skills } }
+- { id: gh-skill-mcp-builder, adapter: github-repo, resource: skill-mcp-builder, schedule: daily, params: { repo: anthropics/skills } }
+- { id: gh-skill-open-seo-audit, adapter: github-repo, resource: skill-open-seo-audit, schedule: daily, params: { repo: Ryze-AI-Adgent/open-seo-mcp-skills } }
+- { id: gh-skill-playwright, adapter: github-repo, resource: skill-playwright, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-receiving-code-review, adapter: github-repo, resource: skill-receiving-code-review, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-requesting-code-review, adapter: github-repo, resource: skill-requesting-code-review, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-security-best-practices, adapter: github-repo, resource: skill-security-best-practices, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-security-threat-model, adapter: github-repo, resource: skill-security-threat-model, schedule: daily, params: { repo: openai/skills } }
+- { id: gh-skill-shadcn-component-workflow, adapter: github-repo, resource: skill-shadcn-component-workflow, schedule: daily, params: { repo: shadcn-ui/ui } }
+- { id: gh-skill-skill-creator, adapter: github-repo, resource: skill-skill-creator, schedule: daily, params: { repo: anthropics/skills } }
+- { id: gh-skill-smixs-image-direction, adapter: github-repo, resource: skill-smixs-image-direction, schedule: daily, params: { repo: smixs/visual-skills } }
+- { id: gh-skill-smixs-visual-director, adapter: github-repo, resource: skill-smixs-visual-director, schedule: daily, params: { repo: smixs/visual-skills } }
+- { id: gh-skill-stitch-dashboard, adapter: github-repo, resource: skill-stitch-dashboard, schedule: daily, params: { repo: google-labs-code/stitch-skills } }
+- { id: gh-skill-stitch-design-md, adapter: github-repo, resource: skill-stitch-design-md, schedule: daily, params: { repo: google-labs-code/stitch-skills } }
+- { id: gh-skill-stitch-remotion, adapter: github-repo, resource: skill-stitch-remotion, schedule: daily, params: { repo: google-labs-code/stitch-skills } }
+- { id: gh-skill-systematic-debugging, adapter: github-repo, resource: skill-systematic-debugging, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-test-driven-development, adapter: github-repo, resource: skill-test-driven-development, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-using-git-worktrees, adapter: github-repo, resource: skill-using-git-worktrees, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-vercel-composition-patterns, adapter: github-repo, resource: skill-vercel-composition-patterns, schedule: daily, params: { repo: vercel-labs/agent-skills } }
+- { id: gh-skill-vercel-react-best-practices, adapter: github-repo, resource: skill-vercel-react-best-practices, schedule: daily, params: { repo: vercel-labs/agent-skills } }
+- { id: gh-skill-vercel-react-native-skills, adapter: github-repo, resource: skill-vercel-react-native-skills, schedule: daily, params: { repo: vercel-labs/agent-skills } }
+- { id: gh-skill-verification-before-completion, adapter: github-repo, resource: skill-verification-before-completion, schedule: daily, params: { repo: obra/superpowers } }
+- { id: gh-skill-web-accessibility-audit, adapter: github-repo, resource: skill-web-accessibility-audit, schedule: daily, params: { repo: addyosmani/web-quality-skills } }
+- { id: gh-skill-web-design-guidelines, adapter: github-repo, resource: skill-web-design-guidelines, schedule: daily, params: { repo: vercel-labs/agent-skills } }
+- { id: gh-skill-web-performance-audit, adapter: github-repo, resource: skill-web-performance-audit, schedule: daily, params: { repo: addyosmani/web-quality-skills } }
+- { id: gh-skill-webapp-testing, adapter: github-repo, resource: skill-webapp-testing, schedule: daily, params: { repo: anthropics/skills } }
+- { id: gh-skill-writing-plans, adapter: github-repo, resource: skill-writing-plans, schedule: daily, params: { repo: obra/superpowers } }
+
+# expanded trending MCP catalog (2026-12-05)
+- { id: gh-mcp-1mcp-aggregator, adapter: github-repo, resource: mcp-1mcp-aggregator, schedule: daily, params: { repo: 1mcp-app/agent } }
+- { id: src-mcp-21btc-bitcoin-data, adapter: mcp-registry, resource: mcp-21btc-bitcoin-data, schedule: hourly, params: { name: cc.21btc/bitcoin-data } }
+- { id: gh-mcp-agent-native-seo, adapter: github-repo, resource: mcp-agent-native-seo, schedule: daily, params: { repo: iannuttall/seo } }
+- { id: gh-mcp-agent360-browser, adapter: github-repo, resource: mcp-agent360-browser, schedule: daily, params: { repo: agent360dev/browser-mcp } }
+- { id: gh-mcp-agentmail, adapter: github-repo, resource: mcp-agentmail, schedule: daily, params: { repo: agentmail-to/agentmail-mcp } }
+- { id: gh-mcp-airtable, adapter: github-repo, resource: mcp-airtable, schedule: daily, params: { repo: domdomegg/airtable-mcp-server } }
+- { id: src-mcp-airtable, adapter: mcp-registry, resource: mcp-airtable, schedule: hourly, params: { name: io.github.domdomegg/airtable-mcp-server } }
+- { id: gh-mcp-alby-lightning, adapter: github-repo, resource: mcp-alby-lightning, schedule: daily, params: { repo: getAlby/mcp } }
+- { id: gh-mcp-alchemy-web3, adapter: github-repo, resource: mcp-alchemy-web3, schedule: daily, params: { repo: alchemyplatform/alchemy-mcp-server } }
+- { id: gh-mcp-alpaca-markets, adapter: github-repo, resource: mcp-alpaca-markets, schedule: daily, params: { repo: alpacahq/alpaca-mcp-server } }
+- { id: gh-mcp-antv-chart, adapter: github-repo, resource: mcp-antv-chart, schedule: daily, params: { repo: antvis/mcp-server-chart } }
+- { id: gh-mcp-anyquery-sql, adapter: github-repo, resource: mcp-anyquery-sql, schedule: daily, params: { repo: julien040/anyquery } }
+- { id: gh-mcp-apache-apisix, adapter: github-repo, resource: mcp-apache-apisix, schedule: daily, params: { repo: api7/apisix-mcp } }
+- { id: gh-mcp-apache-echarts, adapter: github-repo, resource: mcp-apache-echarts, schedule: daily, params: { repo: hustcc/mcp-echarts } }
+- { id: gh-mcp-apify, adapter: github-repo, resource: mcp-apify, schedule: daily, params: { repo: apify/apify-mcp-server } }
+- { id: src-mcp-apify, adapter: mcp-registry, resource: mcp-apify, schedule: hourly, params: { name: com.apify/apify-mcp-server } }
+- { id: gh-mcp-apple-developer-docs, adapter: github-repo, resource: mcp-apple-developer-docs, schedule: daily, params: { repo: kimsungwhee/apple-docs-mcp } }
+- { id: gh-mcp-apple-macos-apps, adapter: github-repo, resource: mcp-apple-macos-apps, schedule: daily, params: { repo: JonathanRReed/Apple-MCPs } }
+- { id: gh-mcp-appwrite, adapter: github-repo, resource: mcp-appwrite, schedule: daily, params: { repo: appwrite/mcp } }
+- { id: gh-mcp-aqua-trivy, adapter: github-repo, resource: mcp-aqua-trivy, schedule: daily, params: { repo: aquasecurity/trivy-mcp } }
+- { id: gh-mcp-arxiv-papers, adapter: github-repo, resource: mcp-arxiv-papers, schedule: daily, params: { repo: blazickjp/arxiv-mcp-server } }
+- { id: gh-mcp-ask-search, adapter: github-repo, resource: mcp-ask-search, schedule: daily, params: { repo: ythx-101/ask-search } }
+- { id: gh-mcp-atlassian-jira-confluence, adapter: github-repo, resource: mcp-atlassian-jira-confluence, schedule: daily, params: { repo: sooperset/mcp-atlassian } }
+- { id: gh-mcp-backblaze-b2, adapter: github-repo, resource: mcp-backblaze-b2, schedule: daily, params: { repo: backblaze-labs/b2-mcp } }
+- { id: gh-mcp-backpow-mining-oracle, adapter: github-repo, resource: mcp-backpow-mining-oracle, schedule: daily, params: { repo: BackpowCom/backpow-mcp-server } }
+- { id: src-mcp-backpow-mining-oracle, adapter: mcp-registry, resource: mcp-backpow-mining-oracle, schedule: hourly, params: { name: com.backpow/pow-mining-oracle } }
+- { id: gh-mcp-bankless-onchain, adapter: github-repo, resource: mcp-bankless-onchain, schedule: daily, params: { repo: Bankless/onchain-mcp } }
+- { id: gh-mcp-basic-memory, adapter: github-repo, resource: mcp-basic-memory, schedule: daily, params: { repo: basicmachines-co/basic-memory } }
+- { id: gh-mcp-binance-mcp, adapter: github-repo, resource: mcp-binance-mcp, schedule: daily, params: { repo: TermiX-official/binance-mcp } }
+- { id: gh-mcp-bitcoin-lightning, adapter: github-repo, resource: mcp-bitcoin-lightning, schedule: daily, params: { repo: AbdelStark/bitcoin-mcp } }
+- { id: gh-mcp-bitcoin-node-tools, adapter: github-repo, resource: mcp-bitcoin-node-tools, schedule: daily, params: { repo: Bortlesboat/bitcoin-mcp } }
+- { id: gh-mcp-bitrise-mobile-ci, adapter: github-repo, resource: mcp-bitrise-mobile-ci, schedule: daily, params: { repo: bitrise-io/bitrise-mcp } }
+- { id: gh-mcp-bla-blue-defense, adapter: github-repo, resource: mcp-bla-blue-defense, schedule: daily, params: { repo: qybaihe/bla } }
+- { id: gh-mcp-blockscout-explorer, adapter: github-repo, resource: mcp-blockscout-explorer, schedule: daily, params: { repo: blockscout/mcp-server } }
+- { id: gh-mcp-browser-agent, adapter: github-repo, resource: mcp-browser-agent, schedule: daily, params: { repo: imprvhub/mcp-browser-agent } }
+- { id: gh-mcp-browser-tools, adapter: github-repo, resource: mcp-browser-tools, schedule: daily, params: { repo: AgentDeskAI/browser-tools-mcp } }
+- { id: gh-mcp-browser-use, adapter: github-repo, resource: mcp-browser-use, schedule: daily, params: { repo: browser-use/browser-use } }
+- { id: src-mcp-browser-use, adapter: mcp-registry, resource: mcp-browser-use, schedule: hourly, params: { name: com.browser-use/browser-use } }
+- { id: gh-mcp-browserless, adapter: github-repo, resource: mcp-browserless, schedule: daily, params: { repo: browserless/browserless-mcp } }
+- { id: gh-mcp-buildkite-ci, adapter: github-repo, resource: mcp-buildkite-ci, schedule: daily, params: { repo: buildkite/buildkite-mcp-server } }
+- { id: gh-mcp-burp-suite, adapter: github-repo, resource: mcp-burp-suite, schedule: daily, params: { repo: PortSwigger/mcp-server } }
+- { id: gh-mcp-ccxt-exchanges, adapter: github-repo, resource: mcp-ccxt-exchanges, schedule: daily, params: { repo: doggybee/mcp-server-ccxt } }
+- { id: gh-mcp-centralmind-gateway, adapter: github-repo, resource: mcp-centralmind-gateway, schedule: daily, params: { repo: centralmind/gateway } }
+- { id: gh-mcp-chroma-vector, adapter: github-repo, resource: mcp-chroma-vector, schedule: daily, params: { repo: chroma-core/chroma-mcp } }
+- { id: gh-mcp-clickup, adapter: github-repo, resource: mcp-clickup, schedule: daily, params: { repo: taazkareem/clickup-mcp-server } }
+- { id: src-mcp-clickup, adapter: mcp-registry, resource: mcp-clickup, schedule: hourly, params: { name: io.github.taazkareem/clickup } }
+- { id: gh-mcp-cockroachdb, adapter: github-repo, resource: mcp-cockroachdb, schedule: daily, params: { repo: amineelkouhen/mcp-cockroachdb } }
+- { id: gh-mcp-codebase-memory, adapter: github-repo, resource: mcp-codebase-memory, schedule: daily, params: { repo: DeusData/codebase-memory-mcp } }
+- { id: gh-mcp-contentful-cms, adapter: github-repo, resource: mcp-contentful-cms, schedule: daily, params: { repo: contentful/contentful-mcp-server } }
+- { id: gh-mcp-couchbase, adapter: github-repo, resource: mcp-couchbase, schedule: daily, params: { repo: couchbase/mcp-server-couchbase } }
+- { id: gh-mcp-crawl4ai, adapter: github-repo, resource: mcp-crawl4ai, schedule: daily, params: { repo: unclecode/crawl4ai } }
+- { id: gh-mcp-crw-rust-crawler, adapter: github-repo, resource: mcp-crw-rust-crawler, schedule: daily, params: { repo: fastcrw/crw } }
+- { id: gh-mcp-crypto-indicators, adapter: github-repo, resource: mcp-crypto-indicators, schedule: daily, params: { repo: kukapay/crypto-indicators-mcp } }
+- { id: gh-mcp-ctf-security-toolkit, adapter: github-repo, resource: mcp-ctf-security-toolkit, schedule: daily, params: { repo: Coff0xc/CTF-MCP } }
+- { id: gh-mcp-currents-testing, adapter: github-repo, resource: mcp-currents-testing, schedule: daily, params: { repo: currents-dev/currents-mcp } }
+- { id: gh-mcp-cve-security-intel, adapter: github-repo, resource: mcp-cve-security-intel, schedule: daily, params: { repo: mukul975/cve-mcp-server } }
+- { id: gh-mcp-dataforseo, adapter: github-repo, resource: mcp-dataforseo, schedule: daily, params: { repo: dataforseo/mcp-server-typescript } }
+- { id: gh-mcp-dbhub, adapter: github-repo, resource: mcp-dbhub, schedule: daily, params: { repo: bytebase/dbhub } }
+- { id: gh-mcp-dbt-labs, adapter: github-repo, resource: mcp-dbt-labs, schedule: daily, params: { repo: dbt-labs/dbt-mcp } }
+- { id: gh-mcp-desktop-commander, adapter: github-repo, resource: mcp-desktop-commander, schedule: daily, params: { repo: wonderwhy-er/DesktopCommanderMCP } }
+- { id: gh-mcp-dexpaprika-defi, adapter: github-repo, resource: mcp-dexpaprika-defi, schedule: daily, params: { repo: coinpaprika/dexpaprika-mcp } }
+- { id: gh-mcp-digitalocean, adapter: github-repo, resource: mcp-digitalocean, schedule: daily, params: { repo: digitalocean-labs/mcp-digitalocean } }
+- { id: src-mcp-digitalocean, adapter: mcp-registry, resource: mcp-digitalocean, schedule: hourly, params: { name: com.digitalocean/mcp } }
+- { id: gh-mcp-discord, adapter: github-repo, resource: mcp-discord, schedule: daily, params: { repo: SaseQ/discord-mcp } }
+- { id: gh-mcp-discourse-forum, adapter: github-repo, resource: mcp-discourse-forum, schedule: daily, params: { repo: discourse/discourse-mcp } }
+- { id: gh-mcp-docker-hub, adapter: github-repo, resource: mcp-docker-hub, schedule: daily, params: { repo: docker/hub-mcp } }
+- { id: gh-mcp-docker-local, adapter: github-repo, resource: mcp-docker-local, schedule: daily, params: { repo: ckreiling/mcp-server-docker } }
+- { id: gh-mcp-dune-analytics, adapter: github-repo, resource: mcp-dune-analytics, schedule: daily, params: { repo: kukapay/dune-analytics-mcp } }
+- { id: gh-mcp-dynatrace-managed, adapter: github-repo, resource: mcp-dynatrace-managed, schedule: daily, params: { repo: dynatrace-oss/dynatrace-managed-mcp } }
+- { id: gh-mcp-engram-memory, adapter: github-repo, resource: mcp-engram-memory, schedule: daily, params: { repo: Gentleman-Programming/engram } }
+- { id: gh-mcp-engrim-episodic-memory, adapter: github-repo, resource: mcp-engrim-episodic-memory, schedule: daily, params: { repo: timgordontg/engrim } }
+- { id: gh-mcp-equibles-finance, adapter: github-repo, resource: mcp-equibles-finance, schedule: daily, params: { repo: daniel3303/Equibles } }
+- { id: gh-mcp-etherscan, adapter: github-repo, resource: mcp-etherscan, schedule: daily, params: { repo: crazyrabbitLTC/mcp-etherscan-server } }
+- { id: gh-mcp-everything-file-search, adapter: github-repo, resource: mcp-everything-file-search, schedule: daily, params: { repo: elis132/everything-mcp } }
+- { id: gh-mcp-evm-multichain, adapter: github-repo, resource: mcp-evm-multichain, schedule: daily, params: { repo: mcpdotdirect/evm-mcp-server } }
+- { id: gh-mcp-excel-spreadsheets, adapter: github-repo, resource: mcp-excel-spreadsheets, schedule: daily, params: { repo: haris-musa/excel-mcp-server } }
+- { id: gh-mcp-executeautomation-playwright, adapter: github-repo, resource: mcp-executeautomation-playwright, schedule: daily, params: { repo: executeautomation/mcp-playwright } }
+- { id: gh-mcp-fastapi-mcp, adapter: github-repo, resource: mcp-fastapi-mcp, schedule: daily, params: { repo: tadata-org/fastapi_mcp } }
+- { id: gh-mcp-faucet-sql, adapter: github-repo, resource: mcp-faucet-sql, schedule: daily, params: { repo: faucetdb/faucet } }
+- { id: gh-mcp-figma-context-framely, adapter: github-repo, resource: mcp-figma-context-framely, schedule: daily, params: { repo: GLips/Figma-Context-MCP } }
+- { id: gh-mcp-figwright-figma, adapter: github-repo, resource: mcp-figwright-figma, schedule: daily, params: { repo: awdr74100/figwright } }
+- { id: gh-mcp-financial-datasets, adapter: github-repo, resource: mcp-financial-datasets, schedule: daily, params: { repo: financial-datasets/mcp-server } }
+- { id: gh-mcp-forma-rust-3d, adapter: github-repo, resource: mcp-forma-rust-3d, schedule: daily, params: { repo: wrong-nebula/forma } }
+- { id: gh-mcp-ghidramcp, adapter: github-repo, resource: mcp-ghidramcp, schedule: daily, params: { repo: LaurieWired/GhidraMCP } }
+- { id: gh-mcp-git-ingest, adapter: github-repo, resource: mcp-git-ingest, schedule: daily, params: { repo: adhikasp/mcp-git-ingest } }
+- { id: gh-mcp-gitlab, adapter: github-repo, resource: mcp-gitlab, schedule: daily, params: { repo: zereight/gitlab-mcp } }
+- { id: gh-mcp-gitmcp-docs, adapter: github-repo, resource: mcp-gitmcp-docs, schedule: daily, params: { repo: idosal/git-mcp } }
+- { id: gh-mcp-globalping, adapter: github-repo, resource: mcp-globalping, schedule: daily, params: { repo: jsdelivr/globalping-mcp-server } }
+- { id: gh-mcp-google-ads-official, adapter: github-repo, resource: mcp-google-ads-official, schedule: daily, params: { repo: googleads/google-ads-mcp } }
+- { id: gh-mcp-google-analytics-official, adapter: github-repo, resource: mcp-google-analytics-official, schedule: daily, params: { repo: googleanalytics/google-analytics-mcp } }
+- { id: gh-mcp-google-calendar, adapter: github-repo, resource: mcp-google-calendar, schedule: daily, params: { repo: nspady/google-calendar-mcp } }
+- { id: gh-mcp-google-colab, adapter: github-repo, resource: mcp-google-colab, schedule: daily, params: { repo: googlecolab/colab-mcp } }
+- { id: gh-mcp-google-mcp-toolbox-databases, adapter: github-repo, resource: mcp-google-mcp-toolbox-databases, schedule: daily, params: { repo: googleapis/mcp-toolbox } }
+- { id: gh-mcp-google-meta-ads, adapter: github-repo, resource: mcp-google-meta-ads, schedule: daily, params: { repo: irinabuht12-oss/google-ads-meta-ads-mcp } }
+- { id: gh-mcp-google-scholar, adapter: github-repo, resource: mcp-google-scholar, schedule: daily, params: { repo: JackKuo666/Google-Scholar-MCP-Server } }
+- { id: gh-mcp-google-search-console, adapter: github-repo, resource: mcp-google-search-console, schedule: daily, params: { repo: AminForou/mcp-gsc } }
+- { id: gh-mcp-google-workspace, adapter: github-repo, resource: mcp-google-workspace, schedule: daily, params: { repo: taylorwilsdon/google_workspace_mcp } }
+- { id: gh-mcp-growthbook-flags, adapter: github-repo, resource: mcp-growthbook-flags, schedule: daily, params: { repo: growthbook/growthbook-mcp } }
+- { id: gh-mcp-hashicorp-vault, adapter: github-repo, resource: mcp-hashicorp-vault, schedule: daily, params: { repo: hashicorp/vault-mcp-server } }
+- { id: gh-mcp-heroku, adapter: github-repo, resource: mcp-heroku, schedule: daily, params: { repo: heroku/heroku-mcp-server } }
+- { id: gh-mcp-heurist-mesh-web3, adapter: github-repo, resource: mcp-heurist-mesh-web3, schedule: daily, params: { repo: heurist-network/heurist-mesh-mcp-server } }
+- { id: gh-mcp-hexstrike-security, adapter: github-repo, resource: mcp-hexstrike-security, schedule: daily, params: { repo: 0x4m4/hexstrike-ai } }
+- { id: gh-mcp-hive-bitcoin-mining, adapter: github-repo, resource: mcp-hive-bitcoin-mining, schedule: daily, params: { repo: srotzin/hive-mcp-mining } }
+- { id: src-mcp-hive-bitcoin-mining, adapter: mcp-registry, resource: mcp-hive-bitcoin-mining, schedule: hourly, params: { name: io.github.srotzin/hive-mcp-mining } }
+- { id: gh-mcp-hop-ssh, adapter: github-repo, resource: mcp-hop-ssh, schedule: daily, params: { repo: danmartuszewski/hop } }
+- { id: gh-mcp-huggingface-official, adapter: github-repo, resource: mcp-huggingface-official, schedule: daily, params: { repo: huggingface/hf-mcp-server } }
+- { id: gh-mcp-hyperliquid-perp, adapter: github-repo, resource: mcp-hyperliquid-perp, schedule: daily, params: { repo: mektigboy/server-hyperliquid } }
+- { id: gh-mcp-imessage-macos, adapter: github-repo, resource: mcp-imessage-macos, schedule: daily, params: { repo: hannesrudolph/imessage-query-fastmcp-mcp-server } }
+- { id: gh-mcp-influxdb3, adapter: github-repo, resource: mcp-influxdb3, schedule: daily, params: { repo: influxdata/influxdb3_mcp_server } }
+- { id: gh-mcp-iphone-use, adapter: github-repo, resource: mcp-iphone-use, schedule: daily, params: { repo: leeguooooo/iphone-use } }
+- { id: gh-mcp-jetbrains-ide, adapter: github-repo, resource: mcp-jetbrains-ide, schedule: daily, params: { repo: JetBrains/mcp-jetbrains } }
+- { id: gh-mcp-jina-reader, adapter: github-repo, resource: mcp-jina-reader, schedule: daily, params: { repo: jina-ai/MCP } }
+- { id: gh-mcp-jupyter-notebook, adapter: github-repo, resource: mcp-jupyter-notebook, schedule: daily, params: { repo: datalayer/jupyter-mcp-server } }
+- { id: gh-mcp-kagi-search, adapter: github-repo, resource: mcp-kagi-search, schedule: daily, params: { repo: kagisearch/kagimcp } }
+- { id: gh-mcp-keeper-calendar, adapter: github-repo, resource: mcp-keeper-calendar, schedule: daily, params: { repo: ridafkih/keeper.sh } }
+- { id: gh-mcp-kicad-pcb, adapter: github-repo, resource: mcp-kicad-pcb, schedule: daily, params: { repo: mixelpixx/KiCAD-MCP-Server } }
+- { id: gh-mcp-kokoro-tts, adapter: github-repo, resource: mcp-kokoro-tts, schedule: daily, params: { repo: mberg/kokoro-tts-mcp } }
+- { id: gh-mcp-kraken-exchange, adapter: github-repo, resource: mcp-kraken-exchange, schedule: daily, params: { repo: krakenfx/kraken-cli } }
+- { id: gh-mcp-kubernetes-kubectl, adapter: github-repo, resource: mcp-kubernetes-kubectl, schedule: daily, params: { repo: Flux159/mcp-server-kubernetes } }
+- { id: gh-mcp-kubernetes-mcp, adapter: github-repo, resource: mcp-kubernetes-mcp, schedule: daily, params: { repo: containers/kubernetes-mcp-server } }
+- { id: src-mcp-kubernetes-mcp, adapter: mcp-registry, resource: mcp-kubernetes-mcp, schedule: hourly, params: { name: io.github.containers/kubernetes-mcp-server } }
+- { id: gh-mcp-langfuse-observability, adapter: github-repo, resource: mcp-langfuse-observability, schedule: daily, params: { repo: langfuse/langfuse-docs } }
+- { id: src-mcp-langfuse-observability, adapter: mcp-registry, resource: mcp-langfuse-observability, schedule: hourly, params: { name: com.langfuse/docs } }
+- { id: gh-mcp-lightning-enable, adapter: github-repo, resource: mcp-lightning-enable, schedule: daily, params: { repo: refined-element/lightning-enable-mcp } }
+- { id: src-mcp-lightning-enable, adapter: mcp-registry, resource: mcp-lightning-enable, schedule: hourly, params: { name: io.github.refined-element/lightning-enable-mcp } }
+- { id: gh-mcp-lightning-faucet-wallet, adapter: github-repo, resource: mcp-lightning-faucet-wallet, schedule: daily, params: { repo: lightningfaucet/lightning-wallet-mcp } }
+- { id: src-mcp-lightning-faucet-wallet, adapter: mcp-registry, resource: mcp-lightning-faucet-wallet, schedule: hourly, params: { name: io.github.lightningfaucet/lightning-wallet-mcp } }
+- { id: gh-mcp-lightning-labs-mcp, adapter: github-repo, resource: mcp-lightning-labs-mcp, schedule: daily, params: { repo: lightninglabs/lightning-agent-tools } }
+- { id: gh-mcp-lineai-dependencies, adapter: github-repo, resource: mcp-lineai-dependencies, schedule: daily, params: { repo: lineai-intelligence/lineai-mcp-server } }
+- { id: gh-mcp-linkedin-mcp, adapter: github-repo, resource: mcp-linkedin-mcp, schedule: daily, params: { repo: stickerdaniel/linkedin-mcp-server } }
+- { id: gh-mcp-lnbits-lightning, adapter: github-repo, resource: mcp-lnbits-lightning, schedule: daily, params: { repo: lnbits/LNbits-MCP-Server } }
+- { id: gh-mcp-localstack-aws, adapter: github-repo, resource: mcp-localstack-aws, schedule: daily, params: { repo: localstack/localstack-mcp-server } }
+- { id: gh-mcp-logisheets-spreadsheet, adapter: github-repo, resource: mcp-logisheets-spreadsheet, schedule: daily, params: { repo: logisky/logisheets-mcp } }
+- { id: gh-mcp-markdownify, adapter: github-repo, resource: mcp-markdownify, schedule: daily, params: { repo: zcaceres/markdownify-mcp } }
+- { id: gh-mcp-mcp-chrome-extension, adapter: github-repo, resource: mcp-mcp-chrome-extension, schedule: daily, params: { repo: hangwin/mcp-chrome } }
+- { id: gh-mcp-mcp-language-server, adapter: github-repo, resource: mcp-mcp-language-server, schedule: daily, params: { repo: isaacphi/mcp-language-server } }
+- { id: gh-mcp-mcp-proxy-bridge, adapter: github-repo, resource: mcp-mcp-proxy-bridge, schedule: daily, params: { repo: sparfenyuk/mcp-proxy } }
+- { id: gh-mcp-meilisearch, adapter: github-repo, resource: mcp-meilisearch, schedule: daily, params: { repo: meilisearch/meilisearch-mcp } }
+- { id: gh-mcp-mempalace-memory, adapter: github-repo, resource: mcp-mempalace-memory, schedule: daily, params: { repo: MemPalace/mempalace } }
+- { id: gh-mcp-mempool-bitcoin-network, adapter: github-repo, resource: mcp-mempool-bitcoin-network, schedule: daily, params: { repo: theluckystrike/mempool-bitcoin-network-mcp } }
+- { id: src-mcp-mempool-bitcoin-network, adapter: mcp-registry, resource: mcp-mempool-bitcoin-network, schedule: hourly, params: { name: io.github.theluckystrike/mempool-bitcoin-network-mcp } }
+- { id: gh-mcp-mermaid-diagrams, adapter: github-repo, resource: mcp-mermaid-diagrams, schedule: daily, params: { repo: hustcc/mcp-mermaid } }
+- { id: gh-mcp-metoro-ebpf, adapter: github-repo, resource: mcp-metoro-ebpf, schedule: daily, params: { repo: metoro-io/metoro-mcp-server } }
+- { id: gh-mcp-microsoft-365, adapter: github-repo, resource: mcp-microsoft-365, schedule: daily, params: { repo: Softeria/ms-365-mcp-server } }
+- { id: gh-mcp-microsoft-markitdown, adapter: github-repo, resource: mcp-microsoft-markitdown, schedule: daily, params: { repo: microsoft/markitdown } }
+- { id: gh-mcp-milvus-vector, adapter: github-repo, resource: mcp-milvus-vector, schedule: daily, params: { repo: zilliztech/mcp-server-milvus } }
+- { id: gh-mcp-mobile-build-mcp, adapter: github-repo, resource: mcp-mobile-build-mcp, schedule: daily, params: { repo: getsentry/MobileBuildMCP } }
+- { id: gh-mcp-mobile-mcp, adapter: github-repo, resource: mcp-mobile-mcp, schedule: daily, params: { repo: mobile-next/mobile-mcp } }
+- { id: gh-mcp-monerometrics-pow, adapter: github-repo, resource: mcp-monerometrics-pow, schedule: daily, params: { repo: nowi333/monerometrics } }
+- { id: gh-mcp-motherduck-duckdb, adapter: github-repo, resource: mcp-motherduck-duckdb, schedule: daily, params: { repo: motherduckdb/mcp-server-motherduck } }
+- { id: gh-mcp-mysql, adapter: github-repo, resource: mcp-mysql, schedule: daily, params: { repo: benborla/mcp-server-mysql } }
+- { id: gh-mcp-n8n-workflows, adapter: github-repo, resource: mcp-n8n-workflows, schedule: daily, params: { repo: czlonkowski/n8n-mcp } }
+- { id: gh-mcp-neo4j, adapter: github-repo, resource: mcp-neo4j, schedule: daily, params: { repo: neo4j-contrib/mcp-neo4j } }
+- { id: src-mcp-neo4j, adapter: mcp-registry, resource: mcp-neo4j, schedule: hourly, params: { name: io.github.neo4j-contrib/mcp-neo4j-memory } }
+- { id: gh-mcp-network-sketcher, adapter: github-repo, resource: mcp-network-sketcher, schedule: daily, params: { repo: cisco-open/network-sketcher } }
+- { id: gh-mcp-newrelic, adapter: github-repo, resource: mcp-newrelic, schedule: daily, params: { repo: newrelic/mcp-server } }
+- { id: gh-mcp-next-ai-drawio, adapter: github-repo, resource: mcp-next-ai-drawio, schedule: daily, params: { repo: DayuanJiang/next-ai-draw-io } }
+- { id: gh-mcp-nocodb, adapter: github-repo, resource: mcp-nocodb, schedule: daily, params: { repo: edwinbernadus/nocodb-mcp-server } }
+- { id: gh-mcp-nostr, adapter: github-repo, resource: mcp-nostr, schedule: daily, params: { repo: AbdelStark/nostr-mcp } }
+- { id: gh-mcp-obsidian-mcpvault, adapter: github-repo, resource: mcp-obsidian-mcpvault, schedule: daily, params: { repo: bitbonsai/mcpvault } }
+- { id: gh-mcp-obsidian-rest, adapter: github-repo, resource: mcp-obsidian-rest, schedule: daily, params: { repo: MarkusPfundstein/mcp-obsidian } }
+- { id: gh-mcp-octagon-markets, adapter: github-repo, resource: mcp-octagon-markets, schedule: daily, params: { repo: OctagonAI/octagon-mcp-server } }
+- { id: gh-mcp-okf-agent-memory, adapter: github-repo, resource: mcp-okf-agent-memory, schedule: daily, params: { repo: okf-memory/okf-agent-memory } }
+- { id: gh-mcp-okta-identity, adapter: github-repo, resource: mcp-okta-identity, schedule: daily, params: { repo: okta/okta-mcp-server } }
+- { id: gh-mcp-omniget-local, adapter: github-repo, resource: mcp-omniget-local, schedule: daily, params: { repo: tonhowtf/omniget } }
+- { id: gh-mcp-openosint, adapter: github-repo, resource: mcp-openosint, schedule: daily, params: { repo: OpenOSINT/OpenOSINT } }
+- { id: gh-mcp-openserp, adapter: github-repo, resource: mcp-openserp, schedule: daily, params: { repo: karust/openserp } }
+- { id: gh-mcp-panther-siem, adapter: github-repo, resource: mcp-panther-siem, schedule: daily, params: { repo: panther-labs/mcp-panther } }
+- { id: gh-mcp-perplexity-official, adapter: github-repo, resource: mcp-perplexity-official, schedule: daily, params: { repo: perplexityai/modelcontextprotocol } }
+- { id: gh-mcp-pinecone-assistant, adapter: github-repo, resource: mcp-pinecone-assistant, schedule: daily, params: { repo: pinecone-io/assistant-mcp } }
+- { id: gh-mcp-pixelle-comfyui, adapter: github-repo, resource: mcp-pixelle-comfyui, schedule: daily, params: { repo: ATH-MaaS/Pixelle-MCP } }
+- { id: gh-mcp-polymarket, adapter: github-repo, resource: mcp-polymarket, schedule: daily, params: { repo: caiovicentino/polymarket-mcp-server } }
+- { id: gh-mcp-porkbun-dns, adapter: github-repo, resource: mcp-porkbun-dns, schedule: daily, params: { repo: oborseth/Porkbun-MCP } }
+- { id: gh-mcp-postgres-mcp-pro, adapter: github-repo, resource: mcp-postgres-mcp-pro, schedule: daily, params: { repo: crystaldba/postgres-mcp } }
+- { id: gh-mcp-prometheus, adapter: github-repo, resource: mcp-prometheus, schedule: daily, params: { repo: pab1it0/prometheus-mcp-server } }
+- { id: src-mcp-prometheus, adapter: mcp-registry, resource: mcp-prometheus, schedule: hourly, params: { name: io.github.pab1it0/prometheus-mcp-server } }
+- { id: gh-mcp-proton-mail-bridge, adapter: github-repo, resource: mcp-proton-mail-bridge, schedule: daily, params: { repo: googlarz/proton-mail-bridge-client } }
+- { id: gh-mcp-pydantic-logfire, adapter: github-repo, resource: mcp-pydantic-logfire, schedule: daily, params: { repo: pydantic/logfire-mcp } }
+- { id: gh-mcp-radar-kubernetes, adapter: github-repo, resource: mcp-radar-kubernetes, schedule: daily, params: { repo: skyhook-io/radar } }
+- { id: gh-mcp-reddit, adapter: github-repo, resource: mcp-reddit, schedule: daily, params: { repo: adhikasp/mcp-reddit } }
+- { id: gh-mcp-redis-cloud, adapter: github-repo, resource: mcp-redis-cloud, schedule: daily, params: { repo: redis/mcp-redis-cloud } }
+- { id: gh-mcp-render-cloud, adapter: github-repo, resource: mcp-render-cloud, schedule: daily, params: { repo: render-oss/render-mcp-server } }
+- { id: gh-mcp-resend-email, adapter: github-repo, resource: mcp-resend-email, schedule: daily, params: { repo: resend/resend-mcp } }
+- { id: src-mcp-resend-email, adapter: mcp-registry, resource: mcp-resend-email, schedule: hourly, params: { name: com.resend/mcp } }
+- { id: gh-mcp-rootly-incidents, adapter: github-repo, resource: mcp-rootly-incidents, schedule: daily, params: { repo: rootlyhq/rootly-mcp-server } }
+- { id: src-mcp-satoshidata-bitcoin-intel, adapter: mcp-registry, resource: mcp-satoshidata-bitcoin-intel, schedule: hourly, params: { name: ai.satoshidata/wallet-intelligence } }
+- { id: gh-mcp-searxng-search, adapter: github-repo, resource: mcp-searxng-search, schedule: daily, params: { repo: ihor-sokoliuk/mcp-searxng } }
+- { id: src-mcp-searxng-search, adapter: mcp-registry, resource: mcp-searxng-search, schedule: hourly, params: { name: io.github.ihor-sokoliuk/mcp-searxng } }
+- { id: gh-mcp-seo-monster, adapter: github-repo, resource: mcp-seo-monster, schedule: daily, params: { repo: avansaber/seo-monster } }
+- { id: gh-mcp-serena-lsp, adapter: github-repo, resource: mcp-serena-lsp, schedule: daily, params: { repo: oraios/serena } }
+- { id: gh-mcp-solana-agent-mcp, adapter: github-repo, resource: mcp-solana-agent-mcp, schedule: daily, params: { repo: sendaifun/solana-mcp } }
+- { id: gh-mcp-solidping-uptime, adapter: github-repo, resource: mcp-solidping-uptime, schedule: daily, params: { repo: fclairamb/solidping } }
+- { id: gh-mcp-sonarqube, adapter: github-repo, resource: mcp-sonarqube, schedule: daily, params: { repo: SonarSource/sonarqube-mcp-server } }
+- { id: src-mcp-sonarqube, adapter: mcp-registry, resource: mcp-sonarqube, schedule: hourly, params: { name: io.github.SonarSource/sonarqube-mcp-server } }
+- { id: gh-mcp-spotify, adapter: github-repo, resource: mcp-spotify, schedule: daily, params: { repo: varunneal/spotify-mcp } }
+- { id: gh-mcp-square-payments, adapter: github-repo, resource: mcp-square-payments, schedule: daily, params: { repo: square/square-mcp-server } }
+- { id: gh-mcp-ssh-manager, adapter: github-repo, resource: mcp-ssh-manager, schedule: daily, params: { repo: bvisible/mcp-ssh-manager } }
+- { id: gh-mcp-startmining-bitcoin-mining, adapter: github-repo, resource: mcp-startmining-bitcoin-mining, schedule: daily, params: { repo: TIBSP/startmining-mcp } }
+- { id: src-mcp-startmining-bitcoin-mining, adapter: mcp-registry, resource: mcp-startmining-bitcoin-mining, schedule: hourly, params: { name: io.github.TIBSP/startmining-mcp } }
+- { id: gh-mcp-svelte-official, adapter: github-repo, resource: mcp-svelte-official, schedule: daily, params: { repo: sveltejs/ai-tools } }
+- { id: gh-mcp-tatum-blockchain, adapter: github-repo, resource: mcp-tatum-blockchain, schedule: daily, params: { repo: tatumio/blockchain-mcp } }
+- { id: gh-mcp-telegram, adapter: github-repo, resource: mcp-telegram, schedule: daily, params: { repo: chigwell/telegram-mcp } }
+- { id: gh-mcp-tidb, adapter: github-repo, resource: mcp-tidb, schedule: daily, params: { repo: c4pt0r/mcp-server-tidb } }
+- { id: gh-mcp-todoist, adapter: github-repo, resource: mcp-todoist, schedule: daily, params: { repo: todoist/todoist-mcp } }
+- { id: gh-mcp-toleno-mining, adapter: github-repo, resource: mcp-toleno-mining, schedule: daily, params: { repo: tolenonetwork/toleno-mcp } }
+- { id: gh-mcp-trading-mcp, adapter: github-repo, resource: mcp-trading-mcp, schedule: daily, params: { repo: atilaahmettaner/tradingmcp } }
+- { id: gh-mcp-tradingview-pinescript, adapter: github-repo, resource: mcp-tradingview-pinescript, schedule: daily, params: { repo: Spoofkapoof/TradingViewMCPServer } }
+- { id: gh-mcp-turso-libsql, adapter: github-repo, resource: mcp-turso-libsql, schedule: daily, params: { repo: tursodatabase/turso-mcp } }
+- { id: gh-mcp-twitter-x, adapter: github-repo, resource: mcp-twitter-x, schedule: daily, params: { repo: EnesCinr/twitter-mcp } }
+- { id: gh-mcp-unreal-engine, adapter: github-repo, resource: mcp-unreal-engine, schedule: daily, params: { repo: chongdashu/unreal-mcp } }
+- { id: gh-mcp-upstash-redis, adapter: github-repo, resource: mcp-upstash-redis, schedule: daily, params: { repo: upstash/mcp-server } }
+- { id: gh-mcp-veilbrowser, adapter: github-repo, resource: mcp-veilbrowser, schedule: daily, params: { repo: acunningham-ship-it/veilbrowser } }
+- { id: gh-mcp-victorialogs, adapter: github-repo, resource: mcp-victorialogs, schedule: daily, params: { repo: VictoriaMetrics/mcp-victorialogs } }
+- { id: gh-mcp-victoriametrics, adapter: github-repo, resource: mcp-victoriametrics, schedule: daily, params: { repo: VictoriaMetrics/mcp-victoriametrics } }
+- { id: gh-mcp-voicemode, adapter: github-repo, resource: mcp-voicemode, schedule: daily, params: { repo: mbailey/voicemode } }
+- { id: gh-mcp-weather-forecast, adapter: github-repo, resource: mcp-weather-forecast, schedule: daily, params: { repo: weather-mcp/weather-mcp } }
+- { id: gh-mcp-weaviate-vector, adapter: github-repo, resource: mcp-weaviate-vector, schedule: daily, params: { repo: weaviate/mcp-server-weaviate } }
+- { id: gh-mcp-web3-research, adapter: github-repo, resource: mcp-web3-research, schedule: daily, params: { repo: aaronjmars/web3-research-mcp } }
+- { id: gh-mcp-webscraping-ai, adapter: github-repo, resource: mcp-webscraping-ai, schedule: daily, params: { repo: webscraping-ai/webscraping-ai-mcp-server } }
+- { id: gh-mcp-whatsapp, adapter: github-repo, resource: mcp-whatsapp, schedule: daily, params: { repo: lharries/whatsapp-mcp } }
+- { id: gh-mcp-windows-computer-use, adapter: github-repo, resource: mcp-windows-computer-use, schedule: daily, params: { repo: CursorTouch/Windows-MCP } }
+- { id: gh-mcp-wordpress-official, adapter: github-repo, resource: mcp-wordpress-official, schedule: daily, params: { repo: WordPress/mcp-adapter } }
+- { id: gh-mcp-worldmonitor, adapter: github-repo, resource: mcp-worldmonitor, schedule: daily, params: { repo: koala73/worldmonitor } }
+- { id: gh-mcp-xcode-mcp, adapter: github-repo, resource: mcp-xcode-mcp, schedule: daily, params: { repo: r-huijts/xcode-mcp-server } }
+- { id: gh-mcp-xerj-search, adapter: github-repo, resource: mcp-xerj-search, schedule: daily, params: { repo: xerj-org/xerj } }
+- { id: gh-mcp-yahoo-finance, adapter: github-repo, resource: mcp-yahoo-finance, schedule: daily, params: { repo: Alex2Yang97/yahoo-finance-mcp } }
+- { id: gh-mcp-yepcode-sandbox, adapter: github-repo, resource: mcp-yepcode-sandbox, schedule: daily, params: { repo: yepcode/mcp-server-js } }
+- { id: gh-mcp-youtube-transcript, adapter: github-repo, resource: mcp-youtube-transcript, schedule: daily, params: { repo: kimtaeyoon83/mcp-server-youtube-transcript } }
+
+# Promoted official vendor skills (curated & indexable; legacy <owner>--<skill> redirects 308)
+- { id: src-skill-cloudflare-durable-objects, adapter: github-skill, resource: skill-cloudflare-durable-objects, schedule: daily, params: { repo: cloudflare/skills, path: skills/durable-objects, ref: main } }
+- { id: src-skill-cloudflare-agents-sdk, adapter: github-skill, resource: skill-cloudflare-agents-sdk, schedule: daily, params: { repo: cloudflare/skills, path: skills/agents-sdk, ref: main } }
+- { id: src-skill-nextjs-on-cloudflare, adapter: github-skill, resource: skill-nextjs-on-cloudflare, schedule: daily, params: { repo: cloudflare/skills, path: skills/nextjs-on-cloudflare, ref: main } }
+- { id: src-skill-cloudflare-platform, adapter: github-skill, resource: skill-cloudflare-platform, schedule: daily, params: { repo: cloudflare/skills, path: skills/cloudflare, ref: main } }
+- { id: src-skill-cloudflare-security-audit, adapter: github-skill, resource: skill-cloudflare-security-audit, schedule: daily, params: { repo: cloudflare/security-audit-skill, path: skills/security-audit, ref: main } }
+- { id: src-skill-frameworks-on-cloudflare, adapter: github-skill, resource: skill-frameworks-on-cloudflare, schedule: daily, params: { repo: cloudflare/skills, path: skills/frameworks-on-cloudflare, ref: main } }
+- { id: src-skill-supabase, adapter: github-skill, resource: skill-supabase, schedule: daily, params: { repo: supabase/agent-skills, path: skills/supabase, ref: main } }
+- { id: src-skill-supabase-postgres-best-practices, adapter: github-skill, resource: skill-supabase-postgres-best-practices, schedule: daily, params: { repo: supabase/agent-skills, path: skills/supabase-postgres-best-practices, ref: main } }
+- { id: src-skill-expo-eas-update, adapter: github-skill, resource: skill-expo-eas-update, schedule: daily, params: { repo: expo/skills, path: plugins/expo/skills/eas-update, ref: main } }
+- { id: src-skill-expo-eas-app-stores, adapter: github-skill, resource: skill-expo-eas-app-stores, schedule: daily, params: { repo: expo/skills, path: plugins/expo/skills/eas-app-stores, ref: main } }
+- { id: src-skill-expo-eas-hosting, adapter: github-skill, resource: skill-expo-eas-hosting, schedule: daily, params: { repo: expo/skills, path: plugins/expo/skills/eas-hosting, ref: main } }
+- { id: src-skill-expo-animation, adapter: github-skill, resource: skill-expo-animation, schedule: daily, params: { repo: expo/skills, path: plugins/expo/skills/expo-animation, ref: main } }
+- { id: src-skill-claude-api, adapter: github-skill, resource: skill-claude-api, schedule: daily, params: { repo: anthropics/skills, path: skills/claude-api, ref: main } }
+- { id: src-skill-anthropic-pdf, adapter: github-skill, resource: skill-anthropic-pdf, schedule: daily, params: { repo: anthropics/skills, path: skills/pdf, ref: main } }
+- { id: src-skill-anthropic-docx, adapter: github-skill, resource: skill-anthropic-docx, schedule: daily, params: { repo: anthropics/skills, path: skills/docx, ref: main } }
+- { id: src-skill-anthropic-xlsx, adapter: github-skill, resource: skill-anthropic-xlsx, schedule: daily, params: { repo: anthropics/skills, path: skills/xlsx, ref: main } }
+- { id: src-skill-anthropic-pptx, adapter: github-skill, resource: skill-anthropic-pptx, schedule: daily, params: { repo: anthropics/skills, path: skills/pptx, ref: main } }
+- { id: src-skill-stripe-best-practices, adapter: github-skill, resource: skill-stripe-best-practices, schedule: daily, params: { repo: stripe/ai, path: providers/agent-plugins/plugin/skills/stripe-best-practices, ref: main } }
+- { id: src-skill-stripe-connect-recommend, adapter: github-skill, resource: skill-stripe-connect-recommend, schedule: daily, params: { repo: stripe/ai, path: providers/agent-plugins/plugin/skills/connect-recommend, ref: main } }
+- { id: src-skill-stripe-apps, adapter: github-skill, resource: skill-stripe-apps, schedule: daily, params: { repo: stripe/ai, path: providers/agent-plugins/plugin/skills/stripe-apps, ref: main } }
+- { id: src-skill-vercel-react-view-transitions, adapter: github-skill, resource: skill-vercel-react-view-transitions, schedule: daily, params: { repo: vercel-labs/agent-skills, path: skills/react-view-transitions, ref: main } }
+- { id: src-skill-shadcn-migrate-radix-to-base, adapter: github-skill, resource: skill-shadcn-migrate-radix-to-base, schedule: daily, params: { repo: shadcn-ui/ui, path: skills/migrate-radix-to-base, ref: main } }
+- { id: src-skill-huggingface-transformers-js, adapter: github-skill, resource: skill-huggingface-transformers-js, schedule: daily, params: { repo: huggingface/skills, path: skills/transformers-js, ref: main } }
+- { id: src-skill-huggingface-spaces, adapter: github-skill, resource: skill-huggingface-spaces, schedule: daily, params: { repo: huggingface/skills, path: skills/huggingface-spaces, ref: main } }
+- { id: src-skill-openai-chatgpt-apps, adapter: github-skill, resource: skill-openai-chatgpt-apps, schedule: daily, params: { repo: openai/skills, path: skills/.curated/chatgpt-apps, ref: main } }
+- { id: src-skill-azure-aks-troubleshooting, adapter: github-skill, resource: skill-azure-aks-troubleshooting, schedule: daily, params: { repo: microsoft/skills, path: .github/plugins/aks-skills/skills/aks-troubleshooting, ref: main } }
+- { id: src-skill-stitch-taste-design, adapter: github-skill, resource: skill-stitch-taste-design, schedule: daily, params: { repo: google-labs-code/stitch-skills, path: plugins/stitch-utilities/skills/taste-design, ref: main } }
+- { id: src-skill-obsidian-cli, adapter: github-skill, resource: skill-obsidian-cli, schedule: daily, params: { repo: obsidianmd/obsidian-skills, path: plugins/obsidian/skills/obsidian-cli, ref: main } }
+- { id: src-skill-mattpocock-implement, adapter: github-skill, resource: skill-mattpocock-implement, schedule: daily, params: { repo: mattpocock/skills, path: skills/engineering/implement, ref: main } }
+- { id: src-skill-mattpocock-pr, adapter: github-skill, resource: skill-mattpocock-pr, schedule: daily, params: { repo: mattpocock/skills, path: skills/engineering/pr, ref: main } }
+- { id: src-skill-emilkowalski-improve-animations, adapter: github-skill, resource: skill-emilkowalski-improve-animations, schedule: daily, params: { repo: emilkowalski/skills, path: skills/improve-animations, ref: main } }
+- { id: src-skill-emilkowalski-apple-design, adapter: github-skill, resource: skill-emilkowalski-apple-design, schedule: daily, params: { repo: emilkowalski/skills, path: skills/apple-design, ref: main } }
+- { id: src-skill-addyosmani-code-review, adapter: github-skill, resource: skill-addyosmani-code-review, schedule: daily, params: { repo: addyosmani/agent-skills, path: skills/code-review-and-quality, ref: main } }
+- { id: src-skill-stripe-docs, adapter: github-skill, resource: skill-stripe-docs, schedule: daily, params: { repo: stripe/ai, path: providers/agent-plugins/plugin/skills/stripe-docs, ref: main } }

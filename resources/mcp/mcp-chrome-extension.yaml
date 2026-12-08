@@ -1,0 +1,51 @@
+id: mcp-mcp-chrome-extension
+slug: mcp-chrome-extension
+type: mcp
+title: Chrome Extension MCP Server
+summary: Chrome extension-based MCP server letting AI assistants reuse your live authenticated browser tabs, inspect DOM/network, capture screenshots, and search bookmarks.
+serverName: io.github.hangwin/mcp-chrome
+requiresAuth: unknown
+tags:
+  - chrome
+  - browser-extension
+  - tabs
+  - bookmarks
+  - cdp
+topics:
+  - search-web
+  - web-frontend
+useCases:
+  - Automate workflows inside your existing Chrome session without re-logging in.
+  - Capture page screenshots, network logs, and semantic tab summaries.
+publisher:
+  name: hangwin
+  url: https://github.com/hangwin
+sourceUrl: https://github.com/hangwin/mcp-chrome
+docsUrl: https://github.com/hangwin/mcp-chrome
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/hangwin/mcp-chrome
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "chrome": {
+            "url": "https://img.shields.io/github/stars/hangwin/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Chrome Extension MCP Server
+    summary: MCP server dạng tiện ích mở rộng Chrome giúp trợ lý AI thao tác trực tiếp trên tab trình duyệt đang mở, kiểm tra DOM/network, chụp ảnh màn hình và tìm bookmark.
+  es:
+    title: Chrome Extension MCP Server
+    summary: Servidor MCP basado en extensión de Chrome para reutilizar tus pestañas autenticadas reales, inspeccionar DOM/red, capturar pantalla y buscar marcadores.

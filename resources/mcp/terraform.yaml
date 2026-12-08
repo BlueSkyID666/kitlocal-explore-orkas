@@ -1,0 +1,22 @@
+id: mcp-terraform
+slug: terraform
+type: mcp
+title: Terraform MCP Server
+summary: "HashiCorp's MCP server for Terraform: gives an assistant access to provider and module information from the Terraform Registry."
+serverName: io.github.hashicorp/terraform-mcp-server
+requiresAuth: unknown
+tags: [ terraform, iac, infrastructure ]
+topics: [ devops ]
+publisher: { name: HashiCorp, url: "https://github.com/hashicorp" }
+docsUrl: "https://github.com/hashicorp/terraform-mcp-server"
+license: { spdxId: MPL-2.0, name: "Mozilla Public License 2.0", url: "https://github.com/hashicorp/terraform-mcp-server/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "Terraform MCP Server"
+    summary: "MCP server của HashiCorp cho Terraform: cho trợ lý truy cập thông tin provider và module từ Terraform Registry."
+  es:
+    title: Terraform MCP Server
+    summary: Servidor MCP oficial de HashiCorp para Terraform que da al asistente acceso a documentación de providers y módulos del Terraform Registry.

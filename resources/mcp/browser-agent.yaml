@@ -1,0 +1,54 @@
+id: mcp-browser-agent
+slug: browser-agent
+type: mcp
+title: MCP Browser Agent
+summary: MCP browser automation server integrating Claude Desktop and MCP clients with interactive web browsing, DOM clicking, and screenshot workflows.
+serverName: io.github.imprvhub/mcp-browser-agent
+requiresAuth: unknown
+tags:
+  - browser
+  - playwright
+  - web-interaction
+  - desktop
+topics:
+  - search-web
+  - web-frontend
+useCases:
+  - Navigate web portals and extract page state from desktop AI clients.
+  - Automate visual QA checks across local staging URLs.
+publisher:
+  name: imprvhub
+  url: https://github.com/imprvhub
+sourceUrl: https://github.com/imprvhub/mcp-browser-agent
+docsUrl: https://github.com/imprvhub/mcp-browser-agent
+license:
+  spdxId: MPL-2.0
+  name: Mozilla Public License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/imprvhub/mcp-browser-agent
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "browser-agent": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "mcp-browser-agent"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: MCP Browser Agent
+    summary: MCP server tự động hóa trình duyệt giúp Claude Desktop và các MCP client duyệt web tương tác, nhấn phần tử DOM và chụp màn hình.
+  es:
+    title: MCP Browser Agent
+    summary: Servidor MCP de automatización web que integra Claude Desktop y clientes MCP con navegación interactiva, clics en DOM y capturas de pantalla.

@@ -1,0 +1,65 @@
+id: wf-parallel-agent-feature-delivery
+slug: parallel-agent-feature-delivery
+type: workflow
+title: Run parallel coding agents safely with Git worktrees
+summary: Split an independent feature batch across isolated Git worktrees so multiple coding agents build and verify in parallel without file collisions.
+tags:
+  - git-worktrees
+  - multi-agent
+  - automation
+  - workflow
+topics:
+  - agent-building
+  - devops
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Accelerate multi-part feature delivery with parallel agents while keeping each branch isolated, reviewable, and conflict-free.
+prerequisites:
+  - A repository with clear project instructions (AGENTS.md or CLAUDE.md) and fast local tests.
+  - Two or more tasks with non-overlapping file ownership.
+steps:
+  - title: Partition file ownership and shared contracts
+    description: Define shared types or API contracts up front and assign disjoint file scopes to each worker so parallel edits never collide.
+    resources:
+      - tpl-claude-md-starter
+      - skill-writing-plans
+    checks:
+      - No two parallel tasks edit the same source file or barrel export.
+      - Each task has a clear done definition and targeted test command.
+  - title: Create isolated Git worktrees per task
+    description: Spin up a dedicated branch and worktree for each stream so dependencies, builds, and uncommitted diffs stay completely isolated.
+    resources:
+      - skill-using-git-worktrees
+    checks:
+      - Each worktree starts from the same clean base commit.
+      - Shared lockfiles or heavy build jobs are not raced across branches.
+  - title: Dispatch workers and verify each branch independently
+    description: Run each agent in its own worktree, requiring green lint, type-check, and unit tests before merging back.
+    resources:
+      - skill-dispatching-parallel-agents
+      - skill-verification-before-completion
+    checks:
+      - Every worker reports exact verification commands and outputs.
+      - Merged integration branch passes the full test suite and removes stale worktrees.
+outcome: Multiple independent tasks delivered in parallel and merged cleanly with zero overwritten work and verified integration tests.
+related:
+  - skill-using-git-worktrees
+  - skill-dispatching-parallel-agents
+  - wf-plan-feature-with-adr
+i18n:
+  vi:
+    title: Chạy song song nhiều coding agent an toàn bằng Git worktree
+    summary: Tách các đầu việc độc lập sang từng Git worktree riêng biệt để nhiều coding agent code và kiểm thử song song mà không ghi đè xung đột nhau.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Đụng hàng trên tệp dùng chung:** Phân chia rõ phạm vi tệp cho từng worktree; dồn các tệp index, lockfile và từ điển i18n về bước gộp cuối.
+      - **Tin vào merge sạch của git:** Luôn chạy lại type-check và test sau khi gộp nhánh từ nhiều worktree.
+useCases:
+  - Running multiple coding agents concurrently on independent modules using isolated Git worktrees.
+  - Coordinating file ownership so parallel branches merge cleanly without semantic conflicts.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Overlapping shared files:** Assign explicit file ownership per worktree; defer shared barrel files, lockfiles, and i18n catalogs to a single integration step.
+  - **Unverified parallel merges:** Always run full type-check and unit tests after integrating worktree branches.

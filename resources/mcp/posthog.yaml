@@ -1,0 +1,33 @@
+id: mcp-posthog
+slug: posthog
+type: mcp
+title: PostHog MCP Server
+summary: "PostHog's official MCP server for querying product analytics insights, feature flags, experiments, error tracking, and HogQL directly from AI tools."
+serverName: com.posthog/mcp
+requiresAuth: yes
+tags: [ posthog, analytics, feature-flags, hogql, errors ]
+topics: [ debugging, web-frontend ]
+useCases:
+  - Inspect PostHog feature flag rollouts and error tracking events while debugging frontend releases.
+  - Run read-only product analytics queries and summarize experiment results from your editor.
+publisher: { name: PostHog, url: "https://github.com/PostHog" }
+sourceUrl: "https://github.com/PostHog/mcp"
+docsUrl: "https://posthog.com/docs/model-context-protocol"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/PostHog/mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-sentry ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://posthog.com/docs/model-context-protocol"
+    language: bash
+    content: |
+      claude mcp add --transport http posthog https://mcp.posthog.com/mcp
+    note: "Hosted endpoint documented at posthog.com/docs/model-context-protocol; authenticates via OAuth or personal API key."
+i18n:
+  vi:
+    title: "PostHog MCP Server"
+    summary: "MCP server chính thức của PostHog giúp truy vấn chỉ số sản phẩm, feature flag, thử nghiệm A/B, theo dõi lỗi và HogQL từ công cụ AI."
+  es:
+    title: PostHog MCP Server
+    summary: Servidor MCP oficial de PostHog para consultar analítica de producto, feature flags, experimentos, rastreo de errores y consultas HogQL desde herramientas de IA.

@@ -1,0 +1,54 @@
+id: mcp-browser-tools
+slug: browser-tools
+type: mcp
+title: BrowserTools Console & Lighthouse MCP
+summary: Developer-favorite MCP server streaming Chrome console logs, network errors, DOM snapshots, and Lighthouse accessibility/performance audits straight to Cursor and IDEs.
+serverName: io.github.AgentDeskAI/browser-tools-mcp
+requiresAuth: yes
+tags:
+  - chrome
+  - console-logs
+  - network
+  - lighthouse
+  - a11y
+topics:
+  - web-frontend
+  - debugging
+useCases:
+  - Let coding agents read live browser console errors and failed XHR/fetch requests.
+  - Run automated Lighthouse SEO, accessibility, and performance audits locally.
+publisher:
+  name: AgentDeskAI
+  url: https://github.com/AgentDeskAI
+sourceUrl: https://github.com/AgentDeskAI/browser-tools-mcp
+docsUrl: https://github.com/AgentDeskAI/browser-tools-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/AgentDeskAI/browser-tools-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "browser-tools": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@agentdeskai/browser-tools-mcp@latest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: BrowserTools Console & Lighthouse MCP
+    summary: MCP server được dev ưa chuộng để truyền trực tiếp Chrome console log, lỗi network, DOM snapshot và báo cáo Lighthouse về hiệu năng/trợ năng vào Cursor và IDE.
+  es:
+    title: BrowserTools Console & Lighthouse MCP
+    summary: Servidor MCP muy popular entre desarrolladores que transmite logs de consola de Chrome, errores de red, capturas del DOM y auditorías Lighthouse directo a Cursor e IDEs.

@@ -1,0 +1,90 @@
+id: wf-harden-docker-and-kubernetes-release
+slug: harden-docker-and-kubernetes-release
+type: workflow
+title: Harden Dockerfiles & Kubernetes manifests for production
+summary: Convert bloated root containers into lean multi-stage builds, lock down Kubernetes Pod security contexts, and scan images before rollout.
+tags:
+  - docker
+  - kubernetes
+  - devsecops
+  - yaml
+topics:
+  - devops
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Ship minimal, non-root container images and hardened Kubernetes workloads with clear probes, resource budgets, and vulnerability scans.
+prerequisites:
+  - Existing `Dockerfile` and Kubernetes Deployment/Service manifests.
+  - Ability to build the image locally and inspect container startup behavior.
+steps:
+  - title: Tighten the Dockerfile with multi-stage non-root builds
+    description: Pin base image tags or digests, split build dependencies from the runtime stage, drop root privileges, and strip build secrets from layers.
+    resources:
+      - prompt-dockerfile-security-hardening
+      - mcp-docker
+    checks:
+      - Final stage runs as an explicit non-root `USER` with minimal packages.
+      - "`.dockerignore` excludes `.git`, `.env`, caches, and test artifacts."
+  - title: Harden Kubernetes Deployment YAML and probes
+    description: |
+      Enforce `runAsNonRoot`, read-only root filesystem, dropped Linux capabilities, explicit CPU/memory limits, and readiness/liveness probes:
+      ```yaml
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: api-service
+      spec:
+        replicas: 2
+        template:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+              seccompProfile:
+                type: RuntimeDefault
+            containers:
+              - name: api
+                image: ghcr.io/acme/api:1.4.2
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+                  capabilities:
+                    drop: ["ALL"]
+                resources:
+                  requests: { cpu: "100m", memory: "128Mi" }
+                  limits: { cpu: "500m", memory: "512Mi" }
+      ```
+    resources:
+      - prompt-kubernetes-manifest-hardening
+    checks:
+      - Manifest YAML parses cleanly and includes readiness + liveness probes.
+      - No wildcard RBAC permissions or inline plaintext secrets exist in manifests.
+  - title: Scan the built image and verify startup health
+    description: Run vulnerability scanning against the final runtime image and boot it locally under read-only filesystem constraints to confirm zero permission failures.
+    resources:
+      - mcp-snyk
+    checks:
+      - Zero critical vulnerabilities remain in the runtime image layers.
+      - Container starts cleanly as non-root and passes its health probe.
+outcome: Hardened, non-root container images and validated Kubernetes manifests ready for production deployment.
+related:
+  - prompt-dockerfile-security-hardening
+  - prompt-kubernetes-manifest-hardening
+  - mcp-docker
+i18n:
+  vi:
+    title: Gia cố bảo mật Dockerfile & manifest Kubernetes cho production
+    summary: Chuyển Dockerfile sang multi-stage chạy non-root gọn nhẹ, khóa chặt securityContext trên Kubernetes và quét lỗ hổng ảnh trước khi triển khai.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Chạy container với quyền root:** Luôn khai báo `USER` không phải root trong Dockerfile và `runAsNonRoot: true` trong Pod spec.
+      - **Dùng chung probe khởi động:** Tách `readinessProbe` và `livenessProbe` để tránh restart vòng lặp khi service khởi động chậm.
+useCases:
+  - Removing root containers, bloated build layers, and missing resource limits from Docker/K8s.
+  - Passing container security reviews with read-only filesystems and non-root UIDs.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Running as root inside containers:** Always set a non-root `USER` in the Dockerfile and `runAsNonRoot: true` in the Pod securityContext.
+  - **Missing readiness probes:** Separate `readinessProbe` from `livenessProbe` so slow cold starts do not trigger crash loops.

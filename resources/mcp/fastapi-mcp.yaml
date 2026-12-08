@@ -1,0 +1,51 @@
+id: mcp-fastapi-mcp
+slug: fastapi-mcp
+type: mcp
+title: FastAPI-MCP Zero-Config Server
+summary: Zero-configuration Python library and MCP adapter that automatically exposes existing FastAPI endpoints and Pydantic schemas as authenticated MCP tools.
+serverName: io.github.tadata-org/fastapi_mcp
+requiresAuth: unknown
+tags:
+  - fastapi
+  - python
+  - openapi
+  - rest-api
+  - mcp
+topics:
+  - agent-building
+  - documentation
+useCases:
+  - Expose internal FastAPI microservices to Claude, Cursor, and MCP clients instantly.
+  - Preserve existing FastAPI OAuth/Depends auth and OpenAPI parameter schemas.
+publisher:
+  name: tadata-org
+  url: https://github.com/tadata-org
+sourceUrl: https://github.com/tadata-org/fastapi_mcp
+docsUrl: https://github.com/tadata-org/fastapi_mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/tadata-org/fastapi_mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "fastapi": {
+            "url": "https://app.base.url/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: FastAPI-MCP Zero-Config Server
+    summary: Thư viện và bộ chuyển đổi Python tự động biến các endpoint FastAPI cùng Pydantic schema có sẵn thành MCP tool hỗ trợ xác thực mà không cần cấu hình rườm rà.
+  es:
+    title: FastAPI-MCP Zero-Config Server
+    summary: Librería Python y adaptador MCP sin configuración que expone automáticamente endpoints FastAPI y esquemas Pydantic existentes como herramientas MCP autenticadas.

@@ -1,0 +1,43 @@
+id: mcp-xerj-search
+slug: xerj-search
+type: mcp
+title: Xerj Local AI Search Engine MCP
+summary: Single-binary Rust AI search engine and MCP server that locally indexes codebases, docs, web pages, and PDFs for fast hybrid search.
+serverName: io.github.xerj-org/xerj
+requiresAuth: yes
+tags:
+  - search-engine
+  - rust
+  - local
+  - indexing
+  - rag
+topics:
+  - search-web
+  - documentation
+useCases:
+  - Index local documentation, PDFs, and codebases into a private hybrid search MCP.
+  - Query technical references with sub-second local latency and zero API fees.
+publisher:
+  name: xerj-org
+  url: https://github.com/xerj-org
+sourceUrl: https://github.com/xerj-org/xerj
+docsUrl: https://github.com/xerj-org/xerj
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/xerj-org/xerj
+    language: bash
+    content: claude mcp add --transport http …
+i18n:
+  vi:
+    title: Xerj Local AI Search Engine MCP
+    summary: Công cụ tìm kiếm AI kiêm MCP server viết bằng Rust (một file nhị phân) lập chỉ mục cục bộ mã nguồn, tài liệu, trang web và PDF cho tìm kiếm hybrid cực nhanh.
+  es:
+    title: Xerj Local AI Search Engine MCP
+    summary: Motor de búsqueda IA en un solo binario Rust con servidor MCP que indexa localmente repositorios, documentación, páginas web y PDFs con búsqueda híbrida.

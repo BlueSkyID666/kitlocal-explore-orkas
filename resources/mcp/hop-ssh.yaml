@@ -1,0 +1,43 @@
+id: mcp-hop-ssh
+slug: hop-ssh
+type: mcp
+title: Hop SSH & TUI MCP Server
+summary: Fast SSH connection manager with a TUI dashboard and built-in MCP server for executing governed commands across tagged server fleets.
+serverName: io.github.danmartuszewski/hop
+requiresAuth: unknown
+tags:
+  - ssh
+  - tui
+  - servers
+  - ops
+  - terminal
+topics:
+  - devops
+  - debugging
+useCases:
+  - Query SSH inventory hosts and run diagnostics across staging servers.
+  - Combine terminal TUI management with MCP-driven incident troubleshooting.
+publisher:
+  name: danmartuszewski
+  url: https://github.com/danmartuszewski
+sourceUrl: https://github.com/danmartuszewski/hop
+docsUrl: https://github.com/danmartuszewski/hop
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/danmartuszewski/hop
+    language: bash
+    content: claude mcp add hop -- hop mcp
+i18n:
+  vi:
+    title: Hop SSH & TUI MCP Server
+    summary: Trình quản lý kết nối SSH tốc độ cao kèm TUI dashboard và MCP server tích hợp để thao tác an toàn trên nhiều máy chủ theo tag.
+  es:
+    title: Hop SSH & TUI MCP Server
+    summary: Gestor rápido de conexiones SSH con panel TUI y servidor MCP integrado para ejecutar comandos gobernados en flotas de servidores etiquetados.

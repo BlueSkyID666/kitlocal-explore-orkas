@@ -1,0 +1,19 @@
+id: lib-llama-index
+slug: llama-index
+type: library
+title: "LlamaIndex"
+summary: "A document processing platform and framework for building LLM applications over your own data."
+tags: [python, rag, llm, data]
+topics: [agent-building]
+publisher: { name: "LlamaIndex", url: "https://github.com/run-llama" }
+docsUrl: "https://github.com/run-llama/llama_index"
+languages: [Python]
+jobs: [Ingest documents and build RAG pipelines over private data]
+packages: [{ registry: pypi, name: llama-index }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "LlamaIndex"
+    summary: "Nền tảng xử lý tài liệu và framework để xây ứng dụng LLM trên dữ liệu của bạn."

@@ -1,0 +1,85 @@
+id: prompt-video-ffmpeg-caption-pipeline
+slug: video-ffmpeg-caption-pipeline
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Build an FFmpeg burn-in subtitle, loudness & multi-aspect pipeline
+summary: Generate safe, reproducible FFmpeg commands and filtergraphs to
+  normalize LUFS audio, burn crisp ASS/SRT captions, and crop 16:9 + 9:16
+  deliverables.
+tags:
+  - ffmpeg
+  - video
+  - subtitles
+  - pipeline
+topics:
+  - video-motion
+  - devops
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Automate repeatable local post-production without manual timeline clicks.
+whenToUse:
+  - Preparing demos, tutorials, or short clips for YouTube, docs, and vertical
+    feeds.
+inputs:
+  - Input file specs, subtitle format, and target aspect ratios.
+variables:
+  - name: inputSpec
+    label: Input clip specs
+    kind: text
+    required: true
+    defaultValue: 1920x1080 H.264 60fps MP4 + captions.srt
+  - name: targets
+    label: Output targets
+    kind: select
+    required: true
+    options:
+      - 16:9 1080p web MP4 + 9:16 vertical crop
+      - 16:9 1080p MP4 with burned captions + -14 LUFS audio
+      - Animated WebM + fallback MP4 for docs
+    defaultValue: 16:9 1080p MP4 with burned captions + -14 LUFS audio
+template: >-
+  Write a reproducible local bash + `ffmpeg` pipeline for `{{inputSpec}}`
+  targeting: {{targets}}.
+
+
+  Requirements:
+
+  - Include 2-pass `-af loudnorm` (`I=-14:TP=-1.5:LRA=11`) or single-pass safe
+  alternative with exact flags explained.
+
+  - Escape subtitle paths cleanly and pick readable `force_style` font/outline
+  margins.
+
+  - Use `-movflags +faststart` and `-pix_fmt yuv420p` for universal browser
+  playback.
+
+  - Add a preflight check (`command -v ffmpeg`, input file exists) and
+  non-clobbering output filenames.
+outputFormat: Commented bash script + explanation of key filtergraph flags.
+examples:
+  - title: Tutorial clip caption & audio normalize
+    values:
+      inputSpec: demo-recording.mp4 (1080p30) + demo.srt
+      targets: 16:9 1080p MP4 with burned captions + -14 LUFS audio
+    note: Produces ready-to-run ffmpeg CLI without guessing deprecated codec flags.
+    sampleOutput: >-
+      ```bash
+
+      ffmpeg -y -i demo-recording.mp4 -vf
+      "subtitles=demo.srt:force_style='FontSize=20,Outline=2'" -af
+      "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v libx264 -pix_fmt yuv420p -movflags
+      +faststart demo-final.mp4
+
+      ```
+related:
+  - prompt-ffmpeg-social-batch-export
+i18n:
+  vi:
+    title: Xây quy trình FFmpeg ghép phụ đề, chuẩn hóa âm thanh và xuất đa khung hình
+    summary: Sinh lệnh FFmpeg chuẩn xác để cân bằng âm lượng LUFS, ghép phụ đề sắc
+      nét và xuất bản 16:9 lẫn 9:16.

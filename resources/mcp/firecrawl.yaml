@@ -1,0 +1,49 @@
+id: mcp-firecrawl
+slug: firecrawl
+type: mcp
+title: Firecrawl MCP Server
+summary: Firecrawl's official MCP server for crawling documentation sites, scraping dynamic pages into clean Markdown, and extracting structured JSON data.
+serverName: dev.firecrawl/mcp
+requiresAuth: yes
+tags:
+  - firecrawl
+  - scraping
+  - crawling
+  - markdown
+  - web
+topics:
+  - documentation
+  - agent-building
+  - search-web
+useCases:
+  - Crawl multi-page documentation portals and convert them into LLM-ready Markdown.
+  - Extract structured JSON fields from web pages during research or competitive analysis.
+publisher:
+  name: Firecrawl
+  url: https://github.com/firecrawl
+sourceUrl: https://github.com/firecrawl/firecrawl-mcp-server
+docsUrl: https://firecrawl.mintlify.site/
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-fetch
+  - mcp-browserbase
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/firecrawl/firecrawl-mcp-server
+    language: bash
+    content: |
+      claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp-oauth
+    note: Supports OAuth via /v2/mcp-oauth or bearer API key authentication via /v2/mcp.
+i18n:
+  vi:
+    title: Firecrawl MCP Server
+    summary: MCP server chính thức của Firecrawl giúp thu thập nhiều trang tài liệu, chuyển web động sang Markdown sạch và trích xuất JSON.
+  es:
+    title: Firecrawl MCP Server
+    summary: Servidor MCP oficial de Firecrawl para rastrear sitios de documentación, extraer páginas dinámicas en Markdown limpio y obtener JSON estructurado.

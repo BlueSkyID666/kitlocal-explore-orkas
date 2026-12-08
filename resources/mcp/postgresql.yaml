@@ -1,0 +1,57 @@
+id: mcp-postgresql
+slug: postgresql
+type: mcp
+title: PostgreSQL MCP Server
+summary: Read-only PostgreSQL MCP server enabling AI assistants to inspect database schemas, table relations, and execute read-only SQL queries locally.
+serverName: io.modelcontextprotocol/postgres
+requiresAuth: yes
+tags:
+  - postgres
+  - postgresql
+  - sql
+  - database
+  - schema
+topics:
+  - devops
+  - debugging
+  - databases
+useCases:
+  - Inspect local or staging PostgreSQL table schemas and foreign keys while writing migrations.
+  - Execute read-only diagnostic queries without copying table dumps into chat prompts.
+publisher:
+  name: Model Context Protocol
+  url: https://github.com/modelcontextprotocol
+sourceUrl: https://github.com/modelcontextprotocol/servers
+docsUrl: https://github.com/modelcontextprotocol/servers
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/modelcontextprotocol/servers/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-neon
+  - mcp-supabase
+  - mcp-prisma
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/modelcontextprotocol/servers
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "postgres": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://readonly@localhost:5432/mydb"]
+          }
+        }
+      }
+    note: Always connect with a read-only database role on non-production data.
+i18n:
+  vi:
+    title: PostgreSQL MCP Server
+    summary: MCP server PostgreSQL chỉ đọc cho phép trợ lý AI xem schema cơ sở dữ liệu, quan hệ bảng và chạy truy vấn SQL kiểm tra cục bộ.
+  es:
+    title: PostgreSQL MCP Server
+    summary: Servidor MCP de solo lectura para PostgreSQL que permite inspeccionar esquemas, relaciones entre tablas y ejecutar consultas SQL seguras localmente.

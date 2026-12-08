@@ -1,0 +1,53 @@
+id: mcp-seo-monster
+slug: seo-monster
+type: mcp
+title: SEOMonster Local SEO Suite MCP
+summary: Local, user-credential-driven SEO MCP server unifying organic search telemetry, site audits, and page performance insights without middleman SaaS fees.
+serverName: io.github.avansaber/seo-monster
+requiresAuth: yes
+tags:
+  - seo
+  - gsc
+  - bing
+  - local
+  - audit
+topics:
+  - seo-growth
+  - search-web
+useCases:
+  - Audit on-page metadata, structured data, and organic search metrics locally.
+  - Keep private Search Console and site telemetry strictly on your own machine.
+publisher:
+  name: avansaber
+  url: https://github.com/avansaber
+sourceUrl: https://github.com/avansaber/seo-monster
+docsUrl: https://github.com/avansaber/seo-monster
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/avansaber/seo-monster
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "seomonster": {
+            "command": "uvx",
+            "args": [
+              "seo-monster"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: SEOMonster Local SEO Suite MCP
+    summary: MCP server SEO chạy cục bộ bằng chính khóa API của người dùng, tổng hợp dữ liệu tìm kiếm tự nhiên, kiểm tra on-page và hiệu năng trang không qua bên trung gian.
+  es:
+    title: SEOMonster Local SEO Suite MCP
+    summary: Servidor MCP local de SEO con tus propias credenciales que unifica telemetría orgánica, auditorías de sitios e indicadores de rendimiento sin intermediarios SaaS.

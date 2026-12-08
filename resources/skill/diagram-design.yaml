@@ -1,0 +1,35 @@
+id: skill-diagram-design
+slug: diagram-design
+type: skill
+title: Diagram Design
+summary: Build a visual explanation from a system map or sequence, with a
+  consistent hierarchy for labels and connectors.
+tags:
+  - diagrams
+  - design-systems
+topics:
+  - image-visual
+publisher:
+  name: cathrynlavery
+  url: https://github.com/cathrynlavery
+repoUrl: https://github.com/cathrynlavery/diagram-design
+path: skills/diagram-design
+ref: main
+docsUrl: https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You need to compare two architectures or communicate a process with several
+    actors.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Thiết kế sơ đồ trực quan
+    summary: Tạo phần giải thích bằng hình từ sơ đồ hệ thống hoặc chuỗi sự kiện, với
+      phân cấp nhãn và đường nối nhất quán.

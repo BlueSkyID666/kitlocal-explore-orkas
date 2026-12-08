@@ -1,0 +1,73 @@
+id: prompt-typescript-strict-refactor
+slug: typescript-strict-refactor
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Refactor unsafe TypeScript to strict, narrowed types
+summary: Eliminate `any`, double casts (`as unknown as`), and non-null assertions (`!`) using `unknown` boundary guards, discriminated unions, and exhaustive checks.
+tags: [typescript, strict-types, refactoring, code-review]
+topics: [code-review, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Make runtime boundaries genuinely type-safe instead of silencing the TypeScript compiler with casts that crash in production.
+whenToUse:
+  - A module relies on `any`, `as SomeType`, or `!` when parsing JSON, API responses, URL params, or storage data.
+  - Complex boolean flags (`isLoading`, `isError`, `data`) allow impossible UI states.
+inputs:
+  - The TypeScript file or snippet to tighten and its runtime boundary context.
+variables:
+  - { name: code, label: TypeScript code to refactor, kind: textarea, required: true, placeholder: "Paste TypeScript code containing any, casts, or boolean state flags" }
+  - { name: runtimeBoundary, label: Data source / boundary, kind: select, required: true, options: [HTTP / JSON API response, Local storage or URL params, React component state & props, Internal domain model], defaultValue: HTTP / JSON API response }
+  - { name: allowExternalValidator, label: Validation library available, kind: select, required: false, options: [Pure TypeScript type guards (zero deps), Zod schema], defaultValue: Pure TypeScript type guards (zero deps) }
+template: |
+  You are a senior TypeScript engineer refactoring code under `"strict": true` with zero `any`, zero `!` non-null assertions, and zero unsafe type assertions.
+
+  Runtime boundary: {{runtimeBoundary}}
+  Validation approach: {{allowExternalValidator}}
+
+  Code to refactor:
+  ```ts
+  {{code}}
+  ```
+
+  Refactor the code to be genuinely type-safe at runtime:
+  1. Replace `any` and blind `as` casts with `unknown` plus explicit narrowing/type guards (or Zod parsing if selected).
+  2. Replace impossible boolean flag combinations with clean discriminated unions (`status: 'idle' | 'loading' | 'error' | 'success'`).
+  3. Add an `assertNever` exhaustive check on switch statements over unions.
+  4. Keep public function signatures and behavior backward-compatible unless an unsafe contract must return a typed error/null.
+outputFormat: "Markdown with: (1) List of runtime bugs hidden by the old casts, (2) Complete strict TypeScript replacement in a `ts` block, and (3) 2 boundary edge-case unit tests."
+examples:
+  - title: Untrusted JSON API parser
+    values:
+      runtimeBoundary: HTTP / JSON API response
+      allowExternalValidator: Pure TypeScript type guards (zero deps)
+      code: "export async function loadUser(id: string) {\n  const res = await fetch('/api/users/' + id);\n  const data: any = await res.json();\n  return { name: data.user!.name as string, role: data.role || 'member' };\n}"
+    note: Replaces `any` and `!` with explicit shape verification and error handling.
+    sampleOutput: |
+      ```ts
+      export type UserRole = 'admin' | 'member';
+      export interface UserProfile {
+        name: string;
+        role: UserRole;
+      }
+
+      function isRecord(value: unknown): value is Record<string, unknown> {
+        return typeof value === 'object' && value !== null && !Array.isArray(value);
+      }
+
+      export function parseUserPayload(raw: unknown): UserProfile | null {
+        if (!isRecord(raw) || !isRecord(raw.user) || typeof raw.user.name !== 'string') {
+          return null;
+        }
+        const role: UserRole = raw.role === 'admin' ? 'admin' : 'member';
+        return { name: raw.user.name, role };
+      }
+      ```
+related: [prompt-refactor-for-readability, prompt-nextjs-boundary-review, skill-vercel-react-best-practices]
+i18n:
+  vi:
+    title: "Tái cấu trúc TypeScript sang kiểu chặt chẽ không dùng any / !"
+    summary: "Loại bỏ any, ép kiểu mù và dấu chấm than (!) bằng type guard từ unknown, discriminated union và kiểm tra exhaustive cho ranh giới dữ liệu."
+

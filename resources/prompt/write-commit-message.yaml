@@ -1,0 +1,53 @@
+id: prompt-write-commit-message
+slug: write-commit-message
+type: prompt
+title: Write a commit message
+summary: Drafts a commit message that explains why the change was made, from your diff summary, in the style your repository already uses.
+tags: [git, commit, documentation]
+topics: [documentation, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Keep history useful by recording intent, not just a list of edited files.
+whenToUse:
+  - You staged a change and want a message that a future maintainer can act on.
+inputs:
+  - A summary of the diff and, optionally, two recent commit subjects as a style sample.
+variables:
+  - { name: diff, label: Diff or change summary, kind: textarea, required: true }
+  - { name: style, label: Style sample (recent subjects), kind: textarea, required: false }
+  - { name: format, label: Format, kind: select, required: true, options: [Conventional Commits, Plain imperative], defaultValue: Conventional Commits }
+template: |
+  Write one commit message in this format: {{format}}.
+  Subject up to 72 characters, imperative mood. Body explains WHY, then notable trade-offs.
+  Use only facts in the change summary; if the reason is not stated, ask me instead of guessing.
+  Match this style sample when present:
+  {{style}}
+
+  Change:
+  {{diff}}
+outputFormat: A subject line, a blank line, then a short body.
+examples:
+  - title: "Webhook JSON size cap commit"
+    values:
+      diff: |
+        Replaced request.json() with readJsonBodyCapped(request, 262144) in src/app/api/webhooks/route.ts
+        because large unauthenticated payloads caused memory spikes during parsing.
+      style: |
+        fix(auth): enforce constant-time webhook signature check
+        feat(explore): cache indexed skill search responses for 60s
+      format: "Conventional Commits"
+    note: "Matches repository scope/imperative style while keeping the body focused on why the change was needed."
+    sampleOutput: |
+      ```text
+      fix(api): reject oversized webhook JSON payloads before parsing
+
+      Unauthenticated requests with large JSON bodies were buffered fully in memory
+      before validation. Reading streams through readJsonBodyCapped caps payload size
+      at 256 KB so oversized requests fail fast without spiking API memory.
+      ```
+i18n:
+  vi:
+    title: "Viết commit message"
+    summary: "Soạn commit message nêu rõ lý do thay đổi từ tóm tắt diff, theo phong cách repository của bạn."

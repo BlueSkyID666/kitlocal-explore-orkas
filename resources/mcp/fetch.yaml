@@ -1,0 +1,53 @@
+id: mcp-fetch
+slug: fetch
+type: mcp
+title: Fetch MCP Server
+summary: Official MCP reference server that fetches public web pages and converts HTML content into clean Markdown for LLM context.
+serverName: io.modelcontextprotocol/fetch
+requiresAuth: no
+tags:
+  - fetch
+  - http
+  - web
+  - markdown
+  - reference
+topics:
+  - agent-building
+  - documentation
+  - search-web
+useCases:
+  - Pull up-to-date documentation pages into a coding agent session as Markdown.
+  - Inspect public web endpoints and summarize articles without manual copy-paste.
+publisher:
+  name: Model Context Protocol
+  url: https://github.com/modelcontextprotocol
+sourceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch
+docsUrl: https://github.com/modelcontextprotocol/servers
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/modelcontextprotocol/servers/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-context7
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch
+    language: bash
+    content: |
+      claude mcp add --transport stdio fetch -- uvx mcp-server-fetch
+    note: Requires uv/Python; reference implementation from modelcontextprotocol/servers.
+i18n:
+  vi:
+    title: Fetch MCP Server
+    summary: MCP server tham chiếu chính thức giúp tải trang web công khai và chuyển HTML sang Markdown gọn sạch cho ngữ cảnh LLM.
+  es:
+    title: Fetch MCP Server
+    summary: Servidor MCP de referencia oficial que descarga páginas web públicas y convierte HTML en Markdown limpio para el contexto del LLM.
+toolsEvidenceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch#available-tools
+tools:
+  - name: fetch
+    access: read
+    note: "Fetch a public URL and extract content as markdown (readOnlyHint: true)."

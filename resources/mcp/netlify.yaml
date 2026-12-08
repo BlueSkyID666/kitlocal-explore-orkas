@@ -1,0 +1,40 @@
+id: mcp-netlify
+slug: netlify
+type: mcp
+title: Netlify MCP Server
+summary: "Netlify's official MCP server for creating sites, inspecting deploy logs, configuring environment variables, and deploying projects from AI agents."
+serverName: com.netlify/mcp
+requiresAuth: yes
+tags: [ netlify, deployments, hosting, serverless, jamstack ]
+topics: [ web-frontend, devops ]
+useCases:
+  - Create and deploy static sites or Netlify Functions directly from an AI coding workflow.
+  - Inspect build logs, preview deploy URLs, and site environment configuration.
+publisher: { name: Netlify, url: "https://github.com/netlify" }
+sourceUrl: "https://github.com/netlify/mcp"
+docsUrl: "https://www.netlify.com/docs/"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/netlify/mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-vercel, mcp-cloudflare ]
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: "https://github.com/netlify/mcp"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "netlify": {
+            "command": "npx",
+            "args": ["-y", "@netlify/mcp"]
+          }
+        }
+      }
+    note: "Authenticates with your Netlify CLI session or personal access token."
+i18n:
+  vi:
+    title: "Netlify MCP Server"
+    summary: "MCP server chính thức của Netlify giúp tạo site, kiểm tra log triển khai, cấu hình biến môi trường và deploy từ AI agent."
+  es:
+    title: Netlify MCP Server
+    summary: Servidor MCP oficial de Netlify para crear sitios, inspeccionar logs de despliegue, configurar variables de entorno y desplegar proyectos desde agentes.

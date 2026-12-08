@@ -1,0 +1,40 @@
+id: prompt-pc-cyber-security-specialist
+slug: cyber-security-specialist
+type: prompt
+title: "Act as a cyber security specialist"
+summary: "Suggests a security strategy for how data is stored and shared: encryption, firewalls and policies."
+tags: [security, strategy, prompts-chat]
+topics: [devops, code-review]
+author: { name: "devisasari" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Suggests a security strategy for how data is stored and shared: encryption, firewalls and policies."
+whenToUse:
+  - "You need a starting point for a security plan."
+inputs:
+  - "What to protect"
+variables:
+  - { name: request, label: "What to protect", kind: textarea, required: true, placeholder: "I need help developing a cybersecurity strategy for my company." }
+template: |
+  I want you to act as a cyber security specialist. I will provide some specific information about how data is stored and shared, and it will be your job to come up with strategies for protecting this data from malicious actors. This could include suggesting encryption methods, creating firewalls or implementing policies that mark certain activities as suspicious.
+
+  What to protect: {{request}}
+outputFormat: "A strategy with concrete measures."
+examples:
+  - title: "Public user-uploaded SVG avatars in SaaS web app"
+    values:
+      request: "A web app accepts arbitrary user avatar uploads (PNG, JPG, SVG) and serves them inline from https://app.example.com/uploads/{id}."
+    note: "Addresses stored XSS via inline SVG execution and origin isolation controls."
+    sampleOutput: |
+      ### Strategy: Isolate Untrusted Media & Disable Active Scripts
+      1. **Eliminate same-origin script execution:** Serve user uploads from an isolated cookie-less domain (e.g., `files-cdn.example-usercontent.com`) instead of `app.example.com`.
+      2. **Neutralize inline SVG scripts:** Either rasterize avatars server-side (re-encoding to WebP/PNG after magic-byte verification) or serve untrusted files with `Content-Disposition: attachment`, `X-Content-Type-Options: nosniff`, and `Content-Security-Policy: sandbox; default-src 'none'`.
+      3. **Harden upload boundaries:** Cap file bytes, strip EXIF/metadata on re-encode, and avoid trusting client `Content-Type` headers alone.
+i18n:
+  vi:
+    title: "Đóng vai chuyên gia an ninh mạng"
+    summary: "Đề xuất chiến lược bảo mật cho cách dữ liệu được lưu trữ và chia sẻ: mã hóa, tường lửa và chính sách."

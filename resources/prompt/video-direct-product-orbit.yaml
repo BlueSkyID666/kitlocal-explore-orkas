@@ -1,0 +1,84 @@
+id: prompt-video-direct-product-orbit
+slug: video-direct-product-orbit
+type: prompt
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+  - Runway Gen-4
+title: "Direct video prompt: Tabletop hardware orbit shot"
+summary: Paste-ready single-clip prompt for video models (Veo, Kling, Runway)
+  specifying lens, orbit arc, lighting, material highlights, and motion
+  discipline.
+tags:
+  - video
+  - direct-prompt
+  - requires-paid-api-key
+topics:
+  - video-motion
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Ready-to-run prompt sent directly to a video generation model without
+  an extra meta-prompt step.
+whenToUse:
+  - Generating clean studio hardware or tabletop B-roll straight inside a video
+    generator.
+inputs:
+  - Product object, surface material, camera arc, and lighting mood.
+variables:
+  - name: subject
+    label: Hero object
+    kind: text
+    required: true
+    defaultValue: Anodized dark-slate mechanical macro keypad with a brass rotary knob
+  - name: surface
+    label: Table surface & background
+    kind: text
+    required: true
+    defaultValue: Warm honed limestone desk against a soft charcoal studio sweep
+  - name: cameraMove
+    label: Camera motion
+    kind: select
+    required: true
+    options:
+      - Slow 45-degree clockwise arc at 50mm lens height
+      - Gentle push-in tracking shot from three-quarter front
+      - Locked overhead flat-lay subtle slider drift
+    defaultValue: Slow 45-degree clockwise arc at 50mm lens height
+  - name: lighting
+    label: Lighting setup
+    kind: select
+    required: true
+    options:
+      - Soft diffused overhead strip light catching chamfered metal edges
+      - Crisp morning window key light from camera-left with soft fill
+    defaultValue: Soft diffused overhead strip light catching chamfered metal edges
+template: "Cinematic live-action commercial shot, 6 seconds, 24fps, 50mm macro
+  lens with shallow depth of field. Subject: {{subject}} resting centered on
+  {{surface}}. Camera: {{cameraMove}}, smooth stabilized gimbal motion with zero
+  abrupt zoom or warp. Lighting: {{lighting}}, subtle specular gleam across
+  brushed surfaces, realistic micro-shadows. Keep geometry, proportions, and
+  surface texture completely consistent from first frame to last frame. No
+  floating text, no UI overlays, no flicker."
+outputFormat: Direct video generation prompt (paste directly into Veo, Kling, or Runway).
+examples:
+  - title: Brass-knob macro pad orbit
+    values:
+      subject: Anodized dark-slate mechanical macro keypad with a brass rotary knob
+      surface: Warm honed limestone desk against a soft charcoal studio sweep
+      cameraMove: Slow 45-degree clockwise arc at 50mm lens height
+      lighting: Soft diffused overhead strip light catching chamfered metal edges
+    note: Illustrative preview — not model-generated. Direct paste-ready prompt for
+      Veo 3.1 / Kling / Runway.
+    sampleOutput: "Frame 0s: 3/4 view of the slate keypad on limestone under soft
+      top rim light. Frames 2s–6s: continuous 45° clockwise orbit revealing the
+      brushed brass knurling cleanly without morphing."
+related:
+  - prompt-video-product-commercial
+i18n:
+  vi:
+    title: "Prompt video dùng trực tiếp: Cảnh quay orbit sản phẩm trên bàn"
+    summary: Prompt dùng trực tiếp cho model video (Veo, Kling, Runway) quy định rõ
+      góc ống kính, quỹ đạo máy, ánh sáng và chất liệu.

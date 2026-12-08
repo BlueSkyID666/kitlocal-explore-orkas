@@ -1,0 +1,60 @@
+id: mcp-slack
+slug: slack
+type: mcp
+title: Slack MCP Server
+summary: MCP server integration for reading Slack channels, thread context, and workspace history so AI assistants can summarize discussions or draft replies.
+serverName: io.modelcontextprotocol/slack
+requiresAuth: yes
+tags:
+  - slack
+  - chat
+  - messaging
+  - collaboration
+  - incidents
+topics:
+  - agent-building
+  - debugging
+  - productivity
+useCases:
+  - Pull incident channel threads into a postmortem drafting workflow without manual copying.
+  - Search team channel discussions for architectural context and past decisions.
+publisher:
+  name: Model Context Protocol
+  url: https://github.com/modelcontextprotocol
+sourceUrl: https://github.com/modelcontextprotocol/servers
+docsUrl: https://github.com/modelcontextprotocol/servers
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/modelcontextprotocol/servers/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - prompt-blameless-postmortem
+  - prompt-summarize-technical-discussion
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/modelcontextprotocol/servers
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "slack": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-slack"],
+            "env": {
+              "SLACK_BOT_TOKEN": "<YOUR_SLACK_BOT_TOKEN>",
+              "SLACK_TEAM_ID": "<YOUR_TEAM_ID>"
+            }
+          }
+        }
+      }
+    note: Use a dedicated Slack app with minimal read scopes; check modelcontextprotocol/servers for latest status.
+i18n:
+  vi:
+    title: Slack MCP Server
+    summary: Tích hợp MCP server giúp đọc kênh Slack, ngữ cảnh chuỗi hội thoại và lịch sử trao đổi để tóm tắt thảo luận hoặc hỗ trợ xử lý sự cố.
+  es:
+    title: Slack MCP Server
+    summary: Integración MCP para leer canales de Slack, contexto de hilos e historial del espacio de trabajo para resumir conversaciones o redactar respuestas.

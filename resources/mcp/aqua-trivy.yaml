@@ -1,0 +1,38 @@
+id: mcp-aqua-trivy
+slug: aqua-trivy
+type: mcp
+title: Aqua Trivy Vulnerability Scanner MCP
+summary: Official Aqua Security Trivy MCP plugin enabling AI coding agents to scan filesystems, container images, SBOMs, and IaC manifests for CVEs and misconfigurations.
+serverName: io.github.aquasecurity/trivy-mcp
+requiresAuth: unknown
+tags:
+  - trivy
+  - containers
+  - sbom
+  - iac
+  - vulnerabilities
+topics:
+  - security
+  - devops
+useCases:
+  - Scan Dockerfiles, Terraform modules, and lockfiles for CVEs before pushing.
+  - Generate and inspect CycloneDX/SPDX SBOM vulnerability reports.
+publisher:
+  name: aquasecurity
+  url: https://github.com/aquasecurity
+sourceUrl: https://github.com/aquasecurity/trivy-mcp
+docsUrl: https://github.com/aquasecurity/trivy-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Aqua Trivy Vulnerability Scanner MCP
+    summary: Plugin MCP chính thức của Aqua Security Trivy cho phép coding agent quét mã nguồn, container image, SBOM và cấu hình IaC để tìm CVE và lỗi cấu hình.
+  es:
+    title: Aqua Trivy Vulnerability Scanner MCP
+    summary: Plugin MCP oficial de Aqua Security Trivy para escanear sistemas de archivos, imágenes de contenedores, SBOM y manifiestos IaC en busca de CVE y fallos de configuración.

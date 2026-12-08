@@ -1,0 +1,34 @@
+id: skill-vercel-composition-patterns
+slug: vercel-composition-patterns
+type: skill
+title: Vercel Composition Patterns
+summary: "Architectural guidelines for designing composable React component APIs using compound components, context providers, and React 19 patterns instead of boolean prop explosion."
+tags: [react, composition, architecture, components, vercel]
+topics: [web-frontend, code-review]
+publisher: { name: "Vercel Labs", url: "https://github.com/vercel-labs" }
+repoUrl: "https://github.com/vercel-labs/agent-skills"
+path: skills/composition-patterns
+ref: main
+docsUrl: "https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when refactoring components that have accumulated too many conditional boolean props.
+  - Use when designing reusable UI primitives or shared workbench shells in React 19.
+howToGet: |
+  1. Open `skills/composition-patterns` in `vercel-labs/agent-skills`.
+  2. Copy the complete directory into your agent's skills folder.
+  3. Inspect `SKILL.md` before activating it for your workspace.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Standard `SKILL.md` directory format from Vercel Labs.
+  - agent: codex
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Standard `SKILL.md` directory format from Vercel Labs.
+related: [skill-vercel-react-best-practices]
+i18n:
+  vi:
+    title: "Vercel Composition Patterns"
+    summary: "Hướng dẫn thiết kế API component React linh hoạt bằng compound components, context provider và mẫu React 19 thay cho hàng loạt prop boolean."

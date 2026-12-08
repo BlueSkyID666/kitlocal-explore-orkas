@@ -1,0 +1,108 @@
+id: prompt-write-junit5-tests
+slug: write-junit5-tests
+type: prompt
+title: Write JUnit 5 tests for a Java class
+summary: Generates a focused JUnit 5 test class (with Mockito when needed) for one class, covering the happy path, edge cases and failure modes, and explains what it did not cover.
+tags: [junit, mockito, java, testing]
+topics: [java-spring, testing]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Draft a first, reviewable test class so you start from a solid skeleton instead of a blank file.
+whenToUse:
+  - A class has little or no coverage and you need a starting point.
+  - You want edge cases you might not think of listed explicitly.
+inputs:
+  - The class under test and the signatures of its direct collaborators.
+  - Your assertion library preference.
+variables:
+  - { name: classUnderTest, label: Class under test, kind: textarea, required: true }
+  - { name: collaborators, label: Collaborator signatures, kind: textarea, required: false, placeholder: "Interfaces or classes it depends on" }
+  - { name: assertions, label: Assertion style, kind: select, required: true, options: [JUnit assertions, AssertJ, Hamcrest], defaultValue: AssertJ }
+  - { name: useMockito, label: Use Mockito for collaborators, kind: boolean, required: false, defaultValue: true }
+template: |
+  Write a JUnit 5 test class for the Java class below.
+
+  Assertion style: {{assertions}}
+  Use Mockito for collaborators: {{useMockito}}
+
+  Rules:
+  - One behavior per test; name tests as should_<behavior>_when_<condition>.
+  - Cover the happy path, boundary values, null/empty input, and each exception path.
+  - Do not test private methods directly and do not assert on implementation details.
+  - Prefer small inline fixtures over shared mutable state.
+  - After the code, list behaviors you deliberately did NOT test and why.
+
+  Collaborators:
+  {{collaborators}}
+
+  Class under test:
+  ```java
+  {{classUnderTest}}
+  ```
+outputFormat: A single compilable Java test class in one code block, followed by a short "Not covered" list.
+examples:
+  - title: "InvoiceDiscountService with Mockito TaxClient"
+    values:
+      classUnderTest: |
+        public class InvoiceDiscountService {
+          private final DiscountPolicyClient policyClient;
+          public InvoiceDiscountService(DiscountPolicyClient policyClient) { this.policyClient = policyClient; }
+          public long applyDiscountCents(String tier, long subtotalCents) {
+            if (subtotalCents < 0) throw new IllegalArgumentException("subtotalCents must be >= 0");
+            if (subtotalCents == 0) return 0L;
+            int pct = policyClient.percentForTier(tier);
+            return subtotalCents - (subtotalCents * pct) / 100;
+          }
+        }
+      collaborators: "interface DiscountPolicyClient { int percentForTier(String tier); }"
+      assertions: "AssertJ"
+      useMockito: "true"
+    note: "Produces one compilable JUnit 5 + AssertJ + Mockito test class and explicitly lists excluded cases."
+    sampleOutput: |
+      ```java
+      import static org.assertj.core.api.Assertions.assertThat;
+      import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+      import static org.mockito.Mockito.verifyNoInteractions;
+      import static org.mockito.Mockito.when;
+
+      import org.junit.jupiter.api.Test;
+      import org.junit.jupiter.api.extension.ExtendWith;
+      import org.mockito.InjectMocks;
+      import org.mockito.Mock;
+      import org.mockito.junit.jupiter.MockitoExtension;
+
+      @ExtendWith(MockitoExtension.class)
+      class InvoiceDiscountServiceTest {
+        @Mock private DiscountPolicyClient policyClient;
+        @InjectMocks private InvoiceDiscountService service;
+
+        @Test
+        void should_apply_percentage_discount_when_subtotal_positive() {
+          when(policyClient.percentForTier("pro")).thenReturn(20);
+          assertThat(service.applyDiscountCents("pro", 1_000L)).isEqualTo(800L);
+        }
+
+        @Test
+        void should_return_zero_without_calling_client_when_subtotal_is_zero() {
+          assertThat(service.applyDiscountCents("pro", 0L)).isZero();
+          verifyNoInteractions(policyClient);
+        }
+
+        @Test
+        void should_throw_when_subtotal_is_negative() {
+          assertThatIllegalArgumentException()
+              .isThrownBy(() -> service.applyDiscountCents("pro", -1L));
+          verifyNoInteractions(policyClient);
+        }
+      }
+      ```
+
+      **Not covered:**
+      - `percentForTier` returning `< 0` or `> 100`: exact clamping vs exception policy is not specified in `InvoiceDiscountService`.
+      - Very large `subtotalCents` near `Long.MAX_VALUE`: overflow behavior of `subtotalCents * pct` requires product confirmation before locking in tests.
+i18n:
+  vi:
+    title: "Viết test JUnit 5 cho một lớp Java"
+    summary: "Sinh một lớp test JUnit 5 (kèm Mockito khi cần) cho một lớp, bao phủ luồng chính, trường hợp biên và lỗi, đồng thời nêu rõ phần chưa kiểm thử."

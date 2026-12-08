@@ -1,0 +1,31 @@
+id: skill-security-threat-model
+slug: security-threat-model
+type: skill
+title: Repository Threat Modeling
+summary: "Codebase-grounded AppSec threat modeling workflow that maps trust boundaries, sensitive assets, attacker paths, and concrete mitigations in Markdown."
+tags: [security, threat-model, appsec, architecture, markdown]
+topics: [code-review, documentation]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/security-threat-model
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/security-threat-model"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/security-threat-model/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when performing an AppSec threat model on a service, API boundary, or sensitive subsystem in a repository.
+  - Use to produce a concise, code-grounded Markdown threat model listing trust boundaries and mitigations.
+howToGet: |
+  1. Open `skills/.curated/security-threat-model` in `openai/skills`.
+  2. Copy the skill folder into your workspace skills directory.
+  3. Inspect `SKILL.md` to confirm scope and output structure before running against your repo.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-security-best-practices, mcp-semgrep]
+i18n:
+  vi:
+    title: "Repository Threat Modeling"
+    summary: "Quy trình mô hình hóa mối đe dọa AppSec bám sát mã nguồn: liệt kê ranh giới tin cậy, tài sản nhạy cảm, hướng tấn công và biện pháp giảm thiểu."

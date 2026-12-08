@@ -1,0 +1,51 @@
+id: mcp-svelte-official
+slug: svelte-official
+type: mcp
+title: Svelte Official MCP Server
+summary: Official Svelte & SvelteKit MCP server providing up-to-date Svelte 5 docs, rune patterns, and an automated Svelte code autofixer for AI coding agents.
+serverName: io.github.sveltejs/ai-tools
+requiresAuth: no
+tags:
+  - svelte
+  - sveltekit
+  - frontend
+  - docs
+  - autofixer
+topics:
+  - web-frontend
+  - documentation
+useCases:
+  - Validate Svelte 5 rune components against official compiler and best-practice rules.
+  - Query latest SvelteKit routing, load functions, and adapter docs.
+publisher:
+  name: sveltejs
+  url: https://github.com/sveltejs
+sourceUrl: https://github.com/sveltejs/ai-tools
+docsUrl: https://github.com/sveltejs/ai-tools
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/sveltejs/ai-tools
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "svelte": {
+            "url": "https://mcp.svelte.dev/mcp"
+          }
+        }
+      }
+    note: Official hosted Svelte MCP endpoint; also available locally via @sveltejs/mcp.
+i18n:
+  vi:
+    title: Svelte Official MCP Server
+    summary: MCP server chính thức của Svelte & SvelteKit cung cấp tài liệu Svelte 5 mới nhất, chuẩn runes và bộ tự sửa lỗi code Svelte cho AI coding agent.
+  es:
+    title: Svelte Official MCP Server
+    summary: Servidor MCP oficial de Svelte y SvelteKit con documentación actualizada de Svelte 5, patrones de runes y corrección automática de código Svelte.

@@ -1,0 +1,41 @@
+id: prompt-pc-linux-terminal
+slug: linux-terminal
+type: prompt
+title: "Act as a Linux terminal"
+summary: "The assistant behaves like a Linux terminal and replies only with the command output, for practising commands safely."
+tags: [linux, terminal, role-play, prompts-chat]
+topics: [devops, debugging]
+author: { name: "f" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "The assistant behaves like a Linux terminal and replies only with the command output, for practising commands safely."
+whenToUse:
+  - "You want to practise shell commands without touching a real machine."
+inputs:
+  - "First command"
+variables:
+  - { name: request, label: "First command", kind: text, required: true, placeholder: "pwd" }
+template: |
+  I want you to act as a linux terminal. I will type commands and you will reply with what the terminal should show. I want you to only reply with the terminal output inside one unique code block, and nothing else. do not write explanations. do not type commands unless I instruct you to do so. when i need to tell you something in english, i will do so by putting text inside curly brackets {like this}.
+
+  First command: {{request}}
+outputFormat: "Terminal output in a single code block."
+examples:
+  - title: "Simulated shell command inspection"
+    values:
+      request: "pwd && ls -1"
+    note: "Shows strict single-code-block simulated terminal response."
+    sampleOutput: |
+      ```text
+      /home/ubuntu
+      README.md
+      projects
+      ```
+i18n:
+  vi:
+    title: "Đóng vai terminal Linux"
+    summary: "Trợ lý hoạt động như một terminal Linux và chỉ trả về kết quả lệnh, để bạn luyện tập lệnh an toàn."

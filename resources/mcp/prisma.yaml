@@ -1,0 +1,44 @@
+id: mcp-prisma
+slug: prisma
+type: mcp
+title: Prisma MCP Server
+summary: Prisma's official MCP server for working with Prisma Postgres databases, schema migrations, backups, and Prisma Platform projects.
+serverName: io.prisma/mcp
+requiresAuth: yes
+tags:
+  - prisma
+  - postgres
+  - orm
+  - database
+  - migrations
+topics:
+  - devops
+  - agent-building
+  - databases
+useCases:
+  - Provision and inspect Prisma Postgres databases during application setup.
+  - Manage Prisma schema workflows and database backups from coding agents.
+publisher:
+  name: Prisma
+  url: https://www.prisma.io
+sourceUrl: https://github.com/prisma/mcp
+docsUrl: https://www.prisma.io/docs/postgres/integrations/mcp-server
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-neon
+  - mcp-supabase
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://www.prisma.io/docs/postgres/integrations/mcp-server
+    language: bash
+    content: |
+      claude mcp add --transport http prisma https://mcp.prisma.io/mcp
+    note: Requires Prisma Platform authentication as documented in the Prisma MCP guide.
+i18n:
+  vi:
+    title: Prisma MCP Server
+    summary: MCP server chính thức của Prisma hỗ trợ làm việc với Prisma Postgres, schema migration, bản sao lưu và dự án Prisma Platform.
+  es:
+    title: Prisma MCP Server
+    summary: Servidor MCP oficial de Prisma para trabajar con bases de datos Prisma Postgres, migraciones de esquema, respaldos y proyectos de Prisma Platform.

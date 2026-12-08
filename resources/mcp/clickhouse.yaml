@@ -1,0 +1,61 @@
+id: mcp-clickhouse
+slug: clickhouse
+type: mcp
+title: ClickHouse MCP Server
+summary: ClickHouse's official MCP server enabling AI assistants to inspect databases, table schemas, and execute read-only SELECT analytics queries.
+serverName: com.clickhouse/mcp-clickhouse
+requiresAuth: yes
+tags:
+  - clickhouse
+  - olap
+  - analytics
+  - sql
+  - database
+topics:
+  - devops
+  - debugging
+  - databases
+useCases:
+  - Explore ClickHouse table schemas and partition metrics while building analytical queries.
+  - Run safe read-only SELECT queries to investigate event volume spikes and telemetry anomalies.
+publisher:
+  name: ClickHouse
+  url: https://github.com/ClickHouse
+sourceUrl: https://github.com/ClickHouse/mcp-clickhouse
+docsUrl: https://github.com/ClickHouse/mcp-clickhouse
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/ClickHouse/mcp-clickhouse/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related:
+  - mcp-snowflake
+  - mcp-duckdb
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/ClickHouse/mcp-clickhouse
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "clickhouse": {
+            "command": "uv",
+            "args": ["run", "--with", "mcp-clickhouse", "--python", "3.13", "mcp-clickhouse"],
+            "env": {
+              "CLICKHOUSE_HOST": "localhost",
+              "CLICKHOUSE_USER": "readonly",
+              "CLICKHOUSE_PASSWORD": "<YOUR_PASSWORD>"
+            }
+          }
+        }
+      }
+    note: Always connect with a read-only ClickHouse user; Docker image mcp/clickhouse is also published.
+i18n:
+  vi:
+    title: ClickHouse MCP Server
+    summary: MCP server chính thức của ClickHouse cho phép trợ lý AI xem schema bảng và thực thi truy vấn phân tích SELECT chỉ đọc.
+  es:
+    title: ClickHouse MCP Server
+    summary: Servidor MCP oficial de ClickHouse para inspeccionar bases de datos y esquemas de tablas y ejecutar consultas analíticas SELECT de solo lectura.

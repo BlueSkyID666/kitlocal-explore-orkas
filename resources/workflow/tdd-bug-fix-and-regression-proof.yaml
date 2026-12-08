@@ -1,0 +1,64 @@
+id: wf-tdd-bug-fix-and-regression-proof
+slug: tdd-bug-fix-and-regression-proof
+type: workflow
+title: Reproduce, fix, and lock down a bug with TDD
+summary: Follow systematic root-cause debugging, capture the defect in a failing automated test first, apply the minimal fix, and prove zero regressions.
+tags:
+  - debugging
+  - tdd
+  - testing
+  - regression
+topics:
+  - debugging
+  - testing
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Eliminate recurring production bugs by proving the root cause with a failing regression test before writing any fix.
+prerequisites:
+  - A stack trace, failing payload, or deterministic reproduction report.
+  - Local test command capable of running a single test file quickly.
+steps:
+  - title: Isolate the root cause before guessing fixes
+    description: Analyze the stack trace and trace the failing data path back to its origin instead of patching downstream symptoms.
+    resources:
+      - skill-systematic-debugging
+      - prompt-debug-stack-trace
+    checks:
+      - You can explain the exact mechanism that triggers the failure in two sentences.
+      - Competing hypotheses were ruled out with concrete evidence.
+  - title: Write a failing regression test first
+    description: Encode the exact failing input and expected behavior in a fast unit or integration test, and run it to watch it fail for the right reason.
+    resources:
+      - skill-test-driven-development
+    checks:
+      - The new test fails against the unpatched code with the expected failure message.
+      - The test avoids brittle mocks that hide the real defect.
+  - title: Apply the minimal fix and verify the suite
+    description: Implement the smallest safe fix that addresses the root cause, confirm the regression test turns green, and run related checks.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - Both the new regression test and the existing related test suite pass.
+      - No unrelated behavior or public contract changed silently.
+outcome: A verified root-cause fix guarded permanently by a deterministic regression test.
+related:
+  - skill-systematic-debugging
+  - skill-test-driven-development
+  - prompt-debug-stack-trace
+i18n:
+  vi:
+    title: Tái hiện, sửa lỗi tận gốc và khóa hồi quy bằng TDD
+    summary: Gỡ lỗi có hệ thống theo nguyên nhân gốc, viết bài test tái hiện lỗi đỏ trước khi sửa, áp dụng bản vá tối giản và kiểm chứng toàn bộ bộ test.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Viết test sau khi đã sửa code:** Luôn chạy thử để thấy test mới báo đỏ trên mã chưa vá nhằm chứng minh test bắt đúng lỗi.
+      - **Mock quá tay vào phần đang lỗi:** Kiểm chứng đầu ra thực tế của hàm hoặc giao diện thay vì mock mất đường chạy gây lỗi.
+useCases:
+  - Proving a bug fix actually resolves the reported defect before merging.
+  - Preventing repeat regressions in parsers, validators, and state reducers.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Writing tests after the fix passes:** Always observe the new regression test fail on the unpatched code first so you know it actually exercises the bug.
+  - **Over-mocking the buggy layer:** Assert real function outputs or DOM behavior instead of mocking away the broken logic.

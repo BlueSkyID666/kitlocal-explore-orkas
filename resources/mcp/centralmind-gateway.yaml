@@ -1,0 +1,51 @@
+id: mcp-centralmind-gateway
+slug: centralmind-gateway
+type: mcp
+title: CentralMind Database Gateway MCP
+summary: Universal database MCP gateway optimized for AI agents with automatic schema discovery, PII redaction, and API/MCP generation for Postgres, MySQL, ClickHouse, and Snowflake.
+serverName: io.github.centralmind/gateway
+requiresAuth: yes
+tags:
+  - database
+  - sql
+  - pii-redaction
+  - gateway
+  - postgres
+topics:
+  - databases
+  - security
+useCases:
+  - Expose legacy SQL databases to AI agents with automatic PII masking.
+  - Generate audited, schema-aware MCP endpoints over enterprise data warehouses.
+publisher:
+  name: centralmind
+  url: https://github.com/centralmind
+sourceUrl: https://github.com/centralmind/gateway
+docsUrl: https://github.com/centralmind/gateway
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/centralmind/gateway
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "centralmind-gateway": {
+            "url": "https://cursor.com/deeplink/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: CentralMind Database Gateway MCP
+    summary: Cổng MCP cơ sở dữ liệu đa năng tối ưu cho AI agent với tự động phát hiện schema, ẩn dữ liệu nhạy cảm PII và hỗ trợ Postgres, MySQL, ClickHouse, Snowflake.
+  es:
+    title: CentralMind Database Gateway MCP
+    summary: Gateway MCP universal de bases de datos optimizado para agentes con descubrimiento automático de esquemas, anonimización PII y soporte para Postgres, MySQL, ClickHouse y Snowflake.

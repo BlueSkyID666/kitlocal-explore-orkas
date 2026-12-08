@@ -1,0 +1,43 @@
+id: mcp-huggingface-official
+slug: huggingface-official
+type: mcp
+title: Hugging Face Official MCP Server
+summary: Official Hugging Face MCP server for searching open-weight models, datasets, Spaces, and daily ML papers, plus invoking Gradio Space tools.
+serverName: io.github.huggingface/hf-mcp-server
+requiresAuth: yes
+tags:
+  - huggingface
+  - models
+  - datasets
+  - spaces
+  - papers
+topics:
+  - agent-building
+  - documentation
+useCases:
+  - Compare open-weight LLM checkpoints, quantization formats, and datasets on Hugging Face.
+  - Invoke hosted Gradio AI Spaces as callable MCP tools.
+publisher:
+  name: huggingface
+  url: https://github.com/huggingface
+sourceUrl: https://github.com/huggingface/hf-mcp-server
+docsUrl: https://github.com/huggingface/hf-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/huggingface/hf-mcp-server
+    language: bash
+    content: claude mcp add hf-mcp-server -t http https://huggingface.co/mcp?login
+i18n:
+  vi:
+    title: Hugging Face Official MCP Server
+    summary: MCP server chính thức của Hugging Face hỗ trợ tìm kiếm mô hình mã nguồn mở, bộ dữ liệu, Spaces, bài báo ML hàng ngày và gọi trực tiếp công cụ trên Gradio Spaces.
+  es:
+    title: Hugging Face Official MCP Server
+    summary: Servidor MCP oficial de Hugging Face para buscar modelos abiertos, datasets, Spaces y artículos diarios de ML, además de invocar herramientas en Gradio Spaces.

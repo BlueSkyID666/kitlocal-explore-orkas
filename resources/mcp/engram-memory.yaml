@@ -1,0 +1,54 @@
+id: mcp-engram-memory
+slug: engram-memory
+type: mcp
+title: Engram Agent-Agnostic Memory MCP
+summary: Fast single-binary Go persistent memory MCP server backed by SQLite FTS5 that shares session context across Claude Code, OpenCode, Gemini CLI, Codex, and VS Code.
+serverName: io.github.Gentleman-Programming/engram
+requiresAuth: no
+tags:
+  - memory
+  - sqlite
+  - fts5
+  - go
+  - coding-agent
+topics:
+  - agent-building
+  - databases
+useCases:
+  - Save and recall codebase insights across different CLI coding agents locally.
+  - Query session memory with fast SQLite full-text search and zero cloud dependencies.
+publisher:
+  name: Gentleman-Programming
+  url: https://github.com/Gentleman-Programming
+sourceUrl: https://github.com/Gentleman-Programming/engram
+docsUrl: https://github.com/Gentleman-Programming/engram
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/Gentleman-Programming/engram
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "engram": {
+            "command": "engram",
+            "args": [
+              "mcp"
+            ]
+          }
+        }
+      }
+    note: Install the single Go binary first via Homebrew or GitHub Releases.
+i18n:
+  vi:
+    title: Engram Agent-Agnostic Memory MCP
+    summary: MCP server bộ nhớ bền vững dạng file nhị phân Go kết hợp SQLite FTS5 giúp chia sẻ ngữ cảnh làm việc giữa Claude Code, Gemini CLI, Codex và VS Code.
+  es:
+    title: Engram Agent-Agnostic Memory MCP
+    summary: Servidor MCP rápido en un solo binario Go respaldado por SQLite FTS5 que comparte memoria persistente entre Claude Code, OpenCode, Gemini CLI, Codex y VS Code.

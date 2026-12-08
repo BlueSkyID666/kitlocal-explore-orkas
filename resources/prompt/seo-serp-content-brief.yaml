@@ -1,0 +1,82 @@
+id: prompt-seo-serp-content-brief
+slug: seo-serp-content-brief
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Draft a fact-dense SEO & GEO content brief from target query
+summary: Create an editorial outline with direct answer openings, comparison
+  tables, concrete code/CLI examples, and citation-worthy headings for AI
+  search.
+tags:
+  - seo
+  - geo
+  - content-brief
+topics:
+  - seo-growth
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Replace fluffy 3,000-word SEO outlines with tight, verifiable technical briefs.
+whenToUse:
+  - Before writing a comparison guide, how-to tutorial, or category landing page.
+inputs:
+  - Target keyword, reader persona, and concrete differentiation facts.
+variables:
+  - name: targetQuery
+    label: Target search query
+    kind: text
+    required: true
+    placeholder: how to configure mcp server safely
+  - name: audience
+    label: Reader profile
+    kind: text
+    required: true
+    placeholder: TypeScript engineers adopting Claude Code and Codex
+  - name: factsToProve
+    label: Differentiators & real facts
+    kind: textarea
+    required: true
+    placeholder: Transport types (stdio vs remote HTTP), secret env placeholders,
+      read vs write permissions
+template: >-
+  Build a concise, anti-fluff SEO + GEO content brief for `{{targetQuery}}`
+  targeting {{audience}}.
+
+
+  Verified facts to center:
+
+  {{factsToProve}}
+
+
+  Deliver: (1) Title & H1 options, (2) Direct 45-word opening answer paragraph
+  structure, (3) H2/H3 skeleton with required evidence/tables per section, and
+  (4) 3 concrete FAQ questions grounded in real edge cases.
+outputFormat: Structured markdown brief ready for an engineer or technical writer.
+examples:
+  - title: MCP security setup brief
+    values:
+      targetQuery: mcp server security checklist
+      audience: Platform & backend developers configuring coding agents
+      factsToProve: Least-privilege folder mounts, never pasting live tokens in JSON,
+        checking read/write/exec tool access.
+    note: Anchors every heading in verifiable configuration practices.
+    sampleOutput: >-
+      ### H1: MCP Server Security Checklist Before Connecting Your Coding Agent
+
+      - **Opening answer (45 words):** Summarize scoping filesystem paths,
+      inspecting exposed read/write/exec tools, and using environment-variable
+      placeholders.
+
+      - **H2: Check Exposed Tools vs Read-Only Claims** (Include 4-column
+      permission matrix).
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Lập đề cương bài viết SEO & GEO giàu dữ kiện từ truy vấn mục tiêu
+    summary: Tạo đề cương nội dung có câu trả lời trực diện ở đầu mục, bảng so sánh
+      rõ ràng và ví dụ thực tế dễ được AI trích dẫn.

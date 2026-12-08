@@ -1,0 +1,54 @@
+id: mcp-growthbook-flags
+slug: growthbook-flags
+type: mcp
+title: GrowthBook Feature Flags & A/B MCP
+summary: Official GrowthBook MCP server for creating feature flags, inspecting A/B experiment results, checking environments, and generating typed SDK hooks.
+serverName: io.github.growthbook/growthbook-mcp
+requiresAuth: yes
+tags:
+  - growthbook
+  - feature-flags
+  - ab-testing
+  - experiments
+topics:
+  - web-frontend
+  - seo-growth
+useCases:
+  - Create and toggle feature flags directly while implementing a feature.
+  - Summarize statistical A/B test outcomes and guardrail metrics.
+publisher:
+  name: growthbook
+  url: https://github.com/growthbook
+sourceUrl: https://github.com/growthbook/growthbook-mcp
+docsUrl: https://github.com/growthbook/growthbook-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/growthbook/growthbook-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "growthbook": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@growthbook/mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: GrowthBook Feature Flags & A/B MCP
+    summary: MCP server chính thức của GrowthBook hỗ trợ tạo feature flag, xem kết quả thử nghiệm A/B, kiểm tra môi trường và sinh code SDK.
+  es:
+    title: GrowthBook Feature Flags & A/B MCP
+    summary: Servidor MCP oficial de GrowthBook para crear feature flags, inspeccionar resultados de experimentos A/B, revisar entornos y generar hooks tipados de SDK.

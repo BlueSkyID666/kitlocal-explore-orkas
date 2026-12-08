@@ -1,0 +1,59 @@
+id: tpl-agents-md-nextjs
+slug: agents-md-nextjs
+type: template
+title: AGENTS.md for a Next.js App Router project
+summary: "A starting AGENTS.md that tells coding agents how to build, test and change a Next.js App Router codebase safely: commands, boundaries and what never to do without asking."
+tags: [agents-md, nextjs, react, instructions]
+topics: [web-frontend, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+docsUrl: "https://agents.md/"
+compatibility:
+  - agent: codex
+    evidenceUrl: https://developers.openai.com/codex/guides/agents-md
+    note: OpenAI Codex reads AGENTS.md at the repository root and parent directories.
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    note: GitHub Copilot coding agent reads AGENTS.md alongside .github/copilot-instructions.md.
+templateKind: agents-md
+fileName: AGENTS.md
+variables:
+  - { name: projectName, label: Project name, kind: text, required: true }
+  - { name: packageManager, label: Package manager, kind: select, required: true, options: [npm, pnpm, yarn, bun], defaultValue: npm }
+  - { name: nextVersion, label: Next.js version, kind: text, required: true, defaultValue: "16" }
+  - { name: testCommand, label: Test command, kind: text, required: true, defaultValue: "npm test" }
+  - { name: lintCommand, label: Lint and type-check command, kind: text, required: true, defaultValue: "npm run lint && npx tsc --noEmit" }
+  - { name: extraRules, label: Extra project rules, kind: textarea, required: false, placeholder: "One rule per line" }
+content: |
+  # {{projectName}}: agent guide
+
+  Next.js {{nextVersion}} (App Router), TypeScript, managed with {{packageManager}}.
+
+  ## Commands
+  - Install: `{{packageManager}} install`
+  - Test: `{{testCommand}}`
+  - Lint and type-check: `{{lintCommand}}`
+  Run the lint/type-check and the tests you touched before saying a change is done.
+
+  ## Architecture rules
+  - Pages and layouts are Server Components by default. Add `"use client"` only to the smallest
+    interactive leaf component.
+  - Never import server-only modules, secrets or non-`NEXT_PUBLIC_` environment variables into a
+    Client Component.
+  - `params` and `searchParams` are async in current Next.js versions: await them.
+  - Do not read `window`, `localStorage` or `Date.now()` during render.
+
+  ## Working agreement
+  - Keep diffs focused on the request. Do not reformat or refactor unrelated files.
+  - Do not upgrade framework dependencies or change build/cache configuration unless asked.
+  - Do not commit, push or deploy; propose the commit message instead.
+  - If a requirement is ambiguous, ask before guessing.
+
+  ## Project-specific rules
+  {{extraRules}}
+i18n:
+  vi:
+    title: "AGENTS.md cho dự án Next.js App Router"
+    summary: "AGENTS.md khởi đầu hướng dẫn coding agent build, test và thay đổi dự án Next.js App Router an toàn: lệnh chạy, ranh giới và điều không được làm khi chưa hỏi."

@@ -1,0 +1,149 @@
+# Topics group resources across types. Add a topic here and reference its id from any resource;
+# no application code change is needed. `title` / `description` accept per-locale text.
+- id: code-review
+  order: 1
+  title: { en: Code review, vi: Review code, es: Revisión de código }
+  description:
+    en: Finding bugs, risks and design problems before they ship.
+    vi: Tìm lỗi, rủi ro và vấn đề thiết kế trước khi phát hành.
+    es: Detectar errores, riesgos y problemas de diseño antes de publicar.
+- id: java-spring
+  order: 2
+  title: { en: Java & Spring, vi: Java & Spring, es: Java y Spring }
+  description:
+    en: Spring Boot services, Java libraries and JVM tooling.
+    vi: Dịch vụ Spring Boot, thư viện Java và công cụ JVM.
+    es: Servicios Spring Boot, librerías Java y herramientas JVM.
+- id: web-frontend
+  order: 3
+  title: { en: Web & Next.js, vi: Web & Next.js, es: Web y Next.js }
+  description:
+    en: React, Next.js and browser-facing work.
+    vi: React, Next.js và các công việc phía trình duyệt.
+    es: React, Next.js y desarrollo orientado al navegador.
+- id: testing
+  order: 4
+  title: { en: Testing & QA, vi: Kiểm thử & QA, es: Pruebas y QA }
+  description:
+    en: Writing, running and automating tests.
+    vi: Viết, chạy và tự động hóa kiểm thử.
+    es: Escribir, ejecutar y automatizar pruebas.
+- id: devops
+  order: 5
+  title: { en: DevOps & infrastructure, vi: DevOps & hạ tầng, es: DevOps e infraestructura }
+  description:
+    en: Infrastructure as code, deployment and incident response.
+    vi: Hạ tầng dưới dạng mã, triển khai và xử lý sự cố.
+    es: Infraestructura como código, despliegue y respuesta a incidentes.
+- id: agent-building
+  order: 6
+  title: { en: Agents & automation, vi: Agent & tự động hóa, es: Agentes y automatización }
+  description:
+    en: Building with LLMs, agents, skills and MCP.
+    vi: Xây dựng với LLM, agent, skill và MCP.
+    es: Construir con LLMs, agentes, skills y MCP.
+- id: documentation
+  order: 7
+  title: { en: Docs & lookup, vi: Tài liệu & tra cứu, es: Documentación y consulta }
+  description:
+    en: Keeping documentation and library knowledge current.
+    vi: Giữ tài liệu và kiến thức thư viện luôn cập nhật.
+    es: Mantener al día la documentación y el conocimiento de librerías.
+- id: debugging
+  order: 8
+  title: { en: Debugging, vi: Gỡ lỗi, es: Depuración }
+  description:
+    en: Reproducing, isolating and fixing defects.
+    vi: Tái hiện, khoanh vùng và sửa lỗi.
+    es: Reproducir, aislar y corregir defectos.
+- id: video-motion
+  order: 9
+  title: { en: AI Video & Motion Coding, vi: Làm Video AI & Motion, es: Video IA y Motion con código }
+  description:
+    en: Plan AI video shots and build motion graphics with code.
+    vi: Lên cảnh quay video AI và dựng đồ họa chuyển động bằng mã.
+    es: Planificar tomas de video con IA y crear gráficos en movimiento con código.
+- id: image-visual
+  order: 10
+  title: { en: AI Image & Visual Design, vi: Tạo Ảnh & Thiết kế Thị giác, es: Imagen IA y diseño visual }
+  description:
+    en: Develop image prompts, art direction and visual systems.
+    vi: Soạn prompt tạo ảnh, định hướng mỹ thuật và xây dựng hệ thống hình ảnh.
+    es: Crear prompts de imagen, dirección artística y sistemas visuales.
+- id: vibe-coding-ui
+  order: 11
+  title: { en: Vibe Coding & UI/UX, vi: Vibe Coding & Thiết kế UI/UX, es: Vibe Coding y UI/UX }
+  description:
+    en: Prototype and ship accessible, performant web interfaces with coding agents.
+    vi: Dùng coding agent để tạo mẫu và triển khai giao diện web dễ tiếp cận, tải nhanh.
+    es: Prototipar y lanzar interfaces web accesibles y rápidas con agentes de código.
+- id: seo-growth
+  order: 12
+  title: { en: 'SEO, GEO & Growth', vi: 'SEO, GEO & Tăng trưởng', es: 'SEO, GEO y crecimiento' }
+  description:
+    en: Audit search visibility, plan content and improve conversion flows.
+    vi: Kiểm tra khả năng hiển thị trên công cụ tìm kiếm, lập kế hoạch nội dung và cải thiện luồng chuyển đổi.
+    es: Auditar visibilidad orgánica, planificar contenido y mejorar flujos de conversión.
+- id: agent-plugins
+  order: 13
+  title: { en: Agent Plugins & Bundles, vi: Agent Plugins & Gói mở rộng, es: Plugins y paquetes de agentes }
+  description:
+    en: Find agent extensions that package skills, integrations and workflows.
+    vi: Tìm gói mở rộng agent gồm skill, tích hợp và quy trình làm việc.
+    es: Encontrar extensiones de agentes que agrupan skills, integraciones y flujos.
+- id: game-dev
+  order: 14
+  title: { en: Game development, vi: Phát triển game, es: Desarrollo de juegos }
+  description:
+    en: Game engine integrations, browser loops, 3D scenes and interactive asset specs.
+    vi: Tích hợp game engine, vòng lặp trình duyệt, cảnh 3D và đặc tả tài nguyên game.
+    es: Integraciones con motores de juego, bucles en navegador, escenas 3D y especificaciones de assets.
+- id: audio-music
+  order: 15
+  title: { en: Audio & music, vi: Âm thanh & nhạc, es: Audio y música }
+  description:
+    en: Voice synthesis, game sound effects, Web Audio and soundtrack production briefs.
+    vi: Tổng hợp giọng nói, hiệu ứng âm thanh game, Web Audio và kịch bản nhạc nền.
+    es: Síntesis de voz, efectos de sonido para juegos, Web Audio y guiones musicales.
+- id: databases
+  order: 16
+  title: { en: Databases & SQL, vi: Cơ sở dữ liệu & SQL, es: Bases de datos y SQL }
+  description:
+    en: Relational, analytical, graph and vector databases connected to coding agents and MCP clients.
+    vi: Cơ sở dữ liệu quan hệ, phân tích, đồ thị và vector kết nối với coding agent và MCP client.
+    es: Bases de datos relacionales, analíticas, de grafos y vectoriales conectadas a agentes y clientes MCP.
+- id: security
+  order: 17
+  title: { en: Security & identity, vi: Bảo mật & định danh, es: Seguridad e identidad }
+  description:
+    en: Vulnerability scanning, reverse engineering, secrets management, IAM and defensive audits.
+    vi: Quét lỗ hổng, dịch ngược mã nguồn, quản lý bí mật, định danh IAM và kiểm tra bảo mật.
+    es: Escaneo de vulnerabilidades, ingeniería inversa, gestión de secretos, IAM y auditorías defensivas.
+- id: search-web
+  order: 18
+  title: { en: 'Search, crawling & browser', vi: 'Tìm kiếm, crawl & trình duyệt', es: 'Búsqueda, rastreo y navegador' }
+  description:
+    en: Live web search, structured page extraction, scraping and browser automation for AI agents.
+    vi: Tìm kiếm web trực tiếp, trích xuất dữ liệu trang, crawl và tự động hóa trình duyệt cho AI agent.
+    es: Búsqueda web en vivo, extracción estructurada, rastreo y automatización de navegadores para agentes IA.
+- id: productivity
+  order: 19
+  title: { en: Productivity & communication, vi: Năng suất & giao tiếp, es: Productividad y comunicación }
+  description:
+    en: Notes, issue trackers, calendars, email, team chat and personal knowledge workspaces.
+    vi: Ghi chú, quản lý công việc, lịch, email, trò chuyện nhóm và không gian tri thức cá nhân.
+    es: Notas, gestores de incidencias, calendarios, correo, mensajería de equipo y espacios de conocimiento.
+- id: finance-commerce
+  order: 20
+  title: { en: 'Finance, trading & commerce', vi: 'Tài chính, giao dịch & thương mại', es: 'Finanzas, trading y comercio' }
+  description:
+    en: Payment gateways, e-commerce platforms, CRM, stock market feeds and financial analysis.
+    vi: Cổng thanh toán, nền tảng thương mại điện tử, CRM, dữ liệu thị trường và phân tích tài chính.
+    es: Pasarelas de pago, comercio electrónico, CRM, datos bursátiles y análisis financiero.
+- id: crypto-web3
+  order: 21
+  title: { en: 'Bitcoin, mining & Web3', vi: 'Bitcoin, đào coin & Web3', es: 'Bitcoin, minería y Web3' }
+  description:
+    en: Bitcoin nodes, PoW mining telemetry, Lightning Network wallets, on-chain analytics, DEXs and multi-chain Web3 protocols.
+    vi: Node Bitcoin, thông số đào PoW & hashprice, ví Lightning Network, phân tích on-chain, sàn DEX và giao thức Web3 đa chuỗi.
+    es: Nodos Bitcoin, telemetría de minería PoW, billeteras Lightning Network, analítica on-chain, DEX y protocolos Web3 multicadena.

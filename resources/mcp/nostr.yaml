@@ -1,0 +1,51 @@
+id: mcp-nostr
+slug: nostr
+type: mcp
+title: Nostr Protocol MCP Server
+summary: MCP server for the Nostr decentralized protocol, allowing AI assistants to query relays, inspect profiles, publish notes, and interact with Bitcoin Zaps.
+serverName: io.github.AbdelStark/nostr-mcp
+requiresAuth: unknown
+tags:
+  - nostr
+  - bitcoin
+  - zaps
+  - decentralized
+  - relays
+topics:
+  - crypto-web3
+  - productivity
+useCases:
+  - Search Nostr relays for Bitcoin developer discussions and protocol notes.
+  - Publish signed notes and inspect Lightning Zap receipts from an MCP client.
+publisher:
+  name: AbdelStark
+  url: https://github.com/AbdelStark
+sourceUrl: https://github.com/AbdelStark/nostr-mcp
+docsUrl: https://github.com/AbdelStark/nostr-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/AbdelStark/nostr-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "nostr": {
+            "url": "https://img.shields.io/badge/MCP"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Nostr Protocol MCP Server
+    summary: MCP server cho giao thức phi tập trung Nostr, cho phép trợ lý AI truy vấn relay, xem hồ sơ, đăng bài và tương tác với Bitcoin Zaps.
+  es:
+    title: Nostr Protocol MCP Server
+    summary: Servidor MCP para el protocolo descentralizado Nostr que permite consultar relays, inspeccionar perfiles, publicar notas e interactuar con Bitcoin Zaps.

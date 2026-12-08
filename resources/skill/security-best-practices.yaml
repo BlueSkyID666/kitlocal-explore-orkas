@@ -1,0 +1,31 @@
+id: skill-security-best-practices
+slug: security-best-practices
+type: skill
+title: Security Best Practices Review
+summary: "Language- and framework-specific security review workflow covering Python, JavaScript/TypeScript, and Go for secure-by-default coding checks."
+tags: [security, appsec, review, typescript, python, go]
+topics: [code-review, devops]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/security-best-practices
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/security-best-practices/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when explicitly reviewing Python, JavaScript/TypeScript, or Go code for common security vulnerabilities and hardening gaps.
+  - Use when requesting secure-by-default patterns for auth, input validation, headers, or data handling.
+howToGet: |
+  1. Open `skills/.curated/security-best-practices` in `openai/skills`.
+  2. Copy the skill directory into your agent's skills folder.
+  3. Review `SKILL.md` and bundled language references before running a security audit.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-security-threat-model, mcp-semgrep, mcp-snyk]
+i18n:
+  vi:
+    title: "Security Best Practices Review"
+    summary: "Quy trình rà soát bảo mật theo ngôn ngữ và framework cho Python, JavaScript/TypeScript và Go theo nguyên tắc an toàn mặc định."

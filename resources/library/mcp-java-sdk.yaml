@@ -1,0 +1,20 @@
+id: lib-mcp-java-sdk
+slug: mcp-java-sdk
+type: library
+title: MCP Java SDK
+summary: "The Java SDK for the Model Context Protocol: build MCP clients and servers on the JVM."
+tags: [mcp, java, sdk]
+topics: [java-spring, agent-building]
+publisher: { name: Model Context Protocol, url: "https://github.com/modelcontextprotocol" }
+websiteUrl: "https://github.com/modelcontextprotocol/java-sdk"
+docsUrl: "https://github.com/modelcontextprotocol/java-sdk"
+languages: [Java]
+jobs: [Build MCP servers and clients in Java]
+packages: [{ registry: maven, name: "io.modelcontextprotocol.sdk:mcp" }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: [skill-mcp-builder]
+i18n:
+  vi:
+    title: "MCP Java SDK"
+    summary: "SDK Java cho Model Context Protocol: xây MCP client và server trên JVM."

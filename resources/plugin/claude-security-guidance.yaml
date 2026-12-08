@@ -1,0 +1,59 @@
+id: plugin-claude-security-guidance
+slug: claude-security-guidance
+type: plugin
+title: Claude Security Guidance
+summary: Official Anthropic Claude Code hook plugin that inspects Edit, Write, and MultiEdit tool calls via PreToolUse hooks to warn about common security anti-patterns before changes land.
+tags:
+  - security
+  - hooks
+  - claude-code
+  - anthropic
+  - plugin
+topics:
+  - code-review
+  - agent-plugins
+publisher:
+  name: Anthropic
+  url: https://github.com/anthropics
+sourceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/anthropics/claude-plugins-official/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/.claude-plugin/plugin.json
+    note: Official Claude Code plugin in anthropics/claude-plugins-official.
+agent: claude-code
+repoUrl: https://github.com/anthropics/claude-plugins-official
+ref: main
+manifestPath: plugins/security-guidance/.claude-plugin/plugin.json
+marketplace: anthropics/claude-plugins-official
+installCommands:
+  - agent: claude-code
+    command: claude plugin install security-guidance@claude-plugins-official
+    evidenceUrl: https://code.claude.com/docs/en/plugins/install
+contents:
+  skills: 0
+  agents: 0
+  commands: 0
+  hooks: 4
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks:
+    - "PreToolUse (Edit, Write, MultiEdit security checks via hooks/hooks.json)"
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json
+i18n:
+  vi:
+    title: Claude Security Guidance (Hook Bảo mật)
+    summary: Plugin hook chính thức từ Anthropic cho Claude Code, kiểm tra các lệnh Edit, Write và MultiEdit qua PreToolUse để cảnh báo lỗ hổng bảo mật phổ biến trước khi ghi tệp.

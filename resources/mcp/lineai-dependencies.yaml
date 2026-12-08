@@ -1,0 +1,62 @@
+id: mcp-lineai-dependencies
+slug: lineai-dependencies
+type: mcp
+title: Lineai Software Dependency MCP
+summary: Official Lineai MCP server delivering software dependency graphs, upgrade risk intelligence, and package health metadata for AI coding workflows.
+serverName: io.github.lineai-intelligence/lineai-mcp-server
+requiresAuth: yes
+tags:
+  - dependencies
+  - sbom
+  - supply-chain
+  - packages
+topics:
+  - code-review
+  - security
+useCases:
+  - Evaluate breaking-change risks before bumping npm, PyPI, or Maven dependencies.
+  - Audit transitive dependency health during security and PR reviews.
+publisher:
+  name: lineai-intelligence
+  url: https://github.com/lineai-intelligence
+sourceUrl: https://github.com/lineai-intelligence/lineai-mcp-server
+docsUrl: https://github.com/lineai-intelligence/lineai-mcp-server
+license:
+  spdxId: MPL-2.0
+  name: Mozilla Public License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/lineai-intelligence/lineai-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "lineai-mcp-server": {
+            "command": "<PATH_TO_UV>/uv",
+            "args": [
+              "--directory",
+              "<PATH_TO_THIS_REPO>/lineai-mcp-server-main",
+              "run",
+              "lineai-mcp-server"
+            ],
+            "env": {
+              "LINEAI_SERVER_HOST": "<url to the server e.g. https://myco.app.lineai.net>",
+              "LINEAI_USERNAME": "<my username>",
+              "LINEAI_PASSWORD": "<my password>",
+              "LINEAI_WORKSPACE_NAME": "<my workspace>",
+              "LINEAI_DEBUG_MODE": "true"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Lineai Software Dependency MCP
+    summary: MCP server chính thức của Lineai cung cấp đồ thị phụ thuộc phần mềm, đánh giá rủi ro nâng cấp và tình trạng gói thư viện cho coding agent.
+  es:
+    title: Lineai Software Dependency MCP
+    summary: Servidor MCP oficial de Lineai que aporta grafos de dependencias, análisis de riesgo en actualizaciones y metadatos de salud de paquetes.

@@ -1,0 +1,55 @@
+id: mcp-dbhub
+slug: dbhub
+type: mcp
+title: DBHub Universal Database MCP
+summary: Token-efficient universal database MCP server connecting AI coding agents to PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, and SQLite.
+serverName: io.github.bytebase/dbhub
+requiresAuth: unknown
+tags:
+  - sql
+  - postgres
+  - mysql
+  - sqlserver
+  - sqlite
+topics:
+  - databases
+  - debugging
+useCases:
+  - Inspect schemas and run read-only SQL queries across multiple database engines.
+  - Reduce context-window bloat with compact schema summaries for coding agents.
+publisher:
+  name: bytebase
+  url: https://github.com/bytebase
+sourceUrl: https://github.com/bytebase/dbhub
+docsUrl: https://github.com/bytebase/dbhub
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/bytebase/dbhub
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "dbhub": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "dbhub"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: DBHub Universal Database MCP
+    summary: MCP server cơ sở dữ liệu đa năng tối ưu token giúp coding agent làm việc với PostgreSQL, MySQL, MariaDB, SQL Server, Oracle và SQLite.
+  es:
+    title: DBHub Universal Database MCP
+    summary: Servidor MCP universal de bases de datos eficiente en tokens que conecta agentes a PostgreSQL, MySQL, MariaDB, SQL Server, Oracle y SQLite.

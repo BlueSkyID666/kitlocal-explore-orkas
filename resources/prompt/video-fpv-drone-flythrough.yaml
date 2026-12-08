@@ -1,0 +1,108 @@
+id: prompt-video-fpv-drone-flythrough
+slug: video-fpv-drone-flythrough
+type: prompt
+title: One-take FPV flythrough
+summary: Describe a continuous camera route through a space with explicit gates and speed changes.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+  - Runway Gen-4.5
+purpose: Describe a continuous camera route through a space with explicit gates and speed changes.
+inputs:
+  - Scene
+  - Speed profile
+  - Main passage
+  - Final view
+variables:
+  - name: space
+    label: Scene
+    kind: select
+    required: true
+    options:
+      - A miniature botanical conservatory
+      - A paper model of an empty railway hall
+    defaultValue: A miniature botanical conservatory
+  - name: speed
+    label: Speed profile
+    kind: select
+    required: true
+    options:
+      - Slow entry, brisk corridor, soft stop
+      - Steady crawl, quicker exit
+    defaultValue: Slow entry, brisk corridor, soft stop
+  - name: gate
+    label: Main passage
+    kind: select
+    required: true
+    options:
+      - An open arch between plant beds
+      - A wide station doorway
+    defaultValue: An open arch between plant beds
+  - name: exit
+    label: Final view
+    kind: select
+    required: true
+    options:
+      - Round fountain seen from above
+      - Hall clock above the far platform
+    defaultValue: Round fountain seen from above
+template: >
+  Write a single uninterrupted, simulated FPV camera move through the scene. Place a concrete landmark
+  before and after the passage. Use foreground parallax to communicate speed and describe the timing of
+  the turn and elevation change. Keep direction and horizon changes legible. End on the specified view
+  with a brief hold.
+
+
+  Inputs
+
+  Scene: {{space}}
+
+  Speed profile: {{speed}}
+
+  Main passage: {{gate}}
+
+  Final view: {{exit}}
+
+
+  Return a timed path in three beats followed by a single continuous-shot model prompt.
+outputFormat: a timed path in three beats followed by a single continuous-shot model prompt.
+examples:
+  - title: Glasshouse path
+    values:
+      space: A miniature botanical conservatory
+      speed: Slow entry, brisk corridor, soft stop
+      gate: An open arch between plant beds
+      exit: Round fountain seen from above
+    sampleOutput: >-
+      0–2 s: drift above a planting label toward the arch. 2–5 s: thread the opening and rise beside the
+      fern shelf. 5–7 s: ease up into a top-down hold on the fountain.
+
+      Prompt: One continuous FPV glide through a miniature glasshouse, realistic parallax, a gentle
+      upward turn after the arch, and no visible edit.
+    previewAsset: /explore/previews/video-fpv-drone-flythrough.svg
+  - title: Paper station
+    values:
+      space: A paper model of an empty railway hall
+      speed: Steady crawl, quicker exit
+      gate: A wide station doorway
+      exit: Hall clock above the far platform
+    sampleOutput: >-
+      0–2 s: follow the ticket counter at a crawl. 2–5 s: pass through the wide doorway with the horizon
+      level. 5–7 s: accelerate over the platform tiles, tilt up to the clock and settle.
+
+      Prompt: A single FPV glide through a paper railway model with a steady approach, legible doorway
+      crossing and a slow final tilt.
+i18n:
+  vi:
+    title: Cảnh FPV bay xuyên không gian trong một cú máy
+    summary: Mô tả đường máy liền mạch qua không gian, có điểm xuyên cảnh và thay đổi tốc độ rõ ràng.

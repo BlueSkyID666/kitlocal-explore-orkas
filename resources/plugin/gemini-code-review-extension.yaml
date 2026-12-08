@@ -1,0 +1,57 @@
+id: plugin-gemini-code-review-extension
+slug: gemini-code-review-extension
+type: plugin
+title: Gemini CLI Code Review Extension
+summary: Official Gemini CLI extension bundling 1 review skill and 2 diff/PR review commands to inspect local git changes with zero hooks or telemetry.
+tags:
+  - code-review
+  - gemini-cli
+  - extension
+  - pull-request
+topics:
+  - code-review
+  - agent-plugins
+publisher:
+  name: Gemini CLI Extensions
+  url: https://github.com/gemini-cli-extensions
+sourceUrl: https://github.com/gemini-cli-extensions/code-review
+docsUrl: https://github.com/gemini-cli-extensions/code-review#readme
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/gemini-cli-extensions/code-review/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: gemini-cli
+    evidenceUrl: https://github.com/gemini-cli-extensions/code-review/blob/main/gemini-extension.json
+    note: Official Gemini CLI extension packaged with gemini-extension.json.
+agent: gemini-cli
+repoUrl: https://github.com/gemini-cli-extensions/code-review
+ref: main
+manifestPath: gemini-extension.json
+marketplace: null
+installCommands:
+  - agent: gemini-cli
+    command: gemini extensions install https://github.com/gemini-cli-extensions/code-review
+    evidenceUrl: https://geminicli.com/docs/extensions/
+contents:
+  skills: 1
+  agents: 0
+  commands: 2
+  hooks: 0
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks: []
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/gemini-cli-extensions/code-review/blob/main/gemini-extension.json
+i18n:
+  vi:
+    title: Extension Review Code cho Gemini CLI
+    summary: Extension chính thức cho Gemini CLI gồm 1 skill review và 2 lệnh kiểm tra git diff/PR tại chỗ mà không gắn hook hay gửi telemetry.

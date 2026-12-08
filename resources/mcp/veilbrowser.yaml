@@ -1,0 +1,55 @@
+id: mcp-veilbrowser
+slug: veilbrowser
+type: mcp
+title: VeilBrowser Raw CDP MCP
+summary: Lightweight Chrome DevTools Protocol (CDP) browser MCP server controlling real Chrome directly without heavy wrapper overhead.
+serverName: io.github.acunningham-ship-it/veilbrowser
+requiresAuth: unknown
+tags:
+  - chrome
+  - cdp
+  - browser
+  - automation
+  - web
+topics:
+  - search-web
+  - testing
+useCases:
+  - Drive real Chrome sessions over raw CDP for reliable frontend testing.
+  - Inspect live page state, network requests, and visual layouts cleanly.
+publisher:
+  name: acunningham-ship-it
+  url: https://github.com/acunningham-ship-it
+sourceUrl: https://github.com/acunningham-ship-it/veilbrowser
+docsUrl: https://github.com/acunningham-ship-it/veilbrowser
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/acunningham-ship-it/veilbrowser
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "veilbrowser": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@achamm/veilbrowser"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: VeilBrowser Raw CDP MCP
+    summary: MCP server điều khiển trực tiếp trình duyệt Chrome thật qua giao thức Chrome DevTools Protocol (CDP) gọn nhẹ, không cần lớp bọc nặng nề.
+  es:
+    title: VeilBrowser Raw CDP MCP
+    summary: Servidor MCP ligero basado en Chrome DevTools Protocol (CDP) que controla Chrome real directamente sin sobrecarga de capas intermedias.

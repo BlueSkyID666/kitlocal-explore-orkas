@@ -1,0 +1,102 @@
+id: prompt-video-character-dialogue
+slug: video-character-dialogue
+type: prompt
+title: Dialogue and facial performance
+summary: Write timed acting and audio cues for an original character with a short line.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+purpose: Write timed acting and audio cues for an original character with a short line.
+inputs:
+  - Character
+  - Spoken line
+  - Emotional shift
+  - Framing
+variables:
+  - name: character
+    label: Character
+    kind: select
+    required: true
+    options:
+      - A librarian at closing time
+      - A greenhouse caretaker
+    defaultValue: A librarian at closing time
+  - name: line
+    label: Spoken line
+    kind: select
+    required: true
+    options:
+      - You can bring it back tomorrow.
+      - It grew an inch overnight.
+    defaultValue: You can bring it back tomorrow.
+  - name: emotion
+    label: Emotional shift
+    kind: select
+    required: true
+    options:
+      - Mild concern to relief
+      - Concentration to quiet delight
+    defaultValue: Mild concern to relief
+  - name: framing
+    label: Framing
+    kind: select
+    required: true
+    options:
+      - Locked medium close-up
+      - Eye-level close-up
+    defaultValue: Locked medium close-up
+template: >
+  Direct one fictional speaker in a five-second clip. Include a short breath before the exact line, a
+  purposeful look, and one subtle expression after the last word. Use stable framing where the lips
+  remain visible. Set the voice and room tone, with enough space before and after the line for editing.
+
+
+  Inputs
+
+  Character: {{character}}
+
+  Spoken line: {{line}}
+
+  Emotional shift: {{emotion}}
+
+  Framing: {{framing}}
+
+
+  Return a single audiovisual prompt with time ranges and the exact dialogue on its own line.
+outputFormat: a single audiovisual prompt with time ranges and the exact dialogue on its own line.
+examples:
+  - title: Library closing
+    values:
+      character: A librarian at closing time
+      line: You can bring it back tomorrow.
+      emotion: Mild concern to relief
+      framing: Locked medium close-up
+    sampleOutput: |-
+      00:00–00:01 Locked medium close-up. The librarian glances down and draws a quiet breath.
+      00:01–00:04 Say softly and evenly: “You can bring it back tomorrow.”
+      00:04–00:05 Look up, relax the brow and hold. Keep room tone to a faint ventilation hum.
+    previewAsset: /explore/previews/video-character-dialogue.svg
+  - title: Greenhouse discovery
+    values:
+      character: A greenhouse caretaker
+      line: It grew an inch overnight.
+      emotion: Concentration to quiet delight
+      framing: Eye-level close-up
+    sampleOutput: |-
+      00:00–00:01 Eye-level close-up; eyes move from the ruler to a colleague and the lips part.
+      00:01–00:04 Say with quiet delight: “It grew an inch overnight.”
+      00:04–00:05 A small smile catches on one side. Keep dripping water behind the voice.
+i18n:
+  vi:
+    title: Thoại và biểu cảm gương mặt
+    summary: Soạn chỉ dẫn diễn xuất và âm thanh theo thời gian cho nhân vật tự tạo có một câu thoại ngắn.

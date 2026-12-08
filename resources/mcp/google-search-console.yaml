@@ -1,0 +1,51 @@
+id: mcp-google-search-console
+slug: google-search-console
+type: mcp
+title: Google Search Console SEO MCP
+summary: Leading Google Search Console MCP server giving AI SEO workflows direct access to search queries, impressions, CTR, positions, and URL inspection status.
+serverName: io.github.AminForou/mcp-gsc
+requiresAuth: yes
+tags:
+  - gsc
+  - seo
+  - search-console
+  - impressions
+  - clicks
+topics:
+  - seo-growth
+  - search-web
+useCases:
+  - Find high-impression, low-CTR keywords to optimize page titles and meta descriptions.
+  - Audit indexation issues and page-level organic click trends in GSC.
+publisher:
+  name: AminForou
+  url: https://github.com/AminForou
+sourceUrl: https://github.com/AminForou/mcp-gsc
+docsUrl: https://github.com/AminForou/mcp-gsc
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/AminForou/mcp-gsc
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "gsc": {
+            "url": "https://www.advancedgsc.com/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Google Search Console SEO MCP
+    summary: MCP server Google Search Console hàng đầu cung cấp trực tiếp dữ liệu từ khóa, lượt hiển thị, CTR, thứ hạng và trạng thái lập chỉ mục URL cho quy trình SEO bằng AI.
+  es:
+    title: Google Search Console SEO MCP
+    summary: Servidor MCP líder de Google Search Console que ofrece a flujos SEO acceso directo a consultas de búsqueda, impresiones, CTR, posiciones e inspección de URLs.

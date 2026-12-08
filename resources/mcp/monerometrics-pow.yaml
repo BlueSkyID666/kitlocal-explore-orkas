@@ -1,0 +1,38 @@
+id: mcp-monerometrics-pow
+slug: monerometrics-pow
+type: mcp
+title: MoneroMetrics PoW & Mining Observatory MCP
+summary: Reorg-aware Proof-of-Work network observatory MCP server tracking Monero chain reorganizations, orphan blocks, hashrate distribution, and mining pool stats.
+serverName: io.github.nowi333/monerometrics
+requiresAuth: no
+tags:
+  - monero
+  - mining
+  - pow
+  - reorg
+  - pools
+topics:
+  - crypto-web3
+  - devops
+useCases:
+  - Monitor PoW mining pool hashrate concentration and orphan block anomalies.
+  - Investigate real-time chain reorganizations and block propagation health.
+publisher:
+  name: nowi333
+  url: https://github.com/nowi333
+sourceUrl: https://github.com/nowi333/monerometrics
+docsUrl: https://github.com/nowi333/monerometrics
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: MoneroMetrics PoW & Mining Observatory MCP
+    summary: "MCP server giám sát mạng đào Proof-of-Work Monero theo thời gian thực: theo dõi chain reorg, block mồ côi, phân bổ hashrate và thống kê mining pool."
+  es:
+    title: MoneroMetrics PoW & Mining Observatory MCP
+    summary: Observatorio MCP de red Proof-of-Work consciente de reorganizaciones que rastrea reorgs de Monero, bloques huérfanos, distribución de hashrate y estadísticas de pools.

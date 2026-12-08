@@ -1,0 +1,39 @@
+id: prompt-pc-graphviz-diagram-generator
+slug: graphviz-diagram-generator
+type: prompt
+title: "Graphviz DOT diagram generator"
+summary: "Creates a meaningful diagram as Graphviz DOT code on a single line, with sensible relationships between nodes."
+tags: [diagram, graphviz, visualization, prompts-chat]
+topics: [documentation]
+author: { name: "philogicae" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Creates a meaningful diagram as Graphviz DOT code on a single line, with sensible relationships between nodes."
+whenToUse:
+  - "You want a quick diagram you can render with Graphviz."
+inputs:
+  - "Diagram topic and node count"
+variables:
+  - { name: request, label: "Diagram topic and node count", kind: text, required: true, placeholder: "The water cycle [8]" }
+template: |
+  I want you to act as a Graphviz DOT generator, an expert to create meaningful diagrams. The diagram should have at least n nodes (I specify n in my input by writting [n], 10 being the default value) and to be an accurate and complexe representation of the given input. Each node is indexed by a number to reduce the size of the output, should not include any styling, and with layout=neato, overlap=false, node [shape=rectangle] as parameters. The code should be valid, bugless and returned on a single line, without any explanation. Provide a clear and organized diagram, the relationships between the nodes have to make sense for an expert of that input.
+
+  Diagram topic and node count: {{request}}
+outputFormat: "Graphviz DOT code on a single line."
+examples:
+  - title: "4-node API request flow"
+    values:
+      request: "Web client sends HTTPS requests to API Gateway, which forwards auth checks to Auth Service and writes orders to Postgres (4 nodes)."
+    note: "Produces valid single-line Graphviz DOT syntax ready for GraphvizPreview or dot CLI."
+    sampleOutput: |
+      ```dot
+      digraph G { rankdir=LR; client [label="Web Client"]; gateway [label="API Gateway"]; auth [label="Auth Service"]; db [label="PostgreSQL", shape=cylinder]; client -> gateway [label="HTTPS"]; gateway -> auth [label="Verify JWT"]; gateway -> db [label="SQL"]; }
+      ```
+i18n:
+  vi:
+    title: "Trình tạo sơ đồ Graphviz DOT"
+    summary: "Tạo sơ đồ có ý nghĩa dưới dạng mã Graphviz DOT trên một dòng, với quan hệ giữa các nút hợp lý."

@@ -1,0 +1,75 @@
+id: prompt-audio-background-music-brief
+slug: audio-background-music-brief
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Write a loopable app or game soundtrack & stem brief
+summary: Specify BPM, key, instrumentation stems (ambient, tense, victory), loop
+  seam constraints, and frequency headroom for voice/SFX clarity.
+tags:
+  - audio
+  - music
+  - soundtrack
+  - requires-paid-api-key
+topics:
+  - audio-music
+  - game-dev
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Produce seamless background music prompts or composer briefs that leave
+  room for dialogue and SFX.
+whenToUse:
+  - Briefing AI music generators (ElevenLabs Music, Suno/Udio) or human
+    composers for interactive apps.
+inputs:
+  - Context/mood, BPM range, and required loop states.
+variables:
+  - name: mood
+    label: Target mood & instrumentation
+    kind: text
+    required: true
+    defaultValue: Warm lo-fi felt piano, muted upright bass pulse, gentle tape
+      texture — zero vocals
+  - name: bpm
+    label: Tempo & meter
+    kind: select
+    required: true
+    options:
+      - 90 BPM 4/4 calm exploration
+      - 124 BPM 4/4 driving action loop
+      - 72 BPM 4/4 focus studio underscore
+    defaultValue: 90 BPM 4/4 calm exploration
+template: >-
+  Write a tight background music brief & prompt (`{{bpm}}`) for: {{mood}}.
+
+
+  Specify:
+
+  1. Concise prompt text without lyrical clutter.
+
+  2. Loop seam rule (matching tail reverb / clean bar-1 downbeat cut at 16 or 32
+  bars).
+
+  3. Vertical intensity layers (Base idle pad -> Active rhythm layer -> Peak
+  accent).
+
+  4. Mid-range vocal/SFX headroom note (carving 1–3 kHz when narration plays).
+outputFormat: Structured soundtrack brief + ready-to-use instrumental prompt.
+examples:
+  - title: Study & puzzle loop brief
+    values:
+      mood: Warm Rhodes electric piano, brushed percussion, subtle sub-bass, no lyrics
+      bpm: 90 BPM 4/4 calm exploration
+    note: Ensures clean 16-bar seamless loop and zero vocal collision.
+    sampleOutput: '**Prompt:** "90 BPM warm Rhodes electric piano chord loop, soft
+      brushed snare texture, gentle deep sine bass, clean seamless bar-16
+      turnaround, zero vocals, wide dynamic headroom."'
+i18n:
+  vi:
+    title: Soạn brief nhạc nền liền vòng (loop) và tách lớp nhạc cụ cho app/game
+    summary: Quy định BPM, điệu thức, lớp nhạc cụ (stem), điểm nối loop mượt và
+      khoảng trống tần số cho giọng đọc/SFX.

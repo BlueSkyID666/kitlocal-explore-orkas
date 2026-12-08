@@ -1,0 +1,34 @@
+id: skill-ai-seo
+slug: ai-seo
+type: skill
+title: AI Search Visibility (GEO / AEO)
+summary: "Audit and content-structuring checklist for making documentation and product pages clear, verifiable, and citable by AI answer engines and search overviews."
+tags: [seo, geo, aeo, documentation, content]
+topics: [documentation, web-frontend]
+publisher: { name: "Corey Haines", url: "https://github.com/coreyhaines31" }
+repoUrl: "https://github.com/coreyhaines31/marketingskills"
+path: skills/ai-seo
+ref: main
+docsUrl: "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when evaluating how clearly your docs or product pages answer concrete user questions for AI answer engines.
+  - Use when deciding whether structured summaries, clear headings, or `llms.txt` add value to a site.
+howToGet: |
+  1. Open `skills/ai-seo` in `coreyhaines31/marketingskills`.
+  2. Copy the skill folder into your workspace skills directory.
+  3. Review `SKILL.md` alongside your site's existing technical SEO guidelines.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/coreyhaines31/marketingskills"
+    note: Published in `coreyhaines31/marketingskills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/coreyhaines31/marketingskills"
+    note: Published in `coreyhaines31/marketingskills`.
+related: [skill-web-design-guidelines]
+i18n:
+  vi:
+    title: "AI Search Visibility (GEO / AEO)"
+    summary: "Danh sách kiểm tra cấu trúc nội dung và tài liệu giúp trang web rõ ràng, dễ kiểm chứng và dễ được trích dẫn trong câu trả lời AI."

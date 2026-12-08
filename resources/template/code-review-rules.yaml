@@ -1,0 +1,41 @@
+id: tpl-code-review-rules
+slug: code-review-rules
+type: template
+title: Code review rules for humans and agents
+summary: "A review checklist you can drop into a repository so reviewers and coding agents apply the same standards: correctness, tests, security, and change hygiene."
+tags: [code-review, checklist, rules]
+topics: [code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+templateKind: rules
+fileName: docs/review-rules.md
+variables:
+  - { name: strictness, label: Strictness, kind: select, required: true, options: [Relaxed, Standard, Strict], defaultValue: Standard }
+  - { name: testPolicy, label: Test policy, kind: text, required: true, defaultValue: "New behavior needs a test; bug fixes need a regression test." }
+content: |
+  # Code review rules
+
+  Strictness: {{strictness}}
+
+  ## Must pass
+  1. The change does what its description says, and nothing else.
+  2. {{testPolicy}}
+  3. No secrets, tokens or personal data in code, logs or fixtures.
+  4. Errors are handled; failures are visible and not silently swallowed.
+  5. Public interfaces and behavior changes are called out in the description.
+
+  ## Look for
+  - Boundary and null cases, concurrency, and resource cleanup.
+  - Needless complexity and duplicated logic.
+  - Performance traps: unbounded loops/queries, repeated expensive work.
+  - Security: input validation, authorization checks, injection.
+
+  ## Review etiquette
+  - Label comments as blocker, suggestion, or question.
+  - Explain why, and propose a concrete alternative.
+i18n:
+  vi:
+    title: "Quy tắc review code cho người và agent"
+    summary: "Checklist review đặt vào repository để reviewer và coding agent áp dụng cùng một chuẩn: đúng đắn, kiểm thử, bảo mật và vệ sinh thay đổi."

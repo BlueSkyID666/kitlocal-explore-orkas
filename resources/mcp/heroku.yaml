@@ -1,0 +1,50 @@
+id: mcp-heroku
+slug: heroku
+type: mcp
+title: Heroku Platform MCP Server
+summary: Official Heroku Platform MCP server connecting AI agents to Heroku apps, dynos, add-ons, release logs, and PostgreSQL maintenance commands.
+serverName: io.github.heroku/heroku-mcp-server
+requiresAuth: yes
+tags:
+  - heroku
+  - paas
+  - dynos
+  - logs
+  - addons
+topics:
+  - devops
+  - debugging
+useCases:
+  - Inspect Heroku dyno status, release history, and runtime log tails.
+  - Manage Heroku add-ons, pipelines, and app scaling safely.
+publisher:
+  name: heroku
+  url: https://github.com/heroku
+sourceUrl: https://github.com/heroku/heroku-mcp-server
+docsUrl: https://github.com/heroku/heroku-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/heroku/heroku-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "heroku": {
+            "command": "heroku mcp:start"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Heroku Platform MCP Server
+    summary: MCP server chính thức của Heroku kết nối AI agent với ứng dụng Heroku, dyno, add-on, log phát hành và các lệnh bảo trì PostgreSQL.
+  es:
+    title: Heroku Platform MCP Server
+    summary: Servidor MCP oficial de Heroku Platform que conecta agentes de IA con aplicaciones, dynos, add-ons, logs de despliegues y mantenimiento de PostgreSQL.

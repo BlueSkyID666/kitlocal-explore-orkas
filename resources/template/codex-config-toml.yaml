@@ -1,0 +1,41 @@
+id: tpl-codex-config-toml
+slug: codex-config-toml
+type: template
+title: OpenAI Codex configuration (.codex/config.toml)
+summary: "Project or user .codex/config.toml starter defining safe approval policy, sandbox mode, model profile, and stdio MCP servers for Codex CLI."
+tags: [codex, config-toml, mcp, openai, sandbox]
+topics: [agent-building, agent-plugins]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+docsUrl: "https://developers.openai.com/codex/config-basic"
+related: [tpl-agents-md-nextjs, mcp-context7, mcp-playwright]
+templateKind: agent-config
+fileName: config.toml
+compatibility:
+  - agent: codex
+    evidenceUrl: https://developers.openai.com/codex/config-basic
+    note: Codex reads TOML configuration from ~/.codex/config.toml and project .codex/config.toml.
+variables:
+  - { name: modelName, label: Default model, kind: text, required: true, defaultValue: "gpt-5.3-codex" }
+  - { name: approvalPolicy, label: Approval policy, kind: select, required: true, options: [on-request, untrusted, on-failure, never], defaultValue: "on-request" }
+  - { name: sandboxMode, label: Sandbox mode, kind: select, required: true, options: [workspace-write, read-only, danger-full-access], defaultValue: "workspace-write" }
+  - { name: mcpAlias, label: MCP server alias, kind: text, required: true, defaultValue: "context7" }
+  - { name: mcpPackage, label: MCP npm package, kind: text, required: true, defaultValue: "@upstash/context7-mcp" }
+content: |
+  model = "{{modelName}}"
+  approval_policy = "{{approvalPolicy}}"
+  sandbox_mode = "{{sandboxMode}}"
+
+  [profiles.review]
+  sandbox_mode = "read-only"
+  approval_policy = "never"
+
+  [mcp_servers.{{mcpAlias}}]
+  command = "npx"
+  args = ["-y", "{{mcpPackage}}"]
+i18n:
+  vi:
+    title: "Cấu hình OpenAI Codex (.codex/config.toml)"
+    summary: "Tệp khởi đầu .codex/config.toml thiết lập chính sách phê duyệt lệnh, sandbox, profile review chỉ đọc và MCP server stdio cho Codex CLI."

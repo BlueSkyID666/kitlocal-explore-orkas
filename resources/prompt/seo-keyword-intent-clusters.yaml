@@ -1,0 +1,106 @@
+id: prompt-seo-keyword-intent-clusters
+slug: seo-keyword-intent-clusters
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+  - Gemini 2.5 Pro
+title: Cluster keywords by search intent and funnel stage
+summary: Group raw keyword lists into mutually exclusive topic clusters mapped
+  to dedicated landing pages, comparison guides, or docs to prevent
+  cannibalization.
+tags:
+  - seo
+  - keywords
+  - clustering
+  - content-ops
+topics:
+  - seo-growth
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Turn messy keyword exports into an actionable site architecture without
+  duplicate target URLs.
+whenToUse:
+  - You exported a raw list of candidate search queries and need clear page
+    assignments.
+inputs:
+  - Product category, candidate keywords, and existing URLs.
+variables:
+  - name: productNiche
+    label: Product or site focus
+    kind: text
+    required: true
+    placeholder: Local-first browser developer tools
+  - name: keywordsList
+    label: Candidate keywords
+    kind: textarea
+    required: true
+    placeholder: |-
+      json formatter offline
+      regex tester javascript
+      base64 decoder...
+  - name: existingUrls
+    label: Existing pages (optional)
+    kind: textarea
+    required: false
+    defaultValue: None provided
+    placeholder: |-
+      /tools/json-formatter
+      /tools/regex-tester
+template: >-
+  You are an SEO strategist organizing keywords for {{productNiche}}.
+
+
+  Existing pages:
+
+  {{existingUrls}}
+
+
+  Candidate keywords:
+
+  {{keywordsList}}
+
+
+  Group every keyword into distinct clusters. For each cluster provide: (1)
+  Primary keyword, (2) Search intent (informational, commercial comparison,
+  transactional tool), (3) Recommended URL action (map to existing page, create
+  new page, or merge), and (4) Cannibalization warnings if two queries belong on
+  one URL.
+outputFormat: Markdown table per cluster with primary query, supporting
+  variants, intent, target page type, and priority.
+examples:
+  - title: DevTools keyword triage
+    values:
+      productNiche: Privacy-first browser developer tools
+      keywordsList: |-
+        json formatter online
+        pretty print json local
+        json validator syntax error
+        cron expression tester
+        cron parser human readable
+      existingUrls: |-
+        /tools/json-formatter
+        /tools/cron-parser
+    note: Consolidates overlapping synonyms onto existing tool routes.
+    sampleOutput: >-
+      | Cluster | Primary Query | Supporting Queries | Intent | Action |
+
+      | --- | --- | --- | --- | --- |
+
+      | JSON Formatter | json formatter online | pretty print json local, json
+      validator syntax error | Transactional tool | Map all 3 to
+      `/tools/json-formatter` |
+
+      | Cron Builder | cron expression tester | cron parser human readable |
+      Transactional tool | Map both to `/tools/cron-parser` |
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Phân cụm từ khóa theo ý định tìm kiếm và phễu chuyển đổi
+    summary: Nhóm danh sách từ khóa thô thành các cụm chủ đề không trùng lặp, gắn rõ
+      từng loại trang đích để tránh tự cạnh tranh từ khóa.

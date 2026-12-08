@@ -1,0 +1,34 @@
+id: skill-brag-launch-video
+slug: brag-launch-video
+type: skill
+title: Brag launch video
+summary: Plan a short launch video around the product’s strongest interaction
+  and build an editable Hyperframes composition.
+tags:
+  - hyperframes
+  - launch-video
+topics:
+  - video-motion
+publisher:
+  name: latent-spaces
+  url: https://github.com/latent-spaces
+repoUrl: https://github.com/latent-spaces/brag
+path: skills/brag
+ref: main
+docsUrl: https://github.com/latent-spaces/brag/blob/main/skills/brag/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/latent-spaces/brag#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You have a working site and want a shareable product demo.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Video giới thiệu sản phẩm với Brag
+    summary: Lên video giới thiệu ngắn xoay quanh tương tác nổi bật nhất của sản
+      phẩm và dựng bản Hyperframes có thể chỉnh sửa.

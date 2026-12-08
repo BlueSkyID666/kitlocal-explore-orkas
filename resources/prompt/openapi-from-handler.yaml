@@ -1,0 +1,47 @@
+id: prompt-openapi-from-handler
+slug: openapi-from-handler
+type: prompt
+title: Generate an OpenAPI 3.1 spec from route handlers
+summary: Extracts a clean OpenAPI 3.1 YAML specification from backend route handlers and request/response types, explicitly marking inferred fields and missing error schemas.
+tags: [openapi, swagger, api, documentation, yaml, rest]
+topics: [documentation, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Turn existing server route handlers into an accurate, machine-checkable OpenAPI 3.1 document without fabricating undocumented behavior.
+whenToUse:
+  - Documenting internal or public HTTP endpoints built code-first in Express, Fastify, Next.js, FastAPI, or Spring.
+  - Generating a starting OpenAPI contract to feed SDK generators or API contract tests.
+inputs:
+  - One or more route handler files plus associated DTO, Zod, Pydantic, or TypeScript schemas.
+variables:
+  - { name: framework, label: Backend framework, kind: select, required: true, options: [Next.js Route Handler, Express / Fastify / Hono, FastAPI / Python, Spring Boot, Go net/http / Gin], defaultValue: "Next.js Route Handler" }
+  - { name: basePath, label: Base path, kind: text, required: false, placeholder: "e.g. /api/v1" }
+  - { name: handlers, label: Route handlers and schemas, kind: textarea, required: true, placeholder: "Paste route handler and validation schema code" }
+template: |
+  Generate a valid **OpenAPI 3.1.0** YAML document from the {{framework}} handler code below.
+  Base path: {{basePath}}
+
+  Rules:
+  1. Include `paths`, `components.schemas`, `parameters`, `requestBody`, and realistic `responses` (including 400/401/403/404/429/500 where handled in code).
+  2. Define reusable schemas in `components.schemas` instead of duplicating inline objects.
+  3. Include `securitySchemes` if bearer tokens, API keys, or cookies are checked in the code.
+  4. Provide short, accurate `examples` for requests and responses using safe placeholder values (no real tokens or PII).
+  5. After the YAML block, list every detail that was inferred or missing from the source code so a developer can verify it.
+
+  ```
+  {{handlers}}
+  ```
+outputFormat: "Valid OpenAPI 3.1.0 YAML block followed by a 'Verification Checklist' listing inferred types or missing error cases."
+examples:
+  - title: Next.js POST route with Zod validation
+    values:
+      framework: "Next.js Route Handler"
+      basePath: "/api/bookmarks"
+      handlers: "const Body = z.object({ url: z.string().url(), title: z.string().min(1).max(120) }); export async function POST(req: Request) { const parsed = Body.safeParse(await req.json()); if (!parsed.success) return Response.json({ error: 'invalid_input' }, { status: 400 }); return Response.json({ id: 'bm_123', ...parsed.data }, { status: 201 }); }"
+    note: Produces OpenAPI 3.1 YAML with 201 and 400 responses plus notes on missing auth scheme.
+i18n:
+  vi:
+    title: "Sinh đặc tả OpenAPI 3.1 từ mã nguồn route handler"
+    summary: "Trích xuất tài liệu OpenAPI 3.1 YAML chuẩn từ mã nguồn handler và lược đồ dữ liệu, đồng thời liệt kê rõ những chi tiết cần kiểm chứng lại."

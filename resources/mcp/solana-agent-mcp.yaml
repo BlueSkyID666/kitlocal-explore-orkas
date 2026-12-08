@@ -1,0 +1,55 @@
+id: mcp-solana-agent-mcp
+slug: solana-agent-mcp
+type: mcp
+title: Solana Blockchain MCP Server
+summary: Solana Agent Kit MCP server enabling AI assistants to inspect Solana accounts, SPL tokens, DeFi protocols, and on-chain transactions.
+serverName: io.github.sendaifun/solana-mcp
+requiresAuth: yes
+tags:
+  - solana
+  - web3
+  - defi
+  - spl
+  - blockchain
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Inspect Solana account balances, SPL token mints, and transaction signatures.
+  - Interact with Solana DeFi protocols and RPC endpoints from MCP clients.
+publisher:
+  name: sendaifun
+  url: https://github.com/sendaifun
+sourceUrl: https://github.com/sendaifun/solana-mcp
+docsUrl: https://github.com/sendaifun/solana-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/sendaifun/solana-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "solana": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "solana-mcp"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: Solana Blockchain MCP Server
+    summary: MCP server cho hệ sinh thái Solana (Solana Agent Kit) cho phép trợ lý AI tra cứu tài khoản, SPL token, giao thức DeFi và giao dịch on-chain.
+  es:
+    title: Solana Blockchain MCP Server
+    summary: Servidor MCP de Solana Agent Kit que permite a los asistentes inspeccionar cuentas Solana, tokens SPL, protocolos DeFi y transacciones on-chain.

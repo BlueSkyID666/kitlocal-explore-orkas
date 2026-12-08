@@ -1,0 +1,24 @@
+id: tool-gemini-cli
+slug: gemini-cli
+type: tool
+title: "Gemini CLI"
+summary: "Google's open-source AI agent for the terminal: work on code and automate tasks with Gemini models."
+tags: [coding-agent, terminal, open-source]
+topics: [agent-building]
+publisher: { name: "Google", url: "https://github.com/google-gemini" }
+docsUrl: "https://github.com/google-gemini/gemini-cli"
+jobs: [Agentic coding in the terminal]
+platforms: [CLI, macOS, Linux, Windows]
+languages: [Multi-language]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+cost:
+  model: freemium
+  evidenceUrl: "https://github.com/google-gemini/gemini-cli"
+  checkedAt: "2026-12-04"
+  note: "Apache-2.0 open-source CLI supporting Google AI Studio free-tier quotas (rate-limited) as well as paid Gemini API, Vertex AI, and Gemini Code Assist licenses."
+related: []
+i18n:
+  vi:
+    title: "Gemini CLI"
+    summary: "Agent AI mã nguồn mở của Google cho terminal: làm việc với code và tự động hóa tác vụ bằng các mô hình Gemini."

@@ -1,0 +1,55 @@
+id: mcp-ccxt-exchanges
+slug: ccxt-exchanges
+type: mcp
+title: CCXT Multi-Exchange Crypto MCP
+summary: High-performance CCXT MCP server connecting AI agents to 100+ cryptocurrency exchanges for unified tickers, order books, OHLCV candles, and portfolio tools.
+serverName: io.github.doggybee/mcp-server-ccxt
+requiresAuth: yes
+tags:
+  - ccxt
+  - crypto
+  - exchange
+  - binance
+  - trading
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Compare BTC and altcoin prices, spreads, and liquidity across Binance, Coinbase, OKX, and Bybit.
+  - Pull historical OHLCV market candles for quantitative backtesting and strategy analysis.
+publisher:
+  name: doggybee
+  url: https://github.com/doggybee
+sourceUrl: https://github.com/doggybee/mcp-server-ccxt
+docsUrl: https://github.com/doggybee/mcp-server-ccxt
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/doggybee/mcp-server-ccxt
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "ccxt": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@mcpfun/mcp-server-ccxt"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: CCXT Multi-Exchange Crypto MCP
+    summary: MCP server CCXT hiệu năng cao kết nối AI agent tới hơn 100 sàn giao dịch crypto để tra cứu giá, sổ lệnh, nến OHLCV và dữ liệu tài khoản thống nhất.
+  es:
+    title: CCXT Multi-Exchange Crypto MCP
+    summary: Servidor MCP CCXT de alto rendimiento que conecta agentes de IA con más de 100 exchanges cripto para tickers unificados, libros de órdenes, velas OHLCV y portafolios.

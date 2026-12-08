@@ -1,0 +1,43 @@
+id: mcp-alby-lightning
+slug: alby-lightning
+type: mcp
+title: Alby Bitcoin Lightning MCP
+summary: Official Alby MCP server connecting AI agents to Bitcoin Lightning wallets over Nostr Wallet Connect (NWC) for invoices, balances, and instant sats payments.
+serverName: io.github.getAlby/mcp
+requiresAuth: yes
+tags:
+  - bitcoin
+  - lightning
+  - nwc
+  - wallet
+  - payments
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Create and pay BOLT11 Lightning invoices via Nostr Wallet Connect.
+  - Check Lightning wallet balances and recent payment history from Claude or Cursor.
+publisher:
+  name: getAlby
+  url: https://github.com/getAlby
+sourceUrl: https://github.com/getAlby/mcp
+docsUrl: https://github.com/getAlby/mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/getAlby/mcp
+    language: bash
+    content: 'claude mcp add --transport http alby https://mcp.getalby.com/mcp --header "Authorization: Bearer nostr+walletconnect://..."'
+i18n:
+  vi:
+    title: Alby Bitcoin Lightning MCP
+    summary: MCP server chính thức của Alby kết nối AI agent với ví Bitcoin Lightning qua Nostr Wallet Connect (NWC) để tạo hóa đơn, kiểm tra số dư và thanh toán sats tức thì.
+  es:
+    title: Alby Bitcoin Lightning MCP
+    summary: Servidor MCP oficial de Alby que conecta agentes de IA a carteras Bitcoin Lightning mediante Nostr Wallet Connect (NWC) para facturas, saldos y pagos en sats.

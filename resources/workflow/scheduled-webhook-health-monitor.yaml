@@ -1,0 +1,83 @@
+id: wf-scheduled-webhook-health-monitor
+slug: scheduled-webhook-health-monitor
+type: workflow
+title: Set up a scheduled health monitor, cron check & alert runbook
+summary: Define a 5-minute cron synthetic monitor, wire up Sentry and Slack alerts, verify webhook probes with cURL, and pair every alert with an executable runbook.
+tags:
+  - monitoring
+  - cron
+  - webhooks
+  - runbook
+topics:
+  - devops
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Ensure every production alert fires reliably on real user impact and links directly to a tested triage runbook.
+prerequisites:
+  - Public or internal health-check endpoint URL returning structured status JSON.
+  - Configured alerting channels (Slack, Sentry, or GitHub Actions schedule).
+steps:
+  - title: Define the synthetic probe schedule and YAML monitor
+    description: |
+      Schedule a lightweight health probe every 5 minutes using `*/5 * * * *` and keep the monitor definition version-controlled:
+      ```yaml
+      name: Synthetic Health Probe
+      on:
+        schedule:
+          - cron: "*/5 * * * *"
+      jobs:
+        probe:
+          runs-on: ubuntu-latest
+          timeout-minutes: 2
+          steps:
+            - name: Check API health
+              run: curl -fsS --max-time 10 https://api.example.com/healthz
+      ```
+    resources:
+      - mcp-sentry
+      - mcp-slack
+    checks:
+      - Cron schedule `*/5 * * * *` matches your SLA without overwhelming upstream rate limits.
+      - Monitor fails fast on timeouts (`--max-time 10`) and non-2xx HTTP status codes.
+  - title: Test the probe payload and alert routing end to end
+    description: |
+      Verify the health endpoint response and webhook payload format before enabling paging:
+      ```bash
+      curl -fsS -H "Accept: application/json" https://api.example.com/healthz
+      ```
+    resources:
+      - prompt-incident-runbook-generator
+    checks:
+      - Alert payload includes service name, failing endpoint, and direct runbook link.
+      - Alert deduplication prevents storming Slack during prolonged outages.
+  - title: Attach an actionable on-call runbook and postmortem template
+    description: Pair each alert rule with exact first-5-minute diagnostics, safe mitigation toggles, and escalation thresholds, plus a blameless postmortem template.
+    resources:
+      - prompt-blameless-postmortem
+      - tpl-incident-report
+    checks:
+      - Any on-call engineer can follow the runbook at 3 AM without guessing commands.
+      - False-positive tuning thresholds are reviewed after the first week in production.
+outcome: A version-controlled synthetic health check paired with low-noise alerting and an on-call runbook ready for incidents.
+related:
+  - prompt-incident-runbook-generator
+  - wf-debug-production-incident
+  - mcp-sentry
+i18n:
+  vi:
+    title: Thiết lập giám sát sức khỏe định kỳ bằng Cron, Webhook & Runbook cảnh báo
+    summary: Cấu hình synthetic probe chạy mỗi 5 phút bằng cron, kết nối cảnh báo Sentry/Slack, kiểm thử cURL và gắn runbook xử lý tức thì cho từng cảnh báo.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Lệnh cURL treo vô hạn trên CI:** Luôn truyền `--max-time` và `--fail-with-body` để phát hiện lỗi nhanh và giải phóng runner.
+      - **Cảnh báo giả do nhiễu mạng:** Thêm cơ chế thử lại ngắn hoặc ngưỡng lỗi liên tiếp trước khi gửi cảnh báo khẩn.
+useCases:
+  - Setting up automated cron health probes for critical webhooks and API endpoints.
+  - Validating GitHub Actions schedule YAML, cron timing, and cURL smoke checks together.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Unbounded cURL hangs in CI:** Always pass `--max-time` and `--fail-with-body` so dead endpoints fail fast instead of burning runner minutes.
+  - **Noisy transient alerts:** Require consecutive failures or short retries before paging on-call engineers.

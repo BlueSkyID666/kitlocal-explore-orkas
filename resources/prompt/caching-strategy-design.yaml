@@ -1,0 +1,47 @@
+id: prompt-caching-strategy-design
+slug: caching-strategy-design
+type: prompt
+title: Design a caching and invalidation strategy
+summary: Evaluates read/write patterns, consistency tolerance, and traffic shape to recommend CDN, application, and Redis cache layers with clear invalidation and stampede protection.
+tags: [caching, redis, cdn, performance, architecture]
+topics: [devops, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Avoid stale-data bugs, cache stampedes, and accidental cross-user data leaks when introducing caching.
+whenToUse:
+  - Adding HTTP CDN caching, in-memory caching, or Redis read-through caching to a busy endpoint.
+  - Diagnosing stale reads or thundering-herd spikes after a cache flush.
+inputs:
+  - Endpoint behavior, read/write ratio, staleness tolerance, auth/personalization scope, and current infrastructure.
+variables:
+  - { name: workload, label: Endpoint and data access pattern, kind: textarea, required: true, placeholder: "Describe endpoint, read/write ratio, payload size, and per-user variance" }
+  - { name: staleness, label: Maximum acceptable staleness, kind: text, required: true, placeholder: "e.g. 60 seconds for catalog, 0 seconds for billing status" }
+  - { name: infra, label: Available infrastructure, kind: text, required: false, placeholder: "e.g. Cloudflare CDN, Next.js, Redis, PostgreSQL" }
+template: |
+  Design a pragmatic caching and invalidation plan for the workload below.
+  Maximum acceptable staleness: {{staleness}}
+  Available infrastructure: {{infra}}
+
+  Cover:
+  1. **Where to Cache (and Where Not To)**: Browser, CDN (`Cache-Control`, `Vary`, `ETag`, `stale-while-revalidate`), in-process, or shared Redis—explicitly guarding against caching personalized/authenticated responses publicly.
+  2. **Key Design & Versioning**: Exact key structure (tenant/locale/auth scope, schema version prefix) to avoid collisions and ease rollouts.
+  3. **Invalidation Strategy**: TTL vs event-driven purge/tag invalidation vs write-through, including failure modes when invalidation misses.
+  4. **Stampede & Cold-Start Protection**: Singleflight/locking, jittered TTLs, or background refresh.
+  5. **Observability & Kill Switch**: Hit-rate metrics, memory eviction bounds, and how to bypass the cache safely during an incident.
+
+  Workload:
+  {{workload}}
+outputFormat: "Architecture summary, exact cache-key & HTTP header table, invalidation flow, and failure-mode checklist."
+examples:
+  - title: Multi-locale product catalog API
+    values:
+      staleness: "Up to 5 minutes for prices, immediate purge on out-of-stock"
+      infra: "Cloudflare CDN, Redis, PostgreSQL"
+      workload: "GET /api/products/:id gets 2,000 req/s reads and ~5 writes/min; response varies by locale and currency header, no user-specific fields."
+    note: Recommends CDN public caching with explicit Vary/query keys, surrogate tags for out-of-stock purge, and jittered Redis TTL.
+i18n:
+  vi:
+    title: "Thiết kế chiến lược cache và xóa cache (invalidation)"
+    summary: "Đánh giá đặc thù đọc/ghi và độ trễ chấp nhận để đề xuất tầng cache CDN, ứng dụng, Redis kèm khóa cache, xóa cache và chống stampede."

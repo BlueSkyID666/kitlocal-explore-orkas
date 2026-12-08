@@ -1,0 +1,88 @@
+id: wf-monorepo-agent-governance-setup
+slug: monorepo-agent-governance-setup
+type: workflow
+title: Set up monorepo governance, boundaries, and MCP rules
+summary: Establish package ownership maps, AGENTS.md guardrails, TypeScript boundary rules, and shared .mcp.json configs so coding agents stay safe across workspaces.
+tags: [monorepo, agents-md, typescript, governance]
+topics: [agent-building, devops]
+useCases:
+  - Onboarding coding agents onto a Turborepo, pnpm, or Bun monorepo with multiple packages.
+  - Preventing agents from importing server packages into browser apps or editing shared lockfiles.
+  - Standardizing MCP server definitions across teammates and CI environments.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Give every coding agent and contributor clear package boundaries, exact workspace commands, and least-privilege MCP configuration from day one.
+prerequisites:
+  - A multi-package repository using npm, pnpm, yarn, or bun workspaces.
+  - Root write access to add instruction files and shared IDE configuration.
+steps:
+  - title: Map workspace packages and forbidden cross-imports
+    description: Document package ownership, public entrypoints, and which shared modules may never be imported by client bundles.
+    resources: [tpl-architecture-boundary-map, tpl-repo-structure-notes]
+    checks:
+      - Every workspace package lists its runtime target (browser, node, or shared pure).
+      - Deep imports into another package's internal `src/` directory are explicitly forbidden.
+  - title: Author root and scoped AGENTS.md instructions
+    description: Add exact filtered test/typecheck commands, PR hygiene rules, and edit restrictions so agents never run full-repo sweeps needlessly.
+    resources: [tpl-agents-md-monorepo, tpl-typescript-boundary-rules]
+    checks:
+      - Agents can run single-package lint and test commands without guessing flags.
+      - Secret files, generated artifacts, and lockfile policies are clearly stated.
+  - title: Configure shared workspace MCP servers
+    description: Wire Context7 and Git MCP into a shared `.mcp.json` using environment-variable placeholders rather than hardcoded tokens.
+    resources: [tpl-mcp-workspace-config, mcp-context7, mcp-git]
+    checks:
+      - Zero hardcoded API keys or absolute local machine paths appear in `.mcp.json`.
+      - Only read-only or scoped local tools are enabled by default.
+  - title: Verify guardrails with a fresh agent dry run
+    description: Start a clean agent session and confirm it resolves package paths, runs targeted checks, and refuses out-of-bounds imports.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Fresh session cites accurate package commands from `AGENTS.md`.
+      - Targeted lint and type-check pass across all modified workspaces.
+outcome: A documented monorepo rulebook, valid `.mcp.json`, and enforced package boundaries ready for multi-agent work.
+related: [tpl-agents-md-monorepo, tpl-architecture-boundary-map, tpl-mcp-workspace-config]
+body: |
+  ### Common pitfalls & guardrails
+  - **Root-wide lint traps:** Always document package-scoped commands (e.g. `pnpm --filter @app/web test`) so agents do not trigger 10-minute workspace rebuilds.
+  - **Credential leaks in `.mcp.json`:** Use `${ENV_VAR}` references or OS keychain helpers; never commit personal access tokens.
+
+  ```json
+  {
+    "mcpServers": {
+      "context7": {
+        "command": "npx",
+        "args": ["-y", "@upstash/context7-mcp"]
+      },
+      "git": {
+        "command": "uvx",
+        "args": ["mcp-server-git", "--repository", "."]
+      }
+    }
+  }
+  ```
+i18n:
+  vi:
+    title: "Thiết lập quy tắc monorepo, ranh giới module và cấu hình MCP"
+    summary: "Xây dựng bản đồ sở hữu package, rào chắn AGENTS.md, quy tắc ranh giới TypeScript và tệp .mcp.json dùng chung để coding agent làm việc an toàn trên nhiều workspace."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Chạy kiểm tra toàn repo không cần thiết:** Ghi rõ lệnh theo từng package (ví dụ `pnpm --filter @app/web test`) để agent không kích hoạt build lại toàn bộ monorepo.
+      - **Lộ token trong `.mcp.json`:** Chỉ dùng biến môi trường hoặc tham chiếu khóa cục bộ, không bao giờ commit token thật vào git.
+
+      ```json
+      {
+        "mcpServers": {
+          "context7": {
+            "command": "npx",
+            "args": ["-y", "@upstash/context7-mcp"]
+          },
+          "git": {
+            "command": "uvx",
+            "args": ["mcp-server-git", "--repository", "."]
+          }
+        }
+      }
+      ```

@@ -1,0 +1,51 @@
+id: mcp-backpow-mining-oracle
+slug: backpow-mining-oracle
+type: mcp
+title: BackPow PoW Mining Oracle MCP
+summary: Official Proof-of-Work mining oracle MCP server for solo mining odds, Bitcoin cost of production, network hashrate, and ASIC hardware economics.
+serverName: com.backpow/pow-mining-oracle
+requiresAuth: no
+tags:
+  - bitcoin
+  - mining
+  - pow
+  - hashrate
+  - asic
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Calculate Bitcoin solo mining probabilities, network difficulty, and ASIC breakeven electricity costs.
+  - Compare PoW mining hardware efficiency and real-time cost of production inside AI workflows.
+publisher:
+  name: BackpowCom
+  url: https://github.com/BackpowCom
+sourceUrl: https://github.com/BackpowCom/backpow-mcp-server
+docsUrl: https://github.com/BackpowCom/backpow-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/BackpowCom/backpow-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "backpow-mining-oracle": {
+            "url": "https://mcp.backpow.com/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: BackPow PoW Mining Oracle MCP
+    summary: "MCP server chính thức của BackPow cung cấp dữ liệu đào Proof-of-Work: xác suất solo mining, chi phí sản xuất Bitcoin, hashrate mạng và hiệu suất máy đào ASIC."
+  es:
+    title: BackPow PoW Mining Oracle MCP
+    summary: Servidor MCP oficial de oráculo de minería Proof-of-Work para calcular probabilidades de solo mining, costo de producción de Bitcoin, hashrate de red y economía de ASIC.

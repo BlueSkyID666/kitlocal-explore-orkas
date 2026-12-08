@@ -1,0 +1,91 @@
+id: prompt-image-character-turnaround-sheet
+slug: image-character-turnaround-sheet
+type: prompt
+title: Character turnaround and expression sheet
+summary: Define the features that stay fixed across front, side, three-quarter and expression panels.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Define the features that stay fixed across front, side, three-quarter and expression panels.
+inputs:
+  - Character
+  - Consistent features
+  - Expressions
+variables:
+  - name: subject
+    label: Character
+    kind: select
+    required: true
+    options:
+      - A bicycle courier with a yellow helmet
+      - A greenhouse robot with a round faceplate
+    defaultValue: A bicycle courier with a yellow helmet
+  - name: anchor
+    label: Consistent features
+    kind: select
+    required: true
+    options:
+      - Curled bangs; violet jacket; single satchel strap
+      - Two green status dots; square shoulders; white shell
+    defaultValue: Curled bangs; violet jacket; single satchel strap
+  - name: expressions
+    label: Expressions
+    kind: select
+    required: true
+    options:
+      - Focused, relieved, amused
+      - Curious, idle, surprised
+    defaultValue: Focused, relieved, amused
+template: >
+  Create an image specification for one original character shown in aligned panels. Use the same subject
+  scale, eye line, proportions and palette across front, profile and three-quarter views. Set a second
+  row for the three supplied expressions with matching framing. Keep the background neutral and specify
+  the identifiers that must never drift.
+
+
+  Inputs
+
+  Character: {{subject}}
+
+  Consistent features: {{anchor}}
+
+  Expressions: {{expressions}}
+
+
+  Return a 2-row sheet layout, a locked identity list and one concise generation prompt.
+outputFormat: a 2-row sheet layout, a locked identity list and one concise generation prompt.
+examples:
+  - title: Courier sheet
+    values:
+      subject: A bicycle courier with a yellow helmet
+      anchor: Curled bangs; violet jacket; single satchel strap
+      expressions: Focused, relieved, amused
+    sampleOutput: "Top row: front, right profile, front three-quarter at a shared ground line. Lower row:
+      focused, relieved, amused at eye level. Lock yellow helmet, curled bangs, violet jacket and one
+      satchel strap from left shoulder to right hip. Soft flat light, pale gray backdrop, same outfit and
+      head scale in all six panels."
+    previewAsset: /explore/previews/image-character-turnaround-sheet.svg
+  - title: Greenhouse robot sheet
+    values:
+      subject: A greenhouse robot with a round faceplate
+      anchor: Two green status dots; square shoulders; white shell
+      expressions: Curious, idle, surprised
+    sampleOutput: "Top row: front, right profile, three-quarter, all in orthographic framing. Bottom:
+      curious, idle, surprised via eye aperture only. Preserve a round faceplate, exactly two green
+      status dots, white shell and square shoulders across every panel. Use a cream backdrop without
+      props."
+i18n:
+  vi:
+    title: Bảng góc nhìn và biểu cảm nhân vật
+    summary: Xác định đặc điểm giữ nguyên ở góc trước, bên, ba phần tư và các ô biểu cảm.

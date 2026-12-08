@@ -1,0 +1,43 @@
+id: mcp-agent-native-seo
+slug: agent-native-seo
+type: mcp
+title: Agent-Native SEO & Search Console MCP
+summary: Open-source agent-native SEO MCP server combining real Search Console data, technical crawl diagnostics, and actionable content-gap workflows.
+serverName: io.github.iannuttall/seo
+requiresAuth: unknown
+tags:
+  - seo
+  - gsc
+  - keywords
+  - technical-seo
+  - audit
+topics:
+  - seo-growth
+  - search-web
+useCases:
+  - Run technical SEO audits backed by real Search Console impressions and clicks.
+  - Identify decaying pages and cannibalizing queries across a site.
+publisher:
+  name: iannuttall
+  url: https://github.com/iannuttall
+sourceUrl: https://github.com/iannuttall/seo
+docsUrl: https://github.com/iannuttall/seo
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/iannuttall/seo
+    language: bash
+    content: claude mcp add --transport http seoskill https://seoskill.dev/mcp
+i18n:
+  vi:
+    title: Agent-Native SEO & Search Console MCP
+    summary: MCP server SEO mã nguồn mở thiết kế cho AI agent kết hợp dữ liệu Search Console thực tế, chẩn đoán SEO kỹ thuật và phát hiện khoảng trống nội dung.
+  es:
+    title: Agent-Native SEO & Search Console MCP
+    summary: Servidor MCP open-source de SEO para agentes que combina datos reales de Search Console, diagnósticos técnicos de rastreo y detección de brechas de contenido.

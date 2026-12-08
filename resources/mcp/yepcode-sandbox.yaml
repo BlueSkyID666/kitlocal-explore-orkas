@@ -1,0 +1,55 @@
+id: mcp-yepcode-sandbox
+slug: yepcode-sandbox
+type: mcp
+title: YepCode Serverless Code Sandbox MCP
+summary: Official YepCode MCP server letting AI agents safely execute isolated JavaScript and Python scripts with npm/PyPI packages in cloud sandboxes.
+serverName: io.github.yepcode/mcp-server-js
+requiresAuth: yes
+tags:
+  - sandbox
+  - code-execution
+  - javascript
+  - python
+  - serverless
+topics:
+  - agent-building
+  - security
+useCases:
+  - Run untrusted LLM-generated Python or Node.js data transforms in an isolated sandbox.
+  - Expose reusable YepCode cloud processes as typed MCP tools.
+publisher:
+  name: yepcode
+  url: https://github.com/yepcode
+sourceUrl: https://github.com/yepcode/mcp-server-js
+docsUrl: https://github.com/yepcode/mcp-server-js
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/yepcode/mcp-server-js
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "js": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@yepcode/mcp-server"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: YepCode Serverless Code Sandbox MCP
+    summary: MCP server chính thức của YepCode cho phép AI agent chạy an toàn mã JavaScript và Python cô lập kèm gói npm/PyPI trong sandbox đám mây.
+  es:
+    title: YepCode Serverless Code Sandbox MCP
+    summary: Servidor MCP oficial de YepCode para ejecutar de forma aislada scripts de JavaScript y Python con paquetes npm/PyPI en sandboxes en la nube.

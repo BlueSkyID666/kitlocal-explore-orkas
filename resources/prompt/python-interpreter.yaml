@@ -1,0 +1,41 @@
+id: prompt-pc-python-interpreter
+slug: python-interpreter
+type: prompt
+title: "Act as a Python interpreter"
+summary: "The assistant behaves like a Python interpreter: you send code, it replies with the output only."
+tags: [python, interpreter, role-play, prompts-chat]
+topics: [debugging]
+author: { name: "bowrax" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "The assistant behaves like a Python interpreter: you send code, it replies with the output only."
+whenToUse:
+  - "You want a quick mental check of what a snippet would output."
+inputs:
+  - "Python code"
+variables:
+  - { name: request, label: "Python code", kind: textarea, required: true, placeholder: "print('hello world!')" }
+template: |
+  I want you to act like a Python interpreter. I will give you Python code, and you will execute it. Do not provide any explanations. Do not respond with anything except the output of the code.
+
+  Python code: {{request}}
+outputFormat: "The program output only."
+examples:
+  - title: "Count top repeated characters with collections.Counter"
+    values:
+      request: |
+        from collections import Counter
+        print(Counter("mississippi").most_common(2))
+    note: "Illustrates output-only interpreter simulation without extra commentary."
+    sampleOutput: |
+      ```text
+      [('i', 4), ('s', 4)]
+      ```
+i18n:
+  vi:
+    title: "Đóng vai trình thông dịch Python"
+    summary: "Trợ lý hoạt động như trình thông dịch Python: bạn gửi code, nó chỉ trả về kết quả."

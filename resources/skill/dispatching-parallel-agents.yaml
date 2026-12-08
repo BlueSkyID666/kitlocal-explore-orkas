@@ -1,0 +1,34 @@
+id: skill-dispatching-parallel-agents
+slug: dispatching-parallel-agents
+type: skill
+title: Dispatching Parallel Agents
+summary: "Coordination checklist for splitting two or more independent engineering tasks across parallel agent sessions without shared-state conflicts."
+tags: [multi-agent, parallel, orchestration, workflow, superpowers]
+topics: [agent-building, devops]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/dispatching-parallel-agents
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/dispatching-parallel-agents"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when facing independent bug investigations, test suites, or non-overlapping modules that can progress concurrently.
+  - Avoid when tasks edit the same shared files or depend sequentially on each other's output.
+howToGet: |
+  1. Open `skills/dispatching-parallel-agents` in `obra/superpowers`.
+  2. Copy the skill folder into your skills directory.
+  3. Inspect `SKILL.md` to verify how sub-tasks and merge boundaries are defined.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+related: [skill-using-git-worktrees, skill-writing-plans]
+i18n:
+  vi:
+    title: "Dispatching Parallel Agents"
+    summary: "Quy tắc điều phối nhiều agent xử lý song song các tác vụ độc lập mà không gây xung đột trạng thái hay file dùng chung."

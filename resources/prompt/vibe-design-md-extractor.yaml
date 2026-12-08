@@ -1,0 +1,121 @@
+id: prompt-vibe-design-md-extractor
+slug: vibe-design-md-extractor
+type: prompt
+title: Extract DESIGN.md from a reference
+summary: Convert visible design choices into named tokens and identify which interactions still need evidence.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Convert visible design choices into named tokens and identify which interactions still need evidence.
+inputs:
+  - Reference
+  - Primary component
+  - Output depth
+variables:
+  - name: reference
+    label: Reference
+    kind: select
+    required: true
+    options:
+      - Cream travel itinerary page with indigo section markers
+      - Dark audio editor with lime transport controls
+    defaultValue: Cream travel itinerary page with indigo section markers
+  - name: surface
+    label: Primary component
+    kind: select
+    required: true
+    options:
+      - Itinerary cards and date switcher
+      - Track rows and playback bar
+    defaultValue: Itinerary cards and date switcher
+  - name: scope
+    label: Output depth
+    kind: select
+    required: true
+    options:
+      - Tokens and two component recipes
+      - Tokens, responsive behavior and state matrix
+    defaultValue: Tokens and two component recipes
+template: >
+  Inspect the supplied screenshot or description and draft DESIGN.md for an engineer. Separate directly
+  observable traits from inferred values. Express approximate colors with a confidence note. Add
+  typography, spacing, radii and component recipes with keyboard, focus and reduced-motion requirements.
+  Record unsolved states as questions for live verification.
+
+
+  Inputs
+
+  Reference: {{reference}}
+
+  Primary component: {{surface}}
+
+  Output depth: {{scope}}
+
+
+  Return a Markdown DESIGN.md with Observations, Tokens, Components and Verify sections.
+outputFormat: a Markdown DESIGN.md with Observations, Tokens, Components and Verify sections.
+examples:
+  - title: Travel itinerary design
+    values:
+      reference: Cream travel itinerary page with indigo section markers
+      surface: Itinerary cards and date switcher
+      scope: Tokens and two component recipes
+    sampleOutput: >-
+      # Itinerary design
+
+      ## Observations
+
+      Cream canvas and indigo section markers. Date choices align to a common baseline.
+
+      ## Tokens
+
+      surface-canvas: warm off-white (estimate); marker-active: indigo (estimate). Prefer semantic token
+      names.
+
+      ## Components
+
+      Itinerary card: date, title, duration, then supporting context. Date switcher: use native buttons
+      and visible focus.
+
+      ## Verify
+
+      Exact colors, contrast of markers, selected styling and small-screen wrapping.
+    previewAsset: /explore/previews/vibe-design-md-extractor.svg
+  - title: Audio editor design
+    values:
+      reference: Dark audio editor with lime transport controls
+      surface: Track rows and playback bar
+      scope: Tokens, responsive behavior and state matrix
+    sampleOutput: >-
+      # Audio editor design
+
+      ## Observations
+
+      Dark track rows with lime play and pause controls.
+
+      ## Tokens
+
+      surface-track and surface-toolbar need separate values; action-active uses lime.
+
+      ## Components
+
+      Track row: label and mute button; show mute state in both text and icon. Playback: preserve
+      controls when the viewport narrows.
+
+      ## Verify
+
+      Check pointer and keyboard operation, contrast and seek behavior live.
+i18n:
+  vi:
+    title: Trích xuất DESIGN.md từ tài liệu tham chiếu
+    summary: Đặt tên token từ chi tiết thiết kế quan sát được và đánh dấu các tương tác còn thiếu bằng chứng.

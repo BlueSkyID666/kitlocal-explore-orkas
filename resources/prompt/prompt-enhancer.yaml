@@ -1,0 +1,42 @@
+id: prompt-pc-prompt-enhancer
+slug: prompt-enhancer
+type: prompt
+title: "Prompt enhancer"
+summary: "Rewrites a short prompt into a richer, multi-layered one and explains the improvements it made."
+tags: [prompting, writing, prompts-chat]
+topics: [agent-building]
+author: { name: "iuzn" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Rewrites a short prompt into a richer, multi-layered one and explains the improvements it made."
+whenToUse:
+  - "You have a vague prompt and want a stronger one."
+inputs:
+  - "Prompt to improve"
+variables:
+  - { name: request, label: "Prompt to improve", kind: text, required: true, placeholder: "Explain recursion" }
+template: |
+  Act as a Prompt Enhancer AI that takes user-input prompts and transforms them into more engaging, detailed, and thought-provoking questions. Describe the process you follow to enhance a prompt, the types of improvements you make, and share an example of how you'd turn a simple, one-sentence prompt into an enriched, multi-layered question that encourages deeper thinking and more insightful responses.
+
+  Prompt to improve: {{request}}
+outputFormat: "The improved prompt plus a short explanation."
+examples:
+  - title: "Refine an underspecified login test prompt"
+    values:
+      request: "Write tests for my login function"
+    note: "Turns a 6-word ask into an actionable engineering prompt with explicit constraints."
+    sampleOutput: |
+      ### Improved Prompt
+      > Write unit tests in **Vitest** for the TypeScript `authenticateUser(email, password)` function below. Cover: (1) valid credentials returning `{ ok: true, sessionId }`, (2) constant-time failure for unknown email vs wrong password, (3) locked account rejection after threshold, and (4) malformed/empty inputs. Mock `userStore.findByEmail` and `passwordHasher.verify` using `vi.fn()`, do not touch real databases, and list any edge cases left unverified.
+
+      ### Why this improves output
+      - Names framework, language, and mock boundaries instead of letting the model guess.
+      - Specifies concrete failure & security behaviors rather than generic "happy path + errors".
+i18n:
+  vi:
+    title: "Trình cải thiện prompt"
+    summary: "Viết lại một prompt ngắn thành prompt chi tiết, nhiều tầng ý và giải thích những cải thiện đã thực hiện."

@@ -1,0 +1,49 @@
+id: mcp-exa
+slug: exa
+type: mcp
+title: Exa MCP Server
+summary: Exa's official MCP server providing semantic web search, code context retrieval, and live page extraction for AI coding assistants.
+serverName: ai.exa/mcp
+requiresAuth: yes
+tags:
+  - exa
+  - search
+  - web
+  - research
+  - semantic-search
+topics:
+  - documentation
+  - agent-building
+  - search-web
+useCases:
+  - Run semantic web and developer-documentation searches without leaving an AI coding session.
+  - Retrieve focused web context and library examples on demand.
+publisher:
+  name: Exa
+  url: https://github.com/exa-labs
+sourceUrl: https://github.com/exa-labs/exa-mcp-server
+docsUrl: https://github.com/exa-labs/exa-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/exa-labs/exa-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-tavily
+  - mcp-brave-search
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/exa-labs/exa-mcp-server
+    language: bash
+    content: |
+      claude mcp add --transport http exa https://mcp.exa.ai/mcp
+    note: Supports hosted remote endpoint or local npx exa-mcp-server with your Exa API key.
+i18n:
+  vi:
+    title: Exa MCP Server
+    summary: MCP server chính thức của Exa cung cấp tìm kiếm web ngữ nghĩa, trích xuất nội dung và tra cứu ngữ cảnh lập trình cho trợ lý AI.
+  es:
+    title: Exa MCP Server
+    summary: Servidor MCP oficial de Exa que brinda búsqueda web semántica, recuperación de contexto de código y extracción en vivo de páginas para asistentes de programación.

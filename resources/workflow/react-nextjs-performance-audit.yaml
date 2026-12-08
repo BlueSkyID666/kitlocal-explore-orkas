@@ -1,0 +1,66 @@
+id: wf-react-nextjs-performance-audit
+slug: react-nextjs-performance-audit
+type: workflow
+title: Audit React rendering, App Router boundaries & Core Web Vitals
+summary: Measure LCP and INP in Chrome DevTools, inspect Server/Client boundaries, eliminate unnecessary re-renders, and trim heavy client bundles.
+tags:
+  - nextjs
+  - react
+  - performance
+  - web-vitals
+topics:
+  - web-frontend
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Cut client JavaScript weight and improve real-world LCP, CLS, and interaction latency on critical Next.js routes.
+prerequisites:
+  - A production build (`next build`) running locally so metrics reflect minified bundles.
+  - A target route URL and key interactive user flow to benchmark.
+steps:
+  - title: Capture baseline Web Vitals and trace waterfalls
+    description: Record a cold-load performance trace and network waterfall in Chrome DevTools to isolate render-blocking requests, LCP element delay, and main-thread long tasks.
+    resources:
+      - mcp-chrome-devtools
+      - skill-web-performance-audit
+    checks:
+      - Baseline LCP, CLS, INP, and transferred JS bytes are recorded before editing code.
+      - The exact LCP DOM element and its bottleneck phase are identified.
+  - title: Audit Server/Client boundaries and React render hotspots
+    description: Inspect `'use client'` boundaries for accidental server-data leakage or bloated client imports, and eliminate cascading effects or unstable props.
+    resources:
+      - prompt-nextjs-boundary-review
+      - prompt-react-performance-audit
+      - skill-vercel-react-best-practices
+    checks:
+      - Heavy libraries are dynamically imported or kept server-side where possible.
+      - Redundant effects, waterfalls, and unnecessary re-renders are removed.
+  - title: Re-measure and lock in regressions
+    description: Rebuild production output, re-run the identical Chrome DevTools trace, and compare before/after bundle sizes and Web Vitals.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - Measured LCP/INP or client bundle weight improves without breaking interactivity.
+      - Zero hydration warnings or layout shifts appear in console logs.
+outcome: Measurably faster Next.js routes with leaner client bundles and documented before/after Core Web Vitals evidence.
+related:
+  - prompt-nextjs-boundary-review
+  - prompt-react-performance-audit
+  - skill-web-performance-audit
+i18n:
+  vi:
+    title: Đánh giá hiệu năng React, ranh giới App Router & Core Web Vitals
+    summary: Đo LCP và INP bằng Chrome DevTools, rà soát ranh giới Server/Client, loại bỏ re-render dư thừa và cắt gọn bundle JavaScript phía client.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Import gói quá nặng vào client:** Tách module nặng bằng `next/dynamic` và kiểm tra kết quả phân tích bundle sau build.
+      - **Chuỗi `await` tuần tự:** Gộp các truy vấn độc lập bằng `Promise.all()` để tránh waterfall làm chậm TTFB và LCP.
+useCases:
+  - Reducing oversized client JS bundles and eliminating client-side fetch waterfalls in Next.js.
+  - Optimizing React re-renders, dynamic imports, and Core Web Vitals on heavy workbenches.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Barrel imports pulling whole libraries:** Import leaf icons/utilities directly or verify tree-shaking in bundle analyzer output.
+  - **Serial `await` chains:** Parallelize independent server queries with `Promise.all()` and push non-critical heavy panels behind `next/dynamic`.

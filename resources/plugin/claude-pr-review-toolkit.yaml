@@ -1,0 +1,59 @@
+id: plugin-claude-pr-review-toolkit
+slug: claude-pr-review-toolkit
+type: plugin
+title: Claude PR Review Toolkit
+summary: Official Anthropic code review bundle with 6 specialized subagents and 1 review command covering error handling, type design, test coverage, comment accuracy, and simplification.
+tags:
+  - code-review
+  - pull-request
+  - claude-code
+  - anthropic
+  - plugin
+topics:
+  - code-review
+  - testing
+  - agent-plugins
+publisher:
+  name: Anthropic
+  url: https://github.com/anthropics
+sourceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/README.md
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/anthropics/claude-plugins-official/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/pr-review-toolkit/.claude-plugin/plugin.json
+    note: Official Claude Code plugin in anthropics/claude-plugins-official.
+agent: claude-code
+repoUrl: https://github.com/anthropics/claude-plugins-official
+ref: main
+manifestPath: plugins/pr-review-toolkit/.claude-plugin/plugin.json
+marketplace: anthropics/claude-plugins-official
+installCommands:
+  - agent: claude-code
+    command: claude plugin install pr-review-toolkit@claude-plugins-official
+    evidenceUrl: https://code.claude.com/docs/en/plugins/install
+contents:
+  skills: 0
+  agents: 6
+  commands: 1
+  hooks: 0
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks: []
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit
+i18n:
+  vi:
+    title: Bộ Review PR cho Claude Code
+    summary: Gói review mã chính thức của Anthropic gồm 6 subagent chuyên biệt và 1 lệnh review về xử lý lỗi, thiết kế kiểu dữ liệu, độ phủ kiểm thử, comment và đơn giản hóa mã.

@@ -1,0 +1,51 @@
+id: mcp-nocodb
+slug: nocodb
+type: mcp
+title: NocoDB Open-Source Airtable MCP
+summary: MCP server for self-hosted NocoDB workspaces letting AI assistants read, create, update, and filter records across relational NocoDB tables.
+serverName: io.github.edwinbernadus/nocodb-mcp-server
+requiresAuth: yes
+tags:
+  - nocodb
+  - no-code
+  - database
+  - spreadsheet
+  - self-hosted
+topics:
+  - databases
+  - productivity
+useCases:
+  - Query and update NocoDB project trackers, CRMs, or inventory tables.
+  - Automate bulk record classification and enrichment in self-hosted NocoDB.
+publisher:
+  name: edwinbernadus
+  url: https://github.com/edwinbernadus
+sourceUrl: https://github.com/edwinbernadus/nocodb-mcp-server
+docsUrl: https://github.com/edwinbernadus/nocodb-mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/edwinbernadus/nocodb-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "nocodb": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "nocodb-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: NocoDB Open-Source Airtable MCP
+    summary: MCP server cho NocoDB tự lưu trữ giúp trợ lý AI đọc, tạo, cập nhật và lọc bản ghi trên các bảng dữ liệu quan hệ dạng bảng tính.
+  es:
+    title: NocoDB Open-Source Airtable MCP
+    summary: Servidor MCP para espacios NocoDB autoalojados que permite leer, crear, actualizar y filtrar registros en tablas relacionales.

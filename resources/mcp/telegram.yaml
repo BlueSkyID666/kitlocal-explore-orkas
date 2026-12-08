@@ -1,0 +1,43 @@
+id: mcp-telegram
+slug: telegram
+type: mcp
+title: Telegram Telethon MCP Server
+summary: Telethon-powered Telegram MCP server allowing MCP clients to read chats and channels, search message history, manage groups, and send messages.
+serverName: io.github.chigwell/telegram-mcp
+requiresAuth: yes
+tags:
+  - telegram
+  - telethon
+  - chat
+  - channels
+  - bots
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Summarize unread Telegram technical channels and crypto/dev communities.
+  - Search Telegram message history and draft replies from an AI assistant.
+publisher:
+  name: chigwell
+  url: https://github.com/chigwell
+sourceUrl: https://github.com/chigwell/telegram-mcp
+docsUrl: https://github.com/chigwell/telegram-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/chigwell/telegram-mcp
+    language: bash
+    content: claude mcp add --transport http telegram http://127.0.0.1:8765/mcp
+i18n:
+  vi:
+    title: Telegram Telethon MCP Server
+    summary: MCP server Telegram chạy trên Telethon cho phép MCP client đọc tin nhắn/kênh, tìm kiếm lịch sử hội thoại, quản lý nhóm và gửi tin nhắn.
+  es:
+    title: Telegram Telethon MCP Server
+    summary: Servidor MCP de Telegram basado en Telethon que permite leer chats y canales, buscar en el historial de mensajes, gestionar grupos y enviar mensajes.

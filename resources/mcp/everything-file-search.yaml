@@ -1,0 +1,43 @@
+id: mcp-everything-file-search
+slug: everything-file-search
+type: mcp
+title: Voidtools Everything Instant Search MCP
+summary: Instant Windows filesystem search MCP server powered by voidtools Everything SDK to locate files across millions of local paths in milliseconds.
+serverName: io.github.elis132/everything-mcp
+requiresAuth: unknown
+tags:
+  - windows
+  - file-search
+  - everything
+  - instant-search
+  - local
+topics:
+  - productivity
+  - debugging
+useCases:
+  - Locate files, logs, and assets across huge Windows drives in milliseconds.
+  - Filter local files by regex, extension, size, or modification timestamp.
+publisher:
+  name: elis132
+  url: https://github.com/elis132
+sourceUrl: https://github.com/elis132/everything-mcp
+docsUrl: https://github.com/elis132/everything-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/elis132/everything-mcp
+    language: bash
+    content: claude mcp add everything -- uvx everything-mcp
+i18n:
+  vi:
+    title: Voidtools Everything Instant Search MCP
+    summary: MCP server tìm kiếm tệp tức thì trên Windows dựa trên voidtools Everything SDK giúp tìm chính xác tệp trong hàng triệu đường dẫn chỉ trong vài mili giây.
+  es:
+    title: Voidtools Everything Instant Search MCP
+    summary: Servidor MCP de búsqueda instantánea en Windows impulsado por voidtools Everything SDK para localizar archivos entre millones de rutas en milisegundos.

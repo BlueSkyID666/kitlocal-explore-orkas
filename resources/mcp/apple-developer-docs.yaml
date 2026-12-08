@@ -1,0 +1,54 @@
+id: mcp-apple-developer-docs
+slug: apple-developer-docs
+type: mcp
+title: Apple Developer Docs MCP
+summary: Fast MCP server indexing official Apple Developer Documentation for Swift, SwiftUI, UIKit, Metal, and WWDC APIs.
+serverName: io.github.kimsungwhee/apple-docs-mcp
+requiresAuth: unknown
+tags:
+  - apple
+  - swiftui
+  - ios
+  - macos
+  - documentation
+topics:
+  - documentation
+  - code-review
+useCases:
+  - Look up current SwiftUI modifiers, concurrency APIs, and iOS framework deprecations.
+  - Eliminate outdated iOS SDK hallucinations in coding agents.
+publisher:
+  name: kimsungwhee
+  url: https://github.com/kimsungwhee
+sourceUrl: https://github.com/kimsungwhee/apple-docs-mcp
+docsUrl: https://github.com/kimsungwhee/apple-docs-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/kimsungwhee/apple-docs-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "apple-docs": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@kimsungwhee/apple-docs-mcp"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Apple Developer Docs MCP
+    summary: MCP server tra cứu nhanh tài liệu chính thức Apple Developer cho Swift, SwiftUI, UIKit, Metal và các API WWDC mới nhất.
+  es:
+    title: Apple Developer Docs MCP
+    summary: Servidor MCP rápido que indexa la documentación oficial de Apple Developer para Swift, SwiftUI, UIKit, Metal y APIs de la WWDC.

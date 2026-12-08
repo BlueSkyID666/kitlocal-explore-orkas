@@ -1,0 +1,43 @@
+id: mcp-kraken-exchange
+slug: kraken-exchange
+type: mcp
+title: Kraken Crypto Exchange MCP
+summary: Official Kraken CLI and MCP server for querying crypto spot, futures, and tokenized asset markets, order books, and account balances.
+serverName: io.github.krakenfx/kraken-cli
+requiresAuth: yes
+tags:
+  - kraken
+  - crypto
+  - exchange
+  - trading
+  - futures
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Query real-time BTC/ETH order books, OHLCV candles, and funding rates on Kraken.
+  - Inspect spot and futures portfolio balances through authenticated MCP tools.
+publisher:
+  name: krakenfx
+  url: https://github.com/krakenfx
+sourceUrl: https://github.com/krakenfx/kraken-cli
+docsUrl: https://github.com/krakenfx/kraken-cli
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/krakenfx/kraken-cli
+    language: bash
+    content: claude mcp add kraken -- "$HOME/.cargo/bin/kraken-mcp" -s market,paper,feedback
+i18n:
+  vi:
+    title: Kraken Crypto Exchange MCP
+    summary: CLI và MCP server chính thức của sàn Kraken hỗ trợ tra cứu thị trường crypto spot, futures, sổ lệnh và quản lý danh mục tài khoản.
+  es:
+    title: Kraken Crypto Exchange MCP
+    summary: CLI y servidor MCP oficial de Kraken para consultar mercados cripto spot, futuros y activos tokenizados, libros de órdenes y saldos de cuenta.

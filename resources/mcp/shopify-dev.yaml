@@ -1,0 +1,48 @@
+id: mcp-shopify-dev
+slug: shopify-dev
+type: mcp
+title: Shopify Dev MCP
+summary: Shopify's official developer MCP server providing live Shopify Admin/Storefront GraphQL schema lookup, API documentation, and app scaffolding guidance.
+serverName: com.shopify/dev-mcp
+requiresAuth: no
+tags:
+  - shopify
+  - graphql
+  - ecommerce
+  - documentation
+topics:
+  - documentation
+  - web-frontend
+  - finance-commerce
+useCases:
+  - Validate Shopify Admin and Storefront GraphQL queries against current API schemas.
+  - Look up Shopify Functions, Polaris UI, and Hydrogen docs directly inside an IDE.
+publisher:
+  name: Shopify
+  url: https://github.com/Shopify
+sourceUrl: https://github.com/Shopify/shopify-ai-toolkit
+docsUrl: https://github.com/Shopify/shopify-ai-toolkit
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/Shopify/shopify-ai-toolkit/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-stripe
+  - mcp-context7
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/Shopify/shopify-ai-toolkit
+    language: bash
+    content: |
+      claude mcp add --transport stdio shopify-dev -- npx -y @shopify/dev-mcp@latest
+    note: Read-only developer documentation and schema server; does not require store credentials.
+i18n:
+  vi:
+    title: Shopify Dev MCP
+    summary: MCP server chính thức cho lập trình viên của Shopify, cung cấp tra cứu schema GraphQL Admin/Storefront và tài liệu API mới nhất.
+  es:
+    title: Shopify Dev MCP
+    summary: Servidor MCP oficial de Shopify para desarrolladores con consulta en vivo de esquemas GraphQL Admin/Storefront, documentación API y guías de scaffolding.

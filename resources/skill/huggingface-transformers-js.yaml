@@ -1,0 +1,34 @@
+id: skill-huggingface-transformers-js
+slug: huggingface-transformers-js
+type: skill
+title: "Transformers.js Browser & Node ML"
+summary: "Run Hugging Face ONNX and WebGPU ML models directly in JavaScript and TypeScript for NLP, vision, speech, and embeddings with zero backend."
+tags: [huggingface, transformers-js, onnx, webgpu, local-ai]
+topics: [agent-building, web-frontend]
+publisher: { name: "Hugging Face", url: "https://github.com/huggingface" }
+repoUrl: "https://github.com/huggingface/skills"
+path: skills/transformers-js
+ref: main
+docsUrl: "https://github.com/huggingface/skills/tree/main/skills/transformers-js"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/huggingface/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when running local ML pipelines (embeddings, Whisper, OCR, vision, classification) in browser or Node via `@huggingface/transformers`."
+  - "Use when configuring ONNX quantization (`q4`/`q8`), WebGPU vs WASM backends, and Web Worker model loading."
+howToGet: |
+  1. Install directly with `npx skills add huggingface/skills --skill transformers-js` or open `skills/transformers-js` in `huggingface/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: "Published in official `huggingface/skills` (skills/transformers-js)."
+  - agent: codex
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: "Published in official `huggingface/skills` (skills/transformers-js)."
+related: [skill-hf-cli, skill-huggingface-datasets, skill-huggingface-spaces]
+i18n:
+  vi:
+    title: "Chạy ML trên trình duyệt với Transformers.js"
+    summary: "Chạy mô hình ONNX và WebGPU của Hugging Face trực tiếp bằng JavaScript/TypeScript cho NLP, thị giác, giọng nói và embedding ngay tại trình duyệt."

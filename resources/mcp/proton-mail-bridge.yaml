@@ -1,0 +1,43 @@
+id: mcp-proton-mail-bridge
+slug: proton-mail-bridge
+type: mcp
+title: Proton Mail Local Bridge MCP
+summary: Local-first Proton Mail MCP server and CLI communicating over Proton Bridge so encrypted email search and drafting stay completely on your machine.
+serverName: io.github.googlarz/proton-mail-bridge-client
+requiresAuth: yes
+tags:
+  - proton-mail
+  - email
+  - privacy
+  - imap
+  - local
+topics:
+  - productivity
+  - security
+useCases:
+  - Search and summarize encrypted Proton Mail threads locally without third-party clouds.
+  - Create draft replies in Proton Mail for manual review before sending.
+publisher:
+  name: googlarz
+  url: https://github.com/googlarz
+sourceUrl: https://github.com/googlarz/proton-mail-bridge-client
+docsUrl: https://github.com/googlarz/proton-mail-bridge-client
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/googlarz/proton-mail-bridge-client
+    language: bash
+    content: claude mcp add proton-mail-bridge \
+i18n:
+  vi:
+    title: Proton Mail Local Bridge MCP
+    summary: MCP server và CLI ưu tiên cục bộ cho Proton Mail kết nối qua Proton Bridge giúp tìm kiếm và soạn email mã hóa hoàn toàn ngay trên máy của bạn.
+  es:
+    title: Proton Mail Local Bridge MCP
+    summary: Servidor MCP y CLI local-first para Proton Mail que se comunica mediante Proton Bridge para que la búsqueda y redacción cifrada no salga de tu máquina.

@@ -1,0 +1,34 @@
+id: skill-vercel-react-view-transitions
+slug: vercel-react-view-transitions
+type: skill
+title: "Vercel React View Transitions"
+summary: "Official Vercel guide for React `<ViewTransition>`, `addTransitionType`, shared-element route animations, and native CSS view transitions."
+tags: [vercel, react, nextjs, view-transitions, animation]
+topics: [web-frontend, vibe-coding-ui]
+publisher: { name: "Vercel Labs", url: "https://github.com/vercel-labs" }
+repoUrl: "https://github.com/vercel-labs/agent-skills"
+path: skills/react-view-transitions
+ref: main
+docsUrl: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when adding route transitions, shared-element animations, or list reorders with React `<ViewTransition>`."
+  - "Use when integrating CSS view transition pseudo-elements and `addTransitionType` in Next.js apps."
+howToGet: |
+  1. Install directly with `npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions` or open `skills/react-view-transitions` in `vercel-labs/agent-skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: "Published in official `vercel-labs/agent-skills` (skills/react-view-transitions)."
+  - agent: codex
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: "Published in official `vercel-labs/agent-skills` (skills/react-view-transitions)."
+related: [skill-vercel-react-best-practices, skill-vercel-composition-patterns, skill-animation-performance]
+i18n:
+  vi:
+    title: "Vercel React View Transitions"
+    summary: "Hướng dẫn chính thức từ Vercel về `<ViewTransition>`, `addTransitionType`, chuyển cảnh phần tử chung và animation chuyển trang thuần CSS."

@@ -1,0 +1,57 @@
+id: prompt-sql-query-optimization
+slug: sql-query-optimization
+type: prompt
+title: Review SQL query performance and indexes
+summary: Analyzes a SQL query alongside table schemas or an EXPLAIN plan to pinpoint full scans, missing composite indexes, lock risks, and safer rewrites.
+tags: [sql, database, performance, indexing, postgres, mysql]
+topics: [code-review, debugging]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Catch expensive table scans, non-sargable predicates, and suboptimal indexes before a query slows down production.
+whenToUse:
+  - A query appears in slow-query logs or shows high latency in staging.
+  - You are adding a new reporting or pagination query over a growing table.
+inputs:
+  - The SQL query, target database engine, relevant table/index DDL, and optional EXPLAIN ANALYZE output.
+variables:
+  - { name: engine, label: Database engine, kind: select, required: true, options: [PostgreSQL, MySQL / MariaDB, SQLite, SQL Server], defaultValue: PostgreSQL }
+  - { name: query, label: SQL query, kind: textarea, required: true, placeholder: "SELECT ... FROM orders WHERE ..." }
+  - { name: schema, label: Table & index DDL or EXPLAIN output, kind: textarea, required: false, placeholder: "Paste CREATE TABLE / CREATE INDEX or EXPLAIN ANALYZE" }
+  - { name: rowScale, label: Approximate table scale, kind: text, required: false, placeholder: "e.g. 20M rows in orders, 2M in users" }
+template: |
+  Analyze this {{engine}} query for performance, indexing, and correctness.
+  Approximate table scale: {{rowScale}}
+
+  Inspect:
+  1. Non-sargable predicates (functions on indexed columns, leading wildcards, implicit type casts).
+  2. Join order, fan-out risks, correlated subqueries, and unnecessary sorts or DISTINCT calls.
+  3. Pagination issues (large OFFSET vs keyset/cursor pagination).
+  4. Exact composite index recommendations (column order, partial/covering options) and their write-amplification trade-off.
+  5. Lock or memory hazards if run concurrently in production.
+
+  Provide a rewritten SQL query where beneficial and clearly list what cannot be confirmed without EXPLAIN ANALYZE or cardinality stats.
+
+  Query:
+  ```sql
+  {{query}}
+  ```
+
+  Schema / EXPLAIN:
+  ```sql
+  {{schema}}
+  ```
+outputFormat: "Markdown sections: Bottlenecks (ranked by impact), Recommended Indexes (with DDL), Rewritten Query, and Missing Telemetry Needed."
+examples:
+  - title: Slow date-filtered orders query
+    values:
+      engine: PostgreSQL
+      rowScale: "15M rows in orders"
+      query: "SELECT * FROM orders WHERE DATE(created_at) = '2026-11-01' AND tenant_id = 42 ORDER BY id DESC LIMIT 50 OFFSET 5000;"
+      schema: "CREATE INDEX idx_orders_created_at ON orders(created_at);"
+    note: Flags DATE(created_at) preventing index use, suggests range predicate + composite (tenant_id, created_at, id) index and keyset pagination.
+i18n:
+  vi:
+    title: "Tối ưu truy vấn SQL và đề xuất chỉ mục"
+    summary: "Phân tích truy vấn SQL cùng lược đồ bảng hoặc EXPLAIN để tìm quét toàn bảng, thiếu chỉ mục tổng hợp, rủi ro khóa và đề xuất viết lại an toàn."

@@ -1,0 +1,34 @@
+id: skill-claude-automation-recommender
+slug: claude-automation-recommender
+type: skill
+title: Claude Code automation recommender
+summary: Review recurring work in a repository and map it to a suitable Claude
+  Code skill, hook or connector.
+tags:
+  - claude-code
+  - plugin
+topics:
+  - agent-plugins
+publisher:
+  name: anthropics
+  url: https://github.com/anthropics
+repoUrl: https://github.com/anthropics/claude-plugins-official
+path: plugins/claude-code-setup/skills/claude-automation-recommender
+ref: main
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md
+license:
+  spdxId: Apache-2.0
+  name: Apache-2.0
+  url: https://github.com/anthropics/claude-plugins-official#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You want to evaluate where an extension would cut repeated work in a project.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Đề xuất tự động hóa cho Claude Code
+    summary: Rà soát công việc lặp lại trong repo và chọn skill, hook hoặc trình kết
+      nối Claude Code phù hợp.

@@ -1,0 +1,65 @@
+id: wf-release-notes-and-semver-cut
+slug: release-notes-and-semver-cut
+type: workflow
+title: Cut a clean release with changelogs & breaking-change audits
+summary: Audit API and config diffs for SemVer impact, turn raw commit history into readable user-facing release notes, and publish a verified GitHub release.
+tags:
+  - release
+  - changelog
+  - semver
+  - github
+topics:
+  - documentation
+  - devops
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Publish accurate SemVer releases whose changelogs clearly communicate breaking changes, migration steps, and verified fixes.
+prerequisites:
+  - Previous release tag and clean commits merged onto your release branch.
+  - Access to GitHub repository tags and releases.
+steps:
+  - title: Audit diffs for breaking changes and SemVer bump
+    description: Compare public APIs, CLI flags, environment variables, and database schemas since the last tag to pick the honest MAJOR, MINOR, or PATCH version.
+    resources:
+      - prompt-api-breaking-change-audit
+      - mcp-github
+    checks:
+      - Any breaking contract change triggers a MAJOR bump (or explicit migration notes pre-1.0).
+      - Deprecations include clear replacement instructions.
+  - title: Generate user-focused release notes from commits
+    description: Group commits into Highlights, Fixes, Security, and Breaking Changes written for downstream users instead of dumping raw git one-liners.
+    resources:
+      - prompt-changelog-from-commits
+      - prompt-write-commit-message
+    checks:
+      - Internal chores and reverted WIP commits are filtered out of user-facing notes.
+      - Breaking changes appear at the very top with concrete upgrade snippets.
+  - title: Tag, verify artifacts, and publish the release
+    description: Confirm CI is green on the release commit, create the signed/annotated tag, and verify published packages or release assets install cleanly.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - CI checks pass 100% on the exact tagged commit SHA.
+      - Release notes render cleanly on GitHub with working PR/issue references.
+outcome: A cleanly versioned release with clear migration guidance, accurate release notes, and verified build artifacts.
+related:
+  - prompt-changelog-from-commits
+  - prompt-api-breaking-change-audit
+  - mcp-github
+i18n:
+  vi:
+    title: Phát hành bản release chuẩn SemVer kèm changelog & rà soát breaking change
+    summary: Kiểm tra diff API để chọn đúng phiên bản SemVer, biến lịch sử commit thành release notes rõ ràng cho người dùng và xuất bản GitHub Release.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Bịa tính năng trong changelog:** Chỉ tổng hợp từ các commit/PR đã merge, nêu rõ thay đổi có ảnh hưởng tương thích ngược.
+      - **Đánh nhầm version SemVer:** Kiểm tra thay đổi ở export công khai, tham số CLI và giá trị mặc định trước khi chốt minor hay major.
+useCases:
+  - Drafting accurate user-facing release notes from merged commits and PRs.
+  - Auditing public API or schema diffs for hidden breaking changes before tagging SemVer.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Changelog hallucinations:** Base every release bullet strictly on merged PR titles/diffs; never invent unverified features or migration steps.
+  - **Silent breaking bumps:** Check removed exports, changed CLI exit codes, and stricter defaults before choosing minor vs major SemVer.

@@ -1,0 +1,61 @@
+id: mcp-elasticsearch
+slug: elasticsearch
+type: mcp
+title: Elasticsearch MCP Server
+summary: Elastic's official MCP server for inspecting Elasticsearch clusters, mappings, indices, and running ES|QL or query DSL searches from AI agents.
+serverName: co.elastic/mcp-server-elasticsearch
+requiresAuth: yes
+tags:
+  - elasticsearch
+  - elastic
+  - search
+  - esql
+  - observability
+topics:
+  - debugging
+  - devops
+  - databases
+  - search-web
+useCases:
+  - Inspect Elasticsearch index mappings and test query DSL or ES|QL queries interactively.
+  - Investigate log clusters and search performance metrics directly from an AI assistant.
+publisher:
+  name: Elastic
+  url: https://github.com/elastic
+sourceUrl: https://github.com/elastic/mcp-server-elasticsearch
+docsUrl: https://github.com/elastic/mcp-server-elasticsearch
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/elastic/mcp-server-elasticsearch/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-grafana
+  - mcp-datadog
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/elastic/mcp-server-elasticsearch
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "elasticsearch": {
+            "command": "npx",
+            "args": ["-y", "@elastic/mcp-server-elasticsearch"],
+            "env": {
+              "ES_URL": "https://your-cluster.es.io",
+              "ES_API_KEY": "<YOUR_ELASTIC_API_KEY>"
+            }
+          }
+        }
+      }
+    note: Replace placeholders with a scoped Elasticsearch API key; never commit real keys.
+i18n:
+  vi:
+    title: Elasticsearch MCP Server
+    summary: MCP server chính thức của Elastic để kiểm tra cụm Elasticsearch, mapping, index và chạy truy vấn ES|QL hoặc Query DSL từ AI agent.
+  es:
+    title: Elasticsearch MCP Server
+    summary: Servidor MCP oficial de Elastic para inspeccionar clústeres Elasticsearch, mappings e índices, y ejecutar búsquedas con ES|QL o Query DSL.

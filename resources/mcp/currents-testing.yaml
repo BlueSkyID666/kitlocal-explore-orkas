@@ -1,0 +1,43 @@
+id: mcp-currents-testing
+slug: currents-testing
+type: mcp
+title: Currents Playwright & Cypress Analytics MCP
+summary: Official Currents MCP server exposing CI test run failures, flaky test signatures, screenshots, and error traces for Playwright and Cypress suites.
+serverName: io.github.currents-dev/currents-mcp
+requiresAuth: yes
+tags:
+  - currents
+  - playwright
+  - cypress
+  - flaky-tests
+  - qa
+topics:
+  - testing
+  - debugging
+useCases:
+  - Identify the top flaky Playwright tests hurting CI pass rates.
+  - Pull failing CI test stack traces straight into a coding agent to fix.
+publisher:
+  name: currents-dev
+  url: https://github.com/currents-dev
+sourceUrl: https://github.com/currents-dev/currents-mcp
+docsUrl: https://github.com/currents-dev/currents-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/currents-dev/currents-mcp
+    language: bash
+    content: claude mcp add --transport stdio currents --env CURRENTS_API_KEY=<KEY> -- npx -y @currents/mcp
+i18n:
+  vi:
+    title: Currents Playwright & Cypress Analytics MCP
+    summary: MCP server chính thức của Currents cung cấp dữ liệu test thất bại trên CI, danh sách flaky test, ảnh chụp và trace lỗi cho Playwright và Cypress.
+  es:
+    title: Currents Playwright & Cypress Analytics MCP
+    summary: Servidor MCP oficial de Currents que expone fallos de pruebas en CI, firmas de tests flaky, capturas y trazas de error de suites Playwright y Cypress.

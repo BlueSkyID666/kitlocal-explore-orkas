@@ -1,0 +1,59 @@
+id: plugin-gemini-security-extension
+slug: gemini-security-extension
+type: plugin
+title: Gemini CLI Security Extension
+summary: Official Gemini CLI extension bundling 3 security review skills, 3 custom commands, and 2 MCP servers for SAST scanning, dependency vulnerability lookups via OSV, and secret checks.
+tags:
+  - security
+  - gemini-cli
+  - extension
+  - osv
+  - mcp
+topics:
+  - code-review
+  - agent-plugins
+publisher:
+  name: Gemini CLI Extensions
+  url: https://github.com/gemini-cli-extensions
+sourceUrl: https://github.com/gemini-cli-extensions/security
+docsUrl: https://github.com/gemini-cli-extensions/security#readme
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/gemini-cli-extensions/security/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: gemini-cli
+    evidenceUrl: https://github.com/gemini-cli-extensions/security/blob/main/gemini-extension.json
+    note: Official Gemini CLI extension packaged with gemini-extension.json.
+agent: gemini-cli
+repoUrl: https://github.com/gemini-cli-extensions/security
+ref: main
+manifestPath: gemini-extension.json
+marketplace: null
+installCommands:
+  - agent: gemini-cli
+    command: gemini extensions install https://github.com/gemini-cli-extensions/security
+    evidenceUrl: https://geminicli.com/docs/extensions/
+contents:
+  skills: 3
+  agents: 0
+  commands: 3
+  hooks: 0
+  mcpServers: 2
+bundledSkillIds: []
+sideEffects:
+  hooks: []
+  telemetry: none
+  network:
+    - https://api.osv.dev (OSV dependency vulnerability checks)
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/gemini-cli-extensions/security/blob/main/gemini-extension.json
+i18n:
+  vi:
+    title: Extension Bảo mật cho Gemini CLI
+    summary: Extension chính thức cho Gemini CLI gồm 3 skill bảo mật, 3 lệnh tùy chỉnh và 2 MCP server để quét SAST, tra cứu lỗ hổng phụ thuộc qua OSV và kiểm tra secret.

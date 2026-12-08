@@ -1,0 +1,64 @@
+id: mcp-panther-siem
+slug: panther-siem
+type: mcp
+title: Panther Cloud SIEM MCP Server
+summary: Official Panther Labs MCP server enabling security engineers to write detection rules, investigate alerts, and query security data lakes from AI clients.
+serverName: io.github.panther-labs/mcp-panther
+requiresAuth: yes
+tags:
+  - panther
+  - siem
+  - detections
+  - alerts
+  - secops
+topics:
+  - security
+  - devops
+useCases:
+  - Investigate Panther SIEM alerts and correlate related CloudTrail or Okta logs.
+  - Draft and validate Python detection-as-code rules.
+publisher:
+  name: panther-labs
+  url: https://github.com/panther-labs
+sourceUrl: https://github.com/panther-labs/mcp-panther
+docsUrl: https://github.com/panther-labs/mcp-panther
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/panther-labs/mcp-panther
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-panther": {
+            "command": "docker",
+            "args": [
+              "run",
+              "-i",
+              "-e",
+              "PANTHER_INSTANCE_URL",
+              "-e",
+              "PANTHER_API_TOKEN",
+              "--rm",
+              "ghcr.io/panther-labs/mcp-panther"
+            ],
+            "env": {
+              "PANTHER_INSTANCE_URL": "https://YOUR-PANTHER-INSTANCE.domain",
+              "PANTHER_API_TOKEN": "YOUR-API-KEY"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Panther Cloud SIEM MCP Server
+    summary: MCP server chính thức của Panther Labs giúp kỹ sư bảo mật viết luật phát hiện, điều tra cảnh báo và truy vấn kho log bảo mật SIEM ngay từ AI client.
+  es:
+    title: Panther Cloud SIEM MCP Server
+    summary: Servidor MCP oficial de Panther Labs que permite a ingenieros de seguridad escribir reglas de detección, investigar alertas y consultar lagos de datos de seguridad.

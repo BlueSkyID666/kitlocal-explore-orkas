@@ -1,0 +1,38 @@
+id: mcp-google-colab
+slug: google-colab
+type: mcp
+title: Google Colab Official MCP
+summary: Official Google Colab MCP server enabling AI coding agents to connect to Colab runtimes, execute notebook cells, and inspect GPU-accelerated outputs.
+serverName: io.github.googlecolab/colab-mcp
+requiresAuth: unknown
+tags:
+  - colab
+  - jupyter
+  - gpu
+  - python
+  - ml
+topics:
+  - agent-building
+  - debugging
+useCases:
+  - Run Python ML experiments and PyTorch benchmarks on Colab GPUs from your local IDE.
+  - Inspect notebook cell outputs and fix training errors interactively.
+publisher:
+  name: googlecolab
+  url: https://github.com/googlecolab
+sourceUrl: https://github.com/googlecolab/colab-mcp
+docsUrl: https://github.com/googlecolab/colab-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Google Colab Official MCP
+    summary: MCP server chính thức của Google Colab cho phép coding agent kết nối runtime Colab, thực thi các ô notebook và xem kết quả chạy trên GPU.
+  es:
+    title: Google Colab Official MCP
+    summary: Servidor MCP oficial de Google Colab que permite a agentes conectarse a entornos de ejecución Colab, correr celdas de notebooks e inspeccionar salidas en GPU.

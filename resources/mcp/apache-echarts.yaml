@@ -1,0 +1,54 @@
+id: mcp-apache-echarts
+slug: apache-echarts
+type: mcp
+title: Apache ECharts Visualization MCP
+summary: Open-source Apache ECharts MCP server dynamically generating customizable ECharts graphics, dashboards, and statistical plots from structured data.
+serverName: io.github.hustcc/mcp-echarts
+requiresAuth: yes
+tags:
+  - echarts
+  - charts
+  - visualization
+  - svg
+  - analytics
+topics:
+  - image-visual
+  - documentation
+useCases:
+  - Render ECharts line, scatter, heatmap, and candlestick charts from query outputs.
+  - Export crisp chart images and ECharts option configs for web dashboards.
+publisher:
+  name: hustcc
+  url: https://github.com/hustcc
+sourceUrl: https://github.com/hustcc/mcp-echarts
+docsUrl: https://github.com/hustcc/mcp-echarts
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/hustcc/mcp-echarts
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-echarts": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "mcp-echarts"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Apache ECharts Visualization MCP
+    summary: MCP server mã nguồn mở cho Apache ECharts tạo tự động các biểu đồ thống kê và hình ảnh trực quan tùy biến cao từ dữ liệu có cấu trúc.
+  es:
+    title: Apache ECharts Visualization MCP
+    summary: Servidor MCP open-source de Apache ECharts que genera gráficos interactivos, paneles y visualizaciones estadísticas personalizables desde datos estructurados.

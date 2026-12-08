@@ -1,0 +1,58 @@
+id: mcp-backblaze-b2
+slug: backblaze-b2
+type: mcp
+title: Backblaze B2 Cloud Storage MCP
+summary: Official Backblaze B2 MCP server providing 40 focused, safety-gated tools for inspecting buckets, objects, lifecycle rules, and S3-compatible cloud storage.
+serverName: io.github.backblaze-labs/b2-mcp
+requiresAuth: yes
+tags:
+  - backblaze
+  - b2
+  - s3
+  - object-storage
+  - cloud
+topics:
+  - devops
+  - databases
+useCases:
+  - Audit Backblaze B2 storage buckets, lifecycle policies, and object metadata.
+  - Generate presigned download URLs and manage cloud archive assets.
+publisher:
+  name: backblaze-labs
+  url: https://github.com/backblaze-labs
+sourceUrl: https://github.com/backblaze-labs/b2-mcp
+docsUrl: https://github.com/backblaze-labs/b2-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/backblaze-labs/b2-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "backblaze-b2": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@backblaze-labs/b2-mcp"
+            ],
+            "env": {
+              "B2_APPLICATION_KEY_ID": "your-application-key-id",
+              "B2_APPLICATION_KEY": "your-application-key-secret"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Backblaze B2 Cloud Storage MCP
+    summary: MCP server chính thức của Backblaze B2 gồm 40 công cụ an toàn để quản lý bucket, tệp object, quy tắc vòng đời và lưu trữ đám mây tương thích S3.
+  es:
+    title: Backblaze B2 Cloud Storage MCP
+    summary: Servidor MCP oficial de Backblaze B2 con 40 herramientas enfocadas y seguras para inspeccionar buckets, objetos, reglas de ciclo de vida y almacenamiento compatible con S3.

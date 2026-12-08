@@ -1,0 +1,55 @@
+id: mcp-dataforseo
+slug: dataforseo
+type: mcp
+title: DataForSEO Official MCP Server
+summary: Official DataForSEO MCP server exposing live Google/Bing SERPs, keyword search volume, CPC, backlink profiles, and competitor domain intelligence.
+serverName: io.github.dataforseo/mcp-server-typescript
+requiresAuth: yes
+tags:
+  - dataforseo
+  - serp
+  - keywords
+  - backlinks
+  - seo
+topics:
+  - seo-growth
+  - search-web
+useCases:
+  - Run keyword volume, difficulty, and live SERP competitor audits in Claude.
+  - Inspect referring domains, anchor profiles, and on-page crawl metrics.
+publisher:
+  name: dataforseo
+  url: https://github.com/dataforseo
+sourceUrl: https://github.com/dataforseo/mcp-server-typescript
+docsUrl: https://github.com/dataforseo/mcp-server-typescript
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/dataforseo/mcp-server-typescript
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "typescript": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "dataforseo-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: DataForSEO Official MCP Server
+    summary: MCP server chính thức của DataForSEO cung cấp dữ liệu SERP Google/Bing trực tiếp, lượng tìm kiếm từ khóa, CPC, hồ sơ backlink và phân tích đối thủ.
+  es:
+    title: DataForSEO Official MCP Server
+    summary: Servidor MCP oficial de DataForSEO con acceso a SERPs en vivo de Google/Bing, volumen de búsqueda, CPC, perfiles de backlinks e inteligencia competitiva.

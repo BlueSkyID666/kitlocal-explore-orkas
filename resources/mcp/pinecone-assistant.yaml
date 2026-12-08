@@ -1,0 +1,37 @@
+id: mcp-pinecone-assistant
+slug: pinecone-assistant
+type: mcp
+title: Pinecone Assistant RAG MCP
+summary: Official Pinecone Assistant MCP server connecting AI agents to managed Pinecone RAG assistants with grounded document snippets and citations.
+serverName: io.github.pinecone-io/assistant-mcp
+requiresAuth: yes
+tags:
+  - pinecone
+  - rag
+  - knowledge-base
+  - citations
+topics:
+  - agent-building
+  - documentation
+useCases:
+  - Query company handbooks, specs, and PDFs indexed in Pinecone Assistant.
+  - Retrieve citation-backed context passages without building custom chunking pipelines.
+publisher:
+  name: pinecone-io
+  url: https://github.com/pinecone-io
+sourceUrl: https://github.com/pinecone-io/assistant-mcp
+docsUrl: https://github.com/pinecone-io/assistant-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Pinecone Assistant RAG MCP
+    summary: MCP server chính thức cho Pinecone Assistant kết nối AI agent với trợ lý RAG được quản lý sẵn trên Pinecone kèm trích dẫn tài liệu nguồn.
+  es:
+    title: Pinecone Assistant RAG MCP
+    summary: Servidor MCP oficial de Pinecone Assistant que conecta agentes con asistentes RAG gestionados devolviendo fragmentos documentales verificados con citas.

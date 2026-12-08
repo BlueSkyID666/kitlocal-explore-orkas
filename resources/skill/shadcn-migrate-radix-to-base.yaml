@@ -1,0 +1,34 @@
+id: skill-shadcn-migrate-radix-to-base
+slug: shadcn-migrate-radix-to-base
+type: skill
+title: "shadcn/ui Radix to Base UI Migration"
+summary: "Official shadcn/ui migration skill for converting React components and primitives cleanly from Radix UI to Base UI without breaking a11y."
+tags: [shadcn, radix-ui, base-ui, react, migration]
+topics: [web-frontend, vibe-coding-ui]
+publisher: { name: "shadcn/ui", url: "https://github.com/shadcn-ui" }
+repoUrl: "https://github.com/shadcn-ui/ui"
+path: skills/migrate-radix-to-base
+ref: main
+docsUrl: "https://github.com/shadcn-ui/ui/tree/main/skills/migrate-radix-to-base"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/shadcn-ui/ui/blob/main/LICENSE.md", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when migrating a shadcn/ui or React design system from `@radix-ui/*` primitives to `@base-ui-components/react`."
+  - "Use when mapping Radix `asChild`, trigger/portal props, and focus behavior onto Base UI equivalents."
+howToGet: |
+  1. Install directly with `npx skills add shadcn-ui/ui --skill migrate-radix-to-base` or open `skills/migrate-radix-to-base` in `shadcn-ui/ui`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/shadcn-ui/ui"
+    note: "Published in official `shadcn-ui/ui` (skills/migrate-radix-to-base)."
+  - agent: codex
+    evidenceUrl: "https://github.com/shadcn-ui/ui"
+    note: "Published in official `shadcn-ui/ui` (skills/migrate-radix-to-base)."
+related: [skill-shadcn-component-workflow, skill-vercel-composition-patterns]
+i18n:
+  vi:
+    title: "Chuyển đổi shadcn/ui từ Radix sang Base UI"
+    summary: "Kỹ năng chính thức từ shadcn/ui giúp chuyển đổi component React và primitive từ Radix UI sang Base UI gọn gàng, giữ nguyên khả năng tiếp cận."

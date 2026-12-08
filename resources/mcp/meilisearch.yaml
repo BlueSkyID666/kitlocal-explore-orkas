@@ -1,0 +1,50 @@
+id: mcp-meilisearch
+slug: meilisearch
+type: mcp
+title: Meilisearch MCP Server
+summary: Official Meilisearch MCP server for managing search indexes, tuning ranking rules, querying documents, and inspecting indexing tasks.
+serverName: io.github.meilisearch/meilisearch-mcp
+requiresAuth: unknown
+tags:
+  - meilisearch
+  - full-text-search
+  - indexes
+  - vector
+topics:
+  - databases
+  - search-web
+useCases:
+  - Query and debug Meilisearch full-text and hybrid search indexes.
+  - Update filterable attributes, synonyms, and index settings via MCP.
+publisher:
+  name: meilisearch
+  url: https://github.com/meilisearch
+sourceUrl: https://github.com/meilisearch/meilisearch-mcp
+docsUrl: https://github.com/meilisearch/meilisearch-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/meilisearch/meilisearch-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "meilisearch": {
+            "url": "https://www.meilisearch.com/docs/getting_started/integrations/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Meilisearch MCP Server
+    summary: MCP server chính thức của Meilisearch để quản lý chỉ mục tìm kiếm, tinh chỉnh ranking rule, truy vấn tài liệu và kiểm tra tác vụ lập chỉ mục.
+  es:
+    title: Meilisearch MCP Server
+    summary: Servidor MCP oficial de Meilisearch para gestionar índices de búsqueda, ajustar reglas de ranking, consultar documentos e inspeccionar tareas de indexación.

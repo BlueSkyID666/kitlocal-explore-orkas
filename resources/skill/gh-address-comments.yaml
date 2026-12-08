@@ -1,0 +1,31 @@
+id: skill-gh-address-comments
+slug: gh-address-comments
+type: skill
+title: Address GitHub PR Comments
+summary: "Structured workflow using the GitHub CLI to fetch open pull request review and issue comments for the current branch and address each item methodically."
+tags: [github, code-review, pull-request, gh-cli, workflow]
+topics: [code-review, devops]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/gh-address-comments
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/gh-address-comments/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when an open GitHub pull request has inline review threads or issue comments that need systematic follow-up.
+  - Use when you want the agent to verify `gh` authentication and review each comment before changing code.
+howToGet: |
+  1. Verify `gh auth status` succeeds for the target repository.
+  2. Open `skills/.curated/gh-address-comments` in `openai/skills` and copy it into your skills folder.
+  3. Read `SKILL.md` to see how threads are triaged and resolved.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-gh-fix-ci, skill-receiving-code-review, mcp-github]
+i18n:
+  vi:
+    title: "Address GitHub PR Comments"
+    summary: "Quy trình dùng GitHub CLI lấy danh sách góp ý review trên PR đang mở của nhánh hiện tại và xử lý từng mục có hệ thống."

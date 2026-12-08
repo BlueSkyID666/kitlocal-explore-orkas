@@ -1,0 +1,50 @@
+id: mcp-browser-use
+slug: browser-use
+type: mcp
+title: Browser Use Agent MCP
+summary: Leading open-source browser automation infrastructure with native MCP server mode so AI agents can navigate sites, fill forms, and complete multi-step web tasks.
+serverName: com.browser-use/browser-use
+requiresAuth: yes
+tags:
+  - browser-use
+  - browser-automation
+  - web-agent
+  - playwright
+topics:
+  - search-web
+  - testing
+useCases:
+  - Automate multi-step web workflows and form submissions via an AI browser agent.
+  - Verify live web app behavior and capture DOM/visual state during QA.
+publisher:
+  name: browser-use
+  url: https://github.com/browser-use
+sourceUrl: https://github.com/browser-use/browser-use
+docsUrl: https://github.com/browser-use/browser-use
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/browser-use/browser-use
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "browser-use": {
+            "url": "https://api.browser-use.com/v3/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Browser Use Agent MCP
+    summary: Hạ tầng tự động hóa trình duyệt mã nguồn mở hàng đầu có chế độ MCP server giúp AI agent điều hướng website, điền biểu mẫu và xử lý tác vụ web nhiều bước.
+  es:
+    title: Browser Use Agent MCP
+    summary: Infraestructura líder open-source de automatización de navegadores con modo servidor MCP nativo para navegar sitios, completar formularios y ejecutar tareas web.

@@ -1,0 +1,78 @@
+id: prompt-audio-tts-narration-script
+slug: audio-tts-narration-script
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Format clean voiceover & TTS narration scripts with pacing cues
+summary: Rewrite technical product text into natural spoken narration with
+  phonetic hints for acronyms, breath pauses, and sentence cadence for
+  ElevenLabs or OpenAI TTS.
+tags:
+  - audio
+  - tts
+  - voiceover
+  - requires-paid-api-key
+topics:
+  - audio-music
+  - video-motion
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Prevent robotic rushing and mispronounced CLI flags in AI voiceovers.
+whenToUse:
+  - Generating product demo narration, onboarding audio, or podcast clips via
+    TTS APIs.
+inputs:
+  - Draft copy, target tone, and pronunciation exceptions.
+variables:
+  - name: draftCopy
+    label: Raw script or product copy
+    kind: textarea
+    required: true
+    defaultValue: Use npx @kitlocal/cli --json to validate MCP configs locally in 20ms.
+  - name: tone
+    label: Delivery tone
+    kind: select
+    required: true
+    options:
+      - Calm documentary narrator
+      - Crisp technical walkthrough host
+      - Warm conversational explainer
+    defaultValue: Crisp technical walkthrough host
+template: >-
+  Adapt this text into a natural spoken narration script (`{{tone}}`) ready for
+  modern TTS synthesis:
+
+
+  {{draftCopy}}
+
+
+  Rules:
+
+  - Expand or spell out awkward CLI flags/URLs into speakable phrasing unless
+  intended literally.
+
+  - Keep sentences <= 18 words so prosody stays natural.
+
+  - Mark intentional pauses cleanly (`...` or `[pause 400ms]` note per TTS
+  engine) and list pronunciation notes for brand/technical terms.
+outputFormat: Spoken script version + pronunciation glossary + pacing checklist.
+examples:
+  - title: 60-second CLI walkthrough script
+    values:
+      draftCopy: Run npm i foo --save-dev && check stderr logs for HTTP 422.
+      tone: Crisp technical walkthrough host
+    note: Turns symbol-heavy flags into smooth spoken phrasing.
+    sampleOutput: >-
+      **Spoken:** "Install the package as a dev dependency. Then check your
+      terminal output for a four-twenty-two validation response."
+
+      - Keep numbers spoken cleanly rather than clipped acronyms.
+i18n:
+  vi:
+    title: Biên tập kịch bản thuyết minh TTS rõ nhịp ngắt và phát âm chuẩn
+    summary: Chuyển văn bản kỹ thuật sang lời thoại đọc tự nhiên cho ElevenLabs hoặc
+      TTS, xử lý chuẩn từ viết tắt và nhịp ngắt.

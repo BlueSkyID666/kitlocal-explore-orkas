@@ -1,0 +1,62 @@
+id: prompt-generate-migration-plan
+slug: generate-migration-plan
+type: prompt
+title: Plan a safe migration
+summary: Turns a description of a risky change (schema, dependency or API) into ordered steps with a check and a rollback for each.
+tags: [migration, planning, rollback]
+topics: [devops, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Avoid one-shot risky changes by splitting them into reversible, verifiable steps.
+whenToUse:
+  - You must change a database schema, upgrade a major dependency, or version an API.
+inputs:
+  - What changes, current and target state, and how much downtime you can accept.
+variables:
+  - { name: change, label: Describe the change, kind: textarea, required: true }
+  - { name: downtime, label: Acceptable downtime, kind: select, required: true, options: [None, Minutes, A maintenance window], defaultValue: None }
+  - { name: environment, label: Environment and scale, kind: text, required: false, placeholder: "e.g. PostgreSQL 16, 40M rows, 3 services read it" }
+template: |
+  Plan a migration for the change below. Acceptable downtime: {{downtime}}.
+  Environment: {{environment}}
+
+  Give numbered steps. For each step: the action, a check that proves it worked, the rollback,
+  and whether it is safe to pause after it. Separate additive steps from destructive ones.
+  List what you assumed and what I must confirm before starting. Do not invent version-specific
+  behavior; mark anything you are unsure about as "verify in the docs".
+
+  Change:
+  {{change}}
+outputFormat: Numbered list; each step has Action, Check, Rollback and Safe to pause.
+examples:
+  - title: "Split full_name column into given_name and family_name"
+    values:
+      change: "Split users.full_name (NOT NULL) into nullable first_name and last_name columns without breaking old pods."
+      downtime: "None"
+      environment: "PostgreSQL 16, 40M rows, 2 Node.js services reading/writing users"
+    note: "Uses expand-and-contract steps so zero-downtime rolling deploys remain safe to pause at every boundary."
+    sampleOutput: |
+      ### Assumptions & Confirm Before Starting
+      - Confirm whether any downstream BI/ETL job reads `users.full_name` directly.
+      - Verify batch size & lock timeout thresholds (`SET lock_timeout = '2s'`).
+
+      ### Migration Steps
+      1. **Expand schema (additive):** `ALTER TABLE users ADD COLUMN first_name text, ADD COLUMN last_name text;` (verify instant metadata-only `ADD COLUMN` without `DEFAULT`/`NOT NULL` in PostgreSQL 16).
+         - **Check:** `\d users` confirms both nullable columns exist.
+         - **Rollback:** `ALTER TABLE users DROP COLUMN first_name, DROP COLUMN last_name;`
+         - **Safe to pause:** Yes.
+      2. **Dual-write in app:** Deploy app version writing `full_name` + `first_name` + `last_name` while continuing to read `full_name`.
+         - **Check:** Sample new signups have all three columns populated.
+         - **Rollback:** Deploy prior app version.
+         - **Safe to pause:** Yes.
+      3. **Chunked backfill (additive data):** Backfill rows where `first_name IS NULL` in primary-key batches of 5,000 rows with brief pauses.
+         - **Check:** `SELECT count(*) FROM users WHERE first_name IS NULL;` returns `0`.
+         - **Rollback:** Truncate backfilled columns or ignore until Step 2 rollback.
+         - **Safe to pause:** Yes.
+      4. **Switch reads, then contract (destructive — separate deploy window):** Switch services to read `first_name`/`last_name`, soak for one release cycle, then drop `full_name`.
+i18n:
+  vi:
+    title: "Lập kế hoạch migration an toàn"
+    summary: "Biến mô tả một thay đổi rủi ro (schema, dependency hoặc API) thành các bước có thứ tự, mỗi bước có cách kiểm tra và rollback."

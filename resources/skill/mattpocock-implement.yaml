@@ -1,0 +1,34 @@
+id: skill-mattpocock-implement
+slug: mattpocock-implement
+type: skill
+title: "Matt Pocock Implement Skill"
+summary: "Agent skill from Matt Pocock (mattpocock/skills) for implementing a piece of work cleanly from a spec or set of tickets."
+tags: [matt-pocock, implementation, specs, tickets, engineering]
+topics: [agent-building, testing]
+publisher: { name: "Matt Pocock", url: "https://github.com/mattpocock" }
+repoUrl: "https://github.com/mattpocock/skills"
+path: skills/engineering/implement
+ref: main
+docsUrl: "https://github.com/mattpocock/skills/tree/main/skills/engineering/implement"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/mattpocock/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-07
+editorialUpdatedAt: 2026-12-07
+conditions:
+  - "Use when implementing a scoped piece of work based on a written specification or set of tickets."
+  - "Use when translating agreed requirements into incremental, reviewable code changes inside a coding agent."
+howToGet: |
+  1. Install directly with `npx skills add mattpocock/skills --skill implement` or open `skills/engineering/implement` in `mattpocock/skills`.
+  2. Copy the full skill folder into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/mattpocock/skills"
+    note: "Published in `mattpocock/skills` (skills/engineering/implement)."
+  - agent: codex
+    evidenceUrl: "https://github.com/mattpocock/skills"
+    note: "Published in `mattpocock/skills` (skills/engineering/implement)."
+related: [skill-mattpocock-pr, skill-writing-plans, skill-verification-before-completion]
+i18n:
+  vi:
+    title: "Matt Pocock Implement Skill"
+    summary: "Agent skill của Matt Pocock (mattpocock/skills) giúp triển khai công việc có hệ thống từ bản đặc tả (spec) hoặc danh sách ticket."

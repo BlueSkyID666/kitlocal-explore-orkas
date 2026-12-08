@@ -1,0 +1,42 @@
+id: mcp-perplexity-official
+slug: perplexity-official
+type: mcp
+title: Perplexity Sonar Search MCP
+summary: Official Perplexity MCP server connecting AI clients to Sonar real-time web search, grounded answers with citations, and deep research endpoints.
+serverName: io.github.perplexityai/modelcontextprotocol
+requiresAuth: yes
+tags:
+  - perplexity
+  - web-search
+  - citations
+  - deep-research
+topics:
+  - search-web
+  - documentation
+useCases:
+  - Run citation-backed real-time web research directly from Claude Code or Cursor.
+  - Cross-check breaking library releases, advisories, and technical changelogs.
+publisher:
+  name: perplexityai
+  url: https://github.com/perplexityai
+sourceUrl: https://github.com/perplexityai/modelcontextprotocol
+docsUrl: https://github.com/perplexityai/modelcontextprotocol
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/perplexityai/modelcontextprotocol
+    language: bash
+    content: 'claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header "Authorization: Bearer YOUR_API_KEY"'
+i18n:
+  vi:
+    title: Perplexity Sonar Search MCP
+    summary: MCP server chính thức của Perplexity kết nối AI client với công cụ tìm kiếm thời gian thực Sonar, câu trả lời có trích dẫn nguồn và nghiên cứu sâu.
+  es:
+    title: Perplexity Sonar Search MCP
+    summary: Servidor MCP oficial de Perplexity que conecta clientes de IA con búsqueda web en tiempo real Sonar, respuestas fundamentadas con citas e investigación profunda.

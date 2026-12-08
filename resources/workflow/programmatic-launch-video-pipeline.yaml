@@ -1,0 +1,64 @@
+id: wf-programmatic-launch-video-pipeline
+slug: programmatic-launch-video-pipeline
+type: workflow
+title: Generate a product launch video in code with Remotion
+summary: Turn product screens into an editable Remotion launch video, audit frame smoothness, and batch-export platform-ready clips with FFmpeg.
+tags:
+  - remotion
+  - video
+  - ffmpeg
+  - motion
+topics:
+  - video-motion
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Produce a crisp, repeatable product launch video stored as version-controlled React code instead of fragile timeline edits.
+prerequisites:
+  - Key product screenshots, UI captures, or live demo URLs.
+  - Target aspect ratios (16:9 web hero, 9:16 social vertical, 1:1 feed).
+steps:
+  - title: Storyboard scenes and scaffold Remotion compositions
+    description: Define the opening hook, 3–4 core product moments, and closing CTA, then scaffold editable React scenes with shared typography and timing tokens.
+    resources:
+      - skill-stitch-remotion
+      - skill-brag-launch-video
+    checks:
+      - Total runtime stays tight (30–60 seconds) with legible captions at mobile size.
+      - Colors and typography match the live product UI.
+  - title: Audit animation curves and frame performance
+    description: Inspect transitions for jarring linear motion, overlapping focus, or heavy DOM blur layers that slow down frame rendering.
+    resources:
+      - skill-animation-performance
+    checks:
+      - Motion uses deliberate easing and pauses long enough to read each UI callout.
+      - Test render completes cleanly with zero dropped frames or clipped overlays.
+  - title: Batch-export social ratios with FFmpeg
+    description: Generate a reproducible FFmpeg export script producing 16:9, 9:16, and 1:1 deliverables with normalized audio loudness and web-faststart flags.
+    resources:
+      - prompt-ffmpeg-social-batch-export
+    checks:
+      - Output MP4 files play smoothly in Chrome, Safari, and mobile feeds.
+      - Bitrate and file size stay within platform upload budgets.
+outcome: Version-controlled Remotion video source and multi-aspect MP4 launch clips ready for your homepage and social channels.
+related:
+  - skill-stitch-remotion
+  - skill-brag-launch-video
+  - prompt-ffmpeg-social-batch-export
+i18n:
+  vi:
+    title: Dựng video ra mắt sản phẩm bằng code với Remotion & FFmpeg
+    summary: Chuyển màn hình sản phẩm thành video Remotion có thể sửa bằng code, tối ưu độ mượt khung hình và xuất hàng loạt tỷ lệ mạng xã hội bằng FFmpeg.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Tính chuyển động theo thời gian thực:** Mọi chuyển động trong Remotion phải bám theo `useCurrentFrame()` và `fps` thay vì CSS transition.
+      - **Chữ bị che trên màn hình dọc:** Chừa lề an toàn khi xuất tỷ lệ 9:16 để giao diện mạng xã hội không đè lên phụ đề.
+useCases:
+  - Generating product launch reels, changelog shorts, or UI walkthrough videos in code with Remotion.
+  - Batch-rendering aspect ratios and burned-in captions deterministically from structured data.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Frame-rate-dependent math:** Drive every animation from `useCurrentFrame()` and `fps` rather than CSS transitions or `setTimeout`.
+  - **Unreadable mobile captions:** Keep safe margins around 9:16 vertical exports so platform chrome does not cover subtitles.

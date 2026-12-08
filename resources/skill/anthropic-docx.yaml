@@ -1,0 +1,34 @@
+id: skill-anthropic-docx
+slug: anthropic-docx
+type: skill
+title: "Word Documents (.docx) Skill"
+summary: "Official Anthropic skill for creating, reading, and editing Word `.docx` files and templates with tracked changes, comments, and styling."
+tags: [docx, word, documents, anthropic, office]
+topics: [productivity, documentation]
+publisher: { name: "Anthropic", url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/docx
+ref: main
+docsUrl: "https://github.com/anthropics/skills/tree/main/skills/docx"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/docx/LICENSE.txt", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when creating, updating, or reviewing `.docx` or `.dotx` Word documents programmatically."
+  - "Use when preserving existing styles, tables, comments, or tracked changes in enterprise Word files."
+howToGet: |
+  1. Install directly with `npx skills add anthropics/skills --skill docx` or open `skills/docx` in `anthropics/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/docx)."
+  - agent: codex
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/docx)."
+related: [skill-anthropic-pdf, skill-anthropic-xlsx, skill-anthropic-pptx]
+i18n:
+  vi:
+    title: "Tạo & chỉnh sửa Word (.docx) từ Anthropic"
+    summary: "Kỹ năng chính thức của Anthropic để tạo, đọc và chỉnh sửa tệp Word `.docx` và template kèm tracked changes, bình luận và định dạng chuẩn."

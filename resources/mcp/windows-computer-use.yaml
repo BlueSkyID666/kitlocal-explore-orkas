@@ -1,0 +1,43 @@
+id: mcp-windows-computer-use
+slug: windows-computer-use
+type: mcp
+title: Windows-MCP Computer Use Server
+summary: Top-starred Windows desktop automation MCP server enabling AI agents to inspect UI trees, click native Windows apps, run PowerShell, and automate desktop workflows.
+serverName: io.github.CursorTouch/Windows-MCP
+requiresAuth: yes
+tags:
+  - windows
+  - computer-use
+  - desktop
+  - gui-automation
+  - powershell
+topics:
+  - agent-building
+  - testing
+useCases:
+  - Automate native Windows desktop software that lacks a REST API.
+  - Test Windows UI flows and capture live desktop state from MCP clients.
+publisher:
+  name: CursorTouch
+  url: https://github.com/CursorTouch
+sourceUrl: https://github.com/CursorTouch/Windows-MCP
+docsUrl: https://github.com/CursorTouch/Windows-MCP
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/CursorTouch/Windows-MCP
+    language: bash
+    content: claude mcp add --transport stdio windows-mcp -- uvx windows-mcp serve
+i18n:
+  vi:
+    title: Windows-MCP Computer Use Server
+    summary: MCP server tự động hóa Windows hàng đầu giúp AI agent đọc cây giao diện ứng dụng, thao tác chuột/phím, chạy PowerShell và tự động hóa tác vụ desktop Windows.
+  es:
+    title: Windows-MCP Computer Use Server
+    summary: Servidor MCP líder de automatización de escritorio Windows que permite inspeccionar árboles de UI, controlar apps nativas, ejecutar PowerShell y automatizar tareas.

@@ -1,0 +1,50 @@
+id: mcp-worldmonitor
+slug: worldmonitor
+type: mcp
+title: WorldMonitor Global Intelligence MCP
+summary: Open-source real-time global intelligence dashboard, REST API, and MCP server aggregating live geopolitical, infrastructure, market, and outage feeds.
+serverName: io.github.koala73/worldmonitor
+requiresAuth: yes
+tags:
+  - monitoring
+  - osint
+  - alerts
+  - dashboard
+  - real-time
+topics:
+  - devops
+  - search-web
+useCases:
+  - Monitor global cloud, cable, and geopolitical disruptions via structured MCP tools.
+  - Correlate real-world news feeds with market and infrastructure alerts.
+publisher:
+  name: koala73
+  url: https://github.com/koala73
+sourceUrl: https://github.com/koala73/worldmonitor
+docsUrl: https://github.com/koala73/worldmonitor
+license:
+  spdxId: AGPL-3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/koala73/worldmonitor
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "worldmonitor": {
+            "url": "https://worldmonitor.app/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: WorldMonitor Global Intelligence MCP
+    summary: Nền tảng theo dõi tin tức và hạ tầng toàn cầu thời gian thực mã nguồn mở kèm REST API và MCP server tổng hợp dữ liệu sự cố, thị trường và địa chính trị.
+  es:
+    title: WorldMonitor Global Intelligence MCP
+    summary: Panel open-source de inteligencia global en tiempo real, API REST y servidor MCP que agrega fuentes geopolíticas, de infraestructura, mercados e interrupciones.

@@ -1,0 +1,55 @@
+id: mcp-semgrep
+slug: semgrep
+type: mcp
+title: Semgrep MCP Server
+summary: Semgrep's official MCP server for running static analysis security scans on code snippets and repositories to catch vulnerabilities early.
+serverName: dev.semgrep/semgrep-mcp
+requiresAuth: no
+tags:
+  - semgrep
+  - sast
+  - security
+  - static-analysis
+  - code-review
+topics:
+  - code-review
+  - debugging
+  - security
+useCases:
+  - Run Semgrep security rules over newly written functions or pull requests inside an AI agent.
+  - Check code for injection, auth bypass, and secret-handling anti-patterns before review.
+publisher:
+  name: Semgrep
+  url: https://github.com/semgrep
+sourceUrl: https://github.com/semgrep/semgrep
+docsUrl: https://github.com/semgrep/mcp
+license:
+  spdxId: LGPL-2.1-only
+  name: GNU Lesser General Public License v2.1
+  url: https://github.com/semgrep/semgrep/blob/develop/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-snyk
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/semgrep/mcp
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "semgrep": {
+            "command": "uvx",
+            "args": ["semgrep-mcp"]
+          }
+        }
+      }
+    note: Runs locally via uvx; optionally set SEMGREP_APP_TOKEN for Semgrep Cloud rulesets.
+i18n:
+  vi:
+    title: Semgrep MCP Server
+    summary: MCP server chính thức của Semgrep để chạy phân tích tĩnh phát hiện lỗ hổng bảo mật ngay trên đoạn mã hoặc kho nguồn.
+  es:
+    title: Semgrep MCP Server
+    summary: Servidor MCP oficial de Semgrep para ejecutar análisis estático de seguridad sobre fragmentos de código y repositorios y detectar vulnerabilidades temprano.

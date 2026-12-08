@@ -1,0 +1,55 @@
+id: mcp-google-calendar
+slug: google-calendar
+type: mcp
+title: Google Calendar MCP Server
+summary: Focused Google Calendar MCP server for listing free/busy slots, creating recurring events, managing attendees, and handling multi-calendar schedules.
+serverName: io.github.nspady/google-calendar-mcp
+requiresAuth: yes
+tags:
+  - google-calendar
+  - scheduling
+  - events
+  - meetings
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Find free meeting windows across multiple calendars and schedule invites.
+  - Generate daily agenda briefings and resolve scheduling conflicts.
+publisher:
+  name: nspady
+  url: https://github.com/nspady
+sourceUrl: https://github.com/nspady/google-calendar-mcp
+docsUrl: https://github.com/nspady/google-calendar-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/nspady/google-calendar-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "google-calendar": {
+            "command": "npx",
+            "args": [
+              "@cocal/google-calendar-mcp"
+            ],
+            "env": {
+              "GOOGLE_OAUTH_CREDENTIALS": "/path/to/your/gcp-oauth.keys.json"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Google Calendar MCP Server
+    summary: MCP server chuyên dụng cho Google Calendar hỗ trợ kiểm tra lịch trống, tạo sự kiện định kỳ, mời người tham dự và quản lý nhiều lịch.
+  es:
+    title: Google Calendar MCP Server
+    summary: Servidor MCP enfocado en Google Calendar para consultar disponibilidad, crear eventos recurrentes, gestionar asistentes y coordinar múltiples calendarios.

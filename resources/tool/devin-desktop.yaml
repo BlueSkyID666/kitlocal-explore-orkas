@@ -1,0 +1,26 @@
+id: tool-devin-desktop
+slug: devin-desktop
+type: tool
+title: Devin Desktop
+summary: "Cognition's AI-native desktop IDE and Agent Command Center (formerly Windsurf) powered by Devin Local, cloud agents, ACP, and MCP integration."
+tags: [coding-agent, ide, editor, vscode, mcp, acp, windsurf]
+topics: [agent-building, web-frontend]
+publisher: { name: Cognition, url: "https://cognition.com" }
+websiteUrl: "https://devin.ai/desktop"
+docsUrl: "https://docs.devin.ai/desktop/getting-started"
+jobs:
+  - Multi-agent local and cloud software development in a VS Code-compatible desktop IDE (formerly Windsurf)
+platforms: [macOS, Windows, Linux]
+languages: [Multi-language]
+cost:
+  model: freemium
+  evidenceUrl: "https://devin.ai/pricing"
+  checkedAt: "2026-12-03"
+  note: Free tier with unlimited tab completions, inline edits, and light agent quota; paid Pro, Max, Teams, and Enterprise tiers expand frontier model and Devin Cloud quotas.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-12-03
+related: [tool-grok-build, mcp-github]
+i18n:
+  vi:
+    title: "Devin Desktop"
+    summary: "IDE desktop tích hợp AI và Agent Command Center của Cognition (trước là Windsurf), chạy Devin Local, cloud agent, hỗ trợ ACP và MCP."

@@ -1,0 +1,64 @@
+id: wf-plan-feature-with-adr
+slug: plan-feature-with-adr
+type: workflow
+title: Plan a feature spec and Architecture Decision Record
+summary: Turn an open-ended requirement into a crisp design decision, an Architecture Decision Record, and a scoped task plan before writing production code.
+tags:
+  - planning
+  - adr
+  - architecture
+  - workflow
+topics:
+  - agent-building
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Align on architecture trade-offs and concrete verification steps before touching application code.
+prerequisites:
+  - A problem statement with target users, constraints, and non-goals.
+  - Access to the repository so you can inspect existing conventions and dependencies.
+steps:
+  - title: Clarify scope and explore alternatives
+    description: Map at least two viable architectural approaches, list their trade-offs, and pin down edge cases before picking a direction.
+    resources:
+      - skill-brainstorming
+      - mcp-context7
+    checks:
+      - Non-goals and failure modes are explicitly written down.
+      - Framework and library assumptions were verified against current docs.
+  - title: Record the decision in an ADR
+    description: Capture the chosen approach, rejected alternatives, and rollout consequences in a concise Architecture Decision Record checked into the repo.
+    resources:
+      - tpl-adr
+    checks:
+      - Context, decision, and consequences fit cleanly on one screen.
+      - Irreversible or breaking choices call out a rollback or migration path.
+  - title: Break into verifiable implementation steps
+    description: Write an ordered implementation plan naming exact files, test cases, and acceptance checks for each milestone.
+    resources:
+      - skill-writing-plans
+    checks:
+      - Every task names the files it touches and how completion is verified.
+      - No task silently expands scope beyond the approved ADR.
+outcome: A reviewed ADR and an executable, file-level implementation plan that humans or coding agents can deliver cleanly.
+related:
+  - tpl-adr
+  - skill-writing-plans
+  - wf-nextjs-feature-with-agent
+i18n:
+  vi:
+    title: Lập đặc tả tính năng và tài liệu quyết định kiến trúc (ADR)
+    summary: Chuyển yêu cầu mở thành quyết định kiến trúc rõ ràng, bản ADR lưu trong repo và kế hoạch triển khai theo từng bước kiểm chứng được trước khi viết code.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Bỏ qua các phương án bị loại:** Ghi lại lý do loại bỏ giúp đồng đội và agent sau này không lặp lại lối mòn cũ.
+      - **Tiêu chí nghiệm thu mơ hồ:** Gắn mỗi mốc hoàn thành với lệnh kiểm tra, route hoặc bài test cụ thể.
+useCases:
+  - Scoping a non-trivial feature and documenting architectural trade-offs before implementation.
+  - Aligning backend, frontend, and security constraints in a short reviewable ADR.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Skipping rejected alternatives:** Recording *why* an option was rejected prevents future teammates or agents from re-proposing the same dead end.
+  - **Vague acceptance criteria:** Tie every milestone to an exact command, route, or automated test assertion.

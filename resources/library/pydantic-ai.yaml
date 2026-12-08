@@ -1,0 +1,19 @@
+id: lib-pydantic-ai
+slug: pydantic-ai
+type: library
+title: "Pydantic AI"
+summary: "A Python agent framework from the Pydantic team for building type-safe LLM applications."
+tags: [python, agents, llm, typing]
+topics: [agent-building]
+publisher: { name: "Pydantic", url: "https://github.com/pydantic" }
+docsUrl: "https://github.com/pydantic/pydantic-ai"
+languages: [Python]
+jobs: [Build type-safe LLM agents with Pydantic validation]
+packages: [{ registry: pypi, name: pydantic-ai }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "Pydantic AI"
+    summary: "Framework agent Python của nhóm Pydantic để xây ứng dụng LLM an toàn kiểu dữ liệu."

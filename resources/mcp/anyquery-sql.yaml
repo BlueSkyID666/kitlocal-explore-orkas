@@ -1,0 +1,47 @@
+id: mcp-anyquery-sql
+slug: anyquery-sql
+type: mcp
+title: Anyquery Universal SQL MCP
+summary: SQL query engine and MCP server that lets AI agents query 60+ apps and files (GitHub, Notion, Airtable, CSV, Parquet, SQLite) with standard SQL.
+serverName: io.github.julien040/anyquery
+requiresAuth: unknown
+tags:
+  - sql
+  - sqlite
+  - connectors
+  - analytics
+  - local
+topics:
+  - databases
+  - productivity
+useCases:
+  - Join data across local CSV/Parquet files, GitHub issues, and Notion tables using SQL.
+  - Run fast local SQL aggregations over SaaS data inside an MCP session.
+publisher:
+  name: julien040
+  url: https://github.com/julien040
+sourceUrl: https://github.com/julien040/anyquery
+docsUrl: https://github.com/julien040/anyquery
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/julien040/anyquery
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "anyquery": {
+            "url": "https://archestra.ai/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Anyquery Universal SQL MCP
+    summary: Công cụ truy vấn SQL kèm MCP server cho phép AI agent truy vấn hơn 60 ứng dụng và định dạng tệp (GitHub, Notion, Airtable, CSV, Parquet) bằng SQL chuẩn.
+  es:
+    title: Anyquery Universal SQL MCP
+    summary: Motor SQL y servidor MCP que permite a los agentes consultar más de 60 apps y archivos (GitHub, Notion, Airtable, CSV, Parquet, SQLite) con SQL estándar.

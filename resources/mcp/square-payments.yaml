@@ -1,0 +1,55 @@
+id: mcp-square-payments
+slug: square-payments
+type: mcp
+title: Square Payments & POS Official MCP
+summary: Official Square MCP server connecting AI agents to Square Payments, Catalog, Inventory, Orders, Customers, and Sandbox APIs.
+serverName: io.github.square/square-mcp-server
+requiresAuth: yes
+tags:
+  - square
+  - payments
+  - pos
+  - catalog
+  - orders
+topics:
+  - finance-commerce
+  - agent-building
+useCases:
+  - Inspect Square sandbox payments, catalog items, and order statuses while integrating.
+  - Audit merchant inventory levels and sales summaries programmatically.
+publisher:
+  name: square
+  url: https://github.com/square
+sourceUrl: https://github.com/square/square-mcp-server
+docsUrl: https://github.com/square/square-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/square/square-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "square-payments": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "square-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: Square Payments & POS Official MCP
+    summary: MCP server chính thức của Square kết nối AI agent với các API Thanh toán, Danh mục sản phẩm, Tồn kho, Đơn hàng, Khách hàng và môi trường Sandbox.
+  es:
+    title: Square Payments & POS Official MCP
+    summary: Servidor MCP oficial de Square que conecta agentes con las APIs de pagos, catálogo, inventario, pedidos, clientes y entorno Sandbox de Square.

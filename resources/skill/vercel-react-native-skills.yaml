@@ -1,0 +1,34 @@
+id: skill-vercel-react-native-skills
+slug: vercel-react-native-skills
+type: skill
+title: Vercel React Native Skills
+summary: "Best-practice rules for React Native and Expo apps covering list virtualization, native navigation, animations, and mobile rendering performance."
+tags: [react-native, expo, mobile, performance, vercel]
+topics: [web-frontend, code-review]
+publisher: { name: "Vercel Labs", url: "https://github.com/vercel-labs" }
+repoUrl: "https://github.com/vercel-labs/agent-skills"
+path: skills/react-native-skills
+ref: main
+docsUrl: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/vercel-labs/agent-skills/blob/main/README.md#license", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when building or optimizing React Native and Expo screens, lists, or animations.
+  - Use when reviewing mobile code for bridge bottlenecks and layout jank.
+howToGet: |
+  1. Open `skills/react-native-skills` in `vercel-labs/agent-skills`.
+  2. Copy the folder into your local agent skills path.
+  3. Review `SKILL.md` before enabling it in mobile repositories.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Part of `vercel-labs/agent-skills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/vercel-labs/agent-skills"
+    note: Part of `vercel-labs/agent-skills`.
+related: [skill-vercel-react-best-practices]
+i18n:
+  vi:
+    title: "Vercel React Native Skills"
+    summary: "Tập hợp quy tắc tối ưu ứng dụng React Native và Expo về danh sách ảo hóa, điều hướng native, hoạt ảnh và hiệu năng hiển thị di động."

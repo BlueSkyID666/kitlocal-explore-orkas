@@ -1,0 +1,59 @@
+id: mcp-tavily
+slug: tavily
+type: mcp
+title: Tavily MCP Server
+summary: Tavily's official MCP server for real-time web search, URL content extraction, site mapping, and web crawling tailored for AI agents.
+serverName: com.tavily/mcp
+requiresAuth: yes
+tags:
+  - tavily
+  - search
+  - web
+  - crawling
+  - research
+topics:
+  - documentation
+  - agent-building
+  - search-web
+useCases:
+  - Search current technical releases, advisories, and web references from an agent loop.
+  - Extract clean page text and map documentation URLs using Tavily's API.
+publisher:
+  name: Tavily
+  url: https://github.com/tavily-ai
+sourceUrl: https://github.com/tavily-ai/tavily-mcp
+docsUrl: https://github.com/tavily-ai/tavily-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/tavily-ai/tavily-mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-exa
+  - mcp-firecrawl
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/tavily-ai/tavily-mcp
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "tavily": {
+            "command": "npx",
+            "args": ["-y", "tavily-mcp@latest"],
+            "env": {
+              "TAVILY_API_KEY": "<YOUR_TAVILY_API_KEY>"
+            }
+          }
+        }
+      }
+    note: Requires a Tavily API key; remote endpoint https://mcp.tavily.com/mcp/ is also documented.
+i18n:
+  vi:
+    title: Tavily MCP Server
+    summary: MCP server chính thức của Tavily hỗ trợ tìm kiếm web thời gian thực, trích xuất nội dung URL và lập bản đồ trang web cho AI agent.
+  es:
+    title: Tavily MCP Server
+    summary: Servidor MCP oficial de Tavily para búsqueda web en tiempo real, extracción de contenido desde URLs, mapeo de sitios y rastreo web adaptado a agentes.

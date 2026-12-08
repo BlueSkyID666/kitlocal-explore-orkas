@@ -1,0 +1,54 @@
+id: mcp-microsoft-markitdown
+slug: microsoft-markitdown
+type: mcp
+title: Microsoft MarkItDown MCP Server
+summary: Official Microsoft MarkItDown MCP package (`markitdown-mcp`) converting PDF, Word, PowerPoint, Excel, HTML, and audio files into clean LLM-ready Markdown.
+serverName: io.github.microsoft/markitdown
+requiresAuth: no
+tags:
+  - markitdown
+  - pdf
+  - docx
+  - pptx
+  - markdown
+topics:
+  - documentation
+  - productivity
+useCases:
+  - Convert complex PDFs, DOCX specs, and PPTX decks into Markdown for AI analysis.
+  - Read local spreadsheets and office archives directly inside Claude or Cursor.
+publisher:
+  name: microsoft
+  url: https://github.com/microsoft
+sourceUrl: https://github.com/microsoft/markitdown
+docsUrl: https://github.com/microsoft/markitdown
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "markitdown": {
+            "command": "uvx",
+            "args": [
+              "markitdown-mcp"
+            ]
+          }
+        }
+      }
+    note: Runs locally via PyPI package markitdown-mcp with zero API keys.
+i18n:
+  vi:
+    title: Microsoft MarkItDown MCP Server
+    summary: Gói MCP chính thức MarkItDown của Microsoft (`markitdown-mcp`) chuyển đổi tệp PDF, Word, PowerPoint, Excel, HTML sang định dạng Markdown sạch cho LLM.
+  es:
+    title: Microsoft MarkItDown MCP Server
+    summary: Paquete MCP oficial de Microsoft MarkItDown (markitdown-mcp) que transforma PDF, Word, PowerPoint, Excel, HTML y audio en Markdown listo para LLMs.

@@ -1,0 +1,48 @@
+id: mcp-neon
+slug: neon
+type: mcp
+title: Neon MCP Server
+summary: Neon's official hosted MCP server for managing serverless Postgres databases, inspecting schemas, running SQL queries, and branching databases.
+serverName: tech.neon/mcp
+requiresAuth: yes
+tags:
+  - neon
+  - postgres
+  - database
+  - sql
+  - serverless
+topics:
+  - devops
+  - agent-building
+  - databases
+useCases:
+  - Inspect Postgres table schemas and test migrations safely on an isolated Neon database branch.
+  - Query database metrics and manage Neon projects from an AI assistant.
+publisher:
+  name: Neon
+  url: https://neon.tech
+docsUrl: https://neon.com/docs/ai/neon-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/neondatabase/mcp-server-neon/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-supabase
+  - mcp-prisma
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://neon.com/docs/ai/neon-mcp-server
+    language: bash
+    content: |
+      claude mcp add --transport http neon https://mcp.neon.tech/mcp
+    note: Connects to Neon's hosted remote MCP server with OAuth authentication.
+i18n:
+  vi:
+    title: Neon MCP Server
+    summary: MCP server chính thức của Neon để quản lý cơ sở dữ liệu Postgres serverless, kiểm tra schema, chạy SQL và tạo nhánh database.
+  es:
+    title: Neon MCP Server
+    summary: Servidor MCP oficial alojado por Neon para gestionar bases Postgres serverless, inspeccionar esquemas, ejecutar SQL y crear ramas de bases de datos.

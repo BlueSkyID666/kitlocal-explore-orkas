@@ -1,0 +1,43 @@
+id: tpl-claude-md-starter
+slug: claude-md-starter
+type: template
+title: CLAUDE.md starter for project instructions
+summary: "A short project-instructions file you can adapt for Claude Code: what the project is, how to run it, conventions, and boundaries."
+tags: [claude-md, instructions, project-memory]
+topics: [agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+docsUrl: "https://code.claude.com/docs/en/memory"
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://code.claude.com/docs/en/memory
+    note: Claude Code loads CLAUDE.md memory files at project and ~/.claude/ user scope.
+templateKind: project-instructions
+fileName: CLAUDE.md
+variables:
+  - { name: projectName, label: Project name, kind: text, required: true }
+  - { name: whatItDoes, label: What the project does, kind: textarea, required: true }
+  - { name: runCommands, label: Key commands, kind: textarea, required: true, placeholder: "install, run, test, lint" }
+  - { name: conventions, label: Conventions, kind: textarea, required: false }
+content: |
+  # {{projectName}}
+
+  ## What this project does
+  {{whatItDoes}}
+
+  ## Commands
+  {{runCommands}}
+
+  ## Conventions
+  {{conventions}}
+
+  ## Boundaries
+  - Make the smallest change that satisfies the request.
+  - Ask before adding dependencies or changing configuration.
+  - Never commit secrets; never run destructive commands without confirmation.
+i18n:
+  vi:
+    title: "CLAUDE.md khởi đầu cho hướng dẫn dự án"
+    summary: "Tệp hướng dẫn dự án ngắn gọn để bạn chỉnh cho Claude Code: dự án làm gì, cách chạy, quy ước và ranh giới."

@@ -1,0 +1,55 @@
+id: mcp-startmining-bitcoin-mining
+slug: startmining-bitcoin-mining
+type: mcp
+title: Startmining Bitcoin Mining Data MCP
+summary: Bitcoin mining telemetry MCP server exposing live hashprice, mining profitability, and weekly or monthly mining performance stats from a self-hosted node.
+serverName: io.github.TIBSP/startmining-mcp
+requiresAuth: yes
+tags:
+  - bitcoin
+  - mining
+  - hashprice
+  - profitability
+  - btc
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Monitor Bitcoin hashprice trends and estimate daily mining profitability per TH/s.
+  - Summarize weekly and monthly Bitcoin mining farm yield reports with an AI assistant.
+publisher:
+  name: TIBSP
+  url: https://github.com/TIBSP
+sourceUrl: https://github.com/TIBSP/startmining-mcp
+docsUrl: https://github.com/TIBSP/startmining-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related: []
+clientConfigs:
+  - client: MCP Client (npm)
+    evidenceUrl: https://github.com/TIBSP/startmining-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "startmining-bitcoin-mining": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@startminingmcp/mcp"
+            ]
+          }
+        }
+      }
+    note: Package published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Startmining Bitcoin Mining Data MCP
+    summary: MCP server dữ liệu đào Bitcoin cung cấp hashprice trực tiếp, tỷ suất lợi nhuận đào và thống kê hiệu suất theo tuần/tháng từ node tự vận hành.
+  es:
+    title: Startmining Bitcoin Mining Data MCP
+    summary: Servidor MCP de telemetría de minería Bitcoin que expone hashprice en vivo, rentabilidad minera y estadísticas semanales o mensuales desde un nodo propio.

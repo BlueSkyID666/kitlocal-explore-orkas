@@ -1,0 +1,85 @@
+id: wf-stabilize-flaky-ci-pipeline
+slug: stabilize-flaky-ci-pipeline
+type: workflow
+title: Diagnose and fix flaky GitHub Actions CI failures
+summary: Inspect failing GitHub Actions logs, separate real regressions from flaky timing races, harden workflow YAML, and verify green runs on PRs.
+tags:
+  - github-actions
+  - ci-cd
+  - yaml
+  - flaky-tests
+topics:
+  - devops
+  - testing
+  - debugging
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Restore fast, deterministic GitHub Actions CI pipelines so teams trust red builds instead of reflexively clicking re-run.
+prerequisites:
+  - A failing or intermittent GitHub Actions workflow run URL and repository access.
+  - Permission to inspect workflow YAML under `.github/workflows/`.
+steps:
+  - title: Pull failing job logs and classify failure mode
+    description: Fetch exact failing step logs and categorize whether the failure is a real code break, dependency drift, timeout race, or environment leak.
+    resources:
+      - mcp-github
+      - skill-gh-fix-ci
+    checks:
+      - Exact failing command, exit code, and environment diff from local are captured.
+      - Nondeterministic tests are distinguished from deterministic regressions.
+  - title: Stabilize flaky tests and tighten CI workflow YAML
+    description: |
+      Fix shared state or clock/network races in tests, then enforce explicit permissions, concurrency cancellation, and job timeouts in workflow YAML:
+      ```yaml
+      name: CI
+      on:
+        pull_request:
+          branches: [main]
+      concurrency:
+        group: ci-${{ github.ref }}
+        cancel-in-progress: true
+      permissions:
+        contents: read
+      jobs:
+        verify:
+          runs-on: ubuntu-latest
+          timeout-minutes: 15
+          steps:
+            - uses: actions/checkout@v4
+            - run: bun install --frozen-lockfile
+            - run: bun run check
+      ```
+    resources:
+      - prompt-flaky-test-triage
+    checks:
+      - Every CI job defines `timeout-minutes` and least-privilege `permissions`.
+      - Workflow YAML validates cleanly with zero syntax or indentation errors.
+  - title: Verify clean consecutive CI runs
+    description: Push the fix to the PR branch, confirm green execution across required checks, and document any remaining quarantined flake with an issue link.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - Required status checks pass cleanly without manual re-runs.
+      - Lockfile and cache keys behave identically across runners.
+outcome: A fast, hardened GitHub Actions pipeline with deterministic checks and zero mystery re-runs.
+related:
+  - skill-gh-fix-ci
+  - mcp-github
+  - prompt-flaky-test-triage
+i18n:
+  vi:
+    title: Chẩn đoán và xử lý pipeline GitHub Actions CI chập chờn
+    summary: Đọc log bước lỗi trên GitHub Actions, phân biệt lỗi thật với test flaky, chuẩn hóa file YAML workflow và xác minh các lượt chạy xanh ổn định.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Che lỗi bằng cách bấm chạy lại:** Hãy tái hiện lỗi trên máy bằng cách chạy lặp hoặc giới hạn CPU để xử lý triệt để race condition.
+      - **Dùng chung cổng hoặc thư mục tạm:** Tách riêng port, thư mục lưu trữ và seed ngẫu nhiên cho từng worker test chạy song song.
+useCases:
+  - Diagnosing intermittent GitHub Actions test failures caused by race conditions or shared state.
+  - Hardening CI timeouts, worker concurrency, and deterministic test seeds.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Masking flakes with blind retries:** Reproduce the failure locally under repeated runs or constrained CPU workers to fix the root race.
+  - **Shared mutable ports/temp files:** Isolate per-worker ports, storage directories, and deterministic PRNG seeds across parallel tests.

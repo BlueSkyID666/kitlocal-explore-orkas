@@ -1,0 +1,75 @@
+id: prompt-game-sprite-pixel-spec
+slug: game-sprite-pixel-spec
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Specify consistent pixel-art sprite sheets and animation frame grids
+summary: Define exact tile dimensions, palette limits, anchor origins, and
+  animation state frame counts for 2D game artists or shader pipelines.
+tags:
+  - game-dev
+  - pixel-art
+  - sprites
+  - 2d
+topics:
+  - game-dev
+  - image-visual
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Ensure every sprite sheet aligns cleanly to engine grid slicing without
+  jittering origins.
+whenToUse:
+  - Commissioning or generating 2D character sheets, tilesets, or HUD icon packs.
+inputs:
+  - Character/world grid size, animation states, and palette mood.
+variables:
+  - name: gridSize
+    label: Cell & world tile size
+    kind: select
+    required: true
+    options:
+      - 16x16 world tiles / 32x32 character frames
+      - 32x32 world tiles / 48x48 character frames
+      - 8x8 micro-arcade sprites
+    defaultValue: 16x16 world tiles / 32x32 character frames
+  - name: entityList
+    label: Entities & states needed
+    kind: textarea
+    required: true
+    defaultValue: Hero knight (idle 4f, run 6f, dash 3f, attack 4f, hurt 2f), Slime
+      enemy (hop 4f)
+template: >-
+  Write a strict 2D sprite-sheet production specification for `{{gridSize}}`.
+
+
+  Entities & states:
+
+  {{entityList}}
+
+
+  Define: (1) Exact JSON/grid layout (rows per state, fixed foot-center pivot
+  coordinate), (2) Frame durations in ms, (3) Shared color ramp count + outline
+  convention (`1px dark tinted` vs `no outline`), and (4) Nearest-neighbor
+  export settings (`imageSmoothingEnabled = false`).
+outputFormat: Production spec table + sample sprite metadata JSON schema.
+examples:
+  - title: 32x32 platformer character sheet
+    values:
+      gridSize: 16x16 world tiles / 32x32 character frames
+      entityList: Explorer (idle 4f, walk 6f, jump-rise 2f, fall 2f)
+    note: Locks anchor pivot `(16, 30)` so sprites never bob vertically between rows.
+    sampleOutput: >-
+      - **Cell:** `32x32` px, `0px` margin, anchor pivot `(16, 30)`
+      (bottom-center feet).
+
+      - **Rows:** Row 0 `idle` (4 frames @ 180ms), Row 1 `walk` (6 frames @
+      95ms).
+i18n:
+  vi:
+    title: Đặc tả sprite sheet pixel-art và lưới khung hình hoạt ảnh đồng bộ
+    summary: Quy định chính xác kích thước ô lưới, bảng màu, điểm neo và số khung
+      hình từng trạng thái cho game 2D pixel-art.

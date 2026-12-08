@@ -1,0 +1,34 @@
+id: skill-cloudflare-security-audit
+slug: cloudflare-security-audit
+type: skill
+title: "Cloudflare Security Audit"
+summary: "Systematic security guidance and vulnerability review for codebases, APIs, services, CLI tools, and daemons with structured threat-focused checks."
+tags: [security, audit, cloudflare, owasp, code-review]
+topics: [security, code-review]
+publisher: { name: "Cloudflare", url: "https://github.com/cloudflare" }
+repoUrl: "https://github.com/cloudflare/security-audit-skill"
+path: skills/security-audit
+ref: main
+docsUrl: "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when running a focused security review, vulnerability audit, or threat analysis on codebases and APIs."
+  - "Use when checking authentication, authorization, SSRF, injection, or cryptographic boundaries before release."
+howToGet: |
+  1. Install directly with `npx skills add cloudflare/security-audit-skill --skill security-audit` or open `skills/security-audit` in `cloudflare/security-audit-skill`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/cloudflare/security-audit-skill"
+    note: "Published in official `cloudflare/security-audit-skill` (skills/security-audit)."
+  - agent: codex
+    evidenceUrl: "https://github.com/cloudflare/security-audit-skill"
+    note: "Published in official `cloudflare/security-audit-skill` (skills/security-audit)."
+related: [skill-security-best-practices, skill-security-threat-model, mcp-cloudflare]
+i18n:
+  vi:
+    title: "Cloudflare Security Audit"
+    summary: "Hướng dẫn bảo mật và rà soát lỗ hổng có hệ thống cho codebase, API, dịch vụ, công cụ CLI và daemon theo các bước kiểm tra tập trung rủi ro."

@@ -1,0 +1,61 @@
+id: mcp-obsidian-rest
+slug: obsidian-rest
+type: mcp
+title: Obsidian Local REST MCP
+summary: Popular MCP server connecting AI assistants to local Obsidian vaults via the Local REST API plugin for reading, searching, and editing Markdown notes.
+serverName: io.github.MarkusPfundstein/mcp-obsidian
+requiresAuth: yes
+tags:
+  - obsidian
+  - markdown
+  - notes
+  - pkm
+  - vault
+topics:
+  - productivity
+  - documentation
+useCases:
+  - Search across thousands of Obsidian Markdown notes, frontmatter tags, and daily logs.
+  - Append research summaries and meeting notes directly into your local Obsidian vault.
+publisher:
+  name: MarkusPfundstein
+  url: https://github.com/MarkusPfundstein
+sourceUrl: https://github.com/MarkusPfundstein/mcp-obsidian
+docsUrl: https://github.com/MarkusPfundstein/mcp-obsidian
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/MarkusPfundstein/mcp-obsidian
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-obsidian": {
+            "command": "uv",
+            "args": [
+              "--directory",
+              "<dir_to>/mcp-obsidian",
+              "run",
+              "mcp-obsidian"
+            ],
+            "env": {
+              "OBSIDIAN_API_KEY": "<your_api_key_here>",
+              "OBSIDIAN_HOST": "<your_obsidian_host>",
+              "OBSIDIAN_PORT": "<your_obsidian_port>"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Obsidian Local REST MCP
+    summary: MCP server phổ biến kết nối trợ lý AI với kho ghi chú Obsidian cục bộ qua plugin Local REST API để đọc, tìm kiếm và chỉnh sửa ghi chú Markdown.
+  es:
+    title: Obsidian Local REST MCP
+    summary: Popular servidor MCP que conecta asistentes con bóvedas locales de Obsidian mediante el plugin Local REST API para leer, buscar y editar notas Markdown.

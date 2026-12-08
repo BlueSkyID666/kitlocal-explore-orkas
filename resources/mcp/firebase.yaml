@@ -1,0 +1,48 @@
+id: mcp-firebase
+slug: firebase
+type: mcp
+title: Firebase MCP Server
+summary: Google Firebase's built-in MCP server inside firebase-tools for managing projects, Firestore data, Authentication, Crashlytics, and Security Rules.
+serverName: com.google.firebase/mcp
+requiresAuth: yes
+tags:
+  - firebase
+  - google
+  - firestore
+  - auth
+  - mobile
+topics:
+  - web-frontend
+  - devops
+  - databases
+useCases:
+  - Inspect Firestore documents, Auth users, and security rules directly from an AI coding session.
+  - Troubleshoot Firebase Crashlytics reports and manage project deployments via CLI credentials.
+publisher:
+  name: Firebase (Google)
+  url: https://github.com/firebase
+sourceUrl: https://github.com/firebase/firebase-tools/tree/main/src/mcp
+docsUrl: https://github.com/firebase/firebase-tools/tree/main/src/mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/firebase/firebase-tools/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-supabase
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/firebase/firebase-tools/tree/main/src/mcp
+    language: bash
+    content: |
+      claude mcp add --transport stdio firebase -- npx -y firebase-tools@latest experimental:mcp
+    note: Authenticates using your local Firebase CLI login; requires Node.js.
+i18n:
+  vi:
+    title: Firebase MCP Server
+    summary: MCP server tích hợp sẵn trong firebase-tools của Google Firebase giúp quản lý dự án, Firestore, Authentication, Crashlytics và Security Rules.
+  es:
+    title: Firebase MCP Server
+    summary: Servidor MCP integrado oficialmente en firebase-tools de Google para gestionar proyectos, datos de Firestore, Authentication, Crashlytics y Security Rules.

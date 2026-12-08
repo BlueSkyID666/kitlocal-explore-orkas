@@ -1,0 +1,54 @@
+id: mcp-hyperliquid-perp
+slug: hyperliquid-perp
+type: mcp
+title: Hyperliquid Perpetual DEX MCP
+summary: MCP server for the Hyperliquid perpetual futures DEX exposing live order books, funding rates, open interest, and trader position metrics.
+serverName: io.github.mektigboy/server-hyperliquid
+requiresAuth: unknown
+tags:
+  - hyperliquid
+  - perps
+  - defi
+  - crypto
+  - trading
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Monitor Hyperliquid perpetual funding rates, open interest, and order book liquidity.
+  - Inspect wallet perp positions and execution history on Hyperliquid.
+publisher:
+  name: mektigboy
+  url: https://github.com/mektigboy
+sourceUrl: https://github.com/mektigboy/server-hyperliquid
+docsUrl: https://github.com/mektigboy/server-hyperliquid
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/mektigboy/server-hyperliquid
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "brave-search": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@mektigboy/server-hyperliquid"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Hyperliquid Perpetual DEX MCP
+    summary: MCP server cho sàn phái sinh phi tập trung Hyperliquid cung cấp sổ lệnh trực tiếp, funding rate, open interest và dữ liệu vị thế trader.
+  es:
+    title: Hyperliquid Perpetual DEX MCP
+    summary: Servidor MCP para el DEX de futuros perpetuos Hyperliquid con libros de órdenes en vivo, tasas de financiación, interés abierto y métricas de posiciones.

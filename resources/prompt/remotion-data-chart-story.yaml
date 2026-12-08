@@ -1,0 +1,88 @@
+id: prompt-remotion-data-chart-story
+slug: remotion-data-chart-story
+type: prompt
+title: Remotion animated data story
+summary: Turn a sequence of measurements into a chart with honest scales, stable labels and timed annotations.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Turn a sequence of measurements into a chart with honest scales, stable labels and timed annotations.
+inputs:
+  - Dataset
+  - Chart
+  - Timing
+variables:
+  - name: dataset
+    label: Dataset
+    kind: select
+    required: true
+    options:
+      - "Library loans by branch: Oak 34→52, Lake 40→46"
+      - "Workshop signups by month: April 18, May 26, June 21"
+    defaultValue: "Library loans by branch: Oak 34→52, Lake 40→46"
+  - name: chart
+    label: Chart
+    kind: select
+    required: true
+    options:
+      - Horizontal bar race
+      - Line chart
+    defaultValue: Horizontal bar race
+  - name: time
+    label: Timing
+    kind: select
+    required: true
+    options:
+      - 9 seconds at 30 fps
+      - 8 seconds at 30 fps
+    defaultValue: 9 seconds at 30 fps
+template: >
+  Design a data storytelling scene that introduces units, marks the most interesting change and holds the
+  final comparison. Use Remotion spring for movement and interpolate to clamp sizes and opacity. Keep the
+  quantitative axis stable across frames, ease label positions separately and use a textual callout so no
+  distinction relies on color.
+
+
+  Inputs
+
+  Dataset: {{dataset}}
+
+  Chart: {{chart}}
+
+  Timing: {{time}}
+
+
+  Return a data fixture, a labeled scene plan and a typed Remotion chart component.
+outputFormat: a data fixture, a labeled scene plan and a typed Remotion chart component.
+examples:
+  - title: Branch loans
+    values:
+      dataset: "Library loans by branch: Oak 34→52, Lake 40→46"
+      chart: Horizontal bar race
+      time: 9 seconds at 30 fps
+    sampleOutput: 0–59 introduce library loans with a fixed 0–60 scale. 60–179 animate Oak from 34 to 52 and
+      Lake from 40 to 46. At the crossover, move labels into the new row using a separate spring. 180–269
+      hold “Oak +18 loans”; pin both endpoints to their real values.
+    previewAsset: /explore/previews/remotion-data-chart-story.svg
+  - title: Monthly signups
+    values:
+      dataset: "Workshop signups by month: April 18, May 26, June 21"
+      chart: Line chart
+      time: 8 seconds at 30 fps
+    sampleOutput: 0–47 show the month and signup axes, with y anchored at zero. 48–143 reveal April 18, May
+      26, and June 21 from left to right. 144–239 hold the full line with a label at the May peak.
+      Include all three values in the caption.
+i18n:
+  vi:
+    title: Kể chuyện bằng biểu đồ động Remotion
+    summary: Biến chuỗi số liệu thành biểu đồ với thang đo trung thực, nhãn ổn định và chú thích đúng thời điểm.

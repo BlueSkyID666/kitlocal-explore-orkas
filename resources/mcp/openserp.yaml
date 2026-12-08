@@ -1,0 +1,43 @@
+id: mcp-openserp
+slug: openserp
+type: mcp
+title: OpenSERP Self-Hosted Search MCP
+summary: Self-hosted web search API and MCP server aggregating Google, Bing, Yandex, and Baidu SERP results for AI agents and SEO workflows.
+serverName: io.github.karust/openserp
+requiresAuth: unknown
+tags:
+  - serp
+  - google
+  - bing
+  - seo
+  - self-hosted
+topics:
+  - search-web
+  - seo-growth
+useCases:
+  - Fetch live SERP rankings and snippets across search engines without per-query SaaS fees.
+  - Feed real-time search results into self-hosted AI research agents.
+publisher:
+  name: karust
+  url: https://github.com/karust
+sourceUrl: https://github.com/karust/openserp
+docsUrl: https://github.com/karust/openserp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/karust/openserp
+    language: bash
+    content: claude mcp add openserp -- npx -y @openserp/mcp
+i18n:
+  vi:
+    title: OpenSERP Self-Hosted Search MCP
+    summary: API tìm kiếm web kiêm MCP server tự lưu trữ tổng hợp kết quả SERP từ Google, Bing, Yandex và Baidu cho AI agent và quy trình SEO.
+  es:
+    title: OpenSERP Self-Hosted Search MCP
+    summary: API de búsqueda autoalojada y servidor MCP que agrega resultados SERP de Google, Bing, Yandex y Baidu para agentes de IA y flujos de SEO.

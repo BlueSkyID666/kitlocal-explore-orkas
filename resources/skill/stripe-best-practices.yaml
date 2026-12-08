@@ -1,0 +1,34 @@
+id: skill-stripe-best-practices
+slug: stripe-best-practices
+type: skill
+title: "Stripe Integration Best Practices"
+summary: "Official Stripe guidance for Checkout Sessions, Payment Intents, subscriptions, webhooks, idempotency, sandboxes, and production upgrades."
+tags: [stripe, payments, billing, webhooks, commerce]
+topics: [finance-commerce, security]
+publisher: { name: "Stripe", url: "https://github.com/stripe" }
+repoUrl: "https://github.com/stripe/ai"
+path: providers/agent-plugins/plugin/skills/stripe-best-practices
+ref: main
+docsUrl: "https://github.com/stripe/ai/tree/main/providers/agent-plugins/plugin/skills/stripe-best-practices"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/stripe/ai/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when designing a Stripe Checkout, Payment Element, or Billing subscription integration."
+  - "Use when verifying Stripe webhook signature handling, idempotency keys, and sandbox vs live configuration."
+howToGet: |
+  1. Install directly with `npx skills add stripe/ai --skill stripe-best-practices` or open `providers/agent-plugins/plugin/skills/stripe-best-practices` in `stripe/ai`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-best-practices)."
+  - agent: codex
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-best-practices)."
+related: [mcp-stripe, skill-stripe-connect-recommend, skill-stripe-apps]
+i18n:
+  vi:
+    title: "Thực hành chuẩn tích hợp Stripe"
+    summary: "Hướng dẫn chính thức từ Stripe cho Checkout Sessions, Payment Intents, gói đăng ký, webhook, idempotency, sandbox và triển khai production."

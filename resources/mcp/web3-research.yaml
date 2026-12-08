@@ -1,0 +1,55 @@
+id: mcp-web3-research
+slug: web3-research
+type: mcp
+title: Web3 Research MCP (CoinGecko & DeFiLlama)
+summary: Local MCP server for deep cryptocurrency and DeFi protocol research combining CoinGecko market data, DeFiLlama TVL/yields, and token fundamentals.
+serverName: io.github.aaronjmars/web3-research-mcp
+requiresAuth: unknown
+tags:
+  - coingecko
+  - defillama
+  - defi
+  - tvl
+  - research
+topics:
+  - crypto-web3
+  - search-web
+useCases:
+  - Compare DeFi protocol TVL, revenue, and tokenomics via DeFiLlama and CoinGecko.
+  - Generate structured token due-diligence briefs directly inside an AI assistant.
+publisher:
+  name: aaronjmars
+  url: https://github.com/aaronjmars
+sourceUrl: https://github.com/aaronjmars/web3-research-mcp
+docsUrl: https://github.com/aaronjmars/web3-research-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/aaronjmars/web3-research-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "web3-research": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "web3-research-mcp"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: Web3 Research MCP (CoinGecko & DeFiLlama)
+    summary: MCP server cục bộ chuyên nghiên cứu sâu token và giao thức DeFi, kết hợp dữ liệu thị trường CoinGecko, TVL/lợi suất DeFiLlama và chỉ số cơ bản.
+  es:
+    title: Web3 Research MCP (CoinGecko y DeFiLlama)
+    summary: Servidor MCP local para investigación profunda de criptomonedas y protocolos DeFi combinando datos de mercado de CoinGecko, TVL/rendimientos de DeFiLlama y fundamentales.

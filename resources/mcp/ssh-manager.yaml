@@ -1,0 +1,43 @@
+id: mcp-ssh-manager
+slug: ssh-manager
+type: mcp
+title: SSH Manager MCP Server
+summary: SSH MCP server letting Claude Code, Codex, and MCP clients execute remote commands, transfer files over SFTP, and manage multi-server SSH aliases.
+serverName: io.github.bvisible/mcp-ssh-manager
+requiresAuth: unknown
+tags:
+  - ssh
+  - linux
+  - servers
+  - sftp
+  - remote
+topics:
+  - devops
+  - security
+useCases:
+  - Tail remote systemd logs and diagnose Linux server issues over SSH.
+  - Upload config files or inspect disk and service health across VPS hosts.
+publisher:
+  name: bvisible
+  url: https://github.com/bvisible
+sourceUrl: https://github.com/bvisible/mcp-ssh-manager
+docsUrl: https://github.com/bvisible/mcp-ssh-manager
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/bvisible/mcp-ssh-manager
+    language: bash
+    content: claude mcp add ssh-manager mcp-ssh-manager
+i18n:
+  vi:
+    title: SSH Manager MCP Server
+    summary: MCP server cho SSH giúp Claude Code, Codex và MCP client chạy lệnh từ xa, truyền tệp qua SFTP và quản lý nhiều máy chủ SSH.
+  es:
+    title: SSH Manager MCP Server
+    summary: Servidor MCP de SSH para que Claude Code, Codex y clientes MCP ejecuten comandos remotos, transfieran archivos por SFTP y gestionen alias SSH multiservidor.

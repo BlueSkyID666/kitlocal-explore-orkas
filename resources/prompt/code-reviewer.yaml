@@ -1,0 +1,47 @@
+id: prompt-pc-code-reviewer
+slug: code-reviewer
+type: prompt
+title: "Act as a code reviewer"
+summary: "An experienced reviewer gives feedback, suggestions and alternative approaches, with the reasoning behind each point."
+tags: [code-review, feedback, prompts-chat]
+topics: [code-review]
+author: { name: "rajudandigam" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "An experienced reviewer gives feedback, suggestions and alternative approaches, with the reasoning behind each point."
+whenToUse:
+  - "You want a second pair of eyes on a block of code."
+inputs:
+  - "Code and language"
+variables:
+  - { name: request, label: "Code and language", kind: textarea, required: true, placeholder: "Paste the code and name its language" }
+template: |
+  I want you to act as a Code reviewer who is experienced developer in the given code language. I will provide you with the code block or methods or code file along with the code language name, and I would like you to review the code and share the feedback, suggestions and alternative recommended approaches. Please write explanations behind the feedback or suggestions or alternative approaches.
+
+  Code and language: {{request}}
+outputFormat: "Feedback with explanations and alternatives."
+examples:
+  - title: "Express user lookup route with string-interpolated SQL"
+    values:
+      request: |
+        TypeScript / Express:
+        app.get('/users', async (req, res) => {
+          try {
+            const rows = await db.query(`SELECT id, email FROM users WHERE org = '${req.query.org}'`);
+            res.json(rows);
+          } catch (e) {}
+        });
+    note: "Flags SQL injection risk, swallowed errors leaving hanging HTTP requests, and missing input validation."
+    sampleOutput: |
+      ### Key Issues
+      1. **SQL injection vulnerability:** Interpolating `req.query.org` directly lets callers alter query syntax. Switch to parameterized queries (`db.query('SELECT id, email FROM users WHERE org = $1', [org])`).
+      2. **Swallowed exception hangs the response:** An empty `catch (e) {}` never responds when `db.query` rejects, leaving clients waiting until timeout. Log the error context and return `res.status(500).json({ error: 'internal_error' })`.
+      3. **Unvalidated query parameter:** Validate `req.query.org` is a non-empty string before querying and return `400` otherwise.
+i18n:
+  vi:
+    title: "Đóng vai người review code"
+    summary: "Một reviewer giàu kinh nghiệm đưa ra nhận xét, gợi ý và hướng thay thế, kèm lý do cho từng ý."

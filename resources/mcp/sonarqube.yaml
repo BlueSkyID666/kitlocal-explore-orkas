@@ -1,0 +1,53 @@
+id: mcp-sonarqube
+slug: sonarqube
+type: mcp
+title: SonarQube Code Quality & Security MCP
+summary: Official SonarQube MCP server connecting AI coding agents to quality gates, SAST security hotspots, code smells, and test coverage metrics.
+serverName: io.github.SonarSource/sonarqube-mcp-server
+requiresAuth: yes
+tags:
+  - sonarqube
+  - sast
+  - code-quality
+  - security
+  - static-analysis
+topics:
+  - security
+  - code-review
+useCases:
+  - Pull SonarQube security hotspots and quality-gate blockers straight into your IDE.
+  - Verify code coverage and static-analysis findings before merging PRs.
+publisher:
+  name: SonarSource
+  url: https://github.com/SonarSource
+sourceUrl: https://github.com/SonarSource/sonarqube-mcp-server
+docsUrl: https://github.com/SonarSource/sonarqube-mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Docker)
+    evidenceUrl: https://github.com/SonarSource/sonarqube-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "sonarqube": {
+            "command": "docker",
+            "args": [
+              "run",
+              "-i",
+              "--rm",
+              "docker.io/sonarsource/sonarqube-mcp"
+            ]
+          }
+        }
+      }
+    note: Container image published on the Official MCP Registry.
+i18n:
+  vi:
+    title: SonarQube Code Quality & Security MCP
+    summary: MCP server chính thức của SonarQube kết nối coding agent với quality gate, điểm nóng bảo mật SAST, code smell và độ phủ kiểm thử.
+  es:
+    title: SonarQube Code Quality & Security MCP
+    summary: Servidor MCP oficial de SonarQube que conecta agentes de programación con quality gates, hotspots SAST, code smells y métricas de cobertura de pruebas.

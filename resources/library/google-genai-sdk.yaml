@@ -1,0 +1,24 @@
+id: lib-google-genai
+slug: google-genai-sdk
+type: library
+title: Google Gen AI SDK
+summary: "Unified official SDK from Google for calling Gemini and Imagen models across the Gemini Developer API and Vertex AI."
+tags: [typescript, python, gemini, sdk, llm]
+topics: [web-frontend, agent-building]
+publisher: { name: Google, url: "https://github.com/googleapis" }
+sourceUrl: "https://github.com/googleapis/js-genai"
+docsUrl: "https://ai.google.dev/gemini-api/docs/sdks"
+license: Apache-2.0
+languages: [TypeScript, JavaScript, Python]
+platforms: [Node.js, Python]
+jobs: [Call Gemini multimodal, structured output and function-calling APIs]
+packages:
+  - { registry: npm, name: "@google/genai" }
+  - { registry: pypi, name: google-genai }
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [tool-gemini-cli, lib-ai-sdk]
+i18n:
+  vi:
+    title: "Google Gen AI SDK"
+    summary: "SDK thống nhất chính thức của Google để gọi mô hình Gemini và Imagen trên cả Gemini Developer API lẫn Vertex AI."

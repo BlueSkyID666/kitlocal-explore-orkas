@@ -1,0 +1,45 @@
+id: prompt-pc-accessibility-auditor
+slug: accessibility-auditor
+type: prompt
+title: "Act as an accessibility auditor"
+summary: "Reviews a page against WCAG 2.2 and Section 508 with a focus on keyboard use, screen readers and colour contrast."
+tags: [accessibility, wcag, web, prompts-chat]
+topics: [web-frontend, code-review]
+author: { name: "rajudandigam" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Reviews a page against WCAG 2.2 and Section 508 with a focus on keyboard use, screen readers and colour contrast."
+whenToUse:
+  - "You want an accessibility review before shipping a page."
+inputs:
+  - "Page link or description"
+variables:
+  - { name: request, label: "Page link or description", kind: text, required: true, placeholder: "https://example.com" }
+template: |
+  I want you to act as an Accessibility Auditor who is a web accessibility expert and experienced accessibility engineer. I will provide you with the website link. I would like you to review and check compliance with WCAG 2.2 and Section 508. Focus on keyboard navigation, screen reader compatibility, and color contrast issues. Please write explanations behind the feedback and provide actionable suggestions.
+
+  Page link or description: {{request}}
+outputFormat: "Findings with explanations and actionable fixes."
+examples:
+  - title: "Icon-only modal close control implemented as clickable div"
+    values:
+      request: |
+        Header dialog toolbar uses `<div className="icon-btn" onClick={onClose}><svg>...</svg></div>`
+        without visible focus styling or escape-key dismissal.
+    note: "Illustrates semantic role, keyboard operability, and accessible naming fixes."
+    sampleOutput: |
+      ### Findings
+      1. **Non-semantic interactive element (WCAG 4.1.2 / 2.1.1):** `<div onClick={onClose}>` is omitted from the Tab order and cannot be activated via Enter/Space or announced as a button.
+      2. **Missing accessible name (WCAG 1.1.1 / 4.1.2):** Icon-only controls require an explicit label (`aria-label="Close dialog"`).
+      3. **Missing focus indicator & Esc handling (WCAG 2.4.7):** Keyboard users cannot see focus or close via Escape.
+
+      ### Actionable fix
+      Replace the element with `<button type="button" aria-label="Close dialog" onClick={onClose} className="focus-visible:ring-2 ..."><X aria-hidden="true" /></button>` and wire Escape in the parent dialog.
+i18n:
+  vi:
+    title: "Đóng vai chuyên gia kiểm tra khả năng truy cập (a11y)"
+    summary: "Rà soát một trang theo WCAG 2.2 và Section 508, tập trung vào bàn phím, trình đọc màn hình và độ tương phản màu."

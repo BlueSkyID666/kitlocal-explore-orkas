@@ -1,0 +1,21 @@
+id: lib-smolagents
+slug: smolagents
+type: library
+title: smolagents
+summary: "Compact Python agent library from Hugging Face where agents write and execute Python code actions in sandboxed environments with MCP tool support."
+tags: [python, agents, open-source, mcp, sandbox]
+topics: [agent-building]
+publisher: { name: Hugging Face, url: "https://github.com/huggingface" }
+sourceUrl: "https://github.com/huggingface/smolagents"
+docsUrl: "https://huggingface.co/docs/smolagents"
+license: Apache-2.0
+languages: [Python]
+jobs: [Build code-first Python agents compatible with local, Hub and API models]
+packages: [{ registry: pypi, name: smolagents }]
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [lib-mcp-python-sdk, lib-fastmcp]
+i18n:
+  vi:
+    title: "smolagents"
+    summary: "Thư viện agent Python nhỏ gọn từ Hugging Face, cho phép agent sinh hành động dưới dạng mã Python trong môi trường cô lập và gắn công cụ MCP."

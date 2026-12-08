@@ -1,0 +1,26 @@
+id: tool-github-copilot
+slug: github-copilot
+type: tool
+title: GitHub Copilot
+summary: "AI coding assistant and agent mode integrated across VS Code, JetBrains IDEs, Neovim, Xcode, CLI, and GitHub pull requests with MCP support."
+tags: [coding-assistant, coding-agent, vscode, jetbrains, github, mcp]
+topics: [agent-building, code-review]
+publisher: { name: GitHub, url: "https://github.com" }
+websiteUrl: "https://github.com/features/copilot"
+docsUrl: "https://docs.github.com/en/copilot"
+jobs:
+  - Inline code suggestions, chat, and agentic edits across major IDEs and GitHub workflows
+platforms: [VS Code, JetBrains, Neovim, Xcode, CLI, Web]
+languages: [Multi-language]
+cost:
+  model: freemium
+  evidenceUrl: "https://github.com/features/copilot/plans"
+  checkedAt: "2026-11-20"
+  note: Free tier with monthly allowance; paid Pro, Pro+, Business, and Enterprise plans expand model credits and organization controls.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [mcp-github, tool-grok-build, skill-gh-fix-ci]
+i18n:
+  vi:
+    title: "GitHub Copilot"
+    summary: "Trợ lý và agent lập trình AI tích hợp trong VS Code, JetBrains, Neovim, Xcode, CLI và GitHub pull request, hỗ trợ MCP."

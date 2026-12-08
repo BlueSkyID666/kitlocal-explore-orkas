@@ -1,0 +1,43 @@
+id: mcp-voicemode
+slug: voicemode
+type: mcp
+title: VoiceMode Conversational Voice MCP
+summary: Popular voice conversation MCP server adding low-latency speech-to-text and text-to-speech hands-free interaction to Claude Code and MCP clients.
+serverName: io.github.mbailey/voicemode
+requiresAuth: yes
+tags:
+  - voice
+  - tts
+  - stt
+  - whisper
+  - claude-code
+topics:
+  - audio-music
+  - agent-building
+useCases:
+  - Talk hands-free with Claude Code while reviewing architecture or debugging.
+  - Switch seamlessly between local Whisper/Kokoro and cloud voice providers.
+publisher:
+  name: mbailey
+  url: https://github.com/mbailey
+sourceUrl: https://github.com/mbailey/voicemode
+docsUrl: https://github.com/mbailey/voicemode
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/mbailey/voicemode
+    language: bash
+    content: claude mcp add --scope user voicemode -- uvx --refresh --from voice-mode voicemode-mcp-launcher
+i18n:
+  vi:
+    title: VoiceMode Conversational Voice MCP
+    summary: MCP server giao tiếp giọng nói phổ biến bổ sung nhận diện giọng nói (STT) và tổng hợp giọng nói (TTS) độ trễ thấp cho Claude Code và các MCP client.
+  es:
+    title: VoiceMode Conversational Voice MCP
+    summary: Popular servidor MCP de conversación por voz que agrega interacción manos libres de baja latencia con reconocimiento y síntesis de voz a Claude Code y clientes MCP.

@@ -1,0 +1,65 @@
+id: wf-review-spring-boot-api
+slug: review-spring-boot-api
+type: workflow
+title: Review a Spring Boot API change end to end
+summary: "A repeatable sequence for reviewing a Spring Boot API change: scope it, run a structured review, verify with tests, and write the PR description."
+tags:
+  - spring-boot
+  - code-review
+  - workflow
+topics:
+  - java-spring
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+goal: Reach a merge decision on a Spring Boot API change with evidence, not impressions.
+prerequisites:
+  - The change is on a branch with a clear description of intent.
+  - You can run the service's test suite locally.
+steps:
+  - title: Scope the change
+    description: List the endpoints, DTOs and services that changed. Review only these plus their direct collaborators.
+    resources:
+      - tpl-code-review-rules
+    checks:
+      - You can state in one sentence what the change is supposed to do.
+  - title: Run a structured review
+    description: Paste the changed controller, service and DTO code into the review prompt, choosing the focus that matches the risk.
+    resources:
+      - prompt-review-spring-boot-api
+    checks:
+      - Every blocker or major finding has a concrete location and fix.
+      - Anything under "Needs more context" is resolved or noted.
+  - title: Cover the gaps with tests
+    description: Turn the suggested tests into real ones for the riskiest paths, then run the suite.
+    resources:
+      - prompt-write-junit5-tests
+    checks:
+      - New tests fail without the fix and pass with it.
+      - The full test command passes locally.
+  - title: Write the pull request description
+    description: Summarize intent, changes, verification steps and risks for the reviewers.
+    resources:
+      - prompt-pr-description
+    checks:
+      - A reviewer can reproduce your verification steps.
+outcome: A reviewed change with test evidence and a pull request description reviewers can act on.
+related:
+  - prompt-review-spring-boot-api
+i18n:
+  vi:
+    title: Review thay đổi API Spring Boot từ đầu đến cuối
+    summary: "Chuỗi bước lặp lại được để review thay đổi API Spring Boot: xác định phạm vi, review có cấu trúc, kiểm chứng bằng test và viết mô tả PR."
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Giữ connection DB quá lâu:** Không gọi HTTP/API ngoài khi đang nằm trong phạm vi `@Transactional`.
+      - **Trả trực tiếp JPA entity ra controller:** Luôn tách Request/Response DTO riêng kèm Bean Validation rõ ràng.
+useCases:
+  - Reviewing Spring Boot REST controllers, `@Transactional` service boundaries, and JPA queries.
+  - Ensuring Bean Validation, exception handlers, and JUnit 5 tests cover edge cases.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Long transactions holding DB connections:** Avoid network or external HTTP calls inside `@Transactional` service methods.
+  - **Entity exposure in controllers:** Map JPA entities to explicit request/response DTOs with Bean Validation annotations.

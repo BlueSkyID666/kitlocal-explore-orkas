@@ -1,0 +1,33 @@
+id: tpl-repo-structure-notes
+slug: repo-structure-notes
+type: template
+title: Repository structure notes
+summary: A STRUCTURE.md skeleton that documents where code lives and who owns what, so new contributors and coding agents can navigate quickly.
+tags: [documentation, repository, onboarding]
+topics: [documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+templateKind: project-structure
+fileName: STRUCTURE.md
+variables:
+  - { name: repoName, label: Repository name, kind: text, required: true }
+  - { name: layout, label: Directory layout, kind: textarea, required: true, placeholder: "src/ - application code" }
+  - { name: ownership, label: Ownership notes, kind: textarea, required: false }
+content: |
+  # {{repoName}}: structure
+
+  ## Layout
+  {{layout}}
+
+  ## Where to add things
+  - New feature code: follow the closest existing feature folder.
+  - New tests: next to the code they cover, unless a shared test directory is stated above.
+
+  ## Ownership
+  {{ownership}}
+i18n:
+  vi:
+    title: "Ghi chú cấu trúc repository"
+    summary: "Khung STRUCTURE.md mô tả mã nằm ở đâu và ai phụ trách, giúp người mới và coding agent định hướng nhanh."

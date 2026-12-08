@@ -1,0 +1,55 @@
+id: mcp-bla-blue-defense
+slug: bla-blue-defense
+type: mcp
+title: BLA Blue-Team Defense MCP
+summary: Open-source Blue Defense MCP toolkit for security teams to investigate alerts, analyze logs, and automate defensive threat triage.
+serverName: io.github.qybaihe/bla
+requiresAuth: yes
+tags:
+  - blue-team
+  - soc
+  - defense
+  - incident-response
+  - siem
+topics:
+  - security
+  - devops
+useCases:
+  - Investigate suspicious login and endpoint alerts with structured defensive playbooks.
+  - Correlate threat indicators across security logs via MCP.
+publisher:
+  name: qybaihe
+  url: https://github.com/qybaihe
+sourceUrl: https://github.com/qybaihe/bla
+docsUrl: https://github.com/qybaihe/bla
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/qybaihe/bla
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "bla": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "bla-agents"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: BLA Blue-Team Defense MCP
+    summary: Bộ công cụ MCP phòng thủ Blue Team mã nguồn mở giúp đội ngũ bảo mật điều tra cảnh báo, phân tích log và tự động hóa phân loại mối đe dọa.
+  es:
+    title: BLA Blue-Team Defense MCP
+    summary: Kit de herramientas MCP open-source para equipos Blue Team que permite investigar alertas, analizar logs y automatizar el triaje defensivo de amenazas.

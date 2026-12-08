@@ -1,0 +1,34 @@
+id: skill-claude-api
+slug: claude-api
+type: skill
+title: "Claude API & Anthropic SDK"
+summary: "Official Anthropic reference for Claude model IDs, pricing, streaming, tool use, prompt caching, MCP, extended thinking, and SDK migration."
+tags: [anthropic, claude, api, sdk, llm]
+topics: [agent-building, documentation]
+publisher: { name: "Anthropic", url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/claude-api
+ref: main
+docsUrl: "https://github.com/anthropics/skills/tree/main/skills/claude-api"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/claude-api/LICENSE.txt", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when writing or updating code that calls the Anthropic Messages API, Claude SDKs, streaming, or tool use."
+  - "Use when verifying current Claude model IDs, prompt caching rules, token counting, or agent SDK patterns."
+howToGet: |
+  1. Install directly with `npx skills add anthropics/skills --skill claude-api` or open `skills/claude-api` in `anthropics/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/claude-api)."
+  - agent: codex
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/claude-api)."
+related: [lib-anthropic-sdk-ts, skill-mcp-builder, skill-skill-creator]
+i18n:
+  vi:
+    title: "Claude API & Anthropic SDK"
+    summary: "Tài liệu chính thức từ Anthropic về mã model Claude, bảng giá, streaming, tool use, prompt caching, MCP, extended thinking và nâng cấp SDK."

@@ -1,0 +1,60 @@
+id: mcp-browserbase
+slug: browserbase
+type: mcp
+title: Browserbase MCP Server
+summary: Browserbase's official MCP server providing cloud headless browser automation, screenshot capture, and web extraction for AI agents.
+serverName: com.browserbase/mcp-server-browserbase
+requiresAuth: yes
+tags:
+  - browserbase
+  - browser
+  - automation
+  - scraping
+  - testing
+topics:
+  - testing
+  - agent-building
+  - search-web
+useCases:
+  - Drive cloud-hosted headless browsers without managing local Chrome binaries or proxies.
+  - Capture rendered screenshots and extract structured data from JavaScript-heavy web apps.
+publisher:
+  name: Browserbase
+  url: https://github.com/browserbase
+sourceUrl: https://github.com/browserbase/mcp-server-browserbase
+docsUrl: https://browserbase.mintlify.app/
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/browserbase/mcp-server-browserbase/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-playwright
+  - mcp-firecrawl
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/browserbase/mcp-server-browserbase
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "browserbase": {
+            "command": "npx",
+            "args": ["-y", "@browserbasehq/mcp-server-browserbase"],
+            "env": {
+              "BROWSERBASE_API_KEY": "<YOUR_BROWSERBASE_API_KEY>",
+              "BROWSERBASE_PROJECT_ID": "<YOUR_PROJECT_ID>"
+            }
+          }
+        }
+      }
+    note: Supply your own Browserbase API key and project ID in local client config.
+i18n:
+  vi:
+    title: Browserbase MCP Server
+    summary: MCP server chính thức của Browserbase cung cấp trình duyệt headless trên đám mây, chụp màn hình và trích xuất trang web cho AI agent.
+  es:
+    title: Browserbase MCP Server
+    summary: Servidor MCP oficial de Browserbase que ofrece navegadores headless en la nube, capturas de pantalla y extracción de contenido web para agentes de IA.

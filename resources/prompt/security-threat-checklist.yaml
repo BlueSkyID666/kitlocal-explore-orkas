@@ -1,0 +1,48 @@
+id: prompt-security-threat-checklist
+slug: security-threat-checklist
+type: prompt
+title: Review a feature design for security threats
+summary: Applies a pragmatic STRIDE-style threat review to a feature spec or architecture note, listing trust boundaries, abuse cases, and concrete code-level controls.
+tags: [security, threat-model, appsec, review, architecture]
+topics: [code-review, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Surface authentication, authorization, SSRF, injection, and data-exposure gaps while a feature is still cheap to change.
+whenToUse:
+  - Before implementing a feature that handles authentication, payments, file uploads, webhooks, or user-supplied URLs.
+  - During design review when an engineering team needs a short, actionable AppSec checklist.
+inputs:
+  - A concise feature description, data flows, user roles, and external integrations.
+variables:
+  - { name: feature, label: Feature design and data flow, kind: textarea, required: true, placeholder: "Describe endpoints, user roles, inputs, storage, and third-party calls" }
+  - { name: assets, label: Sensitive assets to protect, kind: text, required: false, placeholder: "e.g. session cookies, API keys, PII, tenant data" }
+  - { name: exposure, label: Exposure level, kind: select, required: true, options: [Public internet (unauthenticated), Authenticated multi-tenant SaaS, Internal admin / VPN only], defaultValue: "Authenticated multi-tenant SaaS" }
+template: |
+  Perform a practical security threat review for the feature described below.
+  Exposure level: {{exposure}}
+  Sensitive assets: {{assets}}
+
+  Deliver:
+  1. **Trust Boundaries & Entry Points**: Where untrusted input crosses into privileged code or external requests.
+  2. **Top Abuse Cases (max 8, ranked by likelihood x impact)**: Cover IDOR/broken access control, injection, SSRF, CSRF, rate-limit abuse, secret leakage, and insecure defaults where relevant.
+  3. **Concrete Mitigations**: Specific server-side checks, headers, timeouts, size caps, or schema rules mapped to each abuse case.
+  4. **Security Test Cases**: Automated tests to verify the controls do not regress.
+
+  Flag any assumptions where the design omits critical details (such as auth mechanism or tenant isolation).
+
+  Feature design:
+  {{feature}}
+outputFormat: "Trust boundaries list, ranked threat-and-mitigation table, and security test cases."
+examples:
+  - title: URL preview unfurl endpoint
+    values:
+      exposure: "Authenticated multi-tenant SaaS"
+      assets: "Internal metadata service, private VPC services, user session"
+      feature: "POST /api/preview accepts a user URL, fetches HTML server-side, extracts title and og:image, and caches the result."
+    note: Highlights SSRF to loopback/RFC1918/metadata IPs, redirect bypasses, response size/timeout caps, and XSS in extracted HTML.
+i18n:
+  vi:
+    title: "Đánh giá mối đe dọa bảo mật cho thiết kế tính năng"
+    summary: "Phân tích ranh giới tin cậy, tình huống lạm dụng và biện pháp phòng vệ cụ thể cho một thiết kế tính năng trước khi triển khai."

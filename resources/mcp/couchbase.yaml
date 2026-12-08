@@ -1,0 +1,59 @@
+id: mcp-couchbase
+slug: couchbase
+type: mcp
+title: Couchbase NoSQL MCP Server
+summary: Official Couchbase MCP server enabling AI agents to run SQL++ queries, inspect buckets/scopes/collections, and manage JSON documents.
+serverName: io.github.couchbase/mcp-server-couchbase
+requiresAuth: yes
+tags:
+  - couchbase
+  - nosql
+  - sql++
+  - json
+  - database
+topics:
+  - databases
+  - debugging
+useCases:
+  - Inspect Couchbase scopes, collections, and document schemas.
+  - Execute SQL++ analytical queries safely against Couchbase clusters.
+publisher:
+  name: couchbase
+  url: https://github.com/couchbase
+sourceUrl: https://github.com/couchbase/mcp-server-couchbase
+docsUrl: https://github.com/couchbase/mcp-server-couchbase
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/couchbase/mcp-server-couchbase
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "couchbase": {
+            "command": "uvx",
+            "args": [
+              "couchbase-mcp-server",
+              "operational"
+            ],
+            "env": {
+              "CB_CONNECTION_STRING": "couchbases://connection-string",
+              "CB_USERNAME": "username",
+              "CB_PASSWORD": "password"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Couchbase NoSQL MCP Server
+    summary: MCP server chính thức của Couchbase cho phép AI agent chạy truy vấn SQL++, kiểm tra bucket/scope/collection và thao tác tài liệu JSON.
+  es:
+    title: Couchbase NoSQL MCP Server
+    summary: Servidor MCP oficial de Couchbase para ejecutar consultas SQL++, inspeccionar buckets, scopes y colecciones y gestionar documentos JSON.

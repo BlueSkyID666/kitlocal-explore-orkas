@@ -1,0 +1,34 @@
+id: skill-stripe-connect-recommend
+slug: stripe-connect-recommend
+type: skill
+title: "Stripe Connect Architecture"
+summary: "Choose the right Stripe Connect account type, charge flow (Direct, Destination, Separate), onboarding, and payout design for marketplaces."
+tags: [stripe, connect, marketplace, payments, payouts]
+topics: [finance-commerce]
+publisher: { name: "Stripe", url: "https://github.com/stripe" }
+repoUrl: "https://github.com/stripe/ai"
+path: providers/agent-plugins/plugin/skills/connect-recommend
+ref: main
+docsUrl: "https://github.com/stripe/ai/tree/main/providers/agent-plugins/plugin/skills/connect-recommend"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/stripe/ai/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when building a multi-sided marketplace, SaaS platform, or payout system with Stripe Connect."
+  - "Use when comparing Direct Charges, Destination Charges, and Separate Charges and Transfers."
+howToGet: |
+  1. Install directly with `npx skills add stripe/ai --skill connect-recommend` or open `providers/agent-plugins/plugin/skills/connect-recommend` in `stripe/ai`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/connect-recommend)."
+  - agent: codex
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/connect-recommend)."
+related: [skill-stripe-best-practices, mcp-stripe]
+i18n:
+  vi:
+    title: "Kiến trúc Stripe Connect cho Marketplace"
+    summary: "Chọn đúng loại tài khoản Stripe Connect, luồng thu phí (Direct, Destination, Separate), onboarding và chi trả cho nền tảng marketplace/SaaS."

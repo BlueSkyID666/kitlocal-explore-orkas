@@ -1,0 +1,34 @@
+id: skill-obsidian-cli
+slug: obsidian-cli
+type: skill
+title: "Obsidian CLI Vault Automation"
+summary: "Official Obsidian skill for reading, searching, creating, and managing vault notes, tasks, properties, and plugin development via Obsidian CLI."
+tags: [obsidian, cli, markdown, notes, knowledge-base]
+topics: [productivity, documentation]
+publisher: { name: "Obsidian", url: "https://github.com/obsidianmd" }
+repoUrl: "https://github.com/obsidianmd/obsidian-skills"
+path: plugins/obsidian/skills/obsidian-cli
+ref: main
+docsUrl: "https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-cli"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obsidianmd/obsidian-skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when automating Obsidian vault note creation, search, daily notes, or task/frontmatter updates from the terminal."
+  - "Use when developing or testing Obsidian community plugins and themes with Obsidian CLI."
+howToGet: |
+  1. Install directly with `npx skills add obsidianmd/obsidian-skills --skill obsidian-cli` or open `plugins/obsidian/skills/obsidian-cli` in `obsidianmd/obsidian-skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obsidianmd/obsidian-skills"
+    note: "Published in official `obsidianmd/obsidian-skills` (plugins/obsidian/skills/obsidian-cli)."
+  - agent: codex
+    evidenceUrl: "https://github.com/obsidianmd/obsidian-skills"
+    note: "Published in official `obsidianmd/obsidian-skills` (plugins/obsidian/skills/obsidian-cli)."
+related: [skill-cli-creator, skill-skill-creator]
+i18n:
+  vi:
+    title: "Tự động hóa kho ghi chú bằng Obsidian CLI"
+    summary: "Kỹ năng chính thức từ Obsidian để đọc, tìm kiếm, tạo và quản lý ghi chú, tác vụ, thuộc tính vault và phát triển plugin qua Obsidian CLI."

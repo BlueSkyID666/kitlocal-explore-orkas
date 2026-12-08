@@ -1,0 +1,65 @@
+id: prompt-explain-legacy-code
+slug: explain-legacy-code
+type: prompt
+title: Explain an unfamiliar piece of code
+summary: Walks through code you did not write — what it does, how data flows, hidden assumptions and what is risky to change — and says what it could not determine.
+tags: [onboarding, legacy, explanation]
+topics: [documentation, debugging]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Build a correct mental model of unfamiliar code before you change it.
+whenToUse:
+  - You inherit a module and need to understand it before editing.
+  - You need to review code in a language or framework you rarely use.
+inputs:
+  - The code (a function, a class or a small file) and what you plan to change.
+variables:
+  - { name: code, label: Code to explain, kind: textarea, required: true }
+  - { name: goal, label: What you plan to change, kind: text, required: false, placeholder: "e.g. add retry on timeout" }
+  - { name: audience, label: Explain it for, kind: select, required: true, options: [A new teammate, A senior engineer, A reviewer], defaultValue: A new teammate }
+template: |
+  Explain the code below for: {{audience}}.
+  My goal (may be empty): {{goal}}
+
+  Cover, in order: (1) purpose in one sentence; (2) step-by-step flow of data and control;
+  (3) assumptions the code makes but does not check; (4) what is risky to change and why;
+  (5) what you could NOT determine from this snippet alone (callers, config, runtime values).
+  Quote the exact lines you are referring to. Do not guess about code that is not shown.
+
+  Code:
+  {{code}}
+outputFormat: Markdown with the five numbered parts.
+examples:
+  - title: "In-memory sliding rate check function"
+    values:
+      code: |
+        export function allowRequest(buckets: Map<string, number[]>, key: string, nowMs: number) {
+          const recent = (buckets.get(key) ?? []).filter((ts) => nowMs - ts < 60_000);
+          if (recent.length >= 20) {
+            buckets.set(key, recent);
+            return false;
+          }
+          recent.push(nowMs);
+          buckets.set(key, recent);
+          return true;
+        }
+      goal: "Add burst limit configurable per tenant"
+      audience: "A new teammate"
+    note: "Walks through control flow, mutating side effects, unbounded Map memory risk, and what callers must guarantee."
+    sampleOutput: |
+      1. **Purpose:** Allows up to 20 requests per `key` inside a 60-second sliding window (`nowMs - ts < 60_000`) stored in `buckets`.
+      2. **Data & control flow:**
+         - Reads `(buckets.get(key) ?? [])` and keeps timestamps newer than 60,000 ms (`filter((ts) => nowMs - ts < 60_000)`).
+         - If `recent.length >= 20`, stores pruned `recent` and returns `false`.
+         - Otherwise appends `nowMs`, updates `buckets`, and returns `true`.
+      3. **Unchecked assumptions:**
+         - `nowMs` increases monotonically and uses milliseconds matching timestamps already stored.
+         - `buckets` does not grow unboundedly — expired keys stay in the `Map` forever if `allowRequest` is never called for that key again.
+      4. **Risky to change:** Keeping state in one process-local `Map` means horizontal scaling or multiple worker threads will each count independently unless replaced with shared storage.
+      5. **Not determinable from snippet:** Where `buckets` is created/evicted, whether `key` is IP or tenant ID, and whether multi-process deployment is used.
+i18n:
+  vi:
+    title: "Giải thích đoạn code lạ"
+    summary: "Đi qua đoạn code bạn không viết: nó làm gì, dữ liệu đi đâu, giả định ngầm và phần nào rủi ro khi sửa; đồng thời nói rõ điều chưa xác định được."

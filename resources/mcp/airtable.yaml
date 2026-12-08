@@ -1,0 +1,55 @@
+id: mcp-airtable
+slug: airtable
+type: mcp
+title: Airtable Bases & Records MCP
+summary: Popular Airtable MCP server providing schema inspection, record search, and structured CRUD operations across Airtable bases and tables.
+serverName: io.github.domdomegg/airtable-mcp-server
+requiresAuth: yes
+tags:
+  - airtable
+  - bases
+  - tables
+  - records
+  - crm
+topics:
+  - productivity
+  - databases
+useCases:
+  - Query and update product roadmaps, content calendars, or CRM bases in Airtable.
+  - Inspect Airtable field types and linked-record schemas programmatically.
+publisher:
+  name: domdomegg
+  url: https://github.com/domdomegg
+sourceUrl: https://github.com/domdomegg/airtable-mcp-server
+docsUrl: https://github.com/domdomegg/airtable-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npm)
+    evidenceUrl: https://github.com/domdomegg/airtable-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "airtable": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "airtable-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Package published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Airtable Bases & Records MCP
+    summary: MCP server Airtable phổ biến cung cấp tính năng xem cấu trúc bảng, tìm kiếm và thao tác thêm/sửa/xóa bản ghi trên các Airtable base.
+  es:
+    title: Airtable Bases & Records MCP
+    summary: Popular servidor MCP de Airtable para inspeccionar esquemas, buscar registros y ejecutar operaciones CRUD estructuradas en bases y tablas de Airtable.

@@ -1,0 +1,34 @@
+id: skill-mattpocock-pr
+slug: mattpocock-pr
+type: skill
+title: "Matt Pocock PR Body Skill"
+summary: "Agent skill from Matt Pocock (mattpocock/skills) for writing concise, reviewable pull request bodies when opening or updating a PR."
+tags: [matt-pocock, pull-requests, code-review, git, engineering]
+topics: [code-review, documentation]
+publisher: { name: "Matt Pocock", url: "https://github.com/mattpocock" }
+repoUrl: "https://github.com/mattpocock/skills"
+path: skills/engineering/pr
+ref: main
+docsUrl: "https://github.com/mattpocock/skills/tree/main/skills/engineering/pr"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/mattpocock/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-07
+editorialUpdatedAt: 2026-12-07
+conditions:
+  - "Use when writing or polishing a pull request body before opening or updating a PR."
+  - "Use when summarizing branch intent, behavior changes, and verification notes for reviewers."
+howToGet: |
+  1. Install directly with `npx skills add mattpocock/skills --skill pr` or open `skills/engineering/pr` in `mattpocock/skills`.
+  2. Copy the full skill folder into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/mattpocock/skills"
+    note: "Published in `mattpocock/skills` (skills/engineering/pr)."
+  - agent: codex
+    evidenceUrl: "https://github.com/mattpocock/skills"
+    note: "Published in `mattpocock/skills` (skills/engineering/pr)."
+related: [skill-mattpocock-implement, skill-requesting-code-review, prompt-pr-description]
+i18n:
+  vi:
+    title: "Matt Pocock PR Body Skill"
+    summary: "Agent skill của Matt Pocock (mattpocock/skills) giúp soạn nội dung mô tả Pull Request ngắn gọn, dễ review trước khi mở hoặc cập nhật PR."

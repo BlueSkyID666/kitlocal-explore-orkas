@@ -1,0 +1,54 @@
+id: mcp-docker-local
+slug: docker-local
+type: mcp
+title: Docker Containers & Compose MCP
+summary: Local Docker MCP server for listing containers, inspecting logs, managing Docker Compose stacks, images, volumes, and networks.
+serverName: io.github.ckreiling/mcp-server-docker
+requiresAuth: unknown
+tags:
+  - docker
+  - containers
+  - compose
+  - logs
+  - local
+topics:
+  - devops
+  - debugging
+useCases:
+  - Inspect container logs and restart unhealthy local Docker Compose services.
+  - Audit local Docker images, networks, and mounted volumes.
+publisher:
+  name: ckreiling
+  url: https://github.com/ckreiling
+sourceUrl: https://github.com/ckreiling/mcp-server-docker
+docsUrl: https://github.com/ckreiling/mcp-server-docker
+license:
+  spdxId: GPL-3.0
+  name: GNU General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/ckreiling/mcp-server-docker
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "docker": {
+            "command": "uvx",
+            "args": [
+              "mcp-server-docker"
+            ]
+          }
+        }
+      }
+    note: Requires local Docker daemon access.
+i18n:
+  vi:
+    title: Docker Containers & Compose MCP
+    summary: MCP server Docker cục bộ để liệt kê container, đọc log, quản lý Docker Compose stack, image, volume và mạng container.
+  es:
+    title: Docker Containers & Compose MCP
+    summary: Servidor MCP local para Docker que permite listar contenedores, revisar logs y gestionar stacks de Docker Compose, imágenes, volúmenes y redes.

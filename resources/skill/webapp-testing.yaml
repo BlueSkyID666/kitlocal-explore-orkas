@@ -1,0 +1,32 @@
+id: skill-webapp-testing
+slug: webapp-testing
+type: skill
+title: Web App Testing
+summary: "A toolkit for testing local web applications with Playwright: verify frontend behavior, debug UI problems, capture screenshots and read browser logs."
+tags: [playwright, testing, browser]
+topics: [testing, web-frontend]
+publisher: { name: Anthropic, url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/webapp-testing
+ref: main
+docsUrl: "https://code.claude.com/docs/en/skills"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+conditions:
+  - Use when you need to verify or debug a locally running web UI.
+  - Use when you want screenshots or browser console logs as evidence.
+howToGet: |
+  1. Open the source folder linked above (`skills/webapp-testing` in the anthropics/skills repository).
+  2. Copy the **whole folder**, not just SKILL.md: a skill can include scripts, references and assets that SKILL.md relies on.
+  3. Place it where your agent loads skills. For Claude Code this is `.claude/skills/webapp-testing/` in a project or `~/.claude/skills/webapp-testing/` for all projects (see the Claude Code skills documentation).
+  4. Read SKILL.md and any scripts before enabling them: KitLocal does not install skills or run their scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://code.claude.com/docs/en/skills"
+    note: Documented skills folder format; check the skill's own notes for other environments.
+related: [mcp-playwright]
+i18n:
+  vi:
+    title: "Web App Testing"
+    summary: "Bộ công cụ kiểm thử web app chạy cục bộ bằng Playwright: kiểm tra hành vi frontend, gỡ lỗi UI, chụp màn hình và đọc log của trình duyệt."

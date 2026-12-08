@@ -1,0 +1,43 @@
+id: mcp-basic-memory
+slug: basic-memory
+type: mcp
+title: Basic Memory Markdown Graph MCP
+summary: Local-first MCP memory server that stores AI conversation knowledge as readable Markdown files and builds a queryable semantic graph you own.
+serverName: io.github.basicmachines-co/basic-memory
+requiresAuth: yes
+tags:
+  - memory
+  - markdown
+  - knowledge-graph
+  - obsidian
+  - local
+topics:
+  - agent-building
+  - productivity
+useCases:
+  - Keep human-editable Markdown memory synced with every AI coding session.
+  - Traverse linked design notes, ADRs, and bug logs via a local knowledge graph.
+publisher:
+  name: basicmachines-co
+  url: https://github.com/basicmachines-co
+sourceUrl: https://github.com/basicmachines-co/basic-memory
+docsUrl: https://github.com/basicmachines-co/basic-memory
+license:
+  spdxId: AGPL-3.0
+  name: GNU Affero General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/basicmachines-co/basic-memory
+    language: bash
+    content: claude mcp add basic-memory -- uvx basic-memory mcp
+i18n:
+  vi:
+    title: Basic Memory Markdown Graph MCP
+    summary: MCP server bộ nhớ ưu tiên cục bộ lưu tri thức hội thoại AI dưới dạng tệp Markdown dễ đọc (tương thích Obsidian) và dựng đồ thị ngữ nghĩa do bạn toàn quyền sở hữu.
+  es:
+    title: Basic Memory Markdown Graph MCP
+    summary: Servidor MCP de memoria local-first que guarda el conocimiento de conversaciones en archivos Markdown legibles y construye un grafo semántico consultable.

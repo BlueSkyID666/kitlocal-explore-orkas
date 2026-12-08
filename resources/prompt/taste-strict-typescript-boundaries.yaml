@@ -1,0 +1,73 @@
+id: prompt-taste-strict-typescript-boundaries
+slug: taste-strict-typescript-boundaries
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Enforce strict TypeScript boundary parsing without any or casts
+summary: Teach agents to narrow unknown JSON/URL/storage payloads at boundaries
+  using discriminated unions instead of `as` casts or `!` assertions.
+tags:
+  - taste
+  - typescript
+  - validation
+topics:
+  - code-review
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Eliminate runtime crashes caused by unsafe type assertions at I/O edges.
+whenToUse:
+  - Reviewing API route handlers, JSON snapshot parsers, or CLI argument parsers.
+inputs:
+  - TypeScript module reading external input.
+variables:
+  - name: tsCode
+    label: TypeScript boundary code
+    kind: textarea
+    required: true
+    placeholder: const data = (await req.json()) as Payload;
+template: >-
+  Refactor this TypeScript boundary code cleanly:
+
+
+  ```ts
+
+  {{tsCode}}
+
+  ```
+
+
+  Taste standards:
+
+  1. Zero `any`, zero non-null `!`, zero blind `as TargetType` casts on
+  network/JSON/storage inputs.
+
+  2. Parse `unknown` via explicit type guards returning `Result<T,
+  ValidationError>` discriminated unions.
+
+  3. Enforce bounded payload sizes before `JSON.parse` on HTTP request bodies.
+
+  4. Return explicit `400`/`422` field errors instead of letting `undefined`
+  propagate deep into business logic.
+outputFormat: Issues list plus clean strongly narrowed TypeScript code.
+examples:
+  - title: Replace unsafe request body cast
+    values:
+      tsCode: "export async function POST(req: Request) { const body = (await
+        req.json()) as { slug: string }; return Response.json({ ok: true, slug:
+        body.slug.trim() }); }"
+    note: Prevents unbounded JSON parsing and missing-field runtime TypeError.
+    sampleOutput: Read capped UTF-8 body, parse into `unknown`, validate
+      `isRecord(raw) && typeof raw.slug === 'string'`, and return `400` on
+      invalid payload.
+related:
+  - prompt-typescript-strict-refactor
+i18n:
+  vi:
+    title: Quy tắc TypeScript chặt chẽ tại biên dữ liệu không dùng any hay ép kiểu
+    summary: Hướng dẫn agent kiểm định dữ liệu `unknown` từ JSON/URL/storage bằng
+      narrowing và discriminated union thay vì ép kiểu.

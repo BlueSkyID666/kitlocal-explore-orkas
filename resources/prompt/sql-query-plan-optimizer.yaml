@@ -1,0 +1,66 @@
+id: prompt-sql-query-plan-optimizer
+slug: sql-query-plan-optimizer
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Optimize a SQL query from EXPLAIN ANALYZE output
+summary: Diagnose sequential scans, bad row estimates, N+1 joins, and sort spills from a real EXPLAIN ANALYZE plan, and propose safe index + query rewrites.
+tags: [sql, postgresql, performance, database]
+topics: [debugging, devops]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Turn slow database query plans into concrete, non-blocking index additions and query rewrites backed by plan evidence.
+whenToUse:
+  - A production query regressed in p95 latency or spikes database CPU.
+  - You want to verify whether a composite or partial index will actually be chosen by the planner.
+inputs:
+  - Database engine/version, SQL query, relevant table/index DDL, and `EXPLAIN (ANALYZE, BUFFERS)` output.
+variables:
+  - { name: engine, label: Database engine & version, kind: select, required: true, options: [PostgreSQL 16+, PostgreSQL 14-15, MySQL 8.0+, SQLite 3], defaultValue: PostgreSQL 16+ }
+  - { name: query, label: SQL query & schema/indexes, kind: textarea, required: true, placeholder: "Paste the SQL query plus relevant CREATE TABLE / CREATE INDEX statements" }
+  - { name: explainPlan, label: EXPLAIN ANALYZE output, kind: textarea, required: true, placeholder: "Paste the EXPLAIN (ANALYZE, BUFFERS) output here" }
+template: |
+  You are a staff database performance engineer optimizing a query on {{engine}}.
+
+  SQL query and schema/indexes:
+  ```sql
+  {{query}}
+  ```
+
+  Execution plan (`EXPLAIN ANALYZE`):
+  ```text
+  {{explainPlan}}
+  ```
+
+  Analyze strictly from the plan provided:
+  1. **Primary bottleneck:** Identify the exact operator consuming time or buffers (e.g., Seq Scan, External Merge Disk Sort, Nested Loop row misestimation, Heap Fetches).
+  2. **Index recommendations:** Provide exact online-safe DDL (e.g. `CREATE INDEX CONCURRENTLY` on PostgreSQL) explaining column order, equality-before-range rules, and write-amplification trade-offs.
+  3. **Query rewrite:** Show a behavior-preserving SQL rewrite if the current query blocks index usage (non-sargable predicates, `OFFSET` pagination, correlated subqueries).
+  4. **Verification checklist:** State what must change in the new `EXPLAIN (ANALYZE, BUFFERS)` output to confirm the win.
+outputFormat: "Markdown with: (1) Bottleneck diagnosis citing plan nodes, (2) Online-safe index DDL, (3) Rewritten SQL, and (4) Verification checklist."
+examples:
+  - title: Postgres orders pagination slowdown
+    values:
+      engine: PostgreSQL 16+
+      query: "SELECT id, total_cents, created_at FROM orders WHERE tenant_id = $1 AND status = 'paid' ORDER BY created_at DESC LIMIT 20 OFFSET 4000;"
+      explainPlan: "Limit (actual time=184.2..184.3 rows=20)\n  -> Sort (Sort Method: external merge Disk: 12400kB)\n       -> Index Scan using idx_orders_tenant on orders (actual rows=98420)"
+    note: Flags missing composite index `(tenant_id, status, created_at DESC)` and deep OFFSET scan cost.
+    sampleOutput: |
+      ### Primary Bottleneck
+      `idx_orders_tenant` scans **98,420 rows** for the tenant, filters `status = 'paid'` in heap reads, then spills a **12.4 MB disk sort** before discarding 4,000 rows via `OFFSET`.
+
+      ### Online-Safe Index
+      ```sql
+      CREATE INDEX CONCURRENTLY idx_orders_tenant_status_created
+        ON orders (tenant_id, status, created_at DESC);
+      ```
+
+      ### Keyset Pagination Rewrite
+      Replace `OFFSET 4000` with cursor filtering: `AND (created_at, id) < ($2, $3) ORDER BY created_at DESC, id DESC LIMIT 20`.
+related: [prompt-database-schema-review, wf-safe-database-migration, mcp-postgresql]
+i18n:
+  vi:
+    title: "Tối ưu truy vấn SQL từ kết quả EXPLAIN ANALYZE"
+    summary: "Chẩn đoán Seq Scan, sai ước lượng số dòng và tràn bộ nhớ sort từ kế hoạch thực thi thật, đề xuất tạo index an toàn và viết lại truy vấn."

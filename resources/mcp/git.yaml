@@ -1,0 +1,77 @@
+id: mcp-git
+slug: git
+type: mcp
+title: Git MCP Server
+summary: "Official MCP reference server exposing local Git repository inspection and version-control operations such as status, diffs, logs, and branches."
+serverName: io.modelcontextprotocol/git
+requiresAuth: no
+tags: [ git, version-control, diff, reference, local ]
+topics: [ code-review, agent-building ]
+useCases:
+  - Inspect unstaged changes, commit history, and branch diffs inside an AI coding session.
+  - Support code review and release note drafting directly from a local repository.
+publisher: { name: "Model Context Protocol", url: "https://github.com/modelcontextprotocol" }
+sourceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+docsUrl: "https://github.com/modelcontextprotocol/servers"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-github, mcp-filesystem ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+    language: bash
+    content: |
+      claude mcp add --transport stdio git -- uvx mcp-server-git --repository /path/to/repo
+    note: "Requires uv/Python. Point --repository at the local git workspace."
+i18n:
+  vi:
+    title: "Git MCP Server"
+    summary: "MCP server tham chiếu chính thức cho phép đọc trạng thái, lịch sử commit, diff và nhánh của kho Git cục bộ."
+  es:
+    title: Git MCP Server
+    summary: Servidor MCP de referencia oficial que expone inspección local de repositorios Git y operaciones de control de versiones como status, diffs, logs y ramas.
+toolsEvidenceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/git#tools
+tools:
+  - name: git_status
+    access: read
+    note: Show working tree status.
+  - name: git_diff_unstaged
+    access: read
+    note: Show unstaged changes in the working directory.
+  - name: git_diff_staged
+    access: read
+    note: Show staged changes ready for commit.
+  - name: git_diff
+    access: read
+    note: Compare branches, commits, or working tree ranges.
+  - name: git_commit
+    access: write
+    note: Record staged changes to the repository.
+  - name: git_add
+    access: write
+    note: Add file contents to the Git staging index.
+  - name: git_reset
+    access: write
+    note: Unstage all staged changes.
+  - name: git_log
+    access: read
+    note: Show commit history logs.
+  - name: git_create_branch
+    access: write
+    note: Create a new branch.
+  - name: git_checkout
+    access: write
+    note: Switch branches.
+  - name: git_merge
+    access: write
+    note: Merge a branch into the current branch.
+  - name: git_show
+    access: read
+    note: Show commit or file contents at a revision.
+  - name: git_branch
+    access: read
+    note: List local or remote Git branches.
+  - name: git_remote
+    access: read
+    note: List repository remotes and URLs.

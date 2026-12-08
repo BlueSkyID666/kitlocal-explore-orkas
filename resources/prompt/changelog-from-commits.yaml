@@ -1,0 +1,46 @@
+id: prompt-changelog-from-commits
+slug: changelog-from-commits
+type: prompt
+title: Draft release notes from a git commit log
+summary: Converts raw git commits or PR titles into structured Keep-a-Changelog release notes grouped by Breaking Changes, Features, Fixes, and Upgrade Notes.
+tags: [changelog, release-notes, git, documentation, semver]
+topics: [documentation, devops]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Turn noisy commit history into clear, accurate release notes without inventing features or leaking internal-only churn.
+whenToUse:
+  - Cutting a new version tag and writing GitHub Releases or CHANGELOG.md entries.
+  - Summarizing a sprint's merged pull requests for both developers and end users.
+inputs:
+  - Output of `git log --oneline <prev>..HEAD` or a list of merged PR titles and summaries.
+variables:
+  - { name: version, label: Target release version, kind: text, required: true, placeholder: "e.g. v2.4.0" }
+  - { name: audience, label: Target audience, kind: select, required: true, options: [Library / API developers, End users & product teams, Internal engineering team], defaultValue: "Library / API developers" }
+  - { name: commits, label: Commit log or PR list, kind: textarea, required: true, placeholder: "Paste git log --oneline or merged PR list" }
+template: |
+  Write release notes for **{{version}}** aimed at **{{audience}}** based strictly on the commits below.
+
+  Rules:
+  1. Group entries under: **Breaking Changes** (only if present), **Added**, **Changed**, **Fixed**, and **Security** (only if present).
+  2. Omit purely internal chores (formatting, CI tweaks, lockfile bumps) unless they impact consumers, or summarize them in one line under "Maintenance".
+  3. Rewrite commit jargon into clear outcome-focused bullets; keep scope names and commit/PR references when present.
+  4. Do not invent features, bug impacts, or migration steps that are not supported by the input. List ambiguous commits under "Needs author clarification".
+
+  Commits:
+  ```text
+  {{commits}}
+  ```
+outputFormat: "Keep-a-Changelog Markdown section ready to paste into CHANGELOG.md, plus an optional 'Needs author clarification' list."
+examples:
+  - title: Minor CLI release from conventional commits
+    values:
+      version: "v1.8.0"
+      audience: "Library / API developers"
+      commits: "a1b2c3d feat(cli): add --json output flag to validate command\nd4e5f6a fix(parser): handle UTF-8 BOM in config files\n9876543 chore(ci): bump actions/checkout to v4"
+    note: Highlights the --json flag and UTF-8 BOM fix while filtering out the CI bump.
+i18n:
+  vi:
+    title: "Soạn ghi chú phát hành (changelog) từ nhật ký git commit"
+    summary: "Chuyển danh sách git commit hoặc PR đã merge thành ghi chú phát hành chuẩn Keep-a-Changelog, phân nhóm Breaking Changes, Added và Fixed."

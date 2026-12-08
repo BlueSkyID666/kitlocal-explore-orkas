@@ -1,0 +1,106 @@
+id: wf-github-actions-hardening-and-oidc-release
+slug: github-actions-hardening-and-oidc-release
+type: workflow
+title: Harden GitHub Actions workflows with OIDC & SHA pinning
+summary: Lock down GITHUB_TOKEN permissions, pin third-party actions to immutable commit SHAs, replace static deploy keys with OIDC, and validate workflow YAML cleanly.
+tags: [github-actions, oidc, supply-chain, yaml]
+topics: [devops, code-review]
+useCases:
+  - Auditing `.github/workflows/*.yml` for supply-chain and script-injection risks.
+  - Replacing long-lived cloud secrets with short-lived OIDC federation tokens.
+  - Fixing failing or insecure CI workflows before opening production releases.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Enforce least-privilege GitHub Actions permissions, immutable action SHA pins, injection-safe expressions, and secretless OIDC cloud deployments.
+prerequisites:
+  - Existing `.github/workflows/*.yml` files in your repository.
+  - Cloud or registry OIDC trust policy configured for your repository branch/environment.
+steps:
+  - title: Lock down permissions and pin every action to a commit SHA
+    description: Set top-level permissions to read-only contents, grant write scopes per job only, and replace floating @v4 tags with full 40-char commit SHAs.
+    resources: [prompt-ci-github-actions-hardener, skill-security-best-practices]
+    checks:
+      - "Zero `actions/*` or third-party `uses:` references rely on mutable branch or major tags alone."
+      - "`pull_request_target` never checks out untrusted fork head code with write secrets."
+  - title: Eliminate expression injection and configure OIDC
+    description: "Move `${{ github.event.* }}` values into `env:` variables before shell interpolation, and switch cloud auth steps to `id-token: write`."
+    resources: [prompt-ci-github-actions-hardener]
+    checks:
+      - "Zero unescaped `${{ github.event.pull_request.title }}` or commit messages appear inside `run:` blocks."
+      - Long-lived static cloud access keys are removed in favor of OIDC roles.
+  - title: Validate YAML syntax and trigger a dry-run CI check
+    description: Validate workflow YAML structure, inspect recent CI run logs via GitHub MCP, and confirm environment protection rules trigger on release jobs.
+    resources: [mcp-github, skill-gh-fix-ci]
+    checks:
+      - Hardened workflow YAML parses cleanly with valid triggers and job dependencies.
+      - Dry-run PR workflow completes all build/test checks without permission errors.
+  - title: Verify deployment gate and audit trail
+    description: Confirm release jobs require protected branch/tag conditions and emit signed provenance or immutable artifact tags.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Production deploy jobs are gated behind GitHub Environments with required reviewers.
+      - Workflow summary logs exact commit SHA and artifact digest.
+outcome: Supply-chain-hardened GitHub Actions pipelines using SHA-pinned actions, sanitized shell inputs, and secretless OIDC auth.
+related: [prompt-ci-github-actions-hardener, mcp-github, skill-gh-fix-ci]
+body: |
+  ### Common pitfalls & guardrails
+  - **Tag mutation attacks:** Even `@v4` tags on third-party actions can be repointed; pin to the full 40-char commit SHA with a `# v4.x.y` comment for Dependabot/Renovate updates.
+  - **Shell injection via PR titles:** Always pass untrusted event strings through `env:` and double-quote `"$VAR"` inside `run:`.
+
+  ```yaml
+  name: release-oidc
+  on:
+    push:
+      branches: [main]
+  permissions:
+    contents: read
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      environment: production
+      permissions:
+        contents: read
+        id-token: write
+      steps:
+        - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+          with:
+            persist-credentials: false
+        - name: Verify environment
+          env:
+            REF_NAME: ${{ github.ref_name }}
+          run: echo "Deploying $REF_NAME"
+  ```
+i18n:
+  vi:
+    title: "Gia cố bảo mật GitHub Actions với OIDC và ghim commit SHA"
+    summary: "Thu hẹp quyền GITHUB_TOKEN, ghim các action bên thứ ba theo commit SHA cố định, thay key tĩnh bằng OIDC và kiểm tra cú pháp YAML trước khi phát hành."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Tấn công đổi tag `@v4`:** Tag phiên bản có thể bị trỏ lại sang mã độc; hãy ghim đủ 40 ký tự SHA kèm comment phiên bản để công cụ cập nhật đọc được.
+      - **Shell injection từ tiêu đề PR:** Luôn đưa `${{ github.event.* }}` vào biến `env:` và bọc `"$VAR"` trong nháy kép.
+
+      ```yaml
+      name: release-oidc
+      on:
+        push:
+          branches: [main]
+      permissions:
+        contents: read
+      jobs:
+        deploy:
+          runs-on: ubuntu-latest
+          environment: production
+          permissions:
+            contents: read
+            id-token: write
+          steps:
+            - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+              with:
+                persist-credentials: false
+            - name: Verify environment
+              env:
+                REF_NAME: ${{ github.ref_name }}
+              run: echo "Deploying $REF_NAME"
+      ```

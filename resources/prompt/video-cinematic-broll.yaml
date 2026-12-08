@@ -1,0 +1,153 @@
+id: prompt-video-cinematic-broll
+slug: video-cinematic-broll
+type: prompt
+title: Cinematic B-roll and camera blocking
+summary: Specify framing, camera travel, light and sound for a single continuous B-roll shot.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+  - Runway Gen-4.5
+purpose: Specify framing, camera travel, light and sound for a single continuous B-roll shot.
+inputs:
+  - Model
+  - Subject
+  - Shot type
+  - Camera movement
+  - Lighting
+  - Aspect ratio
+  - Audio cue
+variables:
+  - name: model
+    label: Model
+    kind: select
+    required: true
+    options:
+      - Veo 3.1
+      - Kling 4.0
+      - Runway Gen-4.5
+    defaultValue: Veo 3.1
+  - name: subject
+    label: Subject
+    kind: select
+    required: true
+    options:
+      - Pottery wheel in a quiet studio
+      - Bicycle wheel by a rain-soaked curb
+    defaultValue: Pottery wheel in a quiet studio
+  - name: shotType
+    label: Shot type
+    kind: select
+    required: true
+    options:
+      - Tight detail
+      - Low medium shot
+    defaultValue: Tight detail
+  - name: cameraMovement
+    label: Camera movement
+    kind: select
+    required: true
+    options:
+      - Slow lateral slide
+      - Gradual push-in
+    defaultValue: Slow lateral slide
+  - name: lighting
+    label: Lighting
+    kind: select
+    required: true
+    options:
+      - Soft north window
+      - Warm shop window through rain
+    defaultValue: Soft north window
+  - name: aspectRatio
+    label: Aspect ratio
+    kind: select
+    required: true
+    options:
+      - 16:9
+      - 9:16
+      - 1:1
+    defaultValue: 16:9
+  - name: audioCue
+    label: Audio cue
+    kind: select
+    required: true
+    options:
+      - Wheel hum and a brush against clay
+      - Tire hiss and light rain
+    defaultValue: Wheel hum and a brush against clay
+template: >
+  Write a 6-second B-roll shot prompt for the specified model. Define the opening frame and use one
+  camera path with a clear stopping point. Keep the direction of the practical light stable. Convey speed
+  and depth through the subject and background moving at different rates. Put the audio cue on a separate
+  line so it can be used as an edit note when the selected mode handles sound separately.
+
+
+  Inputs
+
+  Model: {{model}}
+
+  Subject: {{subject}}
+
+  Shot type: {{shotType}}
+
+  Camera movement: {{cameraMovement}}
+
+  Lighting: {{lighting}}
+
+  Aspect ratio: {{aspectRatio}}
+
+  Audio cue: {{audioCue}}
+
+
+  Return one compact shot prompt, an opening and closing frame, and one audio cue line.
+outputFormat: one compact shot prompt, an opening and closing frame, and one audio cue line.
+examples:
+  - title: Clay studio
+    values:
+      model: Veo 3.1
+      subject: Pottery wheel in a quiet studio
+      shotType: Tight detail
+      cameraMovement: Slow lateral slide
+      lighting: Soft north window
+      aspectRatio: 16:9
+      audioCue: Wheel hum and a brush against clay
+    sampleOutput: >-
+      16:9 • 6 s. Start tight on two fingertips at the lip of a bowl. Slide left as the wheel turns and
+      hold when a thin line of light reaches the rim. Keep the north window on camera right and the shelf
+      soft.
+
+      Opening: fingers and wet clay. Closing: rim centered with space to the left.
+
+      Audio: steady wheel hum, one soft brush against the clay at 0:04.
+    previewAsset: /explore/previews/video-cinematic-broll.svg
+  - title: Rain at the curb
+    values:
+      model: Kling 4.0
+      subject: Bicycle wheel by a rain-soaked curb
+      shotType: Low medium shot
+      cameraMovement: Gradual push-in
+      lighting: Warm shop window through rain
+      aspectRatio: 9:16
+      audioCue: Tire hiss and light rain
+    sampleOutput: >-
+      9:16 • 6 s. Frame the wheel low with the curb running diagonally behind it. Push straight in until
+      droplets on the spokes take up the bottom half of the frame. Leave the warm shop reflection fixed
+      in the puddle.
+
+      Opening: full wheel and curb. Closing: close spokes and reflected light.
+
+      Audio: fine rain under a short pulse of tire hiss.
+i18n:
+  vi:
+    title: Cảnh B-roll điện ảnh và bố trí góc máy
+    summary: Xác định khung hình, chuyển động máy, ánh sáng và âm thanh cho một cảnh B-roll liền mạch.

@@ -1,0 +1,53 @@
+id: prompt-flaky-test-triage
+slug: flaky-test-triage
+type: prompt
+title: Diagnose and stabilize a flaky automated test
+summary: Analyzes intermittent test code and failure logs to isolate timing races, shared global state, clock/timezone drift, network leaks, and non-deterministic ordering.
+tags: [testing, flaky-tests, debugging, ci, playwright, vitest]
+topics: [testing, debugging]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Replace arbitrary `sleep` retries with deterministic synchronization and clean test isolation.
+whenToUse:
+  - A unit, integration, or Playwright E2E test passes locally but fails sporadically under CI load.
+  - Removing brittle fixed timeouts or order-dependent mocks from a test suite.
+inputs:
+  - The flaky test file, failure log/stack trace, and test runner details.
+variables:
+  - { name: runner, label: Test framework, kind: select, required: true, options: [Vitest / Jest, Playwright / Cypress, Pytest, JUnit 5, Go testing], defaultValue: "Vitest / Jest" }
+  - { name: testCode, label: Test code (and relevant SUT snippet), kind: textarea, required: true, placeholder: "Paste the flaky test and helper setup" }
+  - { name: failureLog, label: Failure log or stack trace, kind: textarea, required: false, placeholder: "Paste CI failure message and frequency" }
+template: |
+  Diagnose why this **{{runner}}** test is flaky and propose a deterministic fix.
+
+  Investigate these root-cause categories:
+  1. **Async / Timing Races**: Missing `await`, fixed `setTimeout`/`sleep`, unawaited background state updates, or animations racing assertions.
+  2. **Shared Mutable State**: Leaked timers, environment variables, singleton caches, `localStorage`, database rows, or module mocks across parallel workers.
+  3. **Non-Determinism**: Wall-clock `Date.now()`, timezone/locale assumptions, random IDs/seeds, or unsorted map/DB query results.
+  4. **Environment / Resource Contention**: Port collisions, file-system races, or slow CI CPU starving tight timeouts.
+
+  Do not propose adding blind `sleep()` calls or increasing retry counts as the primary fix. Show a concrete deterministic rewrite and a stress-run command (e.g., running the test 20+ times in parallel) to verify stability.
+
+  Test code:
+  ```
+  {{testCode}}
+  ```
+
+  Failure log:
+  ```text
+  {{failureLog}}
+  ```
+outputFormat: "Ranked root-cause hypotheses, deterministic test diff, and local stress-verification command."
+examples:
+  - title: Async state race in Vitest component test
+    values:
+      runner: "Vitest / Jest"
+      testCode: "it('saves item', async () => { render(<Editor />); fireEvent.click(screen.getByText('Save')); await new Promise(r => setTimeout(r, 50)); expect(screen.getByText('Saved')).toBeTruthy(); });"
+      failureLog: "Unable to find an element with the text: Saved (fails ~15% on GitHub Actions)"
+    note: Replaces hardcoded 50ms sleep with `await screen.findByText('Saved')` and controlled mock resolution.
+i18n:
+  vi:
+    title: "Chẩn đoán và ổn định bài kiểm thử chập chờn (flaky test)"
+    summary: "Phân tích mã test và log lỗi CI để xác định race condition, trạng thái dùng chung, lệch thời gian/múi giờ và viết lại theo hướng tất định."

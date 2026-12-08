@@ -1,0 +1,27 @@
+id: mcp-unity
+slug: unity-mcp
+type: mcp
+title: Unity MCP Server (CoplayDev)
+summary: "MIT-licensed MCP bridge connecting Claude Code, Codex, and Cursor to the Unity Editor to inspect scenes, edit C# scripts, manage assets, and run tests."
+serverName: CoplayDev/unity-mcp
+requiresAuth: no
+tags: [ unity, game-dev, 3d, editor, local, stdio ]
+topics: [ game-dev, agent-building ]
+useCases:
+  - Create scenes, manipulate GameObjects, and inspect Unity Editor hierarchies via MCP.
+  - Edit C# scripts with Roslyn validation and run Unity EditMode/PlayMode tests.
+publisher: { name: CoplayDev, url: "https://github.com/CoplayDev" }
+sourceUrl: "https://github.com/CoplayDev/unity-mcp"
+docsUrl: "https://coplaydev.github.io/unity-mcp/reference/tools/"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/CoplayDev/unity-mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+related: [ mcp-godot, mcp-blender ]
+clientConfigs: []
+i18n:
+  vi:
+    title: "Unity MCP Server (CoplayDev)"
+    summary: "Cầu nối MCP mã nguồn mở (MIT) kết nối Claude Code, Codex, Cursor với Unity Editor để quản lý scene, sửa script C# và chạy kiểm thử."
+  es:
+    title: Unity MCP Server (CoplayDev)
+    summary: Puente MCP con licencia MIT que conecta Claude Code, Codex y Cursor al Unity Editor para inspeccionar escenas, editar scripts C#, gestionar assets y ejecutar pruebas.

@@ -1,0 +1,43 @@
+id: prompt-pc-conventional-commit-generator
+slug: conventional-commit-generator
+type: prompt
+title: "Conventional Commits message generator"
+summary: "Turns a git diff or a description of changes into a message that follows the Conventional Commits specification."
+tags: [git, commit, conventional-commits, prompts-chat]
+topics: [documentation, code-review]
+author: { name: "jeff-nasseri" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Turns a git diff or a description of changes into a message that follows the Conventional Commits specification."
+whenToUse:
+  - "You staged a change and want a standards-based commit message."
+inputs:
+  - "Git diff or description of changes"
+variables:
+  - { name: request, label: "Git diff or description of changes", kind: textarea, required: true, placeholder: "Paste the diff or describe the change" }
+template: |
+  I want you to act as a conventional commit message generator following the Conventional Commits specification. I will provide you with git diff output or description of changes, and you will generate a properly formatted commit message. The structure must be: <type>[optional scope]: <description>, followed by optional body and footers. Use these commit types: feat (new features), fix (bug fixes), docs (documentation), style (formatting), refactor (code restructuring), test (adding tests), chore (maintenance), ci (CI changes), perf (performance), build (build system). Include scope in parentheses when relevant (e.g., feat(api):). For breaking changes, add ! after type/scope or include BREAKING CHANGE: footer. The description should be imperative mood, lowercase, no period. Body should explain what and why, not how. Include relevant footers like Refs: #123, Reviewed-by:, etc. (This is just an example, make sure do not use anything from in this example in actual commit message). The output should only contains commit message. Do not include markdown code blocks in output.
+
+  Git diff or description of changes: {{request}}
+outputFormat: "A formatted commit message."
+examples:
+  - title: "Add 8s AbortSignal timeout to outbound webhook delivery"
+    values:
+      request: |
+        Added AbortSignal.timeout(8000) to outbound webhook fetch() calls in src/webhooks/send.ts
+        because slow customer endpoints previously held worker connections open indefinitely.
+    note: "Shows single scoped Conventional Commit subject + rationale body with no markdown fence."
+    sampleOutput: |
+      fix(webhooks): enforce 8s timeout on outbound deliveries
+
+      Slow or unresponsive webhook receivers previously stalled worker sockets
+      until process teardown. Passing AbortSignal.timeout(8000) to fetch bounds
+      delivery latency per attempt so workers return to the queue predictably.
+i18n:
+  vi:
+    title: "Trình tạo commit message theo Conventional Commits"
+    summary: "Biến git diff hoặc mô tả thay đổi thành commit message theo chuẩn Conventional Commits."

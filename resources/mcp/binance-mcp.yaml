@@ -1,0 +1,51 @@
+id: mcp-binance-mcp
+slug: binance-mcp
+type: mcp
+title: Binance Exchange MCP Server
+summary: MCP server for Binance market data, spot and futures tickers, order books, and authenticated trading account workflows.
+serverName: io.github.TermiX-official/binance-mcp
+requiresAuth: yes
+tags:
+  - binance
+  - crypto
+  - exchange
+  - spot
+  - trading
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Monitor Binance BTC/USDT order book depth, 24h volume, and funding rates.
+  - Audit open orders and spot portfolio allocations via Binance API keys.
+publisher:
+  name: TermiX-official
+  url: https://github.com/TermiX-official
+sourceUrl: https://github.com/TermiX-official/binance-mcp
+docsUrl: https://github.com/TermiX-official/binance-mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/TermiX-official/binance-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "binance": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "binance-mcp"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: Binance Exchange MCP Server
+    summary: MCP server kết nối sàn Binance cung cấp dữ liệu thị trường spot/futures, sổ lệnh và các thao tác quản lý tài khoản giao dịch.
+  es:
+    title: Binance Exchange MCP Server
+    summary: "Servidor MCP para datos de mercado de Binance: tickers spot y futuros, libros de órdenes y flujos de cuenta de trading autenticados."

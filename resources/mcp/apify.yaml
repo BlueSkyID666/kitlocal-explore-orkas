@@ -1,0 +1,51 @@
+id: mcp-apify
+slug: apify
+type: mcp
+title: Apify Web Scraping & Actors MCP
+summary: Official Apify MCP server giving AI agents access to thousands of cloud scraping Actors for websites, e-commerce catalogs, maps, and social platforms.
+serverName: com.apify/apify-mcp-server
+requiresAuth: yes
+tags:
+  - apify
+  - scraping
+  - actors
+  - crawling
+  - social-data
+topics:
+  - search-web
+  - agent-building
+useCases:
+  - Run managed web scraping Actors and pull structured datasets into agent analysis.
+  - Extract competitor pricing, reviews, and SERP snapshots at scale.
+publisher:
+  name: apify
+  url: https://github.com/apify
+sourceUrl: https://github.com/apify/apify-mcp-server
+docsUrl: https://github.com/apify/apify-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/apify/apify-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "apify": {
+            "url": "https://mcp.apify.com/"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Apify Web Scraping & Actors MCP
+    summary: MCP server chính thức của Apify mở quyền truy cập hàng nghìn Actor thu thập dữ liệu đám mây cho website, thương mại điện tử, bản đồ và mạng xã hội.
+  es:
+    title: Apify Web Scraping & Actors MCP
+    summary: Servidor MCP oficial de Apify que da acceso a miles de Actors en la nube para scraping web, catálogos e-commerce, mapas y redes sociales.

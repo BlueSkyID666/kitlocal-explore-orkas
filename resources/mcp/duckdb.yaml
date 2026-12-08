@@ -1,0 +1,50 @@
+id: mcp-duckdb
+slug: duckdb
+type: mcp
+title: DuckDB MCP Server
+summary: MCP server and DuckDB extension ecosystem for querying local DuckDB files, CSV/Parquet datasets, and S3 buckets using SQL from AI assistants.
+serverName: org.duckdb/mcp
+requiresAuth: no
+tags:
+  - duckdb
+  - sql
+  - parquet
+  - csv
+  - analytics
+  - local
+topics:
+  - agent-building
+  - debugging
+  - databases
+useCases:
+  - Run ad-hoc SQL exploration across local Parquet, CSV, and JSON datasets directly in an AI chat.
+  - Inspect DuckDB schemas and validate transformation queries locally without a remote warehouse.
+publisher:
+  name: DuckDB Community
+  url: https://duckdb.org
+sourceUrl: https://github.com/teaguesterling/duckdb_mcp
+docsUrl: https://duckdb.org
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/teaguesterling/duckdb_mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-clickhouse
+  - mcp-postgresql
+clientConfigs:
+  - client: DuckDB SQL Extension
+    evidenceUrl: https://github.com/teaguesterling/duckdb_mcp
+    language: bash
+    content: |
+      duckdb -c "INSTALL duckdb_mcp FROM community; LOAD duckdb_mcp;"
+    note: See github.com/teaguesterling/duckdb_mcp or boettiger-lab/mcp-server-duckdb for stdio server flags.
+i18n:
+  vi:
+    title: DuckDB MCP Server
+    summary: Hệ sinh thái MCP server và extension cho DuckDB giúp truy vấn tệp DuckDB, CSV, Parquet và S3 bằng SQL trực tiếp từ trợ lý AI.
+  es:
+    title: DuckDB MCP Server
+    summary: Servidor MCP y ecosistema de extensiones para consultar archivos locales DuckDB, datasets CSV/Parquet y buckets S3 mediante SQL desde asistentes de IA.

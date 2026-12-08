@@ -1,0 +1,51 @@
+id: mcp-wordpress-official
+slug: wordpress-official
+type: mcp
+title: WordPress Official MCP Adapter
+summary: Official WordPress MCP adapter bridging the WordPress Abilities API to Model Context Protocol clients for governed content, media, and site management.
+serverName: io.github.WordPress/mcp-adapter
+requiresAuth: unknown
+tags:
+  - wordpress
+  - cms
+  - publishing
+  - php
+  - abilities-api
+topics:
+  - web-frontend
+  - seo-growth
+useCases:
+  - Draft, update, and audit WordPress posts, taxonomies, and SEO metadata.
+  - Expose custom WordPress plugin capabilities as structured MCP tools.
+publisher:
+  name: WordPress
+  url: https://github.com/WordPress
+sourceUrl: https://github.com/WordPress/mcp-adapter
+docsUrl: https://github.com/WordPress/mcp-adapter
+license:
+  spdxId: GPL-2.0
+  name: GNU General Public License v2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/WordPress/mcp-adapter
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "adapter": {
+            "url": "https://img.shields.io/wordpress/plugin/v/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: WordPress Official MCP Adapter
+    summary: Bộ chuyển đổi MCP chính thức của WordPress kết nối WordPress Abilities API với các MCP client để quản trị bài viết, media và cấu hình website an toàn.
+  es:
+    title: WordPress Official MCP Adapter
+    summary: Adaptador MCP oficial de WordPress que enlaza la WordPress Abilities API con clientes MCP para gestionar contenido, medios y sitios de forma gobernada.

@@ -1,0 +1,50 @@
+id: mcp-engrim-episodic-memory
+slug: engrim-episodic-memory
+type: mcp
+title: Engrim Cross-Model Episodic Memory MCP
+summary: Local-first cross-model episodic memory MCP server enabling seamless recall of decisions, debugging trails, and preferences across any LLM client.
+serverName: io.github.timgordontg/engrim
+requiresAuth: unknown
+tags:
+  - memory
+  - episodic
+  - local-first
+  - cross-model
+topics:
+  - agent-building
+  - databases
+useCases:
+  - Maintain portable episodic memory when switching between Claude, GPT, and Gemini.
+  - Recall past bug root causes and architectural tradeoffs automatically.
+publisher:
+  name: timgordontg
+  url: https://github.com/timgordontg
+sourceUrl: https://github.com/timgordontg/engrim
+docsUrl: https://github.com/timgordontg/engrim
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/timgordontg/engrim
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "engrim": {
+            "url": "https://glama.ai/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Engrim Cross-Model Episodic Memory MCP
+    summary: MCP server bộ nhớ tình tiết (episodic memory) ưu tiên cục bộ hoạt động xuyên suốt nhiều mô hình LLM để ghi nhớ quyết định, lịch sử gỡ lỗi và tùy chọn cá nhân.
+  es:
+    title: Engrim Cross-Model Episodic Memory MCP
+    summary: Servidor MCP local-first de memoria episódica multimodelo para recordar decisiones, rastros de depuración y preferencias en cualquier cliente LLM.

@@ -1,0 +1,57 @@
+id: mcp-prometheus
+slug: prometheus
+type: mcp
+title: Prometheus Metrics MCP Server
+summary: Open-source Prometheus MCP server enabling AI agents to execute PromQL queries, inspect metric metadata, check scrape targets, and diagnose latency spikes.
+serverName: io.github.pab1it0/prometheus-mcp-server
+requiresAuth: yes
+tags:
+  - prometheus
+  - promql
+  - metrics
+  - monitoring
+  - sre
+topics:
+  - devops
+  - debugging
+useCases:
+  - Run instant and range PromQL queries to investigate production SLO breaches.
+  - Inspect Prometheus alert rules, scrape targets, and label cardinalities.
+publisher:
+  name: pab1it0
+  url: https://github.com/pab1it0
+sourceUrl: https://github.com/pab1it0/prometheus-mcp-server
+docsUrl: https://github.com/pab1it0/prometheus-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Docker)
+    evidenceUrl: https://github.com/pab1it0/prometheus-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "prometheus": {
+            "command": "docker",
+            "args": [
+              "run",
+              "-i",
+              "--rm",
+              "ghcr.io/pab1it0/prometheus-mcp-server:1.6.2"
+            ]
+          }
+        }
+      }
+    note: Container image published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Prometheus Metrics MCP Server
+    summary: MCP server Prometheus mã nguồn mở cho phép AI agent chạy truy vấn PromQL, xem metadata chỉ số, kiểm tra scrape target và chẩn đoán đột biến độ trễ.
+  es:
+    title: Prometheus Metrics MCP Server
+    summary: Servidor MCP open-source de Prometheus para ejecutar consultas PromQL, inspeccionar metadatos de métricas, verificar targets y diagnosticar picos de latencia.

@@ -1,0 +1,37 @@
+id: skill-stitch-taste-design
+slug: stitch-taste-design
+type: skill
+title: "Google Stitch Taste Design System"
+summary: "Semantic Design System skill from Google Labs Stitch for authoring anti-generic `DESIGN.md` tokens, calibrated typography, color, and spacing."
+tags: [google, stitch, design-system, ui, typography]
+topics: [vibe-coding-ui, image-visual]
+publisher: { name: "Google Labs", url: "https://github.com/google-labs-code" }
+repoUrl: "https://github.com/google-labs-code/stitch-skills"
+path: plugins/stitch-utilities/skills/taste-design
+ref: main
+docsUrl: "https://github.com/google-labs-code/stitch-skills/tree/main/plugins/stitch-utilities/skills/taste-design"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/google-labs-code/stitch-skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when creating an agent-readable `DESIGN.md` design system with deliberate typography, contrast, and spacing rules."
+  - "Use when upgrading generic generated UI layouts into cohesive, high-craft web interfaces with Google Stitch."
+howToGet: |
+  1. Install directly with `npx skills add google-labs-code/stitch-skills --skill taste-design` or open `plugins/stitch-utilities/skills/taste-design` in `google-labs-code/stitch-skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/google-labs-code/stitch-skills"
+    note: "Published in official `google-labs-code/stitch-skills` (plugins/stitch-utilities/skills/taste-design)."
+  - agent: gemini-cli
+    evidenceUrl: "https://github.com/google-labs-code/stitch-skills"
+    note: "Published in official `google-labs-code/stitch-skills` (plugins/stitch-utilities/skills/taste-design)."
+  - agent: codex
+    evidenceUrl: "https://github.com/google-labs-code/stitch-skills"
+    note: "Published in official `google-labs-code/stitch-skills` (plugins/stitch-utilities/skills/taste-design)."
+related: [skill-stitch-design-md, skill-stitch-dashboard, skill-frontend-design]
+i18n:
+  vi:
+    title: "Hệ thống thiết kế Taste Design (Google Stitch)"
+    summary: "Kỹ năng thiết kế ngữ nghĩa từ Google Labs Stitch để tạo tệp `DESIGN.md` chuẩn typography, bảng màu, khoảng cách và tránh giao diện đại trà."

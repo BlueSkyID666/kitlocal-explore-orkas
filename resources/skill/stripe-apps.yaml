@@ -1,0 +1,34 @@
+id: skill-stripe-apps
+slug: stripe-apps
+type: skill
+title: "Stripe Apps & Dashboard Extensions"
+summary: "Build, configure, and review custom Stripe Dashboard UI extensions using `@stripe/ui-extension-sdk`, `stripe-app.yaml`, and Stripe CLI."
+tags: [stripe, stripe-apps, ui-extensions, dashboard, typescript]
+topics: [finance-commerce, web-frontend]
+publisher: { name: "Stripe", url: "https://github.com/stripe" }
+repoUrl: "https://github.com/stripe/ai"
+path: providers/agent-plugins/plugin/skills/stripe-apps
+ref: main
+docsUrl: "https://github.com/stripe/ai/tree/main/providers/agent-plugins/plugin/skills/stripe-apps"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/stripe/ai/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when scaffolding or debugging a Stripe App with `stripe-app.yaml` and `@stripe/ui-extension-sdk`."
+  - "Use when configuring permissions, views, and backend calls for custom Stripe Dashboard extensions."
+howToGet: |
+  1. Install directly with `npx skills add stripe/ai --skill stripe-apps` or open `providers/agent-plugins/plugin/skills/stripe-apps` in `stripe/ai`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-apps)."
+  - agent: codex
+    evidenceUrl: "https://github.com/stripe/ai"
+    note: "Published in official `stripe/ai` (providers/agent-plugins/plugin/skills/stripe-apps)."
+related: [skill-stripe-best-practices, mcp-stripe]
+i18n:
+  vi:
+    title: "Stripe Apps & Tiện ích Dashboard"
+    summary: "Xây dựng, cấu hình và review tiện ích mở rộng giao diện Stripe Dashboard bằng `@stripe/ui-extension-sdk`, `stripe-app.yaml` và Stripe CLI."

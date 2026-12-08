@@ -1,0 +1,78 @@
+id: prompt-seo-internal-link-architect
+slug: seo-internal-link-architect
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Design contextual internal linking rules between hubs and leaves
+summary: Plan high-signal internal links across pillar hubs, category indexes,
+  and detail pages using descriptive anchor text rather than generic click-here
+  links.
+tags:
+  - seo
+  - internal-links
+  - architecture
+topics:
+  - seo-growth
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Strengthen topical authority and crawl depth across multi-page web apps
+  without spammy footer link dumps.
+whenToUse:
+  - Orphan detail pages receive weak organic impressions despite good content.
+inputs:
+  - Site taxonomy summary and priority conversion pages.
+variables:
+  - name: siteSections
+    label: Site sections & URL pattern
+    kind: textarea
+    required: true
+    placeholder: /explore (hub), /explore/mcp (category), /explore/mcp/[slug] (detail)
+  - name: targetGoals
+    label: Priority conversion pages
+    kind: text
+    required: true
+    placeholder: Interactive tools and starter collections
+template: >-
+  Act as a technical information architect.
+
+
+  Site sections:
+
+  {{siteSections}}
+
+
+  Priority pages: {{targetGoals}}
+
+
+  Propose a clean internal linking graph specifying: (1) Hub -> sub-hub links,
+  (2) Lateral related-item modules, (3) Breadcrumb hierarchy, and (4) Concrete
+  anchor text patterns that avoid exact-match keyword stuffing.
+outputFormat: Structured linking specification with source pattern, destination
+  pattern, UI placement, and sample anchor text.
+examples:
+  - title: Catalog-to-tool linking plan
+    values:
+      siteSections: |-
+        /explore -> /explore/mcp -> /explore/mcp/[slug]
+        /tools/[slug]
+      targetGoals: /tools/mcp-config, /tools/json-formatter
+    note: Pairs technical resource pages with relevant interactive utilities.
+    sampleOutput: >-
+      - **Detail -> Tool Handoff:** Place `<Link
+      href="/tools/mcp-config">Inspect in MCP Config Builder</Link>` directly
+      beneath client JSON blocks.
+
+      - **Category -> Hub Breadcrumb:** Keep 2-step breadcrumbs (`Explore > MCP
+      Servers`) with matching JSON-LD.
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Thiết kế cấu trúc liên kết nội bộ giữa trang hub và trang chi tiết
+    summary: Lập ma trận liên kết nội bộ có ngữ cảnh giữa trang tổng hợp, danh mục
+      và trang chi tiết bằng anchor text tự nhiên.

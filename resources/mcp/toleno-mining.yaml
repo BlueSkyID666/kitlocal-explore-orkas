@@ -1,0 +1,51 @@
+id: mcp-toleno-mining
+slug: toleno-mining
+type: mcp
+title: Toleno Mining MCP Server
+summary: MCP server for managing Toleno Network mining accounts, worker status, and reward telemetry directly from Claude and MCP clients.
+serverName: io.github.tolenonetwork/toleno-mcp
+requiresAuth: yes
+tags:
+  - mining
+  - crypto
+  - pool
+  - workers
+  - rewards
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Check active mining workers, reward balances, and pool status in natural language.
+  - Automate mining account checks and alert summaries inside agent workflows.
+publisher:
+  name: tolenonetwork
+  url: https://github.com/tolenonetwork
+sourceUrl: https://github.com/tolenonetwork/toleno-mcp
+docsUrl: https://github.com/tolenonetwork/toleno-mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/tolenonetwork/toleno-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "toleno": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@toleno/mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Toleno Mining MCP Server
+    summary: MCP server kết nối và quản lý tài khoản đào Toleno Network, theo dõi trạng thái worker và phần thưởng đào ngay trong Claude và các MCP client.
+  es:
+    title: Toleno Mining MCP Server
+    summary: Servidor MCP para gestionar cuentas de minería en Toleno Network, estado de workers y telemetría de recompensas desde Claude y clientes MCP.

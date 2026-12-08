@@ -1,0 +1,62 @@
+id: mcp-memory
+slug: memory
+type: mcp
+title: Memory MCP Server
+summary: "Official MCP reference server providing persistent cross-session memory backed by a local knowledge graph of entities, relations, and observations."
+serverName: io.modelcontextprotocol/memory
+requiresAuth: no
+tags: [ memory, knowledge-graph, persistence, reference ]
+topics: [ agent-building ]
+useCases:
+  - Retain architecture decisions, project conventions, and user preferences across chat sessions.
+  - Build and query a lightweight local knowledge graph without external databases.
+publisher: { name: "Model Context Protocol", url: "https://github.com/modelcontextprotocol" }
+sourceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+docsUrl: "https://github.com/modelcontextprotocol/servers"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-sequential-thinking ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+    language: bash
+    content: |
+      claude mcp add --transport stdio memory -- npx -y @modelcontextprotocol/server-memory
+    note: "Stores the local graph file on disk; configure MEMORY_FILE_PATH if you want a custom location."
+i18n:
+  vi:
+    title: "Memory MCP Server"
+    summary: "MCP server tham chiếu chính thức lưu trí nhớ bền vững giữa các phiên làm việc bằng đồ thị tri thức cục bộ gồm thực thể và quan hệ."
+  es:
+    title: Memory MCP Server
+    summary: Servidor MCP de referencia oficial que brinda memoria persistente entre sesiones respaldada por un grafo local de entidades, relaciones y observaciones.
+toolsEvidenceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/memory#tools
+tools:
+  - name: create_entities
+    access: write
+    note: Create entities in the knowledge graph.
+  - name: create_relations
+    access: write
+    note: Create directed relations between entities.
+  - name: add_observations
+    access: write
+    note: Add observations to existing entities.
+  - name: delete_entities
+    access: write
+    note: Remove entities and cascading relations.
+  - name: delete_observations
+    access: write
+    note: Remove specific observations from entities.
+  - name: delete_relations
+    access: write
+    note: Remove relations between entities.
+  - name: read_graph
+    access: read
+    note: Read the full knowledge graph.
+  - name: search_nodes
+    access: read
+    note: Search graph nodes by query.
+  - name: open_nodes
+    access: read
+    note: Retrieve specific nodes by name.

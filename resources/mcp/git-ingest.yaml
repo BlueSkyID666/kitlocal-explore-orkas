@@ -1,0 +1,55 @@
+id: mcp-git-ingest
+slug: git-ingest
+type: mcp
+title: Git Ingest Repository Reader MCP
+summary: MCP server that ingests directory trees and source files from any public GitHub repository so AI agents can study external architectures rapidly.
+serverName: io.github.adhikasp/mcp-git-ingest
+requiresAuth: unknown
+tags:
+  - git
+  - github
+  - code-reading
+  - architecture
+  - ingest
+topics:
+  - code-review
+  - documentation
+useCases:
+  - Read directory structure and key files from third-party GitHub libraries without cloning.
+  - Compare architecture patterns across open-source repositories.
+publisher:
+  name: adhikasp
+  url: https://github.com/adhikasp
+sourceUrl: https://github.com/adhikasp/mcp-git-ingest
+docsUrl: https://github.com/adhikasp/mcp-git-ingest
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/adhikasp/mcp-git-ingest
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-git-ingest": {
+            "command": "uvx",
+            "args": [
+              "--from",
+              "git+https://github.com/adhikasp/mcp-git-ingest",
+              "mcp-git-ingest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Git Ingest Repository Reader MCP
+    summary: MCP server nạp nhanh cấu trúc thư mục và tệp mã nguồn từ mọi kho GitHub công khai giúp AI agent phân tích kiến trúc dự án bên ngoài.
+  es:
+    title: Git Ingest Repository Reader MCP
+    summary: Servidor MCP que ingesta árboles de directorios y archivos fuente de cualquier repositorio público de GitHub para estudiar arquitecturas externas rápidamente.

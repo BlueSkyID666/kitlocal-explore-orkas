@@ -1,0 +1,34 @@
+id: skill-supabase
+slug: supabase
+type: skill
+title: "Supabase Agent Skill"
+summary: "Official Supabase guide for Database, Auth, RLS, Edge Functions, Storage, Realtime, SSR integrations, CLI migrations, and live log debugging."
+tags: [supabase, postgres, auth, rls, edge-functions]
+topics: [databases, security]
+publisher: { name: "Supabase", url: "https://github.com/supabase" }
+repoUrl: "https://github.com/supabase/agent-skills"
+path: skills/supabase
+ref: main
+docsUrl: "https://github.com/supabase/agent-skills/tree/main/skills/supabase"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/supabase/agent-skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when building or debugging Supabase Auth, @supabase/ssr, Row Level Security (RLS), Edge Functions, Storage, or Realtime."
+  - "Use when writing declarative schemas, CLI migrations, or troubleshooting HTTP and Postgres errors on Supabase projects."
+howToGet: |
+  1. Install directly with `npx skills add supabase/agent-skills --skill supabase` or open `skills/supabase` in `supabase/agent-skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/supabase/agent-skills"
+    note: "Published in official `supabase/agent-skills` (skills/supabase)."
+  - agent: codex
+    evidenceUrl: "https://github.com/supabase/agent-skills"
+    note: "Published in official `supabase/agent-skills` (skills/supabase)."
+related: [mcp-supabase, skill-supabase-postgres-best-practices, prompt-taste-supabase-rls-guardrails]
+i18n:
+  vi:
+    title: "Supabase Agent Skill"
+    summary: "Hướng dẫn chính thức từ Supabase cho Database, Auth, RLS, Edge Functions, Storage, Realtime, tích hợp SSR, migration CLI và gỡ lỗi log."

@@ -1,0 +1,38 @@
+id: mcp-etherscan
+slug: etherscan
+type: mcp
+title: Etherscan Blockchain Explorer MCP
+summary: MCP server for Etherscan APIs providing ETH balances, ERC-20 token transfers, verified contract ABIs, and live Ethereum gas tracker estimates.
+serverName: io.github.crazyrabbitLTC/mcp-etherscan-server
+requiresAuth: yes
+tags:
+  - etherscan
+  - ethereum
+  - gas
+  - erc20
+  - explorer
+topics:
+  - crypto-web3
+  - debugging
+useCases:
+  - Check Ethereum gas fees, wallet balances, and recent ERC-20 transfers.
+  - Fetch verified Solidity contract ABIs and transaction receipts via Etherscan.
+publisher:
+  name: crazyrabbitLTC
+  url: https://github.com/crazyrabbitLTC
+sourceUrl: https://github.com/crazyrabbitLTC/mcp-etherscan-server
+docsUrl: https://github.com/crazyrabbitLTC/mcp-etherscan-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Etherscan Blockchain Explorer MCP
+    summary: MCP server tích hợp Etherscan API để tra cứu số dư ETH, giao dịch ERC-20, ABI smart contract đã xác minh và giá gas Ethereum trực tiếp.
+  es:
+    title: Etherscan Blockchain Explorer MCP
+    summary: Servidor MCP para las APIs de Etherscan con saldos de ETH, transferencias ERC-20, ABIs de contratos verificados y estimaciones en vivo de gas en Ethereum.

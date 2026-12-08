@@ -1,0 +1,46 @@
+id: mcp-21btc-bitcoin-data
+slug: 21btc-bitcoin-data
+type: mcp
+title: 21btc.cc Bitcoin On-Chain & ETF MCP
+summary: Hosted remote Bitcoin data MCP server providing live BTC price, spot ETF flows, corporate treasuries, mempool fees, derivatives, and on-chain metrics.
+serverName: cc.21btc/bitcoin-data
+requiresAuth: unknown
+tags:
+  - bitcoin
+  - btc
+  - etf
+  - onchain
+  - fees
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Analyze daily Bitcoin ETF inflows, corporate BTC holdings, and funding rates.
+  - Correlate on-chain Bitcoin fees and derivatives positioning without local setup.
+publisher:
+  name: 21btc.cc
+  url: https://21btc.cc/mcp
+docsUrl: https://21btc.cc/mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://21btc.cc/mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "21btc-bitcoin-data": {
+            "url": "https://21btc.cc/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: 21btc.cc Bitcoin On-Chain & ETF MCP
+    summary: "MCP server từ xa chuyên dữ liệu Bitcoin: giá BTC trực tiếp, dòng tiền Bitcoin ETF, kho bạc doanh nghiệp, phí mempool, phái sinh và chỉ số on-chain."
+  es:
+    title: 21btc.cc Bitcoin On-Chain & ETF MCP
+    summary: Servidor MCP remoto de datos de Bitcoin con precio BTC en vivo, flujos de ETF spot, tesorerías corporativas, comisiones del mempool, derivados y métricas on-chain.

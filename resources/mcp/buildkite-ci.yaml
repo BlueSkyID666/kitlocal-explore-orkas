@@ -1,0 +1,51 @@
+id: mcp-buildkite-ci
+slug: buildkite-ci
+type: mcp
+title: Buildkite CI/CD MCP Server
+summary: Official Buildkite MCP server for inspecting CI/CD pipelines, build statuses, failing job logs, test analytics, and agent queues.
+serverName: io.github.buildkite/buildkite-mcp-server
+requiresAuth: yes
+tags:
+  - buildkite
+  - ci-cd
+  - pipelines
+  - builds
+  - logs
+topics:
+  - devops
+  - debugging
+useCases:
+  - Triage failing Buildkite CI jobs and fetch raw step logs into your IDE.
+  - Audit flaky test suites and pipeline run times across teams.
+publisher:
+  name: buildkite
+  url: https://github.com/buildkite
+sourceUrl: https://github.com/buildkite/buildkite-mcp-server
+docsUrl: https://github.com/buildkite/buildkite-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/buildkite/buildkite-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "buildkite": {
+            "url": "https://buildkite.com/docs/apis/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Buildkite CI/CD MCP Server
+    summary: MCP server chính thức của Buildkite để kiểm tra CI/CD pipeline, trạng thái build, log lỗi job, phân tích test và hàng đợi agent.
+  es:
+    title: Buildkite CI/CD MCP Server
+    summary: Servidor MCP oficial de Buildkite para inspeccionar pipelines CI/CD, estados de builds, logs de jobs fallidos, analítica de pruebas y colas de agentes.

@@ -1,0 +1,35 @@
+id: skill-shadcn-component-workflow
+slug: shadcn-component-workflow
+type: skill
+title: shadcn/ui component workflow
+summary: Look up components and integration details in the context of the
+  project, then compose them into the intended interaction.
+tags:
+  - shadcn
+  - components
+topics:
+  - vibe-coding-ui
+publisher:
+  name: shadcn-ui
+  url: https://github.com/shadcn-ui
+repoUrl: https://github.com/shadcn-ui/ui
+path: skills/shadcn
+ref: main
+docsUrl: https://github.com/shadcn-ui/ui/blob/main/skills/shadcn/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/shadcn-ui/ui#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You want an agent to use the project’s shadcn/ui setup when building a
+    feature.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Quy trình dựng thành phần shadcn/ui
+    summary: Tra cứu thành phần và chi tiết tích hợp theo cấu hình dự án, sau đó
+      ghép thành luồng tương tác mong muốn.

@@ -1,0 +1,78 @@
+id: mcp-supabase
+slug: supabase
+type: mcp
+title: Supabase MCP Server
+summary: "Supabase's MCP server: lets an AI assistant work with the Supabase platform through tools."
+serverName: com.supabase/mcp
+requiresAuth: unknown
+tags:
+  - database
+  - backend
+  - supabase
+topics:
+  - agent-building
+  - devops
+  - databases
+publisher:
+  name: Supabase
+  url: https://github.com/supabase
+docsUrl: https://github.com/supabase/mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/supabase/mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: Supabase MCP Server
+    summary: "MCP server của Supabase: cho trợ lý AI làm việc với nền tảng Supabase thông qua các tool."
+  es:
+    title: Supabase MCP Server
+    summary: Servidor MCP oficial de Supabase que permite al asistente de IA trabajar directamente con la plataforma Supabase mediante herramientas.
+toolsEvidenceUrl: https://supabase.com/docs/guides/getting-started/mcp#available-tools
+tools:
+  - name: list_tables
+    access: read
+    note: List tables in the database.
+  - name: list_extensions
+    access: read
+    note: List installed and available Postgres extensions.
+  - name: list_migrations
+    access: read
+    note: List recorded database migrations.
+  - name: apply_migration
+    access: write
+    note: Apply a DDL SQL migration to the database.
+  - name: execute_sql
+    access: exec
+    note: Execute arbitrary SQL queries against the project database.
+  - name: query_logs
+    access: read
+    note: Run a read-only SQL query against project logs.
+  - name: get_advisors
+    access: read
+    note: Inspect security and performance advisors.
+  - name: get_project_url
+    access: read
+    note: Get the API URL for a Supabase project.
+  - name: get_publishable_keys
+    access: read
+    note: Get publishable and anon API keys for a project.
+  - name: generate_typescript_types
+    access: read
+    note: Generate TypeScript types from the database schema.
+  - name: list_edge_functions
+    access: read
+    note: List deployed Edge Functions.
+  - name: get_edge_function
+    access: read
+    note: Read files for a specific Edge Function.
+  - name: deploy_edge_function
+    access: write
+    note: Deploy an Edge Function bundle.
+  - name: search_docs
+    access: read
+    note: Search official Supabase documentation.

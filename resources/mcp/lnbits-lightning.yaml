@@ -1,0 +1,34 @@
+id: mcp-lnbits-lightning
+slug: lnbits-lightning
+type: mcp
+title: LNbits Bitcoin Lightning MCP
+summary: Official LNbits MCP server enabling AI assistants to manage self-hosted Lightning wallets, LNURL links, and sats invoices.
+serverName: io.github.lnbits/LNbits-MCP-Server
+requiresAuth: yes
+tags:
+  - bitcoin
+  - lightning
+  - lnbits
+  - wallet
+  - self-hosted
+topics:
+  - crypto-web3
+  - finance-commerce
+useCases:
+  - Generate Lightning invoices and verify incoming payments on a self-hosted LNbits instance.
+  - Audit wallet balances and sub-account activity programmatically.
+publisher:
+  name: lnbits
+  url: https://github.com/lnbits
+sourceUrl: https://github.com/lnbits/LNbits-MCP-Server
+docsUrl: https://github.com/lnbits/LNbits-MCP-Server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: LNbits Bitcoin Lightning MCP
+    summary: MCP server chính thức của LNbits giúp trợ lý AI quản lý ví Lightning tự lưu trữ, liên kết LNURL và hóa đơn sats.
+  es:
+    title: LNbits Bitcoin Lightning MCP
+    summary: Servidor MCP oficial de LNbits para gestionar carteras Lightning autoalojadas, enlaces LNURL y facturas en satoshis desde asistentes de IA.

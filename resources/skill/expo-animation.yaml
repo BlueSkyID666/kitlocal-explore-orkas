@@ -1,0 +1,34 @@
+id: skill-expo-animation
+slug: expo-animation
+type: skill
+title: "Expo & React Native Animations"
+summary: "Design smooth React Native and Expo animations by choosing the right UI-thread primitives, gesture transitions, and spring physics cleanly."
+tags: [expo, react-native, animation, reanimated, mobile]
+topics: [vibe-coding-ui, web-frontend]
+publisher: { name: "Expo", url: "https://github.com/expo" }
+repoUrl: "https://github.com/expo/skills"
+path: plugins/expo/skills/expo-animation
+ref: main
+docsUrl: "https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-animation"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/expo/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when implementing gestures, layout transitions, or shared-element animations in React Native and Expo apps."
+  - "Use when diagnosing dropped frames or choosing between Reanimated, Animated, and native transitions."
+howToGet: |
+  1. Install directly with `npx skills add expo/skills --skill expo-animation` or open `plugins/expo/skills/expo-animation` in `expo/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/expo/skills"
+    note: "Published in official `expo/skills` (plugins/expo/skills/expo-animation)."
+  - agent: codex
+    evidenceUrl: "https://github.com/expo/skills"
+    note: "Published in official `expo/skills` (plugins/expo/skills/expo-animation)."
+related: [skill-vercel-react-native-skills, skill-animation-performance, skill-expo-eas-update]
+i18n:
+  vi:
+    title: "Animation cho Expo & React Native"
+    summary: "Thiết kế chuyển động mượt mà cho React Native và Expo bằng cách chọn đúng primitive chạy trên UI thread, tương tác cử chỉ và vật lý spring."

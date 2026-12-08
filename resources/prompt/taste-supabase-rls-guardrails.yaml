@@ -1,0 +1,87 @@
+id: prompt-taste-supabase-rls-guardrails
+slug: taste-supabase-rls-guardrails
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Enforce Supabase Row-Level Security & Postgres schema taste rules
+summary: Opinionated engineering taste rules preventing agents from exposing
+  tables without RLS, bypassing `(select auth.uid())` caching, or writing
+  unindexed foreign keys.
+tags:
+  - taste
+  - supabase
+  - postgres
+  - rls
+  - security
+topics:
+  - agent-building
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Give coding agents crisp, opinionated Postgres + Supabase invariants
+  before writing migrations.
+whenToUse:
+  - Building or reviewing any multi-tenant Supabase database table or RPC
+    function.
+inputs:
+  - SQL migration or table definition.
+variables:
+  - name: sqlInput
+    label: SQL migration or schema snippet
+    kind: textarea
+    required: true
+    placeholder: CREATE TABLE projects (...);
+template: >-
+  Review and refactor this Supabase Postgres schema according to strict
+  production taste rules:
+
+
+  ```sql
+
+  {{sqlInput}}
+
+  ```
+
+
+  Non-negotiable standards:
+
+  1. Every public schema table MUST enable Row-Level Security (`ENABLE ROW LEVEL
+  SECURITY`) with explicit `SELECT`/`INSERT`/`UPDATE`/`DELETE` policies
+  specifying `TO authenticated` (never implicit `public`).
+
+  2. Wrap `auth.uid()` inside `(SELECT auth.uid())` in RLS policies for
+  per-statement planner caching.
+
+  3. Add explicit `btree` indexes on every foreign key column and RLS filter
+  column.
+
+  4. Use `bigint GENERATED ALWAYS AS IDENTITY` or UUIDv7, `timestamptz` (never
+  bare `timestamp`), and `SECURITY INVOKER` by default.
+outputFormat: Defects found + drop-in hardened SQL migration.
+examples:
+  - title: Harden user projects table
+    values:
+      sqlInput: CREATE TABLE projects (id uuid PRIMARY KEY, owner_id uuid REFERENCES
+        auth.users(id), created_at timestamp);
+    note: Catches missing RLS, bare timestamp, and missing FK index.
+    sampleOutput: >-
+      ```sql
+
+      ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+
+      CREATE INDEX idx_projects_owner_id ON public.projects (owner_id);
+
+      CREATE POLICY projects_owner_all ON public.projects FOR ALL TO
+      authenticated USING (owner_id = (SELECT auth.uid())) WITH CHECK (owner_id
+      = (SELECT auth.uid()));
+
+      ```
+i18n:
+  vi:
+    title: Quy tắc chuẩn mực bảo mật Supabase RLS và thiết kế schema Postgres
+    summary: Bộ quy tắc chuẩn giúp agent không bỏ sót RLS, tối ưu hiệu năng policy
+      auth.uid() và luôn đánh index khóa ngoại.

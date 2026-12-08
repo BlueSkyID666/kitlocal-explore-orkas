@@ -1,0 +1,54 @@
+id: prompt-ci-github-actions-hardener
+slug: ci-github-actions-hardener
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Harden a GitHub Actions workflow YAML for security & speed
+summary: Audit a GitHub Actions pipeline for supply-chain risks, overly broad token permissions, script injection, missing timeouts, and redundant build minutes.
+tags: [github-actions, ci-cd, yaml, devsecops]
+topics: [devops, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Close common CI supply-chain holes (`pull_request_target`, unpinned actions, `write-all` tokens) while speeding up pull-request feedback loops.
+whenToUse:
+  - You are setting up or reviewing `.github/workflows/*.yml` before opening a repository to external contributors.
+  - CI runs hang indefinitely, burn excess runner minutes, or trigger duplicate builds on rapid pushes.
+inputs:
+  - The `.github/workflows/*.yml` file and whether the repo accepts forks/external PRs.
+variables:
+  - { name: workflowYaml, label: GitHub Actions workflow YAML, kind: textarea, required: true, placeholder: "Paste your .github/workflows/*.yml file here" }
+  - { name: repoVisibility, label: Repository exposure, kind: select, required: true, options: [Public open-source (accepts fork PRs), Private team repository, Release / publish pipeline with secrets], defaultValue: Public open-source (accepts fork PRs) }
+template: |
+  You are a DevSecOps engineer auditing a GitHub Actions workflow.
+
+  Repository exposure: {{repoVisibility}}
+
+  Workflow YAML:
+  ```yaml
+  {{workflowYaml}}
+  ```
+
+  Inspect and report:
+  1. **Supply-chain & Injection Risks:** Flag unpinned third-party actions (recommend full commit SHA + version comment), dangerous `pull_request_target` checkouts, and `${{ github.event.* }}` interpolation directly inside `run:` shells (move to `env:` variables).
+  2. **Least-Privilege Permissions:** Set top-level `permissions: {}` and grant only the minimum per-job scopes (`contents: read`, `pull-requests: write`, etc.).
+  3. **Reliability & Cost Hygiene:** Add `concurrency` cancellation for PR branches, explicit `timeout-minutes`, frozen lockfile installs, and proper dependency caching.
+  4. **Hardened YAML:** Output the complete drop-in replacement `.yml` file with inline comments explaining each security change.
+outputFormat: "Markdown with: (1) Findings ranked by severity, and (2) Complete hardened YAML in a `yaml` code block."
+examples:
+  - title: Public repo PR check workflow
+    values:
+      repoVisibility: Public open-source (accepts fork PRs)
+      workflowYaml: "name: PR\non: [pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Testing ${{ github.event.pull_request.title }}\"\n      - run: npm install && npm test"
+    note: Catches shell injection via PR title, missing permissions block, missing concurrency, and non-frozen npm install.
+    sampleOutput: |
+      ### Critical / High Findings
+      1. **Shell Injection (Critical):** Interpolating `${{ github.event.pull_request.title }}` directly in `run:` allows arbitrary command execution via crafted PR titles. Pass it through `env: PR_TITLE: ...` instead.
+      2. **Missing Least-Privilege `permissions` & `timeout-minutes` (High):** Explicitly set `permissions: { contents: read }` and `timeout-minutes: 15`.
+      3. **Unreproducible Install (Medium):** Use `npm ci` instead of `npm install`.
+related: [wf-stabilize-flaky-ci-pipeline, skill-gh-fix-ci, mcp-github]
+i18n:
+  vi:
+    title: "Gia cố bảo mật & tăng tốc file YAML GitHub Actions CI"
+    summary: "Rà soát workflow GitHub Actions tìm lỗ hổng shell injection, quyền token quá rộng, action chưa pin SHA, thiếu timeout và tối ưu tốc độ build."

@@ -1,0 +1,34 @@
+id: skill-cloudflare-agents-sdk
+slug: cloudflare-agents-sdk
+type: skill
+title: "Cloudflare Agents SDK"
+summary: "Build, debug, and review stateful AI agents on Cloudflare Workers using the official agents package, Durable Objects, scheduling, and MCP tools."
+tags: [cloudflare, agents, workers, mcp, ai]
+topics: [agent-building, devops]
+publisher: { name: "Cloudflare", url: "https://github.com/cloudflare" }
+repoUrl: "https://github.com/cloudflare/skills"
+path: skills/agents-sdk
+ref: main
+docsUrl: "https://github.com/cloudflare/skills/tree/main/skills/agents-sdk"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/cloudflare/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when building or debugging stateful AI agents with the Cloudflare `agents` SDK on Workers."
+  - "Use when wiring WebSocket agent sessions, scheduled tasks, or MCP server integrations on Cloudflare."
+howToGet: |
+  1. Install directly with `npx skills add cloudflare/skills --skill agents-sdk` or open `skills/agents-sdk` in `cloudflare/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/agents-sdk)."
+  - agent: codex
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/agents-sdk)."
+related: [mcp-cloudflare, skill-cloudflare-durable-objects, skill-mcp-builder]
+i18n:
+  vi:
+    title: "Cloudflare Agents SDK"
+    summary: "Xây dựng, gỡ lỗi và review AI agent có trạng thái trên Cloudflare Workers với gói agents chính thức, Durable Objects, lịch chạy và công cụ MCP."

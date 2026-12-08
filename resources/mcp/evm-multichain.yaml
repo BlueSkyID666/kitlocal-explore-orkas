@@ -1,0 +1,43 @@
+id: mcp-evm-multichain
+slug: evm-multichain
+type: mcp
+title: EVM Multi-Chain MCP Server
+summary: Multi-chain EVM MCP server supporting 30+ Ethereum-compatible networks for reading smart contracts, ENS names, ERC-20/NFT balances, and transactions.
+serverName: io.github.mcpdotdirect/evm-mcp-server
+requiresAuth: yes
+tags:
+  - ethereum
+  - evm
+  - web3
+  - smart-contracts
+  - defi
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Read verified smart contract state, ABIs, and token balances across Ethereum, Base, and Arbitrum.
+  - Resolve ENS domains and inspect on-chain transaction receipts in coding agents.
+publisher:
+  name: mcpdotdirect
+  url: https://github.com/mcpdotdirect
+sourceUrl: https://github.com/mcpdotdirect/evm-mcp-server
+docsUrl: https://github.com/mcpdotdirect/evm-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/mcpdotdirect/evm-mcp-server
+    language: bash
+    content: claude mcp add evm-mcp-server npx @mcpdotdirect/evm-mcp-server
+i18n:
+  vi:
+    title: EVM Multi-Chain MCP Server
+    summary: MCP server EVM đa chuỗi hỗ trợ hơn 30 mạng tương thích Ethereum để đọc smart contract, tra cứu ENS, số dư ERC-20/NFT và lịch sử giao dịch.
+  es:
+    title: EVM Multi-Chain MCP Server
+    summary: Servidor MCP EVM multicadena compatible con más de 30 redes Ethereum para leer contratos inteligentes, nombres ENS, saldos ERC-20/NFT y transacciones.

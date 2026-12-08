@@ -1,0 +1,55 @@
+id: mcp-logisheets-spreadsheet
+slug: logisheets-spreadsheet
+type: mcp
+title: LogiSheets Formula Engine MCP
+summary: Deterministic Rust spreadsheet calculation engine and MCP server allowing AI agents to evaluate real spreadsheet formulas, cell dependencies, and models accurately.
+serverName: io.github.logisky/logisheets-mcp
+requiresAuth: unknown
+tags:
+  - spreadsheets
+  - excel
+  - formulas
+  - rust
+  - deterministic
+topics:
+  - productivity
+  - finance-commerce
+useCases:
+  - Evaluate multi-sheet Excel formulas deterministically instead of relying on LLM math.
+  - Inspect formula dependency graphs and audit financial model edge cases.
+publisher:
+  name: logisky
+  url: https://github.com/logisky
+sourceUrl: https://github.com/logisky/logisheets-mcp
+docsUrl: https://github.com/logisky/logisheets-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/logisky/logisheets-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "logisheets": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "logisheets-mcp"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: LogiSheets Formula Engine MCP
+    summary: Engine tính toán bảng tính viết bằng Rust kèm MCP server cho phép AI agent đánh giá công thức bảng tính, quan hệ ô và mô hình số liệu chính xác tuyệt đối.
+  es:
+    title: LogiSheets Formula Engine MCP
+    summary: Motor determinista de cálculo de hojas de cálculo en Rust con servidor MCP para evaluar fórmulas reales, dependencias entre celdas y modelos financieros.

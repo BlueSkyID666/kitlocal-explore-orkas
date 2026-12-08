@@ -1,0 +1,78 @@
+id: prompt-nextjs-boundary-review
+slug: nextjs-boundary-review
+type: prompt
+title: Review a Next.js component for server/client boundaries
+summary: Checks an App Router component for misplaced "use client", leaked server-only code, hydration risks and avoidable client bundle weight.
+tags: [nextjs, react, app-router, review]
+topics: [web-frontend, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Catch server/client boundary mistakes in Next.js App Router code before they become runtime errors or bundle bloat.
+whenToUse:
+  - You added or moved a component and are unsure where "use client" belongs.
+  - A page hydrates oddly or the client bundle grew.
+inputs:
+  - The component (and its direct imports if short), plus the Next.js version.
+variables:
+  - { name: component, label: Component code, kind: textarea, required: true }
+  - { name: nextVersion, label: Next.js version, kind: text, required: false, defaultValue: "16" }
+  - { name: usesCacheComponents, label: Cache Components enabled, kind: boolean, required: false, defaultValue: false }
+template: |
+  Review this Next.js (version {{nextVersion}}, App Router) component.
+  Cache Components enabled: {{usesCacheComponents}}
+
+  Check and report, with line references:
+  1. Is "use client" necessary, and is it as low in the tree as possible?
+  2. Does any client code import server-only modules, secrets, or Node built-ins?
+  3. Can browser-only values (window, localStorage, Date.now, Math.random) cause a hydration mismatch?
+  4. Are props crossing the server → client boundary serializable?
+  5. Are there heavy dependencies that could be loaded lazily?
+  6. Are params / searchParams / cookies / headers handled with the async APIs for this version?
+  Answer "no issue" explicitly for items that are fine. Do not rewrite the file unless asked;
+  propose minimal diffs.
+
+  ```tsx
+  {{component}}
+  ```
+outputFormat: A numbered list (items 1-6) with verdict, evidence and a minimal diff where needed.
+examples:
+  - title: "Chart wrapper passing non-serializable formatter to Client Component"
+    values:
+      component: |
+        // app/reports/[id]/page.tsx
+        import { RevenueChart } from './RevenueChart';
+        import { db } from '@/lib/db';
+
+        export default async function ReportPage({ params }: { params: { id: string } }) {
+          const rows = await db.query('SELECT month, total FROM revenue WHERE org = $1', [params.id]);
+          const formatUsd = (n: number) => `$${n.toFixed(2)}`;
+          return <RevenueChart rows={rows} formatValue={formatUsd} generatedAt={new Date()} />;
+        }
+      nextVersion: "16.4.6"
+      usesCacheComponents: "false"
+    note: "Shows function props, sync params, and Date hydration pitfalls across the Server/Client boundary."
+    sampleOutput: |
+      1. **"use client" placement:** No issue in this file (`page.tsx` stays a Server Component assuming `RevenueChart` holds `'use client'`).
+      2. **Server-only leaks:** No issue visible (`@/lib/db` stays on the server), provided `./RevenueChart` does not import `db`.
+      3. **Hydration mismatch risk:** Calling `new Date()` in the Server Component passes a serialized timestamp rather than a client clock, though `Date` instances themselves fail client serialization in RSC payloads—pass an ISO string `new Date().toISOString()` and format consistently.
+      4. **Non-serializable prop:** **Issue** on `formatValue={formatUsd}` (functions cannot cross the Server → Client boundary in React Server Components). Remove `formatValue` and format currency inside `RevenueChart`.
+      5. **Heavy dependencies:** Check if `RevenueChart` bundles a charting library eagerly; wrap with `next/dynamic` if below the fold.
+      6. **Async Route APIs (Next.js 16.4.6):** **Issue** on `params.id` — `params` is a `Promise<{ id: string }>` in Next.js 16 and must be awaited (`const { id } = await params`).
+
+      ```diff
+      -export default async function ReportPage({ params }: { params: { id: string } }) {
+      -  const rows = await db.query('SELECT month, total FROM revenue WHERE org = $1', [params.id]);
+      -  const formatUsd = (n: number) => `$${n.toFixed(2)}`;
+      -  return <RevenueChart rows={rows} formatValue={formatUsd} generatedAt={new Date()} />;
+      +export default async function ReportPage({ params }: { params: Promise<{ id: string }> }) {
+      +  const { id } = await params;
+      +  const rows = await db.query('SELECT month, total FROM revenue WHERE org = $1', [id]);
+      +  return <RevenueChart rows={rows} generatedAtIso={new Date().toISOString()} />;
+       }
+      ```
+i18n:
+  vi:
+    title: "Review ranh giới server/client trong Next.js"
+    summary: "Kiểm tra component App Router: \"use client\" đặt sai chỗ, mã server-only bị lộ sang client, rủi ro hydration và bundle client nặng không cần thiết."

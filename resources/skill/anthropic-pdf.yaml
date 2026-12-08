@@ -1,0 +1,34 @@
+id: skill-anthropic-pdf
+slug: anthropic-pdf
+type: skill
+title: "PDF Processing & Forms (Anthropic)"
+summary: "Official Anthropic toolkit for extracting PDF text and tables, merging or splitting documents, filling PDF forms, and generating clean PDFs."
+tags: [pdf, documents, forms, anthropic, automation]
+topics: [productivity, agent-building]
+publisher: { name: "Anthropic", url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/pdf
+ref: main
+docsUrl: "https://github.com/anthropics/skills/tree/main/skills/pdf"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/pdf/LICENSE.txt", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when extracting structured text or tables from PDFs, merging/splitting files, or filling interactive PDF forms."
+  - "Use when generating new PDF reports programmatically with bundled Python helper scripts."
+howToGet: |
+  1. Install directly with `npx skills add anthropics/skills --skill pdf` or open `skills/pdf` in `anthropics/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/pdf)."
+  - agent: codex
+    evidenceUrl: "https://github.com/anthropics/skills"
+    note: "Published in official `anthropics/skills` (skills/pdf)."
+related: [skill-anthropic-docx, skill-anthropic-xlsx, skill-anthropic-pptx]
+i18n:
+  vi:
+    title: "Xử lý & điền biểu mẫu PDF (Anthropic)"
+    summary: "Bộ kỹ năng chính thức từ Anthropic để trích xuất văn bản/bảng PDF, gộp hoặc tách tài liệu, điền form PDF và tạo tệp PDF chuẩn bố cục."

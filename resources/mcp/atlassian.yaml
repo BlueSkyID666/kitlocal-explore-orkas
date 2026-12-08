@@ -1,0 +1,34 @@
+id: mcp-atlassian
+slug: atlassian
+type: mcp
+title: Atlassian MCP Server
+summary: "Atlassian's MCP server: connects an AI assistant to Jira, Confluence and other Atlassian products."
+serverName: com.atlassian/atlassian-mcp-server
+requiresAuth: unknown
+tags:
+  - project-management
+  - jira
+  - confluence
+topics:
+  - documentation
+  - agent-building
+  - productivity
+publisher:
+  name: Atlassian
+  url: https://github.com/atlassian
+docsUrl: https://github.com/atlassian/atlassian-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/atlassian/atlassian-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: Atlassian MCP Server
+    summary: "MCP server của Atlassian: kết nối trợ lý AI với Jira, Confluence và các sản phẩm Atlassian khác."
+  es:
+    title: Atlassian MCP Server
+    summary: Servidor MCP oficial de Atlassian que conecta un asistente de IA con Jira, Confluence y otros productos del ecosistema Atlassian.

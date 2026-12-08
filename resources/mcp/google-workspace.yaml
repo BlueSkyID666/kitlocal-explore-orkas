@@ -1,0 +1,43 @@
+id: mcp-google-workspace
+slug: google-workspace
+type: mcp
+title: Google Workspace All-in-One MCP
+summary: Full-featured Google Workspace MCP server controlling Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Chat, Forms, and Tasks with OAuth.
+serverName: io.github.taylorwilsdon/google_workspace_mcp
+requiresAuth: yes
+tags:
+  - google-workspace
+  - gmail
+  - calendar
+  - drive
+  - docs
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Draft Gmail replies, schedule Google Calendar meetings, and update Docs or Sheets.
+  - Search across Drive folders and summarize project spreadsheets in one workflow.
+publisher:
+  name: taylorwilsdon
+  url: https://github.com/taylorwilsdon
+sourceUrl: https://github.com/taylorwilsdon/google_workspace_mcp
+docsUrl: https://github.com/taylorwilsdon/google_workspace_mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/taylorwilsdon/google_workspace_mcp
+    language: bash
+    content: claude mcp add --scope user --transport http workspace-mcp http://localhost:8000/mcp
+i18n:
+  vi:
+    title: Google Workspace All-in-One MCP
+    summary: MCP server Google Workspace trọn gói hỗ trợ điều khiển Gmail, Google Calendar, Drive, Docs, Sheets, Slides, Chat, Forms và Tasks qua OAuth.
+  es:
+    title: Google Workspace All-in-One MCP
+    summary: Servidor MCP completo de Google Workspace para operar Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Forms y Tasks mediante OAuth.

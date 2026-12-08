@@ -1,0 +1,43 @@
+id: mcp-bitcoin-node-tools
+slug: bitcoin-node-tools
+type: mcp
+title: Bitcoin Node & Mempool MCP
+summary: Comprehensive 50-tool Bitcoin MCP server supporting local Bitcoin Core nodes or public APIs for blocks, UTXOs, PSBTs, mempool stats, and scripts.
+serverName: io.github.Bortlesboat/bitcoin-mcp
+requiresAuth: yes
+tags:
+  - bitcoin
+  - btc
+  - mempool
+  - utxo
+  - node
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Inspect Bitcoin blocks, transactions, UTXO sets, and mempool state from a local node.
+  - Analyze Bitcoin scripts, fee markets, and address activity during protocol development.
+publisher:
+  name: Bortlesboat
+  url: https://github.com/Bortlesboat
+sourceUrl: https://github.com/Bortlesboat/bitcoin-mcp
+docsUrl: https://github.com/Bortlesboat/bitcoin-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/Bortlesboat/bitcoin-mcp
+    language: bash
+    content: claude mcp add bitcoin -- uvx --from "bitcoin-mcp>=0.5.2" bitcoin-mcp
+i18n:
+  vi:
+    title: Bitcoin Node & Mempool MCP
+    summary: MCP server gồm 50 công cụ Bitcoin tiêu chuẩn hỗ trợ node Bitcoin Core cục bộ hoặc API công khai để tra cứu block, UTXO, PSBT và mempool.
+  es:
+    title: Bitcoin Node & Mempool MCP
+    summary: Servidor MCP de Bitcoin con 50 herramientas compatible con nodos locales Bitcoin Core o APIs públicas para bloques, UTXOs, PSBTs, estadísticas del mempool y scripts.

@@ -1,0 +1,51 @@
+id: mcp-bankless-onchain
+slug: bankless-onchain
+type: mcp
+title: Bankless Onchain MCP Server
+summary: Official Bankless Onchain API MCP server for querying smart contract state, verified ABIs, event logs, and transaction histories across EVM chains.
+serverName: io.github.Bankless/onchain-mcp
+requiresAuth: yes
+tags:
+  - bankless
+  - onchain
+  - ethereum
+  - contracts
+  - defi
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Inspect verified smart contract ABIs, proxy implementations, and storage slots.
+  - Query on-chain event logs and historical token transactions.
+publisher:
+  name: Bankless
+  url: https://github.com/Bankless
+sourceUrl: https://github.com/Bankless/onchain-mcp
+docsUrl: https://github.com/Bankless/onchain-mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/Bankless/onchain-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "onchain": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@bankless/onchain-mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Bankless Onchain MCP Server
+    summary: MCP server chính thức của Bankless Onchain API hỗ trợ đọc trạng thái smart contract, ABI đã xác minh, event log và lịch sử giao dịch trên EVM.
+  es:
+    title: Bankless Onchain MCP Server
+    summary: Servidor MCP oficial de Bankless Onchain API para consultar estado de contratos inteligentes, ABIs verificados, logs de eventos e historial en redes EVM.

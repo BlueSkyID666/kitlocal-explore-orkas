@@ -1,0 +1,39 @@
+id: mcp-iphone-use
+slug: iphone-use
+type: mcp
+title: iPhone Use iOS Automation MCP
+summary: Token-efficient MCP server enabling Claude Code, Codex, and MCP clients to control iOS devices and simulators with compact UI state snapshots.
+serverName: io.github.leeguooooo/iphone-use
+requiresAuth: yes
+tags:
+  - ios
+  - iphone
+  - mobile
+  - automation
+  - token-efficient
+topics:
+  - testing
+  - agent-building
+useCases:
+  - Drive iOS apps interactively from terminal coding agents with minimal token cost.
+  - Automate repetitive iOS QA verification flows on simulator or hardware.
+publisher:
+  name: leeguooooo
+  url: https://github.com/leeguooooo
+sourceUrl: https://github.com/leeguooooo/iphone-use
+docsUrl: https://github.com/leeguooooo/iphone-use
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/leeguooooo/iphone-use
+    language: bash
+    content: claude mcp add iphone-sim -e IPHONE_USE_INSTANCE=sim -- iphone-use-mcp
+i18n:
+  vi:
+    title: iPhone Use iOS Automation MCP
+    summary: MCP server tiết kiệm token giúp Claude Code, Codex và MCP client điều khiển iPhone và iOS Simulator với bản chụp trạng thái UI gọn nhẹ.
+  es:
+    title: iPhone Use iOS Automation MCP
+    summary: Servidor MCP eficiente en tokens para controlar dispositivos y simuladores iOS desde Claude Code y Codex mediante instantáneas compactas del estado de la UI.

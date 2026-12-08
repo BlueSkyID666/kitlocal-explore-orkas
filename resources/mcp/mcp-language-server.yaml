@@ -1,0 +1,51 @@
+id: mcp-mcp-language-server
+slug: mcp-language-server
+type: mcp
+title: MCP Language Server (LSP Bridge)
+summary: Lightweight Go MCP bridge to native language servers (gopls, pyright, typescript-language-server, rust-analyzer) for definitions, references, hover docs, and diagnostics.
+serverName: io.github.isaacphi/mcp-language-server
+requiresAuth: unknown
+tags:
+  - lsp
+  - go
+  - typescript
+  - python
+  - diagnostics
+topics:
+  - code-review
+  - debugging
+useCases:
+  - Fetch real compiler diagnostics and type hover signatures from LSP servers.
+  - Find all symbol references across large Go, Rust, Python, or TypeScript repos.
+publisher:
+  name: isaacphi
+  url: https://github.com/isaacphi
+sourceUrl: https://github.com/isaacphi/mcp-language-server
+docsUrl: https://github.com/isaacphi/mcp-language-server
+license:
+  spdxId: BSD-3-Clause
+  name: BSD 3-Clause "New" or "Revised" License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/isaacphi/mcp-language-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "language-server": {
+            "url": "https://github.com/isaacphi/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: MCP Language Server (LSP Bridge)
+    summary: Cầu nối MCP gọn nhẹ viết bằng Go kết nối trực tiếp các language server (gopls, pyright, tsserver, rust-analyzer) để tra định nghĩa, tham chiếu và lỗi biên dịch.
+  es:
+    title: MCP Language Server (Puente LSP)
+    summary: Puente MCP ligero en Go hacia servidores de lenguaje nativos (gopls, pyright, typescript-language-server, rust-analyzer) para definiciones, referencias y diagnósticos.

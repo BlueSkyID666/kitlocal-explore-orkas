@@ -1,0 +1,56 @@
+id: mcp-planetscale
+slug: planetscale
+type: mcp
+title: PlanetScale MCP Server
+summary: PlanetScale's official MCP server for inspecting MySQL/Vitess databases, branches, deploy requests, and running read-only schema diagnostics.
+serverName: com.planetscale/mcp-server
+requiresAuth: yes
+tags:
+  - planetscale
+  - mysql
+  - vitess
+  - database
+  - sql
+topics:
+  - devops
+  - debugging
+  - databases
+useCases:
+  - Inspect PlanetScale database schemas, branches, and pending deploy requests from your IDE.
+  - Analyze table structure and query plans before proposing schema migrations.
+publisher:
+  name: PlanetScale
+  url: https://github.com/planetscale
+sourceUrl: https://github.com/planetscale/mcp-server
+docsUrl: https://github.com/planetscale/mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/planetscale/mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-neon
+  - mcp-prisma
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/planetscale/mcp-server
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "planetscale": {
+            "command": "pscale",
+            "args": ["mcp", "server"]
+          }
+        }
+      }
+    note: Requires the PlanetScale CLI (pscale) authenticated locally; see planetscale/mcp-server for remote options.
+i18n:
+  vi:
+    title: PlanetScale MCP Server
+    summary: MCP server chính thức của PlanetScale giúp kiểm tra cơ sở dữ liệu MySQL/Vitess, nhánh database và yêu cầu triển khai schema.
+  es:
+    title: PlanetScale MCP Server
+    summary: Servidor MCP oficial de PlanetScale para inspeccionar bases de datos MySQL/Vitess, ramas, deploy requests y diagnósticos de esquema en solo lectura.

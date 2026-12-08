@@ -1,0 +1,38 @@
+id: mcp-hashicorp-vault
+slug: hashicorp-vault
+type: mcp
+title: HashiCorp Vault Secrets MCP
+summary: Official HashiCorp Vault MCP server for managing secrets engines, mounts, policies, and governed secret paths in developer workflows.
+serverName: io.github.hashicorp/vault-mcp-server
+requiresAuth: yes
+tags:
+  - vault
+  - hashicorp
+  - secrets
+  - pki
+  - kms
+topics:
+  - security
+  - devops
+useCases:
+  - Inspect Vault mounts, ACL policies, and secret metadata safely.
+  - Configure dynamic secrets engines during infrastructure onboarding.
+publisher:
+  name: hashicorp
+  url: https://github.com/hashicorp
+sourceUrl: https://github.com/hashicorp/vault-mcp-server
+docsUrl: https://github.com/hashicorp/vault-mcp-server
+license:
+  spdxId: MPL-2.0
+  name: Mozilla Public License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: HashiCorp Vault Secrets MCP
+    summary: MCP server chính thức của HashiCorp Vault hỗ trợ quản lý secrets engine, mount, chính sách truy cập và cấu hình đường dẫn bí mật an toàn.
+  es:
+    title: HashiCorp Vault Secrets MCP
+    summary: Servidor MCP oficial de HashiCorp Vault para gestionar motores de secretos, montajes, políticas y rutas de secretos gobernadas en flujos de desarrollo.

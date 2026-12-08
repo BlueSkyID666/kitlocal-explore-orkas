@@ -1,0 +1,42 @@
+id: tpl-typescript-boundary-rules
+slug: typescript-boundary-rules
+type: template
+title: Strict TypeScript & boundary validation rules
+summary: "Drop-in IDE and agent rules enforcing strict types, unknown narrowing at I/O boundaries, discriminated unions, and zero non-null assertions."
+tags: [typescript, rules, validation, cursor, code-review]
+topics: [code-review, web-frontend, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [tpl-code-review-rules, tool-grok-build, tool-claude-code]
+templateKind: rules
+fileName: rules/typescript-strict.md
+variables:
+  - { name: sourceGlob, label: Target source glob, kind: text, required: true, defaultValue: "src/**/*.{ts,tsx}" }
+  - { name: schemaApproach, label: Runtime validation style, kind: select, required: true, options: [Type guards and narrowing, Zod schemas, Valibot schemas], defaultValue: "Type guards and narrowing" }
+  - { name: typecheckCommand, label: Type-check command, kind: text, required: true, defaultValue: "npx tsc --noEmit" }
+content: |
+  ---
+  description: Strict TypeScript & runtime boundary safety
+  globs: "{{sourceGlob}}"
+  ---
+
+  # Strict TypeScript Rules
+
+  ## Non-negotiable type invariants
+  - Never introduce `any`, `@ts-ignore`, unverified `@ts-expect-error`, double casts (`as unknown as T`), or `!` non-null assertions.
+  - Use `import type` for type-only imports to keep runtime bundles clean.
+
+  ## External data boundaries
+  - Treat `JSON.parse()`, HTTP request/response bodies, query params, URL hashes, storage reads, and Worker messages as `unknown`.
+  - Validate untrusted inputs at the boundary using **{{schemaApproach}}** before passing typed domain objects inward.
+  - Guard dynamic object/array indexing explicitly (`Object.hasOwn` or undefined checks).
+
+  ## State modeling
+  - Prefer discriminated unions (`{ status: 'loading' } | { status: 'ready'; data: T } | { status: 'error'; message: string }`) over optional boolean flags.
+  - Verify changes with `{{typecheckCommand}}` before finishing.
+i18n:
+  vi:
+    title: "Quy tắc TypeScript nghiêm ngặt & kiểm dữ liệu biên"
+    summary: "Tệp quy tắc gắn vào IDE hoặc coding agent nhằm bắt buộc kiểu nghiêm ngặt, thu hẹp unknown ở ranh giới I/O và dùng discriminated union."

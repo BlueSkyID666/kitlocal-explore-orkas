@@ -1,0 +1,59 @@
+id: plugin-claude-feature-dev
+slug: claude-feature-dev
+type: plugin
+title: Claude Feature Dev
+summary: Official Anthropic guided feature-development plugin packing 3 specialized subagents and 1 command for codebase exploration, architecture planning, and implementation review.
+tags:
+  - feature-dev
+  - architecture
+  - claude-code
+  - anthropic
+  - plugin
+topics:
+  - agent-building
+  - code-review
+  - agent-plugins
+publisher:
+  name: Anthropic
+  url: https://github.com/anthropics
+sourceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/README.md
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/anthropics/claude-plugins-official/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/.claude-plugin/plugin.json
+    note: Official Claude Code plugin in anthropics/claude-plugins-official.
+agent: claude-code
+repoUrl: https://github.com/anthropics/claude-plugins-official
+ref: main
+manifestPath: plugins/feature-dev/.claude-plugin/plugin.json
+marketplace: anthropics/claude-plugins-official
+installCommands:
+  - agent: claude-code
+    command: claude plugin install feature-dev@claude-plugins-official
+    evidenceUrl: https://code.claude.com/docs/en/plugins/install
+contents:
+  skills: 0
+  agents: 3
+  commands: 1
+  hooks: 0
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks: []
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev
+i18n:
+  vi:
+    title: Claude Feature Dev (Phát triển Tính năng)
+    summary: Plugin phát triển tính năng có hướng dẫn chính thức từ Anthropic, gồm 3 subagent và 1 lệnh cho khám phá codebase, thiết kế kiến trúc và rà soát triển khai.

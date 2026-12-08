@@ -1,0 +1,54 @@
+id: mcp-bitcoin-lightning
+slug: bitcoin-lightning
+type: mcp
+title: Bitcoin & Lightning Network MCP
+summary: Open-source Bitcoin and Lightning Network MCP server for key generation, address validation, transaction decoding, and blockchain queries.
+serverName: io.github.AbdelStark/bitcoin-mcp
+requiresAuth: unknown
+tags:
+  - bitcoin
+  - lightning
+  - btc
+  - keys
+  - transactions
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Decode raw Bitcoin transactions and validate Bech32 or legacy addresses.
+  - Query latest Bitcoin blocks and Lightning invoice details inside an AI session.
+publisher:
+  name: AbdelStark
+  url: https://github.com/AbdelStark
+sourceUrl: https://github.com/AbdelStark/bitcoin-mcp
+docsUrl: https://github.com/AbdelStark/bitcoin-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/AbdelStark/bitcoin-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "bitcoin-mcp": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "bitcoin-mcp@latest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Bitcoin & Lightning Network MCP
+    summary: MCP server mã nguồn mở cho Bitcoin và Lightning Network hỗ trợ tạo khóa, kiểm tra địa chỉ, giải mã giao dịch và truy vấn chuỗi khối.
+  es:
+    title: Bitcoin & Lightning Network MCP
+    summary: Servidor MCP open-source de Bitcoin y Lightning Network para generación de claves, validación de direcciones, decodificación de transacciones y consultas blockchain.

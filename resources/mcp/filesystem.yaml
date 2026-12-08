@@ -1,0 +1,93 @@
+id: mcp-filesystem
+slug: filesystem
+type: mcp
+title: Filesystem MCP Server
+summary: "Official MCP reference server granting an AI assistant scoped read, write, search, and directory-listing access to folders you explicitly allow."
+serverName: io.modelcontextprotocol/filesystem
+requiresAuth: no
+tags: [ filesystem, files, reference, local, stdio ]
+topics: [ agent-building, devops ]
+useCases:
+  - Grant an assistant controlled read and edit access to specific project directories.
+  - Search and inspect local files without exposing the rest of the filesystem.
+publisher: { name: "Model Context Protocol", url: "https://github.com/modelcontextprotocol" }
+sourceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+docsUrl: "https://github.com/modelcontextprotocol/servers"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/modelcontextprotocol/servers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-git ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+    language: bash
+    content: |
+      claude mcp add --transport stdio filesystem -- npx -y @modelcontextprotocol/server-filesystem /path/to/allowed/dir
+    note: "Replace /path/to/allowed/dir with the directory you want to allow. Reference server from modelcontextprotocol/servers."
+  - client: Cursor / VS Code
+    evidenceUrl: "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "filesystem": {
+            "command": "npx",
+            "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
+          }
+        }
+      }
+    note: "Only paths passed as arguments are accessible to the server."
+i18n:
+  vi:
+    title: "Filesystem MCP Server"
+    summary: "MCP server tham chiếu chính thức cho phép trợ lý AI đọc, ghi, tìm kiếm và liệt kê tệp trong các thư mục bạn cấp quyền rõ ràng."
+  es:
+    title: Filesystem MCP Server
+    summary: Servidor MCP de referencia oficial que concede al asistente acceso acotado de lectura, escritura, búsqueda y listado de directorios en carpetas autorizadas.
+toolsEvidenceUrl: https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem#tools
+tools:
+  - name: read_text_file
+    access: read
+    note: Read complete contents of a text file.
+  - name: read_media_file
+    access: read
+    note: Read an image or audio file as base64 with MIME type.
+  - name: read_multiple_files
+    access: read
+    note: Read multiple files simultaneously.
+  - name: write_file
+    access: write
+    note: Create a new file or overwrite an existing file.
+  - name: append_file
+    access: write
+    note: Append text to the end of a file.
+  - name: edit_file
+    access: write
+    note: Make selective line-based pattern edits to a file.
+  - name: create_directory
+    access: write
+    note: Create a new directory or ensure it exists.
+  - name: list_directory
+    access: read
+    note: List files and directories inside an allowed path.
+  - name: list_directory_with_sizes
+    access: read
+    note: List directory entries with file sizes.
+  - name: move_file
+    access: write
+    note: Move or rename files and directories.
+  - name: copy_file
+    access: write
+    note: Copy a file to a new destination.
+  - name: search_files
+    access: read
+    note: Recursively search for files matching a pattern.
+  - name: directory_tree
+    access: read
+    note: Get a recursive JSON tree of directory contents.
+  - name: get_file_info
+    access: read
+    note: Read detailed file or directory metadata.
+  - name: list_allowed_directories
+    access: read
+    note: List directories this server is allowed to access.

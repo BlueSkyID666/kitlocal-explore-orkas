@@ -1,0 +1,25 @@
+id: tool-aider
+slug: aider
+type: tool
+title: Aider
+summary: "AI pair programming in your terminal: chat with an LLM to edit code in a local git repository."
+tags: [pair-programming, terminal, git, open-source]
+topics: [agent-building]
+publisher: { name: Aider, url: "https://github.com/Aider-AI" }
+websiteUrl: "https://aider.chat"
+docsUrl: "https://aider.chat"
+jobs: [AI pair programming with git-aware edits]
+platforms: [CLI, macOS, Linux, Windows]
+languages: [Multi-language]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+cost:
+  model: open-source
+  evidenceUrl: "https://aider.chat/docs/llms.html"
+  checkedAt: "2026-12-04"
+  note: "Apache-2.0 open-source CLI; free software with bring-your-own LLM API keys or local models (Ollama)."
+related: []
+i18n:
+  vi:
+    title: "Aider"
+    summary: "Lập trình cặp với AI ngay trong terminal: trò chuyện với LLM để chỉnh sửa code trong một git repository cục bộ."

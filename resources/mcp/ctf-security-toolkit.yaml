@@ -1,0 +1,38 @@
+id: mcp-ctf-security-toolkit
+slug: ctf-security-toolkit
+type: mcp
+title: CTF Security Toolkit MCP (126 Tools)
+summary: Open-source Capture-The-Flag security MCP server bundling 126 tools for cryptography analysis, binary inspection, encoding, and web security labs.
+serverName: io.github.Coff0xc/CTF-MCP
+requiresAuth: yes
+tags:
+  - ctf
+  - cryptography
+  - pwn
+  - web-security
+  - binary
+topics:
+  - security
+  - debugging
+useCases:
+  - Accelerate CTF crypto, forensics, and reverse-engineering challenges.
+  - Run isolated binary and protocol inspection utilities inside an agent workflow.
+publisher:
+  name: Coff0xc
+  url: https://github.com/Coff0xc
+sourceUrl: https://github.com/Coff0xc/CTF-MCP
+docsUrl: https://github.com/Coff0xc/CTF-MCP
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: CTF Security Toolkit MCP (126 Tools)
+    summary: MCP server mã nguồn mở cho thi đấu và thực hành CTF tích hợp 126 công cụ phân tích mật mã, kiểm tra binary, giải mã và lab bảo mật web.
+  es:
+    title: CTF Security Toolkit MCP (126 herramientas)
+    summary: Servidor MCP open-source para Capture-The-Flag que reúne 126 herramientas de criptografía, análisis binario, codificación y laboratorios de seguridad web.

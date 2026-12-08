@@ -1,0 +1,50 @@
+id: tpl-agents-md-monorepo
+slug: agents-md-monorepo
+type: template
+title: AGENTS.md for a TypeScript monorepo
+summary: "Workspace-aware instructions for Turborepo, pnpm or Bun monorepos: scoped package scripts, import boundaries, and shared package contracts."
+tags: [agents-md, monorepo, typescript, turborepo, instructions]
+topics: [web-frontend, devops, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+docsUrl: "https://agents.md/"
+compatibility:
+  - agent: codex
+    evidenceUrl: https://developers.openai.com/codex/guides/agents-md
+    note: OpenAI Codex reads AGENTS.md files hierarchically across monorepo subdirectories.
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    note: GitHub Copilot supports root and nearest AGENTS.md instructions in monorepos.
+related: [tpl-agents-md-nextjs, tool-codex-cli, tool-grok-build]
+templateKind: agents-md
+fileName: AGENTS.md
+variables:
+  - { name: repoName, label: Monorepo name, kind: text, required: true, placeholder: "acme-platform" }
+  - { name: workspaceTool, label: Workspace runner, kind: select, required: true, options: [pnpm, bun, yarn], defaultValue: pnpm }
+  - { name: scopedCheckCmd, label: Scoped check command, kind: text, required: true, defaultValue: "pnpm --filter <pkg> test && pnpm --filter <pkg> typecheck" }
+  - { name: appsFolder, label: Apps directory, kind: text, required: true, defaultValue: "apps/*" }
+  - { name: packagesFolder, label: Shared packages directory, kind: text, required: true, defaultValue: "packages/*" }
+content: |
+  # {{repoName}}: monorepo agent guide
+
+  TypeScript workspace managed with `{{workspaceTool}}` (`{{appsFolder}}` and `{{packagesFolder}}`).
+
+  ## Scoped verification first
+  - Prefer package-scoped checks while iterating: `{{scopedCheckCmd}}`
+  - Run full workspace builds only when changing shared contracts in `{{packagesFolder}}`.
+
+  ## Package boundaries
+  - Apps in `{{appsFolder}}` may import public entrypoints of `{{packagesFolder}}`, never internal `src/` paths across packages.
+  - Shared packages in `{{packagesFolder}}` must never import from `{{appsFolder}}`.
+  - Keep server-only credentials and database clients isolated from browser-consumable packages.
+
+  ## Change discipline
+  - When updating a shared package export, update all affected call sites and unit tests in the same batch.
+  - Do not modify root lockfiles, tsconfig base settings, or CI pipelines unless requested.
+  - Never commit secrets or run release/publish scripts automatically.
+i18n:
+  vi:
+    title: "AGENTS.md cho monorepo TypeScript"
+    summary: "Hướng dẫn theo workspace cho monorepo dùng Turborepo, pnpm hoặc Bun: lệnh kiểm tra theo gói, ranh giới import và quy ước gói dùng chung."

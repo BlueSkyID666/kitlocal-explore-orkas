@@ -1,0 +1,43 @@
+id: mcp-todoist
+slug: todoist
+type: mcp
+title: Todoist Official MCP Server
+summary: Official Todoist MCP server allowing AI assistants to create, prioritize, filter, and complete tasks and projects on your behalf.
+serverName: io.github.todoist/todoist-mcp
+requiresAuth: yes
+tags:
+  - todoist
+  - tasks
+  - gtd
+  - projects
+  - productivity
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Turn meeting transcripts or GitHub issues into structured Todoist tasks.
+  - Review overdue tasks and plan daily sprints via natural language.
+publisher:
+  name: todoist
+  url: https://github.com/todoist
+sourceUrl: https://github.com/todoist/todoist-mcp
+docsUrl: https://github.com/todoist/todoist-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/todoist/todoist-mcp
+    language: bash
+    content: claude mcp add --transport http todoist https://ai.todoist.net/mcp
+i18n:
+  vi:
+    title: Todoist Official MCP Server
+    summary: MCP server chính thức của Todoist cho phép trợ lý AI tạo, sắp xếp ưu tiên, lọc và đánh dấu hoàn thành công việc theo dự án.
+  es:
+    title: Todoist Official MCP Server
+    summary: Servidor MCP oficial de Todoist para crear, priorizar, filtrar y completar tareas y proyectos directamente desde asistentes de IA.

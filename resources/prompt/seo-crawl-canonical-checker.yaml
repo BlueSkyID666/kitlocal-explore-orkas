@@ -1,0 +1,82 @@
+id: prompt-seo-crawl-canonical-checker
+slug: seo-crawl-canonical-checker
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Diagnose canonical, hreflang, and robots.txt crawl traps
+summary: Audit filter query-string combinations, localized route alternates, and
+  sitemap parity so search engines index clean canonical URLs.
+tags:
+  - seo
+  - canonical
+  - hreflang
+  - robots
+topics:
+  - seo-growth
+  - debugging
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Catch duplicate-content indexing bugs on paginated or filtered web directories.
+whenToUse:
+  - Filtered URLs (?sort=, ?page=) or locale prefixes get excluded or duplicated
+    in Search Console.
+inputs:
+  - Route structure, canonical rules, and sample `<head>` tags.
+variables:
+  - name: routePattern
+    label: Route & query param patterns
+    kind: textarea
+    required: true
+    placeholder: /explore/mcp, /vi/explore/mcp, /explore/mcp?auth=yes&sort=updated
+  - name: headSnippet
+    label: Sample canonical + hreflang HTML
+    kind: textarea
+    required: true
+    placeholder: |-
+      <link rel="canonical" href="..." />
+      <link rel="alternate" hreflang="vi" href="..." />
+template: >-
+  Inspect this route pattern and `<head>` markup for indexation, canonical, and
+  hreflang symmetry bugs:
+
+
+  Routes:
+
+  {{routePattern}}
+
+
+  Head tags:
+
+  ```html
+
+  {{headSnippet}}
+
+  ```
+
+
+  Check: (1) Self-referencing canonical consistency, (2) Query-string noindex vs
+  canonical policy, (3) Bidirectional hreflang + `x-default`, and (4) Sitemap
+  parity.
+outputFormat: Findings ordered by indexation severity with exact tag fixes.
+examples:
+  - title: Multilingual catalog filter check
+    values:
+      routePattern: /explore/mcp (EN default, as-needed), /vi/explore/mcp, ?transport=remote
+      headSnippet: |-
+        <link rel="canonical" href="https://kitlocal.dev/explore/mcp" />
+        <meta name="robots" content="noindex, follow" />
+    note: Flags conflict between canonicalizing vs indexing parameterized views.
+    sampleOutput: '- **Verify Return Links:** Ensure `/vi/explore/mcp` canonicalizes
+      to `/vi/explore/mcp` (not English `/explore/mcp`) so `hreflang="vi"` stays
+      valid.'
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Chẩn đoán lỗi canonical, hreflang và bẫy crawl trong robots.txt
+    summary: Rà soát tham số lọc URL, liên kết đa ngôn ngữ hreflang và sitemap để
+      tránh lãng phí ngân sách crawl.

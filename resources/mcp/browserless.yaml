@@ -1,0 +1,46 @@
+id: mcp-browserless
+slug: browserless
+type: mcp
+title: Browserless Cloud Browser MCP
+summary: Official Browserless MCP server for running managed cloud headless Chrome sessions, PDF generation, screenshots, and web scraping at scale.
+serverName: io.github.browserless/browserless-mcp
+requiresAuth: yes
+tags:
+  - browserless
+  - headless-chrome
+  - cloud-browser
+  - pdf
+  - screenshots
+topics:
+  - search-web
+  - devops
+useCases:
+  - Offload headless browser rendering and PDF captures to managed Browserless infrastructure.
+  - Scale parallel browser scraping sessions without running Chrome locally.
+publisher:
+  name: browserless
+  url: https://github.com/browserless
+sourceUrl: https://github.com/browserless/browserless-mcp
+docsUrl: https://github.com/browserless/browserless-mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/browserless/browserless-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "browserless": {
+            "url": "https://mcp.browserless.io/mcp?token=your-token-here"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Browserless Cloud Browser MCP
+    summary: MCP server chính thức của Browserless để chạy trình duyệt Chrome headless trên đám mây, xuất PDF, chụp ảnh trang và thu thập dữ liệu quy mô lớn.
+  es:
+    title: Browserless Cloud Browser MCP
+    summary: Servidor MCP oficial de Browserless para ejecutar sesiones gestionadas de Chrome headless en la nube, generar PDFs, capturas y scraping a escala.

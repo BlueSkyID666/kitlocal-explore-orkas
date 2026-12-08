@@ -1,0 +1,76 @@
+id: prompt-taste-accessible-dark-ui-craft
+slug: taste-accessible-dark-ui-craft
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Apply high-craft accessible dark UI & layout-shift taste rules
+summary: Prevent muddy low-contrast selected states, hover bolding layout
+  jitter, scrollbar jumping modals, and decorative noise in developer UIs.
+tags:
+  - taste
+  - ui
+  - dark-mode
+  - accessibility
+topics:
+  - vibe-coding-ui
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Establish crisp, restraint-first dark & light UI engineering taste for
+  coding agents.
+whenToUse:
+  - Auditing Tailwind UI components, toolbars, modals, or segmented controls.
+inputs:
+  - JSX component and Tailwind classes.
+variables:
+  - name: uiSnippet
+    label: JSX component markup
+    kind: textarea
+    required: true
+    placeholder: Paste JSX toolbar or card component
+template: >-
+  Critique and tighten this UI component using high-craft developer tool
+  standards:
+
+
+  ```tsx
+
+  {{uiSnippet}}
+
+  ```
+
+
+  Enforce:
+
+  1. Contrast separation: keep at most ONE solid primary CTA per view
+  (`bg-action text-action-fg`); use border + surface highlight
+  (`border-selected-border bg-selected`) for active tabs/chips — never
+  `bg-accent text-white` low-contrast pairs.
+
+  2. Zero hover geometry shift: never use `hover:font-bold` or border width
+  jumps on hover.
+
+  3. Keyboard & scroll stability: scrollable regions need `role="region"
+  aria-label tabIndex={0}`; use `w-full` (never `w-screen`/`100vw`).
+
+  4. OS-aware shortcuts (`Ctrl` vs Apple symbol) rather than hardcoded glyphs.
+outputFormat: Specific class-level fixes and updated JSX snippet.
+examples:
+  - title: Fix segmented toolbar contrast
+    values:
+      uiSnippet: <button className="hover:font-bold bg-surface shadow-sm">Tab 1</button>
+    note: Replaces shadow-only pill and bold hover jump with stable border selection.
+    sampleOutput: Replace with `<button type="button" className="border
+      border-selected-border bg-selected text-selected-fg">Tab 1</button>` so
+      active contrast holds in dark theme without width jitter.
+related:
+  - prompt-ui-design-critique-a11y
+i18n:
+  vi:
+    title: Quy tắc tinh chỉnh UI dark-mode chuẩn trợ năng và chống xê dịch bố cục
+    summary: Tránh nút chọn chìm màu trong nền tối, giật layout khi hover đậm chữ,
+      giật thanh cuộn khi mở modal và trang trí thừa.

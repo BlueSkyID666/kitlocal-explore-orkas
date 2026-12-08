@@ -1,0 +1,51 @@
+id: mcp-postgres-mcp-pro
+slug: postgres-mcp-pro
+type: mcp
+title: Postgres MCP Pro
+summary: Production-focused PostgreSQL MCP server with configurable restricted read-only mode, EXPLAIN plan analysis, index tuning recommendations, and database health checks.
+serverName: io.github.crystaldba/postgres-mcp
+requiresAuth: yes
+tags:
+  - postgresql
+  - sql
+  - index-tuning
+  - explain
+  - dba
+topics:
+  - databases
+  - debugging
+useCases:
+  - Diagnose slow SQL queries using EXPLAIN ANALYZE and automated index advisor checks.
+  - Audit PostgreSQL bloat, vacuum health, cache hit ratios, and lock contention.
+publisher:
+  name: crystaldba
+  url: https://github.com/crystaldba
+sourceUrl: https://github.com/crystaldba/postgres-mcp
+docsUrl: https://github.com/crystaldba/postgres-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/crystaldba/postgres-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "postgres": {
+            "url": "https://github.com/neondatabase-labs/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Postgres MCP Pro
+    summary: MCP server chuyên sâu cho PostgreSQL với chế độ chỉ đọc an toàn, phân tích kế hoạch EXPLAIN, gợi ý tối ưu index và kiểm tra sức khỏe database.
+  es:
+    title: Postgres MCP Pro
+    summary: Servidor MCP de PostgreSQL orientado a producción con modo restringido de solo lectura, análisis de planes EXPLAIN, recomendaciones de índices y chequeos de salud.

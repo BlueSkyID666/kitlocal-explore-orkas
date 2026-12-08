@@ -1,0 +1,34 @@
+id: skill-huggingface-datasets
+slug: huggingface-datasets
+type: skill
+title: Hugging Face Dataset Viewer API
+summary: "Workflow for inspecting Hugging Face dataset subsets and splits, paginating rows, filtering records, reading statistics, and locating Parquet files via the Dataset Viewer API."
+tags: [datasets, parquet, data, huggingface, api]
+topics: [documentation, agent-building]
+publisher: { name: "Hugging Face", url: "https://github.com/huggingface" }
+repoUrl: "https://github.com/huggingface/skills"
+path: skills/huggingface-datasets
+ref: main
+docsUrl: "https://github.com/huggingface/skills/tree/main/skills/huggingface-datasets"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/huggingface/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when exploring dataset schemas, row samples, search queries, or Parquet download URLs without downloading full archives first.
+  - Use when writing scripts that query Hugging Face Dataset Viewer HTTP endpoints.
+howToGet: |
+  1. Open `skills/huggingface-datasets` in `huggingface/skills`.
+  2. Copy the skill directory into your skills folder.
+  3. Review `SKILL.md` for API endpoint shapes and rate-limit guidance.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+  - agent: codex
+    evidenceUrl: "https://github.com/huggingface/skills"
+    note: Published in official `huggingface/skills`.
+related: [skill-hf-cli, skill-huggingface-gradio]
+i18n:
+  vi:
+    title: "Hugging Face Dataset Viewer API"
+    summary: "Quy trình tra cứu metadata, phân trang dữ liệu, lọc dòng, xem thống kê và lấy liên kết Parquet qua Dataset Viewer API của Hugging Face."

@@ -1,0 +1,26 @@
+id: tool-kiro
+slug: kiro
+type: tool
+title: Kiro
+summary: "AWS spec-driven agentic IDE and CLI (successor to Amazon Q Developer IDE extensions) with structured specs, steering files, event hooks, ACP, and MCP support."
+tags: [aws, coding-agent, ide, cli, mcp, acp, amazon-q]
+topics: [devops, agent-building]
+publisher: { name: "Amazon Web Services", url: "https://aws.amazon.com" }
+websiteUrl: "https://kiro.dev/"
+docsUrl: "https://kiro.dev/docs/"
+jobs:
+  - Spec-driven autonomous software development in a standalone VS Code-based IDE and CLI from AWS
+platforms: [macOS, Windows, Linux, CLI]
+languages: [Multi-language, Java, Python, TypeScript]
+cost:
+  model: freemium
+  evidenceUrl: "https://kiro.dev/pricing/"
+  checkedAt: "2026-12-03"
+  note: Free tier with monthly credit allowance; paid Pro, Pro+, Pro Max, and Power plans expand monthly agentic credits (supersedes legacy Amazon Q Developer IDE Pro plans).
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-12-03
+related: [mcp-aws, mcp-amazon-eks, tool-github-copilot]
+i18n:
+  vi:
+    title: "Kiro"
+    summary: "IDE và CLI lập trình agent theo đặc tả (spec-driven) của AWS (kế nhiệm tiện ích IDE Amazon Q Developer), hỗ trợ steering file, hook, ACP và MCP."

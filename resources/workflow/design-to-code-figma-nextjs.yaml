@@ -1,0 +1,66 @@
+id: wf-design-to-code-figma-nextjs
+slug: design-to-code-figma-nextjs
+type: workflow
+title: Turn a Figma design into accessible React & Tailwind UI
+summary: Extract design tokens from Figma, map reusable UI primitives, implement responsive states, and audit keyboard and contrast accessibility.
+tags:
+  - figma
+  - design-to-code
+  - react
+  - accessibility
+topics:
+  - vibe-coding-ui
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Ship pixel-faithful, accessible React and Tailwind components from Figma without inventing one-off hex colors or fragile layouts.
+prerequisites:
+  - A Figma frame URL with component specs and responsive notes.
+  - An existing design token file or Tailwind theme configuration in your repository.
+steps:
+  - title: Inspect Figma nodes and extract semantic tokens
+    description: Pull layout geometry, spacing scale, typography, and color tokens from Figma, then map them onto existing semantic CSS variables instead of raw hex values.
+    resources:
+      - mcp-figma
+      - skill-stitch-design-md
+    checks:
+      - Every color maps to an existing light/dark semantic token.
+      - Typography scale and radii match the project design system.
+  - title: Assemble primitives and interactive states
+    description: Compose accessible UI primitives first, covering empty, loading, error, focus-visible, and mobile widths before refining visual polish.
+    resources:
+      - skill-shadcn-component-workflow
+      - skill-vercel-composition-patterns
+    checks:
+      - Controls support keyboard navigation and visible focus states.
+      - No horizontal overflow occurs at 375px mobile width.
+  - title: Run accessibility and visual contrast checks
+    description: Audit landmark structure, ARIA labels, tap target sizes, and WCAG AA contrast in both light and dark modes.
+    resources:
+      - skill-web-accessibility-audit
+      - mcp-chrome-devtools
+    checks:
+      - Body text meets at least 4.5:1 contrast and UI edges meet 3:1.
+      - Interactive elements have accessible names and pass keyboard Tab order checks.
+outcome: Production-ready React components aligned with your design tokens, verified across breakpoints and WCAG AA accessibility rules.
+related:
+  - mcp-figma
+  - skill-web-accessibility-audit
+  - wf-vibe-code-dashboard-ui
+i18n:
+  vi:
+    title: Chuyển thiết kế Figma sang giao diện React & Tailwind chuẩn trợ năng
+    summary: Trích xuất design token từ Figma, dựng component tái sử dụng đầy đủ trạng thái responsive và kiểm tra tương phản cùng điều hướng bàn phím.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Gắn cứng mã màu hex:** Ánh xạ màu từ Figma sang token ngữ nghĩa (`bg-surface`, `text-text-primary`) để giữ đồng bộ sáng/tối.
+      - **Chỉ kiểm tra khung desktop:** Luôn kiểm tra thêm bố cục mobile 375px–390px và thứ tự focus bàn phím.
+useCases:
+  - Translating Figma components and design tokens into semantic Next.js + Tailwind UI.
+  - Preserving accessible focus states, responsive breakpoints, and dark/light token parity.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Hardcoded hex values:** Map Figma fills to existing semantic CSS variables (`bg-surface`, `text-text-primary`) rather than raw hex literals.
+  - **Desktop-only mockups:** Explicitly verify 375px–390px mobile wrapping and keyboard focus order alongside the desktop frame.

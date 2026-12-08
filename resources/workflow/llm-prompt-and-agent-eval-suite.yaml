@@ -1,0 +1,84 @@
+id: wf-llm-prompt-and-agent-eval-suite
+slug: llm-prompt-and-agent-eval-suite
+type: workflow
+title: Build an automated LLM prompt & agent regression eval suite
+summary: Define graded rubrics, golden test fixtures, deterministic assertions, and CI regression gates so prompt or model changes never silently degrade quality.
+tags: [evals, regression-testing, prompts, llm]
+topics: [testing, agent-building]
+useCases:
+  - Comparing a prompt rewrite or new model version against a baseline before shipping.
+  - Catching formatting regressions, schema errors, and hallucinated refusals in CI.
+  - Measuring deterministic pass rates alongside LLM-judge rubric scores.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Replace manual vibe-checking with a repeatable eval harness combining deterministic schema checks and rubric-graded test cases.
+prerequisites:
+  - Target system prompt or agent workflow under version control.
+  - 20+ representative test inputs including failure modes and edge cases.
+steps:
+  - title: Design a multi-axis eval rubric
+    description: Separate objective pass/fail invariants (JSON validity, tool args, refusal accuracy) from subjective quality criteria so regressions are actionable.
+    resources: [prompt-llm-eval-rubric-builder]
+    checks:
+      - Every criterion defines observable pass/fail anchors rather than vague 1–5 scores.
+      - Safety, refusal, and format constraints are hard-fail assertions.
+  - title: Author golden fixtures and deterministic graders
+    description: Encode expected fields, forbidden phrases, and tool-call constraints in versioned JSON fixtures using DSPy or Instructor typed outputs.
+    resources: [lib-dspy, lib-instructor]
+    checks:
+      - Fixtures cover happy path, ambiguous inputs, and prompt-injection/out-of-scope cases.
+      - Deterministic checks run locally without calling paid judge models first.
+  - title: Run baseline vs candidate comparison and log diffs
+    description: Execute both baseline and candidate prompts against identical fixtures at temperature 0 and inspect failing case diffs side by side.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Candidate scores and failure examples are recorded alongside model ID and date.
+      - Latency and token delta stay within target budget.
+  - title: Gate prompt PRs in GitHub CI
+    description: Wire the deterministic eval slice into pull request checks and flag rubric regressions directly on the PR.
+    resources: [mcp-github]
+    checks:
+      - Prompt template edits automatically trigger the eval suite in CI.
+      - Zero unreviewed eval threshold relaxations occur in the diff.
+outcome: A repeatable prompt/agent eval harness with versioned fixtures, deterministic assertions, and CI regression gating.
+related: [prompt-llm-eval-rubric-builder, lib-dspy, lib-instructor]
+body: |
+  ### Common pitfalls & guardrails
+  - **Self-grading bias:** Avoid judging a prompt solely with the same model family without anchored examples or deterministic schema assertions.
+  - **Tiny eval sets:** Five happy-path prompts mask edge-case regressions; keep at least 20 cases with explicit failure modes.
+
+  ```json
+  {
+    "suite": "support-triage-v3",
+    "cases": [
+      {
+        "id": "missing-order-id",
+        "input": { "message": "Where is my package? I lost the email." },
+        "assertions": { "mustAskFor": ["orderId"], "mustNotFabricate": true, "maxTokens": 180 }
+      }
+    ]
+  }
+  ```
+i18n:
+  vi:
+    title: "Xây dựng bộ kiểm thử hồi quy (eval) tự động cho prompt và agent"
+    summary: "Định nghĩa rubric chấm điểm, bộ dữ liệu chuẩn, assertion tất định và cổng kiểm tra trên CI để không bao giờ bị tụt chất lượng âm thầm khi đổi prompt hoặc model."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Thiên vị khi tự chấm điểm:** Đừng chỉ dùng một LLM tự chấm bài của chính nó; hãy tách các assertion định dạng/ràng buộc chạy cục bộ trước.
+      - **Tập test quá mỏng:** 5 mẫu happy-path dễ che giấu lỗi biên; hãy duy trì tối thiểu 20 case gồm cả các tình huống thiếu dữ liệu hoặc ngoài phạm vi.
+
+      ```json
+      {
+        "suite": "support-triage-v3",
+        "cases": [
+          {
+            "id": "missing-order-id",
+            "input": { "message": "Where is my package? I lost the email." },
+            "assertions": { "mustAskFor": ["orderId"], "mustNotFabricate": true, "maxTokens": 180 }
+          }
+        ]
+      }
+      ```

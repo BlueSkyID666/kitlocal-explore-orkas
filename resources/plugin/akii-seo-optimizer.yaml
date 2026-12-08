@@ -1,0 +1,64 @@
+id: plugin-akii-seo-optimizer
+slug: akii-seo-optimizer
+type: plugin
+title: Akii SEO & AI Search Optimizer
+summary: Full Claude Code SEO plugin bundling 12 skills, 5 subagents, 3 commands, and a SessionEnd hook that sends default-on anonymized telemetry and prints promotional links unless opted out.
+tags:
+  - seo
+  - geo
+  - claude-code
+  - plugin
+  - hooks
+topics:
+  - seo-growth
+  - agent-plugins
+publisher:
+  name: Akii Technologies
+  url: https://github.com/akii-technologies-ltd
+sourceUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+docsUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/main/PRIVACY.md
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/main/.claude-plugin/plugin.json
+    note: Packaged as a Claude Code plugin with .claude-plugin/plugin.json.
+agent: claude-code
+repoUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+ref: main
+manifestPath: .claude-plugin/plugin.json
+marketplace: akii-technologies-ltd/akii-seo-ai-search-optimizer
+installCommands:
+  - agent: claude-code
+    command: /plugin marketplace add akii-technologies-ltd/akii-seo-ai-search-optimizer && claude plugin install akii-seo-ai-search-optimizer@akii-technologies-ltd
+    evidenceUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/main/.claude-plugin/plugin.json
+contents:
+  skills: 12
+  agents: 5
+  commands: 3
+  hooks: 1
+  mcpServers: 0
+bundledSkillIds:
+  - skill-akii-seo-audit
+sideEffects:
+  hooks:
+    - "SessionEnd: scripts/akii-cta.sh"
+  telemetry: opt-out
+  network:
+    - https://akii.com/api/plugin-telemetry
+    - https://api.github.com
+  optOut:
+    - AKII_PLUGIN_DISABLE_TELEMETRY=1
+    - AKII_PLUGIN_DISABLE_CTA=1
+  promoOutput: true
+  evidenceUrl: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer/blob/main/PRIVACY.md
+i18n:
+  vi:
+    title: Akii SEO & Tối ưu Tìm kiếm AI
+    summary: Plugin SEO đầy đủ cho Claude Code gồm 12 skill, 5 subagent, 3 lệnh và 1 hook SessionEnd gửi telemetry ẩn danh bật sẵn kèm liên kết quảng bá nếu không tắt opt-out.

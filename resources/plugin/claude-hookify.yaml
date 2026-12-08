@@ -1,0 +1,62 @@
+id: plugin-claude-hookify
+slug: claude-hookify
+type: plugin
+title: Claude Hookify
+summary: Official Anthropic plugin for creating and managing declarative PreToolUse, PostToolUse, Stop, and UserPromptSubmit guardrail rules in Claude Code without hand-writing shell hook scripts.
+tags:
+  - hooks
+  - guardrails
+  - claude-code
+  - anthropic
+  - plugin
+topics:
+  - agent-building
+  - agent-plugins
+publisher:
+  name: Anthropic
+  url: https://github.com/anthropics
+sourceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/hookify
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/hookify/README.md
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/anthropics/claude-plugins-official/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/hookify/.claude-plugin/plugin.json
+    note: Official Claude Code plugin in anthropics/claude-plugins-official.
+agent: claude-code
+repoUrl: https://github.com/anthropics/claude-plugins-official
+ref: main
+manifestPath: plugins/hookify/.claude-plugin/plugin.json
+marketplace: anthropics/claude-plugins-official
+installCommands:
+  - agent: claude-code
+    command: claude plugin install hookify@claude-plugins-official
+    evidenceUrl: https://code.claude.com/docs/en/plugins/install
+contents:
+  skills: 1
+  agents: 1
+  commands: 4
+  hooks: 4
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks:
+    - "PreToolUse (hooks/hooks.json)"
+    - "PostToolUse (hooks/hooks.json)"
+    - "Stop (hooks/hooks.json)"
+    - "UserPromptSubmit (hooks/hooks.json)"
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/hookify/hooks/hooks.json
+i18n:
+  vi:
+    title: Claude Hookify (Quy tắc Hook)
+    summary: Plugin chính thức của Anthropic giúp tạo và quản lý các quy tắc kiểm soát PreToolUse, PostToolUse, Stop và UserPromptSubmit trong Claude Code mà không cần viết tay script hook.

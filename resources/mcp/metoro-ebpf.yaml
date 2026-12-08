@@ -1,0 +1,54 @@
+id: mcp-metoro-ebpf
+slug: metoro-ebpf
+type: mcp
+title: Metoro Kubernetes eBPF Observability MCP
+summary: Official Metoro MCP server exposing eBPF-captured Kubernetes metrics, distributed traces, and container logs to AI incident-response agents.
+serverName: io.github.metoro-io/metoro-mcp-server
+requiresAuth: yes
+tags:
+  - metoro
+  - ebpf
+  - kubernetes
+  - traces
+  - logs
+topics:
+  - devops
+  - debugging
+useCases:
+  - Investigate Kubernetes microservice latency using zero-instrumentation eBPF traces.
+  - Correlate pod restarts, resource saturation, and error logs.
+publisher:
+  name: metoro-io
+  url: https://github.com/metoro-io
+sourceUrl: https://github.com/metoro-io/metoro-mcp-server
+docsUrl: https://github.com/metoro-io/metoro-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/metoro-io/metoro-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "metoro-mcp-server": {
+            "command": "<your path to Metoro MCP server go executable>/metoro-mcp-server",
+            "env": {
+              "METORO_AUTH_TOKEN": "<your auth token>",
+              "METORO_API_URL": "https://us-east.metoro.io"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Metoro Kubernetes eBPF Observability MCP
+    summary: MCP server chính thức của Metoro cung cấp chỉ số Kubernetes thu bằng eBPF, distributed trace và log container cho các AI agent xử lý sự cố.
+  es:
+    title: Metoro Kubernetes eBPF Observability MCP
+    summary: Servidor MCP oficial de Metoro que expone métricas de Kubernetes capturadas con eBPF, trazas distribuidas y logs de contenedores para respuesta a incidentes.

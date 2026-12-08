@@ -1,0 +1,41 @@
+id: tpl-security-disclosure-policy
+slug: security-disclosure-policy
+type: template
+title: SECURITY.md vulnerability disclosure policy
+summary: "A clear SECURITY.md template defining supported versions, private reporting channels, response SLAs, and out-of-scope findings."
+tags: [security, documentation, open-source, policy]
+topics: [documentation, devops]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [tpl-contributing-guide, tpl-incident-report]
+templateKind: project-instructions
+fileName: SECURITY.md
+variables:
+  - { name: projectName, label: Project name, kind: text, required: true, placeholder: "acme-service" }
+  - { name: contactEmail, label: Security contact email, kind: text, required: true, placeholder: "security@example.com" }
+  - { name: supportedVersion, label: Supported release branch/version, kind: text, required: true, defaultValue: "Latest major release (main)" }
+  - { name: ackHours, label: Initial acknowledgement window (hours), kind: number, required: true, defaultValue: "48" }
+content: |
+  # Security Policy — {{projectName}}
+
+  ## Supported versions
+  Security fixes are provided for: **{{supportedVersion}}**.
+
+  ## Reporting a vulnerability
+  Please **do not** open a public GitHub issue for suspected security vulnerabilities.
+
+  Send reports privately to **{{contactEmail}}** (or via GitHub Private Vulnerability Reporting if enabled) with:
+  1. Affected component, endpoint, or package version.
+  2. Minimal reproduction steps or proof-of-concept request/payload.
+  3. Potential impact and any suggested mitigation.
+
+  ## Response timeline
+  - Acknowledgement within **{{ackHours}} hours**.
+  - Triage severity assessment and remediation plan within 5 business days.
+  - Coordinated disclosure credit once a patched release is available.
+i18n:
+  vi:
+    title: "Chính sách công bố lỗ hổng bảo mật SECURITY.md"
+    summary: "Mẫu SECURITY.md rõ ràng quy định phiên bản được hỗ trợ, kênh báo cáo riêng tư, thời gian phản hồi cam kết và quy trình phối hợp vá lỗi."

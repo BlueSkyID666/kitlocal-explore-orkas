@@ -1,0 +1,74 @@
+id: prompt-audio-game-sfx-foley-sheet
+slug: audio-game-sfx-foley-sheet
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Design a cohesive game sound effects (SFX) & UI feedback sheet
+summary: Catalog combat, UI, pickup, and ambient SFX prompts with frequency
+  roles, length caps, variation counts, and volume ducking priorities.
+tags:
+  - audio
+  - sfx
+  - game-dev
+  - requires-paid-api-key
+topics:
+  - audio-music
+  - game-dev
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Avoid muddy overlapping audio mixes by planning SFX variations and
+  duration caps up front.
+whenToUse:
+  - Generating or sourcing sound effects with ElevenLabs Sound Effects or studio
+    foley.
+inputs:
+  - Game aesthetic and key player events.
+variables:
+  - name: gameStyle
+    label: Game style & sound world
+    kind: text
+    required: true
+    defaultValue: Tactile sci-fi puzzle platformer (analog synth clicks + soft
+      mechanical latches)
+  - name: events
+    label: Player/UI events
+    kind: textarea
+    required: true
+    defaultValue: Jump, land on metal grate, switch toggle, puzzle solved chime, error buzz
+template: >-
+  Create a structured SFX design & prompt sheet for `{{gameStyle}}`.
+
+
+  Events:
+
+  {{events}}
+
+
+  For each sound define: Cue ID, Direct sound prompt (focusing on physical
+  materials & transient, zero background noise), Max duration (ms), Number of
+  random pitch/variant clips (e.g. 3x footsteps), and Mix priority group (UI /
+  Player / Ambient).
+outputFormat: Markdown SFX matrix with cue IDs, generation prompts, durations, and mix rules.
+examples:
+  - title: Tactile UI + movement SFX pack
+    values:
+      gameStyle: Minimalist sci-fi puzzle game
+      events: Tile snap, door unlock, invalid move
+    note: Includes prompt text suitable for ElevenLabs Sound Effects API plus mix
+      caps.
+    sampleOutput: >-
+      | Cue | Prompt | Duration | Variants | Priority |
+
+      | --- | --- | --- | --- | --- |
+
+      | `ui_tile_snap` | Crisp dry mechanical switch click on matte aluminum,
+      isolated studio foley | 120ms | 3 | UI (-3 dB) |
+i18n:
+  vi:
+    title: Thiết kế bảng hiệu ứng âm thanh (SFX) và phản hồi UI đồng bộ cho game
+    summary: Lập danh sách âm thanh chiến đấu, UI và môi trường kèm dải tần, độ dài
+      tối đa, số biến thể tránh nhàm tai và mức ưu tiên.

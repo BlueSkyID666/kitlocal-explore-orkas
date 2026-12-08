@@ -1,0 +1,19 @@
+id: lib-openai-agents-python
+slug: openai-agents-python
+type: library
+title: "OpenAI Agents SDK (Python)"
+summary: "OpenAI's lightweight Python framework for building multi-agent workflows."
+tags: [python, agents, openai]
+topics: [agent-building]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+docsUrl: "https://github.com/openai/openai-agents-python"
+languages: [Python]
+jobs: [Build multi-agent handoffs, guardrails and tool loops in Python]
+packages: [{ registry: pypi, name: openai-agents }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "OpenAI Agents SDK (Python)"
+    summary: "Framework Python gọn nhẹ của OpenAI để xây quy trình nhiều agent."

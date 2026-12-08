@@ -1,0 +1,34 @@
+id: skill-openai-chatgpt-apps
+slug: openai-chatgpt-apps
+type: skill
+title: "ChatGPT Apps SDK & MCP Widgets"
+summary: "Build, scaffold, and troubleshoot ChatGPT Apps SDK integrations combining an MCP server with interactive widget UI resources and tool schemas."
+tags: [openai, chatgpt, apps-sdk, mcp, widgets]
+topics: [agent-building, web-frontend]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/chatgpt-apps
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/chatgpt-apps"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when building a ChatGPT Apps SDK app that pairs an MCP server with custom interactive UI widgets."
+  - "Use when defining MCP tool descriptors, UI resource templates, or debugging Apps SDK payloads."
+howToGet: |
+  1. Install directly with `npx skills add openai/skills --skill chatgpt-apps` or open `skills/.curated/chatgpt-apps` in `openai/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: "Published in official `openai/skills` (skills/.curated/chatgpt-apps)."
+  - agent: claude-code
+    evidenceUrl: "https://github.com/openai/skills"
+    note: "Published in official `openai/skills` (skills/.curated/chatgpt-apps)."
+related: [skill-mcp-builder, lib-mcp-typescript-sdk, lib-openai-node]
+i18n:
+  vi:
+    title: "ChatGPT Apps SDK & Widget MCP"
+    summary: "Xây dựng, khởi tạo và gỡ lỗi ứng dụng ChatGPT Apps SDK kết hợp MCP server với giao diện widget tương tác và lược đồ công cụ chuẩn."

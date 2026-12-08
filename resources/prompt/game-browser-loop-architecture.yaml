@@ -1,0 +1,79 @@
+id: prompt-game-browser-loop-architecture
+slug: game-browser-loop-architecture
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Architect a fixed-timestep HTML5 Canvas / Phaser browser game loop
+summary: Structure a deterministic 60Hz fixed-timestep update loop with
+  separated render interpolation, keyboard/pointer buffering, and pause-safe
+  delta clamping.
+tags:
+  - game-dev
+  - canvas
+  - phaser
+  - loop
+topics:
+  - game-dev
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Avoid speed-tied-to-refresh-rate bugs when building browser games with
+  coding agents.
+whenToUse:
+  - Starting an arcade, platformer, puzzle, or top-down HTML5 browser game.
+inputs:
+  - Genre, target controls, and rendering framework (Vanilla Canvas 2D or Phaser
+    3).
+variables:
+  - name: genre
+    label: Game genre & core mechanic
+    kind: text
+    required: true
+    defaultValue: Top-down grid-assisted twin-stick arena survival
+  - name: engine
+    label: Browser runtime
+    kind: select
+    required: true
+    options:
+      - Vanilla TypeScript + HTML5 Canvas 2D
+      - Phaser 3 + TypeScript
+    defaultValue: Vanilla TypeScript + HTML5 Canvas 2D
+template: >-
+  Design the core runtime architecture for a browser game (`{{genre}}`) using
+  `{{engine}}`.
+
+
+  Include:
+
+  1. Fixed-timestep physics accumulator (`STEP_MS = 1000 / 60`, clamping max
+  frame `dt` on tab blur to avoid tunneling).
+
+  2. Clean separation between mutable `GameState` simulation step (unit-testable
+  with seeded PRNG) and `render(state, alpha)`.
+
+  3. Input manager supporting WASD/Arrows + pointer/touch without losing
+  simultaneous key holds.
+
+  4. DPR-aware canvas resize + state machine (`title` -> `playing` -> `paused`
+  -> `gameover`).
+outputFormat: Module tree + copy-ready core loop TypeScript implementation.
+examples:
+  - title: 2D arena fixed-timestep skeleton
+    values:
+      genre: Arcade top-down wave survival with dash cooldown
+      engine: Vanilla TypeScript + HTML5 Canvas 2D
+    note: Produces deterministic headless-testable simulation separated from Canvas
+      rendering.
+    sampleOutput: Separate `stepSimulation(state, input, FIXED_DT)` (seeded PRNG,
+      zero DOM deps) from `requestAnimationFrame` accumulator loop capping
+      `frameDelta <= 100ms`.
+i18n:
+  vi:
+    title: Thiết kế kiến trúc vòng lặp game trình duyệt bước thời gian cố định
+      (Canvas / Phaser)
+    summary: Xây dựng vòng lặp game 60Hz ổn định trên Canvas/Phaser tách biệt bước
+      cập nhật vật lý, nội suy khung hình và xử lý input.

@@ -1,0 +1,43 @@
+id: mcp-obsidian-mcpvault
+slug: obsidian-mcpvault
+type: mcp
+title: MCPVault Safe Obsidian MCP
+summary: Lightweight, zero-plugin MCP server for safe direct filesystem access to Obsidian vaults with strict path boundaries and frontmatter editing.
+serverName: io.github.bitbonsai/mcpvault
+requiresAuth: unknown
+tags:
+  - obsidian
+  - vault
+  - notes
+  - local
+  - markdown
+topics:
+  - productivity
+  - security
+useCases:
+  - Read, tag, and reorganize Obsidian notes safely without running extra plugins.
+  - Query vault backlinks and YAML metadata from Claude Desktop or Cursor.
+publisher:
+  name: bitbonsai
+  url: https://github.com/bitbonsai
+sourceUrl: https://github.com/bitbonsai/mcpvault
+docsUrl: https://github.com/bitbonsai/mcpvault
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/bitbonsai/mcpvault
+    language: bash
+    content: claude mcp add obsidian --scope user npx @bitbonsai/mcpvault /path/to/your/vault
+i18n:
+  vi:
+    title: MCPVault Safe Obsidian MCP
+    summary: MCP server gọn nhẹ không cần cài plugin trung gian để thao tác an toàn trên kho Obsidian cục bộ với giới hạn thư mục chặt chẽ và chỉnh sửa frontmatter.
+  es:
+    title: MCPVault Safe Obsidian MCP
+    summary: Servidor MCP ligero sin plugins para acceso seguro directo al sistema de archivos de bóvedas Obsidian con límites estrictos de ruta y edición de frontmatter.

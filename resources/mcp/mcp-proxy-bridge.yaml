@@ -1,0 +1,54 @@
+id: mcp-mcp-proxy-bridge
+slug: mcp-proxy-bridge
+type: mcp
+title: MCP Proxy (HTTP ↔ stdio Bridge)
+summary: Standard Python bridge converting between Streamable HTTP/SSE and local stdio MCP transports so any client can connect to remote or local MCP servers.
+serverName: io.github.sparfenyuk/mcp-proxy
+requiresAuth: yes
+tags:
+  - proxy
+  - stdio
+  - streamable-http
+  - sse
+  - gateway
+topics:
+  - devops
+  - agent-building
+useCases:
+  - Connect stdio-only clients like Claude Desktop to remote Streamable HTTP MCP servers.
+  - Expose local stdio MCP servers over authenticated HTTP endpoints for team access.
+publisher:
+  name: sparfenyuk
+  url: https://github.com/sparfenyuk
+sourceUrl: https://github.com/sparfenyuk/mcp-proxy
+docsUrl: https://github.com/sparfenyuk/mcp-proxy
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/sparfenyuk/mcp-proxy
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "proxy": {
+            "command": "uvx",
+            "args": [
+              "mcp-server-fetch"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: MCP Proxy (HTTP ↔ stdio Bridge)
+    summary: Cầu nối Python tiêu chuẩn chuyển đổi qua lại giữa giao thức Streamable HTTP/SSE và stdio cục bộ giúp mọi MCP client kết nối mượt với cả server từ xa lẫn cục bộ.
+  es:
+    title: MCP Proxy (Puente HTTP ↔ stdio)
+    summary: Puente estándar en Python que traduce entre Streamable HTTP/SSE y stdio local para conectar cualquier cliente con servidores MCP remotos o locales.

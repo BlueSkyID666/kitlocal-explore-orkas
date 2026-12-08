@@ -1,0 +1,113 @@
+id: prompt-video-product-commercial
+slug: video-product-commercial
+type: prompt
+title: Product commercial hero shot
+summary: Plan an orbit, texture insert and packshot while keeping product details consistent.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+purpose: Plan an orbit, texture insert and packshot while keeping product details consistent.
+inputs:
+  - Product
+  - Backdrop
+  - Orbit
+  - Key light
+variables:
+  - name: product
+    label: Product
+    kind: select
+    required: true
+    options:
+      - Matte cobalt travel mug
+      - Brushed steel earbuds case
+    defaultValue: Matte cobalt travel mug
+  - name: set
+    label: Backdrop
+    kind: select
+    required: true
+    options:
+      - Warm off-white seamless
+      - Charcoal sweep
+    defaultValue: Warm off-white seamless
+  - name: movement
+    label: Orbit
+    kind: select
+    required: true
+    options:
+      - Clockwise full orbit
+      - Counterclockwise half orbit
+    defaultValue: Clockwise full orbit
+  - name: key
+    label: Key light
+    kind: select
+    required: true
+    options:
+      - Broad overhead strip
+      - Tall softbox from the left
+    defaultValue: Broad overhead strip
+template: >
+  Act as a product cinematographer. Write three connected prompts for a commercial using the given
+  product and set. Start with the orbit, move to a macro texture insert and land on a static packshot.
+  Identify two visual anchors to hold across the cuts. Keep any reference lettering and product
+  proportions stable, and leave space for a separately added title.
+
+
+  Inputs
+
+  Product: {{product}}
+
+  Backdrop: {{set}}
+
+  Orbit: {{movement}}
+
+  Key light: {{key}}
+
+
+  Return three timed shots and a compact continuity checklist.
+outputFormat: three timed shots and a compact continuity checklist.
+examples:
+  - title: Matte ceramic
+    values:
+      product: Matte cobalt travel mug
+      set: Warm off-white seamless
+      movement: Clockwise full orbit
+      key: Broad overhead strip
+    sampleOutput: >-
+      00:00–00:04 Orbit clockwise around the cobalt mug at rim height. Let the overhead strip pick out
+      the matte glaze.
+
+      00:04–00:06 Macro on the rim and material break at the lid.
+
+      00:06–00:08 Static three-quarter mug on warm off-white, copy space to the right.
+
+      Hold the lid seam and cobalt hue across all shots.
+    previewAsset: /explore/previews/video-product-commercial.svg
+  - title: Brushed steel
+    values:
+      product: Brushed steel earbuds case
+      set: Charcoal sweep
+      movement: Counterclockwise half orbit
+      key: Tall softbox from the left
+    sampleOutput: >-
+      00:00–00:04 Glide around the closed case counterclockwise. Keep the hinge visible as the left
+      softbox crosses the brushed grain.
+
+      00:04–00:06 Macro along the case seam.
+
+      00:06–00:08 Packshot on charcoal with a narrow rim edge and copy space above.
+
+      Hold the hinge position and horizontal grain across all shots.
+i18n:
+  vi:
+    title: Cảnh chủ đạo cho video quảng cáo sản phẩm
+    summary: Lên vòng quay, cảnh cận chất liệu và cảnh chốt, giữ chi tiết sản phẩm nhất quán.

@@ -1,0 +1,35 @@
+id: skill-emilkowalski-improve-animations
+slug: emilkowalski-improve-animations
+type: skill
+title: "Improve Animations Audit (Emil Kowalski)"
+summary: "Read-only motion advisor skill by Emil Kowalski that audits codebase animations and outputs prioritized, self-contained fix plans."
+tags: [emil-kowalski, animation, motion, ui, audit]
+topics: [video-motion, vibe-coding-ui]
+publisher: { name: "emilkowalski", url: "https://github.com/emilkowalski" }
+author: { name: "Emil Kowalski", url: "https://github.com/emilkowalski" }
+repoUrl: "https://github.com/emilkowalski/skills"
+path: skills/improve-animations
+ref: main
+docsUrl: "https://github.com/emilkowalski/skills/tree/main/skills/improve-animations"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/emilkowalski/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-07
+editorialUpdatedAt: 2026-12-07
+conditions:
+  - "Use when auditing a codebase's animation and motion code for easing, duration, interruptibility, performance, and reduced-motion issues."
+  - "Use when you want a prioritized roadmap of self-contained animation improvement plans without modifying source code directly."
+howToGet: |
+  1. Install directly with `npx skills add emilkowalski/skills --skill improve-animations` or open `skills/improve-animations` in `emilkowalski/skills`.
+  2. Copy the full skill folder (including `AUDIT.md` and `PLAN-TEMPLATE.md`) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/emilkowalski/skills"
+    note: "Published in `emilkowalski/skills` (skills/improve-animations)."
+  - agent: codex
+    evidenceUrl: "https://github.com/emilkowalski/skills"
+    note: "Published in `emilkowalski/skills` (skills/improve-animations)."
+related: [skill-emilkowalski-apple-design, skill-animation-performance, skill-vercel-react-view-transitions]
+i18n:
+  vi:
+    title: "Kiểm toán chuyển động Improve Animations (Emil Kowalski)"
+    summary: "Skill cố vấn motion chỉ đọc của Emil Kowalski giúp rà soát mã nguồn animation và xuất kế hoạch sửa lỗi ưu tiên, độc lập cho agent khác thực thi."

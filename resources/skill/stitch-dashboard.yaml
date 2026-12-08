@@ -1,0 +1,34 @@
+id: skill-stitch-dashboard
+slug: stitch-dashboard
+type: skill
+title: React dashboards with Stitch
+summary: Translate a dashboard design into React and Vite, with reusable
+  components, semantic tokens and explicit data states.
+tags:
+  - react
+  - dashboard
+topics:
+  - vibe-coding-ui
+publisher:
+  name: google-labs-code
+  url: https://github.com/google-labs-code
+repoUrl: https://github.com/google-labs-code/stitch-skills
+path: plugins/stitch-build/skills/react-vite-dashboard
+ref: main
+docsUrl: https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/react-vite-dashboard/SKILL.md
+license:
+  spdxId: Apache-2.0
+  name: Apache-2.0
+  url: https://github.com/google-labs-code/stitch-skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You have a dashboard concept and need a component and data-loading plan.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Dashboard React từ thiết kế Stitch
+    summary: Chuyển thiết kế dashboard sang React và Vite với thành phần tái sử
+      dụng, token ngữ nghĩa và trạng thái dữ liệu rõ ràng.

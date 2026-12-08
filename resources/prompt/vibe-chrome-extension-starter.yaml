@@ -1,0 +1,97 @@
+id: prompt-vibe-chrome-extension-starter
+slug: vibe-chrome-extension-starter
+type: prompt
+title: Manifest V3 Chrome extension blueprint
+summary: Plan a small extension around supported APIs, narrow permissions and local data boundaries.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Plan a small extension around supported APIs, narrow permissions and local data boundaries.
+inputs:
+  - Feature
+  - Entry point
+  - Storage model
+variables:
+  - name: feature
+    label: Feature
+    kind: select
+    required: true
+    options:
+      - Save selected text as a local reading note
+      - Transform pasted Markdown into plain text
+    defaultValue: Save selected text as a local reading note
+  - name: entry
+    label: Entry point
+    kind: select
+    required: true
+    options:
+      - An opt-in toolbar click on the active page
+      - A toolbar popup with a textarea
+    defaultValue: An opt-in toolbar click on the active page
+  - name: storage
+    label: Storage model
+    kind: select
+    required: true
+    options:
+      - Keep notes in chrome.storage.local
+      - Keep pasted input only in the popup session
+    defaultValue: Keep notes in chrome.storage.local
+template: >
+  Draft a Chrome extension Manifest V3 project for the chosen feature. List every file and explain each
+  requested permission with the exact API it enables. Separate popup, background and page contexts only
+  as needed. Use local input validation, a minimal message contract where relevant, a restrictive
+  extension CSP and a manual failure path for unsupported tabs.
+
+
+  Inputs
+
+  Feature: {{feature}}
+
+  Entry point: {{entry}}
+
+  Storage model: {{storage}}
+
+
+  Return a valid manifest.json, small file tree, and smoke tests for supported and unsupported contexts.
+outputFormat: a valid manifest.json, small file tree, and smoke tests for supported and unsupported contexts.
+examples:
+  - title: Local reading notes
+    values:
+      feature: Save selected text as a local reading note
+      entry: An opt-in toolbar click on the active page
+      storage: Keep notes in chrome.storage.local
+    sampleOutput: |-
+      {
+        "manifest_version": 3,
+        "name": "Local Reading Notes",
+        "version": "0.1.0",
+        "action": { "default_popup": "popup.html" },
+        "permissions": ["activeTab", "scripting", "storage"]
+      }
+    previewAsset: /explore/previews/vibe-chrome-extension-starter.svg
+  - title: Markdown popup
+    values:
+      feature: Transform pasted Markdown into plain text
+      entry: A toolbar popup with a textarea
+      storage: Keep pasted input only in the popup session
+    sampleOutput: |-
+      {
+        "manifest_version": 3,
+        "name": "Plain Markdown Notes",
+        "version": "0.1.0",
+        "action": { "default_popup": "popup.html" }
+      }
+i18n:
+  vi:
+    title: Khung tiện ích Chrome Manifest V3
+    summary: Lên tiện ích Chrome nhỏ với API được hỗ trợ, quyền tối thiểu và ranh giới dữ liệu cục bộ.

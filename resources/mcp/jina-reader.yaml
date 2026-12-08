@@ -1,0 +1,43 @@
+id: mcp-jina-reader
+slug: jina-reader
+type: mcp
+title: Jina AI Reader & Search MCP
+summary: Official Jina AI remote MCP server offering URL-to-Markdown reading, real-time web search, academic paper lookup, and reranking tools.
+serverName: io.github.jina-ai/MCP
+requiresAuth: no
+tags:
+  - jina
+  - reader
+  - search
+  - embeddings
+  - remote
+topics:
+  - search-web
+  - documentation
+useCases:
+  - Convert complex web pages and PDFs into clean Markdown for LLM context.
+  - Perform fast web search and semantic document reranking over remote HTTP MCP.
+publisher:
+  name: jina-ai
+  url: https://github.com/jina-ai
+sourceUrl: https://github.com/jina-ai/MCP
+docsUrl: https://github.com/jina-ai/MCP
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/jina-ai/MCP
+    language: bash
+    content: claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 \
+i18n:
+  vi:
+    title: Jina AI Reader & Search MCP
+    summary: MCP server từ xa chính thức của Jina AI cung cấp công cụ đọc URL sang Markdown, tìm kiếm web trực tiếp, tra cứu bài báo học thuật và rerank.
+  es:
+    title: Jina AI Reader & Search MCP
+    summary: Servidor MCP remoto oficial de Jina AI con conversión de URL a Markdown, búsqueda web en tiempo real, consulta de papers académicos y reranking.

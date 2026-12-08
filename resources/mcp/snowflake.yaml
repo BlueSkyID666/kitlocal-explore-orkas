@@ -1,0 +1,49 @@
+id: mcp-snowflake
+slug: snowflake
+type: mcp
+title: Snowflake MCP Server
+summary: Snowflake Labs' official MCP server connecting AI agents to Snowflake warehouses, Cortex Search, Cortex Analyst, and role-governed SQL queries.
+serverName: com.snowflake/mcp
+requiresAuth: yes
+tags:
+  - snowflake
+  - data-warehouse
+  - sql
+  - analytics
+  - cortex
+topics:
+  - agent-building
+  - devops
+  - databases
+useCases:
+  - Explore Snowflake schemas and run role-governed read-only analytics SQL from an assistant.
+  - Query Cortex Search services and semantic views without duplicating warehouse credentials in prompts.
+publisher:
+  name: Snowflake Labs
+  url: https://github.com/Snowflake-Labs
+sourceUrl: https://github.com/Snowflake-Labs/mcp
+docsUrl: https://github.com/Snowflake-Labs/mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/Snowflake-Labs/mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-neon
+  - mcp-mongodb
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://github.com/Snowflake-Labs/mcp
+    language: bash
+    content: |
+      claude mcp add --transport stdio snowflake -- uvx snowflake-labs-mcp --service-config-file /path/to/tools_config.yaml
+    note: Requires a Snowflake service config file and scoped RBAC role; see Snowflake-Labs/mcp docs.
+i18n:
+  vi:
+    title: Snowflake MCP Server
+    summary: MCP server chính thức của Snowflake Labs kết nối AI agent với kho dữ liệu Snowflake, Cortex Search, Cortex Analyst và truy vấn SQL phân quyền.
+  es:
+    title: Snowflake MCP Server
+    summary: Servidor MCP oficial de Snowflake Labs que conecta agentes a warehouses Snowflake, Cortex Search, Cortex Analyst y consultas SQL regidas por roles.

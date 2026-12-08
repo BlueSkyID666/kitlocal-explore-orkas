@@ -1,0 +1,41 @@
+id: mcp-hubspot
+slug: hubspot
+type: mcp
+title: HubSpot MCP Server
+summary: HubSpot's official hosted MCP server connecting AI assistants to CRM contacts, companies, deals, tickets, and engagements.
+serverName: com.hubspot/mcp
+requiresAuth: yes
+tags:
+  - hubspot
+  - crm
+  - sales
+  - support
+  - marketing
+topics:
+  - agent-building
+  - finance-commerce
+useCases:
+  - Look up CRM company records, support tickets, and deal history from an AI workspace.
+  - Draft customer follow-ups grounded in live HubSpot CRM objects via OAuth.
+publisher:
+  name: HubSpot
+  url: https://developers.hubspot.com
+docsUrl: https://developers.hubspot.com/ai-tools/mcp
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-zapier
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://developers.hubspot.com/ai-tools/mcp
+    language: bash
+    content: |
+      claude mcp add --transport http hubspot https://mcp.hubspot.com
+    note: Uses HubSpot OAuth authorization; verify required CRM scopes in your HubSpot account.
+i18n:
+  vi:
+    title: HubSpot MCP Server
+    summary: MCP server chính thức do HubSpot vận hành kết nối trợ lý AI với danh bạ CRM, công ty, giao dịch và phiếu hỗ trợ.
+  es:
+    title: HubSpot MCP Server
+    summary: Servidor MCP oficial alojado por HubSpot que conecta asistentes de IA con contactos, empresas, negocios, tickets e interacciones del CRM.

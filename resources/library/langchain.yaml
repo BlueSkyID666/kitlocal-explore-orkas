@@ -1,0 +1,19 @@
+id: lib-langchain
+slug: langchain
+type: library
+title: "LangChain"
+summary: "A framework for building applications and agents powered by LLMs, with integrations for models, tools and retrievers."
+tags: [python, llm, rag, agents]
+topics: [agent-building]
+publisher: { name: "LangChain", url: "https://github.com/langchain-ai" }
+docsUrl: "https://github.com/langchain-ai/langchain"
+languages: [Python]
+jobs: [Build LLM-powered applications and agents]
+packages: [{ registry: pypi, name: langchain }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "LangChain"
+    summary: "Framework để xây ứng dụng và agent dùng LLM, có tích hợp mô hình, tool và retriever."

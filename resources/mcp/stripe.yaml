@@ -1,0 +1,33 @@
+id: mcp-stripe
+slug: stripe
+type: mcp
+title: Stripe MCP Server
+summary: "Stripe's MCP server: tools for working with Stripe resources such as customers, products and payments."
+serverName: com.stripe/mcp
+requiresAuth: unknown
+tags:
+  - payments
+  - api
+  - stripe
+topics:
+  - agent-building
+  - finance-commerce
+publisher:
+  name: Stripe
+  url: https://github.com/stripe
+docsUrl: https://github.com/stripe/agent-toolkit
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/stripe/ai/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: Stripe MCP Server
+    summary: "MCP server của Stripe: các tool để làm việc với tài nguyên Stripe như khách hàng, sản phẩm và thanh toán."
+  es:
+    title: Stripe MCP Server
+    summary: Servidor MCP oficial de Stripe con herramientas para operar recursos de Stripe como clientes, productos, suscripciones y pagos.

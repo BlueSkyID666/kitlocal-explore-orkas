@@ -1,0 +1,58 @@
+id: wf-characterization-tests-for-legacy-refactor
+slug: characterization-tests-for-legacy-refactor
+type: workflow
+title: Lock down legacy code with characterization tests before refactoring
+summary: Trace unfamiliar legacy behavior, write pinning unit tests that capture current outputs, refactor safely in small steps, and prove behavioral parity.
+tags: [legacy-code, unit-testing, refactoring, tdd]
+topics: [testing, code-review]
+useCases:
+  - Refactoring a large untested function or billing/pricing module without breaking edge cases.
+  - Extracting pure helpers from tightly coupled controllers or service classes.
+  - Onboarding onto legacy modules where documentation is outdated or missing.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Safely refactor high-risk legacy modules by pinning their observed behavior with characterization tests before touching implementation code.
+prerequisites:
+  - Target legacy module checked out cleanly in Git with a working unit test runner.
+  - No functional behavior changes mixed into the same refactor PR.
+steps:
+  - title: Trace inputs, side effects, and hidden invariants
+    description: Map every branch, mutable global, date/locale assumption, and error path in the legacy module before writing tests.
+    resources: [prompt-explain-legacy-code, mcp-git]
+    checks:
+      - All external dependencies (clock, DB, network, env vars) are listed as explicit seams.
+      - Unclear edge cases are marked as "observed behavior" rather than guessed intent.
+  - title: Write characterization tests pinning current behavior
+    description: Add deterministic unit tests that assert exact current return values, rounding, and thrown errors across boundary inputs.
+    resources: [prompt-pc-unit-test-writer, skill-test-driven-development]
+    checks:
+      - Tests pass against the untouched legacy code without modifying production logic.
+      - Boundary inputs (empty, zero, negative, Unicode, null) are covered.
+  - title: Refactor in small, reversible commits
+    description: Extract pure functions, flatten nesting with early returns, and inject clock/I-O seams while keeping all characterization tests green.
+    resources: [prompt-refactor-for-readability]
+    checks:
+      - Every refactor step runs the full characterization suite before proceeding.
+      - Zero unintentional behavior changes sneak into helper extractions.
+  - title: Verify clean diff and zero regressions
+    description: Run the complete test suite, type-check, and diff review to confirm external contracts remain intact.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Test suite passes after the final edit with zero skipped assertions.
+      - Any genuine legacy bugs discovered are logged as separate follow-up issues.
+outcome: A readable, modularized implementation backed by a permanent characterization test suite proving behavioral parity.
+related: [prompt-explain-legacy-code, prompt-refactor-for-readability, skill-test-driven-development]
+body: |
+  ### Common pitfalls & guardrails
+  - **Fixing bugs mid-refactor:** Never alter existing edge-case output inside a refactor commit; pin current behavior first, refactor, then fix bugs in a separate tracked PR.
+  - **Mocking too deep:** Test through the module's public entrypoint rather than mocking private helper internals that you are about to reorganize.
+i18n:
+  vi:
+    title: "Viết characterization test khóa hành vi mã cũ trước khi refactor"
+    summary: "Đọc luồng mã cũ, viết unit test cố định hành vi hiện tại, tách hàm an toàn theo từng bước nhỏ và chứng minh không làm thay đổi đầu ra."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Vừa refactor vừa sửa bug:** Đừng thay đổi hành vi biên trong cùng PR dọn code; hãy khóa hành vi hiện tại trước, refactor xong rồi mới sửa lỗi ở PR riêng.
+      - **Mock quá sâu vào hàm nội bộ:** Viết test đi qua giao diện công khai của module để việc tách hàm bên trong không làm gãy test giả tạo.

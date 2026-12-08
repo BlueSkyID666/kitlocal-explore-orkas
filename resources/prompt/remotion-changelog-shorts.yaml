@@ -1,0 +1,100 @@
+id: prompt-remotion-changelog-shorts
+slug: remotion-changelog-shorts
+type: prompt
+title: Changelog to Remotion short
+summary: Translate release notes into a 9:16 composition with timed benefits, a closing card and editable props.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Translate release notes into a 9:16 composition with timed benefits, a closing card and editable props.
+inputs:
+  - Release notes
+  - Pacing
+  - Visual treatment
+variables:
+  - name: release
+    label: Release notes
+    kind: select
+    required: true
+    options:
+      - CSV export; faster search; keyboard shortcuts
+      - Saved filters; compact tables; pinned columns
+    defaultValue: CSV export; faster search; keyboard shortcuts
+  - name: pace
+    label: Pacing
+    kind: select
+    required: true
+    options:
+      - 15 seconds at 30 fps
+      - 18 seconds at 30 fps
+    defaultValue: 15 seconds at 30 fps
+  - name: style
+    label: Visual treatment
+    kind: select
+    required: true
+    options:
+      - Cobalt text on cream
+      - Warm text on slate
+    defaultValue: Cobalt text on cream
+template: >
+  Implement a 1080 × 1920 Remotion composition using typed props for the headline, three release-note
+  cards and closing call to action. Convert the release notes into truthful benefit statements. Use
+  Sequence ranges with contiguous frame boundaries and keep copy inside safe margins. Allocate time to
+  read each card and make the final state stable.
+
+
+  Inputs
+
+  Release notes: {{release}}
+
+  Pacing: {{pace}}
+
+  Visual treatment: {{style}}
+
+
+  Return a timing table and a typed TSX composition, including an example props object and registration
+  settings.
+outputFormat: a timing table and a typed TSX composition, including an example props object and registration settings.
+examples:
+  - title: Export release
+    values:
+      release: CSV export; faster search; keyboard shortcuts
+      pace: 15 seconds at 30 fps
+      style: Cobalt text on cream
+    sampleOutput: >-
+      450 frames at 30 fps, 1080 × 1920.
+
+      0–59 intro “Your data, one export”; 60–149 “Save CSV”; 150–239 “Find results faster”; 240–329 “Open
+      actions by keyboard”; 330–449 “See what changed”.
+
+      type Release = { headline: string; benefits: [string, string, string]; cta: string };
+
+      Keep body text at least 120 px from the sides and hold the final card for 120 frames.
+    previewAsset: /explore/previews/remotion-changelog-shorts.svg
+  - title: Table update
+    values:
+      release: Saved filters; compact tables; pinned columns
+      pace: 18 seconds at 30 fps
+      style: Warm text on slate
+    sampleOutput: >-
+      540 frames at 30 fps, 1080 × 1920.
+
+      0–89 “Tables that stay organized”; 90–209 “Save a filter”; 210–329 “See more rows”; 330–449 “Keep
+      key columns in view”; 450–539 “Try the new table”.
+
+      Use one Sequence per card and use a slate background across all cuts.
+i18n:
+  vi:
+    title: Chuyển changelog thành video dọc với Remotion
+    summary: Chuyển ghi chú phát hành thành video 9:16 có thời lượng cho từng lợi ích, màn kết và props chỉnh
+      sửa được.

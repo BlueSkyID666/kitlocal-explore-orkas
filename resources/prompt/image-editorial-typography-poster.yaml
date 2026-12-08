@@ -1,0 +1,104 @@
+id: prompt-image-editorial-typography-poster
+slug: image-editorial-typography-poster
+type: prompt
+title: Editorial poster with legible typography
+summary: Define the text, grid and contrast for a poster or cover with exact wording.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Define the text, grid and contrast for a poster or cover with exact wording.
+inputs:
+  - Exact headline
+  - Exact subtitle
+  - Format
+  - Type direction
+variables:
+  - name: headline
+    label: Exact headline
+    kind: select
+    required: true
+    options:
+      - AFTER THE LAST TRAIN
+      - THE FIELD NOTES
+    defaultValue: AFTER THE LAST TRAIN
+  - name: subtitle
+    label: Exact subtitle
+    kind: select
+    required: true
+    options:
+      - A night route atlas
+      - Observations from the coast
+    defaultValue: A night route atlas
+  - name: grid
+    label: Format
+    kind: select
+    required: true
+    options:
+      - 2:3 portrait poster
+      - 4:5 book-cover concept
+    defaultValue: 2:3 portrait poster
+  - name: type
+    label: Type direction
+    kind: select
+    required: true
+    options:
+      - Tall condensed sans
+      - Broad serif with restrained tracking
+    defaultValue: Tall condensed sans
+template: >
+  Write a graphic-design image prompt for one format. Specify the relative title size, baseline position
+  and safe edges, plus the type style and a limited palette. Include the supplied text verbatim with case
+  preserved. Use a single abstract shape to support the reading order. Add a check for spelling and
+  collisions.
+
+
+  Inputs
+
+  Exact headline: {{headline}}
+
+  Exact subtitle: {{subtitle}}
+
+  Format: {{grid}}
+
+  Type direction: {{type}}
+
+
+  Return a generation brief and a two-line manual type check.
+outputFormat: a generation brief and a two-line manual type check.
+examples:
+  - title: Night route poster
+    values:
+      headline: AFTER THE LAST TRAIN
+      subtitle: A night route atlas
+      grid: 2:3 portrait poster
+      type: Tall condensed sans
+    sampleOutput: 2:3 portrait. Place “AFTER THE LAST TRAIN” in tall condensed off-white type across the
+      upper two-thirds on a midnight-blue field. Anchor “A night route atlas” as one smaller line at
+      lower left. Run a narrow abstract track shape along the right edge. Verify letters and case against
+      the brief; check both lines keep a clear margin.
+    previewAsset: /explore/previews/image-editorial-typography-poster.svg
+  - title: Coast field notes
+    values:
+      headline: THE FIELD NOTES
+      subtitle: Observations from the coast
+      grid: 4:5 book-cover concept
+      type: Broad serif with restrained tracking
+    sampleOutput: 4:5 cover. Center “THE FIELD NOTES” in a broad dark serif above a single sand-colored
+      contour. Set “Observations from the coast” on a smaller baseline below it. Use a chalk ground and
+      keep the contour out of the letterforms. Inspect the cover at thumbnail size and confirm the
+      subtitle remains readable.
+i18n:
+  vi:
+    title: Poster biên tập với chữ dễ đọc
+    summary: Xác định nội dung chữ, lưới và độ tương phản cho poster hoặc bìa có câu chữ chính xác.

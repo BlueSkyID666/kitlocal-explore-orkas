@@ -1,0 +1,51 @@
+id: mcp-mempool-bitcoin-network
+slug: mempool-bitcoin-network
+type: mcp
+title: Mempool Bitcoin Network & Hashrate MCP
+summary: Live Bitcoin network MCP server querying mempool fee estimates, block height, congestion, difficulty adjustments, and mining hashrate metrics.
+serverName: io.github.theluckystrike/mempool-bitcoin-network-mcp
+requiresAuth: no
+tags:
+  - bitcoin
+  - mempool
+  - mining
+  - hashrate
+  - fees
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Estimate optimal sat/vB Bitcoin transaction fees and next-block confirmation windows.
+  - Track Bitcoin mining difficulty retargeting and network hashrate shifts.
+publisher:
+  name: theluckystrike
+  url: https://github.com/theluckystrike
+sourceUrl: https://github.com/theluckystrike/mempool-bitcoin-network-mcp
+docsUrl: https://github.com/theluckystrike/mempool-bitcoin-network-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/theluckystrike/mempool-bitcoin-network-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mempool-bitcoin-network": {
+            "url": "https://mempool-bitcoin-network-mcp.lipmichal.workers.dev/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Mempool Bitcoin Network & Hashrate MCP
+    summary: "MCP server theo dõi mạng Bitcoin trực tiếp: ước tính phí giao dịch mempool, chiều cao khối, độ tắc nghẽn, điều chỉnh độ khó và hashrate đào."
+  es:
+    title: Mempool Bitcoin Network & Hashrate MCP
+    summary: Servidor MCP en vivo de la red Bitcoin para consultar estimaciones de comisiones del mempool, altura de bloque, congestión, ajustes de dificultad y hashrate minero.

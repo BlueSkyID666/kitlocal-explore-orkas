@@ -1,0 +1,42 @@
+id: tpl-architecture-boundary-map
+slug: architecture-boundary-map
+type: template
+title: System architecture & module boundary map
+summary: "An ARCHITECTURE.md blueprint mapping entrypoints, domain layers, data stores, trust boundaries, and forbidden cross-module imports."
+tags: [architecture, documentation, onboarding, repository]
+topics: [documentation, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [tpl-repo-structure-notes, tpl-adr, wf-onboard-to-a-codebase]
+templateKind: project-structure
+fileName: docs/ARCHITECTURE.md
+variables:
+  - { name: systemName, label: System name, kind: text, required: true, placeholder: "Checkout Platform" }
+  - { name: runtimeStack, label: Primary runtime & framework, kind: text, required: true, defaultValue: "Next.js App Router + PostgreSQL" }
+  - { name: entrypointsDir, label: Entrypoints directory, kind: text, required: true, defaultValue: "src/app" }
+  - { name: domainDir, label: Core domain logic directory, kind: text, required: true, defaultValue: "src/lib" }
+  - { name: serverBoundaryDir, label: Server-only boundary directory, kind: text, required: true, defaultValue: "src/lib/server" }
+content: |
+  # Architecture Map: {{systemName}}
+
+  Stack: **{{runtimeStack}}**
+
+  ## Module layout & ownership
+  - `{{entrypointsDir}}` — Transport entrypoints (routes, controllers, request parsing, auth checks).
+  - `{{domainDir}}` — Pure domain logic, validators, and deterministic transformations (safe to unit-test without network/DB).
+  - `{{serverBoundaryDir}}` — Server-only infrastructure (secrets, database clients, outbound network guards).
+
+  ## Trust & security boundaries
+  1. All external request inputs, webhook payloads, and third-party API responses are validated before entering `{{domainDir}}`.
+  2. Client/UI modules must never import from `{{serverBoundaryDir}}`.
+  3. Outbound HTTP requests to user-influenced URLs must pass SSRF, timeout, and response-size guards.
+
+  ## Invariants to preserve
+  - Keep business rules pure and framework-independent inside `{{domainDir}}`.
+  - Document cross-cutting architectural changes in `docs/adr/` before implementation.
+i18n:
+  vi:
+    title: "Bản đồ kiến trúc hệ thống & ranh giới module"
+    summary: "Khung ARCHITECTURE.md mô tả điểm vào, tầng nghiệp vụ, ranh giới tin cậy và các chiều import bị cấm giữa các module."

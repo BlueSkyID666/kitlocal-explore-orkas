@@ -1,0 +1,50 @@
+id: mcp-turso-libsql
+slug: turso-libsql
+type: mcp
+title: Turso LibSQL Cloud MCP
+summary: Official Turso Cloud MCP integration for connecting coding agents to edge SQLite/libSQL databases, schemas, and organization tokens.
+serverName: io.github.tursodatabase/turso-mcp
+requiresAuth: yes
+tags:
+  - turso
+  - libsql
+  - sqlite
+  - edge-database
+topics:
+  - databases
+  - devops
+useCases:
+  - Query and inspect Turso libSQL edge databases directly from Claude Code or Cursor.
+  - Manage Turso database groups, replicas, and schema migrations.
+publisher:
+  name: tursodatabase
+  url: https://github.com/tursodatabase
+sourceUrl: https://github.com/tursodatabase/turso-mcp
+docsUrl: https://github.com/tursodatabase/turso-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/tursodatabase/turso-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "turso-libsql": {
+            "url": "https://mcp.turso.ai/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Turso LibSQL Cloud MCP
+    summary: Tích hợp MCP chính thức của Turso Cloud giúp coding agent kết nối với cơ sở dữ liệu edge SQLite/libSQL, kiểm tra schema và quản lý token.
+  es:
+    title: Turso LibSQL Cloud MCP
+    summary: Integración MCP oficial de Turso Cloud para conectar agentes de código con bases edge SQLite/libSQL, esquemas y tokens de organización.

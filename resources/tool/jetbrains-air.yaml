@@ -1,0 +1,26 @@
+id: tool-jetbrains-air
+slug: jetbrains-air
+type: tool
+title: JetBrains Air
+summary: "JetBrains' agentic software development system (successor to JetBrains AI) orchestrating Junie and ACP-compatible agents across IDEs, cloud worktrees, and mobile."
+tags: [coding-agent, jetbrains, ide, java, kotlin, python, acp, jetbrains-ai]
+topics: [java-spring, code-review]
+publisher: { name: JetBrains, url: "https://www.jetbrains.com" }
+websiteUrl: "https://www.jetbrains.com/air/"
+docsUrl: "https://www.jetbrains.com/help/air/overview.html"
+jobs:
+  - Multi-agent code generation, diff review, and cloud orchestration across JetBrains IDEs with Junie and ACP agents
+platforms: [JetBrains IDEs, macOS, Windows, Linux, Cloud]
+languages: [Java, Kotlin, TypeScript, Python, Go, C#, Multi-language]
+cost:
+  model: freemium
+  evidenceUrl: "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+  checkedAt: "2026-12-03"
+  note: Free Basic tier and BYO model/ACP support; paid Business and Enterprise plans plus AI credits add team governance, analytics, and hosted compute.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-12-03
+related: [tool-github-copilot, prompt-review-spring-boot-api]
+i18n:
+  vi:
+    title: "JetBrains Air"
+    summary: "Hệ thống phát triển phần mềm dạng agent của JetBrains (kế nhiệm JetBrains AI), điều phối Junie và các agent chuẩn ACP trong IDE, cloud và di động."

@@ -1,0 +1,104 @@
+id: prompt-vibe-saas-landing-page
+slug: vibe-saas-landing-page
+type: prompt
+title: SaaS landing page blueprint
+summary: Draft a semantic landing page that guides one audience from a product promise to its next step.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Draft a semantic landing page that guides one audience from a product promise to its next step.
+inputs:
+  - Product
+  - Audience
+  - Primary action
+  - Evidence available
+variables:
+  - name: product
+    label: Product
+    kind: select
+    required: true
+    options:
+      - Approval tracker for freelance studios
+      - Inventory alerts for independent bookstores
+    defaultValue: Approval tracker for freelance studios
+  - name: audience
+    label: Audience
+    kind: select
+    required: true
+    options:
+      - Small creative teams
+      - Store managers
+    defaultValue: Small creative teams
+  - name: cta
+    label: Primary action
+    kind: select
+    required: true
+    options:
+      - Start a trial
+      - See a sample dashboard
+    defaultValue: Start a trial
+  - name: evidence
+    label: Evidence available
+    kind: select
+    required: true
+    options:
+      - An annotated workflow screenshot
+      - An anonymized weekly restock report
+    defaultValue: An annotated workflow screenshot
+template: >
+  Design the page architecture around the audience and primary action. Sequence a hero, a four-card
+  feature grid, a clear pricing block and an evidence section using only the supplied material. Make each
+  section answer a specific buyer question. Mark missing prices or proof as editorial tasks. Use semantic
+  landmarks and focus-visible controls.
+
+
+  Inputs
+
+  Product: {{product}}
+
+  Audience: {{audience}}
+
+  Primary action: {{cta}}
+
+  Evidence available: {{evidence}}
+
+
+  Return an outline, concise starter copy and component contracts in semantic HTML or TSX.
+outputFormat: an outline, concise starter copy and component contracts in semantic HTML or TSX.
+examples:
+  - title: Studio approvals
+    values:
+      product: Approval tracker for freelance studios
+      audience: Small creative teams
+      cta: Start a trial
+      evidence: An annotated workflow screenshot
+    sampleOutput: "Hero h1: “Know what is ready to ship.” Primary link: Start a trial. Feature grid: request
+      review, track decisions, search past feedback, hand off approved work. Place the supplied
+      screenshot after the grid with a caption pointing to the approval status. Add pricing fields for
+      plan, limits and billing cadence; request real pricing from the owner."
+    previewAsset: /explore/previews/vibe-saas-landing-page.svg
+  - title: Bookstore inventory
+    values:
+      product: Inventory alerts for independent bookstores
+      audience: Store managers
+      cta: See a sample dashboard
+      evidence: An anonymized weekly restock report
+    sampleOutput: "Hero h1: “See which shelves need attention.” Primary link: See a sample dashboard. Grid:
+      low stock, reorder timing, branch view, exports. Put the anonymized report under “What a weekly
+      review looks like”. Include a pricing section with billing cadence pending and leave all
+      performance claims for verified store data."
+i18n:
+  vi:
+    title: Khung landing page SaaS
+    summary: Phác landing page có cấu trúc ngữ nghĩa, dẫn một nhóm người dùng từ lợi ích sản phẩm đến hành
+      động tiếp theo.

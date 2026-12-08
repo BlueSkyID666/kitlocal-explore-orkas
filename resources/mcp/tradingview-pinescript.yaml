@@ -1,0 +1,38 @@
+id: mcp-tradingview-pinescript
+slug: tradingview-pinescript
+type: mcp
+title: TradingView & Pine Script MCP
+summary: Multi-asset trading and Pine Script development MCP server helping AI assistants analyze TradingView technical setups and author cleaner Pine Script v6 indicators.
+serverName: io.github.Spoofkapoof/TradingViewMCPServer
+requiresAuth: yes
+tags:
+  - tradingview
+  - pine-script
+  - indicators
+  - charts
+  - trading
+topics:
+  - finance-commerce
+  - code-review
+useCases:
+  - Write, debug, and validate TradingView Pine Script v6 indicators and strategies.
+  - Screen technical chart setups across crypto, stocks, and forex tickers.
+publisher:
+  name: Spoofkapoof
+  url: https://github.com/Spoofkapoof
+sourceUrl: https://github.com/Spoofkapoof/TradingViewMCPServer
+docsUrl: https://github.com/Spoofkapoof/TradingViewMCPServer
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: TradingView & Pine Script MCP
+    summary: MCP server chuyên về TradingView và phát triển Pine Script giúp trợ lý AI phân tích kỹ thuật đa tài sản và viết chỉ báo/chiến lược Pine Script v6 chuẩn xác.
+  es:
+    title: TradingView & Pine Script MCP
+    summary: Servidor MCP multiactivo y de desarrollo Pine Script que ayuda a analizar configuraciones técnicas de TradingView y escribir indicadores limpios en Pine Script v6.

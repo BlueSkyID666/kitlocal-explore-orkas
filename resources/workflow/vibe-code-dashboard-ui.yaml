@@ -1,0 +1,82 @@
+id: wf-vibe-code-dashboard-ui
+slug: vibe-code-dashboard-ui
+type: workflow
+title: Build a production dashboard UI with tokens & a11y checks
+summary: Go from reference direction to a clean, responsive dashboard layout with semantic tokens, tabular numerals, keyboard access, and verified performance.
+tags:
+  - dashboard
+  - ui
+  - tailwind
+  - vibe-coding
+topics:
+  - vibe-coding-ui
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Ship a calm, scannable dashboard screen that resists generic AI template bloat and holds up in both light and dark themes.
+prerequisites:
+  - A concrete list of primary user tasks and key metrics the screen must answer.
+  - Representative sample data including zero-state and high-density rows.
+steps:
+  - title: Lock down tokens and visual hierarchy
+    description: Extract or document the palette, typography rhythm, surface steps, and accent discipline before asking an agent to scaffold UI screens.
+    resources:
+      - prompt-vibe-design-md-extractor
+      - skill-stitch-design-md
+    checks:
+      - One primary accent is defined for actions and focus states.
+      - Numeric KPIs and tables specify tabular numerals (`tabular-nums`).
+  - title: Scaffold modular layout and data states
+    description: Implement the dashboard shell, filter toolbar, and data panels with clean composition, handling empty, loading, and error states explicitly.
+    resources:
+      - skill-stitch-dashboard
+      - skill-vercel-composition-patterns
+    checks:
+      - Complex filter bars collapse cleanly on narrow mobile viewports.
+      - No unstyled raw native controls break theme consistency.
+  - title: Verify accessibility and rendering budget
+    description: Run keyboard traversal, focus-visible inspection, contrast checks, and layout shift checks on real browser viewports.
+    resources:
+      - skill-web-accessibility-audit
+      - skill-web-performance-audit
+    checks:
+      - Every interactive control has a clean focus ring and readable contrast in both themes.
+      - Initial render causes zero layout shift and zero console errors.
+outcome: A production-ready dashboard interface with consistent tokens, complete empty/error states, and verified accessibility.
+related:
+  - skill-stitch-dashboard
+  - prompt-vibe-design-md-extractor
+  - wf-design-to-code-figma-nextjs
+i18n:
+  vi:
+    title: Dựng giao diện Dashboard chuẩn production với token & kiểm tra a11y
+    summary: Đi từ định hướng hệ thống thiết kế tới màn hình dashboard gọn mắt, có số liệu dạng bảng, đầy đủ trạng thái dữ liệu và đạt kiểm tra trợ năng.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Bảng điều khiển quá rối mắt:** Dùng `tabular-nums` cho số liệu KPI, giữ mật độ badge vừa phải và thiết kế đủ trạng thái rỗng/lỗi/đang tải.
+      - **Mất tương phản ở chế độ tối:** Tái sử dụng component chuẩn của hệ thống thiết kế và kiểm tra trên cả hai giao diện sáng/tối.
+
+      ```json
+      {
+        "layout": "12-col-bento",
+        "kpiTokens": ["tabular-nums", "font-semibold", "border-border", "bg-surface"],
+        "requiredStates": ["loading", "empty", "error", "overflow-scroll"]
+      }
+      ```
+useCases:
+  - Generating clean analytics dashboards, KPI strips, and responsive tables with coding agents.
+  - Enforcing design tokens, tabular numerals, empty states, and accessibility compliance.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Dashboard clutter and unreadable KPIs:** Use `tabular-nums` on metric values, limit badge density per card, and provide clear empty/loading states.
+  - **Unstyled native selects and low-contrast dark mode:** Reuse shared design-system primitives and test both light and dark themes.
+
+  ```json
+  {
+    "layout": "12-col-bento",
+    "kpiTokens": ["tabular-nums", "font-semibold", "border-border", "bg-surface"],
+    "requiredStates": ["loading", "empty", "error", "overflow-scroll"]
+  }
+  ```

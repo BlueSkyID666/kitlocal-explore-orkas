@@ -1,0 +1,34 @@
+id: skill-systematic-debugging
+slug: systematic-debugging
+type: skill
+title: Systematic Debugging
+summary: "Disciplined debugging workflow that guides coding agents to reproduce failures, isolate root causes with evidence, and verify fixes instead of guessing patches."
+tags: [debugging, root-cause, troubleshooting, workflow]
+topics: [debugging, testing]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/systematic-debugging
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use whenever investigating a bug, flaky test, or unexpected runtime error before editing production code.
+  - Use when an initial fix attempt fails and a structured hypothesis-testing process is needed.
+howToGet: |
+  1. Open `skills/systematic-debugging` in `obra/superpowers`.
+  2. Copy the folder into your agent's skills directory (such as `.claude/skills/systematic-debugging/`).
+  3. Read `SKILL.md` before activating it.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Standard `SKILL.md` layout from the `obra/superpowers` skill collection.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Standard `SKILL.md` layout from the `obra/superpowers` skill collection.
+related: [prompt-debug-stack-trace, skill-test-driven-development]
+i18n:
+  vi:
+    title: "Systematic Debugging"
+    summary: "Quy trình gỡ lỗi có kỷ luật hướng dẫn agent tái hiện lỗi, khoanh vùng nguyên nhân gốc bằng bằng chứng và xác minh bản sửa thay vì đoán mò."

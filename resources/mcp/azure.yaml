@@ -1,0 +1,40 @@
+id: mcp-azure
+slug: azure
+type: mcp
+title: Azure MCP Server
+summary: "Microsoft's official MCP server connecting AI coding assistants to Azure Resource Manager, storage, databases, monitoring, and cloud services."
+serverName: com.microsoft/azure-mcp
+requiresAuth: yes
+tags: [ azure, microsoft, cloud, infrastructure ]
+topics: [ devops, agent-building ]
+useCases:
+  - Query Azure resource groups, Key Vault metadata, and App Service diagnostics from VS Code or Claude Code.
+  - Inspect Azure Cosmos DB, Storage, and Redis configurations using existing Azure CLI credentials.
+publisher: { name: Microsoft, url: "https://github.com/microsoft" }
+sourceUrl: "https://github.com/microsoft/mcp"
+docsUrl: "https://github.com/microsoft/mcp/tree/main/servers/Azure.Mcp.Server/docs"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/microsoft/mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-aws, mcp-playwright ]
+clientConfigs:
+  - client: VS Code / Cursor
+    evidenceUrl: "https://github.com/microsoft/mcp/tree/main/servers/Azure.Mcp.Server/docs"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "azure": {
+            "command": "npx",
+            "args": ["-y", "@azure/mcp@latest", "server", "start"]
+          }
+        }
+      }
+    note: "Uses your local Azure identity (e.g. az login). Review Microsoft's docs for namespace filtering."
+i18n:
+  vi:
+    title: "Azure MCP Server"
+    summary: "MCP server chính thức của Microsoft kết nối trợ lý AI với Azure Resource Manager, lưu trữ, cơ sở dữ liệu và dịch vụ giám sát Azure."
+  es:
+    title: Azure MCP Server
+    summary: Servidor MCP oficial de Microsoft que conecta asistentes de código con Azure Resource Manager, almacenamiento, bases de datos, monitoreo y servicios cloud.

@@ -1,0 +1,116 @@
+id: prompt-video-shortfilm-storyboard
+slug: video-shortfilm-storyboard
+type: prompt
+title: Four-scene short film storyboard
+summary: Draft a four-scene JSON storyboard with a continuity sheet, motivated cuts and sound cues.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+purpose: Draft a four-scene JSON storyboard with a continuity sheet, motivated cuts and sound cues.
+inputs:
+  - Premise
+  - Character anchors
+  - Setting
+  - Sound motif
+variables:
+  - name: premise
+    label: Premise
+    kind: select
+    required: true
+    options:
+      - A courier returns a lost notebook
+      - A baker finds a note from a regular
+    defaultValue: A courier returns a lost notebook
+  - name: character
+    label: Character anchors
+    kind: select
+    required: true
+    options:
+      - Orange scarf and canvas satchel
+      - Blue apron and silver wristwatch
+    defaultValue: Orange scarf and canvas satchel
+  - name: setting
+    label: Setting
+    kind: select
+    required: true
+    options:
+      - Canal town at dusk
+      - Bakery before sunrise
+    defaultValue: Canal town at dusk
+  - name: texture
+    label: Sound motif
+    kind: select
+    required: true
+    options:
+      - Bicycle bell
+      - Oven timer
+    defaultValue: Bicycle bell
+template: >
+  Build a four-scene storyboard with distinct functions: introduce, complicate, decide, resolve. Carry
+  the same wardrobe and identifying object through all four scenes, and keep the screen direction
+  consistent. Bring back the audio motif in the final scene with a new meaning. Give each scene its own
+  shot size, action and entry cue.
+
+
+  Inputs
+
+  Premise: {{premise}}
+
+  Character anchors: {{character}}
+
+  Setting: {{setting}}
+
+  Sound motif: {{texture}}
+
+
+  Return one JSON object with continuity and exactly four scene objects containing beat, shot, action and
+  sound.
+outputFormat: one JSON object with continuity and exactly four scene objects containing beat, shot, action and sound.
+examples:
+  - title: Lost notebook
+    values:
+      premise: A courier returns a lost notebook
+      character: Orange scarf and canvas satchel
+      setting: Canal town at dusk
+      texture: Bicycle bell
+    sampleOutput: >-
+      {
+        "continuity": "Orange scarf and canvas satchel, canal town at dusk, courier travels right",
+        "scenes": [
+          {"beat":"introduce","shot":"wide","action":"Courier rides along the towpath","sound":"Bicycle bell"},
+          {"beat":"complicate","shot":"insert","action":"A notebook falls from the bridge rail","sound":"Paper hits stone"},
+          {"beat":"decide","shot":"medium","action":"Courier spots a name and turns toward the houseboats","sound":"Chain clicks"},
+          {"beat":"resolve","shot":"close","action":"Owner reaches from a boat to take the notebook","sound":"A thank-you bell from the boat"}
+        ]
+      }
+    previewAsset: /explore/previews/video-shortfilm-storyboard.svg
+  - title: Before sunrise
+    values:
+      premise: A baker finds a note from a regular
+      character: Blue apron and silver wristwatch
+      setting: Bakery before sunrise
+      texture: Oven timer
+    sampleOutput: >-
+      {
+        "continuity": "Blue apron and silver watch, warm bakery at dawn, service counter stays right",
+        "scenes": [
+          {"beat":"introduce","shot":"wide","action":"Baker slides a tray into the oven","sound":"Timer starts"},
+          {"beat":"complicate","shot":"insert","action":"A folded note sits beside the till","sound":"Paper creases"},
+          {"beat":"decide","shot":"medium","action":"Baker places a spare roll by the window","sound":"Tray slides"},
+          {"beat":"resolve","shot":"close","action":"A familiar hand collects the roll","sound":"Timer rings"}
+        ]
+      }
+i18n:
+  vi:
+    title: Storyboard phim ngắn bốn cảnh
+    summary: Soạn storyboard JSON bốn cảnh có bảng giữ nhất quán, lý do cắt cảnh và chỉ dẫn âm thanh.

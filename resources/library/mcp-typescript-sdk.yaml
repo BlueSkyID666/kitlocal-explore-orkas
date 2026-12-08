@@ -1,0 +1,20 @@
+id: lib-mcp-typescript-sdk
+slug: mcp-typescript-sdk
+type: library
+title: MCP TypeScript SDK
+summary: "The TypeScript SDK maintained in the Model Context Protocol organization: build MCP servers and clients in Node.js."
+tags: [mcp, typescript, sdk]
+topics: [agent-building]
+publisher: { name: Model Context Protocol, url: "https://github.com/modelcontextprotocol" }
+websiteUrl: "https://github.com/modelcontextprotocol/typescript-sdk"
+docsUrl: "https://github.com/modelcontextprotocol/typescript-sdk"
+languages: [TypeScript, JavaScript]
+jobs: [Build MCP servers and clients in TypeScript]
+packages: [{ registry: npm, name: "@modelcontextprotocol/sdk" }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: [skill-mcp-builder]
+i18n:
+  vi:
+    title: "MCP TypeScript SDK"
+    summary: "SDK TypeScript do tổ chức Model Context Protocol duy trì: xây MCP server và client trên Node.js."

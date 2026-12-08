@@ -1,0 +1,44 @@
+id: prompt-regex-redos-audit
+slug: regex-redos-audit
+type: prompt
+title: Explain a regular expression and audit it for ReDoS
+summary: Breaks down a regular expression token by token, tests it against edge cases, checks for catastrophic backtracking (ReDoS), and proposes a linear-time rewrite.
+tags: [regex, security, redos, performance, debugging]
+topics: [debugging, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Make opaque regular expressions understandable and catch catastrophic backtracking before they run on untrusted user input.
+whenToUse:
+  - Reviewing a validation, log-parsing, or redaction regex that will run on arbitrary user text.
+  - Debugging a regex that matches unexpectedly or hangs on long malformed strings.
+inputs:
+  - The regular expression, flags, target regex flavor, and what it is intended to match or reject.
+variables:
+  - { name: flavor, label: Regex engine / flavor, kind: select, required: true, options: [JavaScript (ECMAScript), Python re, PCRE2, Go RE2 / Rust regex, Java Pattern], defaultValue: "JavaScript (ECMAScript)" }
+  - { name: pattern, label: Regular expression & flags, kind: text, required: true, placeholder: "e.g. /^([a-zA-Z0-9._-]+)+@([a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,}$/" }
+  - { name: intent, label: Intended match rule, kind: textarea, required: false, placeholder: "Describe valid inputs, invalid inputs, and untrusted input length" }
+template: |
+  Analyze the following {{flavor}} regular expression:
+  `{{pattern}}`
+
+  Intended behavior: {{intent}}
+
+  Provide:
+  1. **Plain-English Breakdown**: Explain each group, quantifier, anchor, and lookaround in order.
+  2. **ReDoS / Backtracking Audit**: Identify nested quantifiers, overlapping alternations, or ambiguous repeated groups that can trigger polynomial or exponential backtracking. If vulnerable, show a short adversarial input shape that triggers worst-case time.
+  3. **Edge-Case Test Table**: At least 5 strings that should match and 5 subtle edge cases that should not match (including Unicode, multiline, and missing-anchor pitfalls).
+  4. **Safer Alternative**: Provide a linear-time rewrite (or explain when a dedicated parser is safer than regex).
+outputFormat: "Token breakdown, ReDoS verdict with adversarial example if applicable, test table, and safer alternative."
+examples:
+  - title: Audit nested quantifier email regex
+    values:
+      flavor: "JavaScript (ECMAScript)"
+      pattern: "/^([a-zA-Z0-9._-]+)+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/"
+      intent: "Validate email addresses from a public form"
+    note: Flags the nested `(...)+` quantifier causing exponential backtracking on long strings without `@`.
+i18n:
+  vi:
+    title: "Giải thích biểu thức chính quy (Regex) và kiểm tra lỗi ReDoS"
+    summary: "Phân tích từng thành phần của regex, kiểm tra nguy cơ backtracking gây treo (ReDoS), lập bảng ca biên và đề xuất bản viết lại an toàn."

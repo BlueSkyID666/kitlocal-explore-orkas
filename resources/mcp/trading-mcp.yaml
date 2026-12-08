@@ -1,0 +1,51 @@
+id: mcp-trading-mcp
+slug: trading-mcp
+type: mcp
+title: TradingMCP Multi-Market Analysis
+summary: Popular open-source market analysis MCP server delivering live equity quotes, options chains, smart-money indicators, and multi-asset technical screening.
+serverName: io.github.atilaahmettaner/tradingmcp
+requiresAuth: yes
+tags:
+  - trading
+  - stocks
+  - options
+  - market-data
+  - analysis
+topics:
+  - finance-commerce
+  - agent-building
+useCases:
+  - Screen equities, ETFs, and options chains directly inside Claude or Cursor.
+  - Combine smart-money structure indicators with earnings and volatility metrics.
+publisher:
+  name: atilaahmettaner
+  url: https://github.com/atilaahmettaner
+sourceUrl: https://github.com/atilaahmettaner/tradingmcp
+docsUrl: https://github.com/atilaahmettaner/tradingmcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/atilaahmettaner/tradingmcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "tradingmcp": {
+            "url": "https://mcp.tradingmcp.ai/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: TradingMCP Multi-Market Analysis
+    summary: MCP server phân tích thị trường mã nguồn mở phổ biến cung cấp báo giá cổ phiếu trực tiếp, chuỗi quyền chọn, chỉ báo dòng tiền và bộ lọc kỹ thuật đa tài sản.
+  es:
+    title: TradingMCP Multi-Market Analysis
+    summary: Popular servidor MCP open-source de análisis de mercados con cotizaciones bursátiles en vivo, cadenas de opciones, indicadores smart-money y filtrado multiactivo.

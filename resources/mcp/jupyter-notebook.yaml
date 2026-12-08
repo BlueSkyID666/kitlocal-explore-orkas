@@ -1,0 +1,51 @@
+id: mcp-jupyter-notebook
+slug: jupyter-notebook
+type: mcp
+title: Jupyter Notebook MCP Server
+summary: Real-time Jupyter MCP server letting AI assistants inspect, edit, and execute code or Markdown cells inside running JupyterLab notebooks.
+serverName: io.github.datalayer/jupyter-mcp-server
+requiresAuth: yes
+tags:
+  - jupyter
+  - notebooks
+  - python
+  - data-science
+  - ml
+topics:
+  - agent-building
+  - debugging
+useCases:
+  - Iterate on exploratory data analysis and plots inside live Jupyter notebooks.
+  - Debug pandas, scikit-learn, and visualization cells with immediate kernel output.
+publisher:
+  name: datalayer
+  url: https://github.com/datalayer
+sourceUrl: https://github.com/datalayer/jupyter-mcp-server
+docsUrl: https://github.com/datalayer/jupyter-mcp-server
+license:
+  spdxId: BSD-3-Clause
+  name: BSD 3-Clause "New" or "Revised" License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/datalayer/jupyter-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "jupyter-notebook": {
+            "url": "https://jupyter-mcp-server.datalayer.tech/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Jupyter Notebook MCP Server
+    summary: MCP server Jupyter thời gian thực cho phép trợ lý AI xem, chỉnh sửa và chạy các ô mã nguồn hoặc Markdown ngay trong JupyterLab đang mở.
+  es:
+    title: Jupyter Notebook MCP Server
+    summary: Servidor MCP en tiempo real para Jupyter que permite inspeccionar, editar y ejecutar celdas de código o Markdown dentro de notebooks JupyterLab activos.

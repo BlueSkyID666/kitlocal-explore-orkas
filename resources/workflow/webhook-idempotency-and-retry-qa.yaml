@@ -1,0 +1,90 @@
+id: wf-webhook-idempotency-and-retry-qa
+slug: webhook-idempotency-and-retry-qa
+type: workflow
+title: Test webhook HMAC signatures, idempotency, and retry handling
+summary: Verify webhook signature verification, duplicate-delivery idempotency keys, out-of-order events, and dead-letter recovery using repeatable HTTP contract checks.
+tags: [webhooks, hmac, idempotency, curl]
+topics: [testing, devops]
+useCases:
+  - Testing Stripe, GitHub, or payment webhook handlers before enabling production traffic.
+  - Proving duplicate webhook deliveries do not double-charge or corrupt state.
+  - Verifying signature rejection for tampered payloads and expired timestamps.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Ensure webhook endpoints verify cryptographic signatures against raw bytes, deduplicate retries atomically, and return accurate 2xx/4xx/5xx statuses.
+prerequisites:
+  - Local or staging webhook endpoint with a test signing secret (`whsec_test_...`).
+  - Access to test fixture payloads for target provider events.
+steps:
+  - title: Verify raw-body HMAC signature and timestamp window
+    description: Confirm signature verification hashes the exact raw request body bytes with constant-time comparison and rejects stale timestamps.
+    resources: [skill-security-best-practices]
+    checks:
+      - Re-serializing JSON before HMAC check is avoided; raw buffer bytes are verified.
+      - Invalid signatures and expired timestamps fail fast with HTTP 400/401.
+  - title: Test duplicate event IDs and out-of-order delivery
+    description: Replay the exact same event ID concurrently and out of sequence to prove atomic deduplication and monotonic state transitions.
+    resources: [mcp-stripe, prompt-api-error-contract-normalizer]
+    checks:
+      - Storing processed `eventId` uses a unique DB constraint or atomic `SET NX` lock.
+      - Duplicate deliveries return HTTP 200 without re-executing side effects.
+  - title: Replay signed payloads and inspect timeout budgets
+    description: Exercise live endpoints with cURL and verify handlers respond within provider timeout limits (usually < 5 s) by queuing heavy work.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Webhook handler persists/enqueues work and replies 2xx quickly without blocking on slow downstream APIs.
+      - Transient DB/queue outages return 5xx so the provider retries cleanly.
+  - title: Audit dead-letter queue and alert visibility
+    description: Confirm permanently failing events capture sanitized event IDs (never raw secrets or PII) for manual replay.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Logs record event ID, type, and attempt count without leaking raw payment/auth headers.
+      - Manual replay procedure is documented and tested on a failed test event.
+outcome: Verified webhook endpoints resilient to tampered signatures, duplicate retries, and out-of-order event storms.
+related: [mcp-stripe, skill-security-best-practices, prompt-api-error-contract-normalizer]
+body: |
+  ### Common pitfalls & guardrails
+  - **Parsed-JSON signature mismatch:** Never compute HMAC over `JSON.stringify(req.body)`—whitespace or key ordering differences will break valid vendor signatures.
+  - **Check-then-insert races:** Reading `SELECT` before `INSERT` lets parallel retries execute twice; rely on a unique index on `(provider, event_id)`.
+
+  ```bash
+  curl -sS -i -X POST http://127.0.0.1:3000/api/webhooks/billing \
+    -H "Content-Type: application/json" \
+    -H "X-Webhook-Signature: t=1733270400,v1=demo_test_signature" \
+    -d '{"id":"evt_test_001","type":"invoice.paid","created":1733270400}'
+  ```
+
+  ```json
+  {
+    "id": "evt_test_001",
+    "type": "invoice.paid",
+    "idempotencyKey": "evt_test_001",
+    "data": { "customerId": "cus_demo_123", "amountCents": 4900, "currency": "USD" }
+  }
+  ```
+i18n:
+  vi:
+    title: "Kiểm thử chữ ký HMAC, idempotency và retry cho webhook"
+    summary: "Kiểm chứng xác thực chữ ký trên raw body, khóa chống xử lý trùng lặp, sự kiện đến sai thứ tự và hàng đợi xử lý lỗi cho các webhook endpoint."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Ký lại trên JSON đã parse:** Không tính HMAC từ `JSON.stringify(req.body)` vì khác khoảng trắng hoặc thứ tự key sẽ làm sai chữ ký; luôn băm từ raw bytes.
+      - **Race condition khi kiểm tra trùng:** Đọc rồi mới ghi dễ bị xử lý đúp khi retry song song; hãy dùng unique constraint trên `(provider, event_id)`.
+
+      ```bash
+      curl -sS -i -X POST http://127.0.0.1:3000/api/webhooks/billing \
+        -H "Content-Type: application/json" \
+        -H "X-Webhook-Signature: t=1733270400,v1=demo_test_signature" \
+        -d '{"id":"evt_test_001","type":"invoice.paid","created":1733270400}'
+      ```
+
+      ```json
+      {
+        "id": "evt_test_001",
+        "type": "invoice.paid",
+        "idempotencyKey": "evt_test_001",
+        "data": { "customerId": "cus_demo_123", "amountCents": 4900, "currency": "USD" }
+      }
+      ```

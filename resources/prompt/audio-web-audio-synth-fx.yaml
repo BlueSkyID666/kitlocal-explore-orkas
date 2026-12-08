@@ -1,0 +1,66 @@
+id: prompt-audio-web-audio-synth-fx
+slug: audio-web-audio-synth-fx
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Synthesize zero-asset browser sound effects with Web Audio API
+summary: Generate lightweight, zero-download procedural Web Audio API sound
+  effects (clicks, coin chimes, retro lasers, ambient wind) unlocked cleanly on
+  user gesture.
+tags:
+  - audio
+  - web-audio
+  - game-dev
+  - zero-dependency
+topics:
+  - audio-music
+  - game-dev
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Add crisp tactile sound effects to web games and tools with zero
+  external audio files or API keys.
+whenToUse:
+  - Building browser games or interactive UI where external MP3 fetches add
+    latency.
+inputs:
+  - Required cues and browser autoplay/mute rules.
+variables:
+  - name: cues
+    label: Sound cues to synthesize
+    kind: text
+    required: true
+    defaultValue: Button confirm click, item pickup arpeggio, soft error thud
+template: >-
+  Write a clean, zero-dependency TypeScript `SoundEngine` module using the
+  browser Web Audio API for: {{cues}}.
+
+
+  Requirements:
+
+  1. Lazily create and `resume()` a single shared `AudioContext` strictly on
+  user gesture.
+
+  2. Provide an explicit `setMuted(muted)` control and avoid clipping via a
+  master `DynamicsCompressorNode` / capped `GainNode`.
+
+  3. Shape every sound with `exponentialRampToValueAtTime` envelopes (no abrupt
+  DC pops) and expose clean cleanup.
+outputFormat: Complete typed Web Audio module with usage example.
+examples:
+  - title: Arcade UI + pickup Web Audio module
+    values:
+      cues: UI tap, score chime, game-over descend
+    note: Runs 100% locally in browser with zero external audio assets or API keys.
+    sampleOutput: Create one `AudioContext` on first click, route oscillators
+      through `envelopeGain -> masterGain -> ctx.destination`, and ramp down to
+      `0.0001` before calling `osc.stop()`.
+i18n:
+  vi:
+    title: Tổng hợp hiệu ứng âm thanh không cần file ngoài bằng Web Audio API
+    summary: Tạo hiệu ứng âm thanh procedural bằng Web Audio API ngay trên trình
+      duyệt, không tốn dung lượng tải MP3/WAV.

@@ -1,0 +1,34 @@
+id: skill-supabase-postgres-best-practices
+slug: supabase-postgres-best-practices
+type: skill
+title: "Supabase Postgres Best Practices"
+summary: "PostgreSQL schema design, indexing, RLS security, migrations, pgvector, connection pooling, and query tuning rules maintained by Supabase."
+tags: [postgres, sql, supabase, database, performance]
+topics: [databases, code-review]
+publisher: { name: "Supabase", url: "https://github.com/supabase" }
+repoUrl: "https://github.com/supabase/agent-skills"
+path: skills/supabase-postgres-best-practices
+ref: main
+docsUrl: "https://github.com/supabase/agent-skills/tree/main/skills/supabase-postgres-best-practices"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/supabase/agent-skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use before creating or altering PostgreSQL tables, indexes, triggers, migrations, or Row Level Security policies."
+  - "Use when diagnosing slow SQL queries, EXPLAIN plans, lock contention, table bloat, or connection exhaustion."
+howToGet: |
+  1. Install directly with `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` or open `skills/supabase-postgres-best-practices` in `supabase/agent-skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/supabase/agent-skills"
+    note: "Published in official `supabase/agent-skills` (skills/supabase-postgres-best-practices)."
+  - agent: codex
+    evidenceUrl: "https://github.com/supabase/agent-skills"
+    note: "Published in official `supabase/agent-skills` (skills/supabase-postgres-best-practices)."
+related: [skill-supabase, mcp-supabase, prompt-taste-supabase-rls-guardrails]
+i18n:
+  vi:
+    title: "Thực hành chuẩn Postgres từ Supabase"
+    summary: "Quy tắc thiết kế schema PostgreSQL, đánh chỉ mục, bảo mật RLS, migration, pgvector, connection pooling và tối ưu truy vấn do Supabase duy trì."

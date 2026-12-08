@@ -1,0 +1,57 @@
+id: prompt-api-design-review
+slug: api-design-review
+type: prompt
+title: Review a REST API design
+summary: Reviews an endpoint or OpenAPI snippet for naming, status codes, error shape, pagination, idempotency and compatibility, ranked by impact.
+tags: [api, rest, design]
+topics: [code-review, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Catch contract problems before clients depend on them.
+whenToUse:
+  - You are about to publish or change an HTTP API.
+inputs:
+  - An OpenAPI fragment or a list of endpoints with sample requests and responses.
+variables:
+  - { name: spec, label: Endpoints or OpenAPI fragment, kind: textarea, required: true }
+  - { name: clients, label: Who consumes it, kind: text, required: false, placeholder: "e.g. public mobile app" }
+  - { name: breaking, label: Breaking changes allowed, kind: select, required: true, options: [No, Only with a new version, Yes], defaultValue: No }
+template: |
+  Review this HTTP API design. Consumers: {{clients}}. Breaking changes allowed: {{breaking}}.
+
+  Check: resource naming, method semantics, status codes, one consistent error shape,
+  pagination and filtering, idempotency of unsafe retries, authentication and authorization
+  per endpoint, and backward compatibility. Rank findings as Blocker / Should fix / Nice to have,
+  each with the exact endpoint, why it matters and a concrete alternative.
+  Say clearly what you could not judge from the text provided.
+
+  Design:
+  {{spec}}
+outputFormat: Findings grouped by Blocker, Should fix and Nice to have.
+examples:
+  - title: "Order listing and cancellation endpoints"
+    values:
+      spec: |
+        GET /v1/orders?page=1 -> 200 { orders: [...] }
+        POST /v1/orders/cancel { orderId: "ord_123" } -> 200 { ok: true }
+        Errors return { message: "..." } with HTTP 200 on validation failures.
+      clients: "Public web SPA and iOS app"
+      breaking: "No"
+    note: "Highlights HTTP status abuse, missing idempotency keys, and pagination contract gaps without breaking existing clients."
+    sampleOutput: |
+      ### Blocker
+      - **`POST /v1/orders/cancel` validation errors returning HTTP 200:** Returning `200` on invalid requests breaks client retry logic, caches, and monitoring. Switch invalid payloads to `400`/`422` (if no live client branches on `ok: false` over `200`, or introduce under `/v2` if clients depend on it).
+      - **Unsafe retry idempotency on `POST /v1/orders/cancel`:** Require an `Idempotency-Key` header (or model as `PUT /v1/orders/{id}/cancellation`) so mobile retries on flaky networks never trigger duplicate side effects.
+
+      ### Should fix
+      - **`GET /v1/orders?page=1` offset pagination:** Exposed without `limit` cap or total/cursor metadata; add cursor pagination (`cursor`, `nextCursor`, bounded `limit`).
+      - **Error shape:** Document one envelope (`{ error: { code, message, requestId } }`) across all status codes instead of bare `{ message }`.
+
+      ### Could not judge from text
+      - Per-endpoint auth/ownership checks (e.g., whether caller owns `ord_123`).
+i18n:
+  vi:
+    title: "Review thiết kế REST API"
+    summary: "Review endpoint hoặc đoạn OpenAPI về đặt tên, status code, dạng lỗi, phân trang, idempotency và tương thích, xếp theo mức tác động."

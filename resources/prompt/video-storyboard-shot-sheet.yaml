@@ -1,0 +1,79 @@
+id: prompt-video-storyboard-shot-sheet
+slug: video-storyboard-shot-sheet
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+  - Gemini 2.5 Pro
+title: Convert a script into a timed visual storyboard and asset shot sheet
+summary: Break a product launch or explainer script into shot-by-shot visual
+  cues, transition notes, audio sync markers, and fallback still assets.
+tags:
+  - video
+  - storyboard
+  - production
+topics:
+  - video-motion
+  - image-visual
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Align motion coders, video generators, and voiceover scripts on a
+  single timed timeline.
+whenToUse:
+  - Before rendering scenes in HyperFrames, Remotion, or AI video clips.
+inputs:
+  - Product/story concept, target duration, and narration script.
+variables:
+  - name: durationSec
+    label: Total duration (seconds)
+    kind: select
+    required: true
+    options:
+      - 30s product teaser
+      - 60s walkthrough explainer
+      - 15s feature highlight
+    defaultValue: 30s product teaser
+  - name: scriptText
+    label: Voiceover or key beats
+    kind: textarea
+    required: true
+    placeholder: Paste script or bullet points
+template: >-
+  Convert this {{durationSec}} concept into a production-ready timed shot sheet:
+
+
+  {{scriptText}}
+
+
+  For every 3–5 second beat provide: Timecode, Visual / Camera action, On-screen
+  text (<= 6 words), Audio/SFX cue, and Asset source (recorded screen capture,
+  HyperFrames HTML motion, or generated B-roll).
+outputFormat: Markdown production table followed by asset preparation checklist.
+examples:
+  - title: 30s developer tool launch teaser
+    values:
+      durationSec: 30s product teaser
+      scriptText: "Hook: Formatting secrets on untrusted websites leaks keys. Demo:
+        Paste JSON locally in KitLocal, zero network calls. CTA: Bookmark
+        kitlocal.dev."
+    note: Maps visual beats clearly between screen capture and motion cards.
+    sampleOutput: >-
+      | Time | Visual | On-screen text | Source |
+
+      | --- | --- | --- | --- |
+
+      | 00:00–00:05 | Network tab showing zero outbound requests | Runs 100% in
+      browser | Screen capture |
+
+      | 00:05–00:15 | Live JSON error pinpointing line 14 | Instant validation |
+      Screen capture |
+related:
+  - prompt-video-shortfilm-storyboard
+i18n:
+  vi:
+    title: Chuyển kịch bản thành storyboard chia nhịp thời gian và bảng cảnh quay
+    summary: Phân rã kịch bản thành danh sách cảnh quay theo giây, ghi chú chuyển
+      cảnh, nhịp âm thanh và tài nguyên dự phòng.

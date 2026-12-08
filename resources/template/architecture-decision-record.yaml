@@ -1,0 +1,37 @@
+id: tpl-adr
+slug: architecture-decision-record
+type: template
+title: Architecture decision record (ADR)
+summary: A compact ADR that records context, the options considered, the decision and its consequences, so future readers know why.
+tags: [adr, architecture, documentation]
+topics: [documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+templateKind: project-instructions
+fileName: docs/adr/0001-decision.md
+variables:
+  - { name: decision, label: Decision title, kind: text, required: true }
+  - { name: status, label: Status, kind: select, required: true, options: [Proposed, Accepted, Superseded], defaultValue: Proposed }
+content: |
+  # ADR: {{decision}}
+
+  Status: {{status}}
+
+  ## Context
+  The forces and constraints at play.
+
+  ## Options considered
+  1. Option A — pros / cons
+  2. Option B — pros / cons
+
+  ## Decision
+  What we chose, and why.
+
+  ## Consequences
+  What becomes easier, what becomes harder, and what we will revisit.
+i18n:
+  vi:
+    title: "Architecture decision record (ADR)"
+    summary: "ADR gọn ghi lại bối cảnh, các phương án đã xét, quyết định và hệ quả để người đọc sau biết vì sao."

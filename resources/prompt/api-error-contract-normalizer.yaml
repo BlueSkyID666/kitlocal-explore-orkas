@@ -1,0 +1,61 @@
+id: prompt-api-error-contract-normalizer
+slug: api-error-contract-normalizer
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Standardize API errors to RFC 9457 Problem Details
+summary: Convert inconsistent API error handlers into a clean RFC 9457 `application/problem+json` contract with safe user messages, field validation pointers, and zero internal leaks.
+tags: [rest-api, rfc-9457, error-handling, security]
+topics: [code-review, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Give frontend clients and API integrators one predictable, debuggable error envelope without leaking SQL errors, stack traces, or internal hostnames.
+whenToUse:
+  - Different endpoints return mismatched error JSON shapes (`{ error }`, `{ message }`, raw 500 text).
+  - Security review flagged internal exception strings or stack traces leaking in HTTP responses.
+inputs:
+  - Framework/language and current error responses or exception handler code.
+variables:
+  - { name: framework, label: Backend framework, kind: select, required: true, options: [Next.js Route Handlers (TypeScript), Spring Boot 3 (Java), FastAPI (Python), Go net/http], defaultValue: Next.js Route Handlers (TypeScript) }
+  - { name: currentHandlers, label: Current error responses or handler code, kind: textarea, required: true, placeholder: "Paste current error handling snippets or sample error JSON" }
+template: |
+  You are a senior API platform engineer standardizing HTTP error contracts on {{framework}} using RFC 9457 (`application/problem+json`).
+
+  Current handlers / error shapes:
+  ```
+  {{currentHandlers}}
+  ```
+
+  Deliver:
+  1. **Security Leak Audit:** Flag any place where raw exception messages, SQL errors, file paths, or upstream bodies leak to callers.
+  2. **Canonical Problem Details Schema:** Define the `application/problem+json` shape including `type`, `title`, `status`, `detail`, `instance`, `code` (stable machine code), `requestId`, and optional `errors[]` for field-level validation issues.
+  3. **Drop-In Helper Implementation:** Provide idiomatic {{framework}} code that maps validation, auth, rate-limit, and unexpected 500 errors safely.
+  4. **Example Payloads:** Show exact JSON examples for `400 Validation Failed`, `404 Not Found`, and `429 Rate Limited`.
+outputFormat: "Markdown with: (1) Leak audit, (2) Canonical JSON schema & examples, and (3) Idiomatic helper code for the selected framework."
+examples:
+  - title: Next.js route handler error helper
+    values:
+      framework: Next.js Route Handlers (TypeScript)
+      currentHandlers: "catch (err: any) {\n  return NextResponse.json({ error: err.message, stack: err.stack }, { status: 500 });\n}"
+    note: Strips stack trace & raw exception leakage while exposing correlation `requestId` for server logs.
+    sampleOutput: |
+      ```json
+      {
+        "type": "https://api.example.com/problems/validation-error",
+        "title": "Validation failed",
+        "status": 400,
+        "code": "INVALID_INPUT",
+        "detail": "One or more request fields failed validation.",
+        "requestId": "req_01J9X7K2M4",
+        "errors": [
+          { "field": "email", "reason": "Must be a valid email address" }
+        ]
+      }
+      ```
+related: [prompt-api-design-review, wf-api-contract-to-openapi-and-tests, wf-review-spring-boot-api]
+i18n:
+  vi:
+    title: "Chuẩn hóa lỗi API theo chuẩn RFC 9457 Problem Details"
+    summary: "Gom các kiểu trả lỗi API rời rạc về một định dạng application/problem+json chuẩn mực, hỗ trợ lỗi từng trường và chặn rò rỉ stack trace nội bộ."

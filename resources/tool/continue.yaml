@@ -1,0 +1,24 @@
+id: tool-continue
+slug: continue
+type: tool
+title: "Continue"
+summary: "An open-source AI code assistant for your IDE: chat, edit and automate with the models you choose."
+tags: [coding-assistant, ide, open-source]
+topics: [agent-building]
+publisher: { name: "Continue", url: "https://github.com/continuedev" }
+docsUrl: "https://github.com/continuedev/continue"
+jobs: [AI assistance inside the editor]
+platforms: [VS Code, JetBrains, CLI]
+languages: [Multi-language]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+cost:
+  model: open-source
+  evidenceUrl: "https://github.com/continuedev/continue"
+  checkedAt: "2026-12-04"
+  note: "Apache-2.0 open-source IDE assistant; free to run with bring-your-own API keys or local models."
+related: []
+i18n:
+  vi:
+    title: "Continue"
+    summary: "Trợ lý code AI mã nguồn mở cho IDE: trò chuyện, chỉnh sửa và tự động hóa với mô hình do bạn chọn."

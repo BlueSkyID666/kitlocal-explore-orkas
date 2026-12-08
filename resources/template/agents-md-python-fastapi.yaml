@@ -1,0 +1,57 @@
+id: tpl-agents-md-python-fastapi
+slug: agents-md-python-fastapi
+type: template
+title: AGENTS.md for a Python & FastAPI service
+summary: "A starting AGENTS.md for modern Python and FastAPI repositories: uv or Poetry commands, async route boundaries, Pydantic v2 validation, and test hygiene."
+tags: [agents-md, python, fastapi, pytest, instructions]
+topics: [agent-building, testing]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+docsUrl: "https://agents.md/"
+compatibility:
+  - agent: codex
+    evidenceUrl: https://developers.openai.com/codex/guides/agents-md
+    note: OpenAI Codex reads AGENTS.md repository guidance automatically at session start.
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    note: GitHub Copilot coding agent reads repository AGENTS.md guidance.
+related: [lib-pydantic-ai, lib-fastmcp, tool-claude-code]
+templateKind: agents-md
+fileName: AGENTS.md
+variables:
+  - { name: serviceName, label: Service name, kind: text, required: true, placeholder: "billing-api" }
+  - { name: pythonVersion, label: Python version, kind: text, required: true, defaultValue: "3.13" }
+  - { name: packageRunner, label: Environment runner, kind: select, required: true, options: [uv run, poetry run, pytest], defaultValue: "uv run" }
+  - { name: testCommand, label: Test command, kind: text, required: true, defaultValue: "uv run pytest -q" }
+  - { name: checkCommand, label: Lint and type-check command, kind: text, required: true, defaultValue: "uv run ruff check . && uv run mypy src" }
+  - { name: extraRules, label: Extra service rules, kind: textarea, required: false, placeholder: "One project-specific constraint per line" }
+content: |
+  # {{serviceName}}: agent guide
+
+  Python {{pythonVersion}} FastAPI service. Run tools through `{{packageRunner}}`.
+
+  ## Commands
+  - Test suite: `{{testCommand}}`
+  - Lint and static types: `{{checkCommand}}`
+  Always run targeted pytest modules and static checks before marking a task complete.
+
+  ## Architecture & async boundaries
+  - Route handlers validate request/response contracts with Pydantic v2 models; never return raw ORM rows.
+  - Keep blocking I/O out of `async def` endpoints; use async drivers or explicit threadpool helpers.
+  - Database transactions belong in service/use-case functions, not HTTP dependencies or routers.
+  - External HTTP calls must set explicit timeouts and validate upstream payloads before use.
+
+  ## Safety & working agreement
+  - Never log bearer tokens, API keys, database URLs or raw customer PII.
+  - Schema changes require an Alembic migration; never edit committed migrations in place.
+  - Keep diffs surgical; do not reformat unrelated modules or upgrade dependencies unprompted.
+  - Do not commit, push or deploy without explicit confirmation.
+
+  ## Service-specific rules
+  {{extraRules}}
+i18n:
+  vi:
+    title: "AGENTS.md cho dịch vụ Python & FastAPI"
+    summary: "AGENTS.md khởi đầu cho dự án Python và FastAPI hiện đại: lệnh uv/Poetry, ranh giới bất đồng bộ, chuẩn kiểm dữ liệu Pydantic v2 và quy tắc kiểm thử."

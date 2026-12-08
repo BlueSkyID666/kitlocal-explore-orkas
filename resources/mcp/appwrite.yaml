@@ -1,0 +1,43 @@
+id: mcp-appwrite
+slug: appwrite
+type: mcp
+title: Appwrite Backend MCP Server
+summary: Official Appwrite MCP server enabling coding agents to manage Appwrite databases, collections, users, storage buckets, and serverless functions.
+serverName: io.github.appwrite/mcp
+requiresAuth: yes
+tags:
+  - appwrite
+  - baas
+  - database
+  - auth
+  - storage
+topics:
+  - databases
+  - devops
+useCases:
+  - Create Appwrite collections, attributes, and indexes directly from your IDE.
+  - Inspect Appwrite functions, deployments, and user records during development.
+publisher:
+  name: appwrite
+  url: https://github.com/appwrite
+sourceUrl: https://github.com/appwrite/mcp
+docsUrl: https://github.com/appwrite/mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/appwrite/mcp
+    language: bash
+    content: claude mcp add appwrite-zero -- uvx mcp-server-appwrite
+i18n:
+  vi:
+    title: Appwrite Backend MCP Server
+    summary: MCP server chính thức của Appwrite giúp coding agent quản lý cơ sở dữ liệu, collection, người dùng, storage bucket và serverless function trên Appwrite.
+  es:
+    title: Appwrite Backend MCP Server
+    summary: Servidor MCP oficial de Appwrite para que los agentes gestionen bases de datos, colecciones, usuarios, buckets de almacenamiento y funciones serverless.

@@ -1,0 +1,35 @@
+id: skill-web-performance-audit
+slug: web-performance-audit
+type: skill
+title: Web performance audit
+summary: Use loading and interaction measurements to prioritize the changes most
+  likely to improve a slow page.
+tags:
+  - performance
+  - web-vitals
+topics:
+  - vibe-coding-ui
+publisher:
+  name: addyosmani
+  url: https://github.com/addyosmani
+repoUrl: https://github.com/addyosmani/web-quality-skills
+path: skills/performance
+ref: main
+docsUrl: https://github.com/addyosmani/web-quality-skills/blob/main/skills/performance/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/addyosmani/web-quality-skills/blob/main/skills/performance/SKILL.md
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You have a page that feels slow and need evidence to choose what to fix
+    first.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Kiểm tra hiệu năng web
+    summary: Dùng số đo tải trang và tương tác để ưu tiên các thay đổi có thể cải
+      thiện một trang tải chậm.

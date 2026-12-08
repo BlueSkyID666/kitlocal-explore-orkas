@@ -1,0 +1,33 @@
+id: skill-figma-implement-design
+slug: figma-implement-design
+type: skill
+status: unpublished
+title: Figma Implement Design
+summary: "Design-to-code implementation workflow that inspects Figma URLs and translates layout specs, tokens, and components into production frontend code."
+tags: [figma, design-to-code, ui, frontend, components]
+topics: [web-frontend]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/figma-implement-design
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/figma-implement-design"
+# Non-SPDX custom terms in upstream LICENSE.txt (Figma Developer Terms)
+license: { spdxId: null, name: "Figma Developer Terms", url: "https://www.figma.com/legal/developer-terms/", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when translating a shared Figma frame or component link into semantic HTML/CSS or React components.
+  - Use alongside your repository's existing design tokens to keep generated UI consistent with visual specs.
+howToGet: |
+  1. Open `skills/.curated/figma-implement-design` in `openai/skills`.
+  2. Copy the folder into your project's skills directory.
+  3. Check `SKILL.md` for required Figma access or companion MCP configuration.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-frontend-design, skill-web-design-guidelines, mcp-figma]
+i18n:
+  vi:
+    title: "Figma Implement Design"
+    summary: "Quy trình chuyển thiết kế từ liên kết Figma thành mã nguồn frontend sát thông số bố cục, token màu sắc và component thực tế."

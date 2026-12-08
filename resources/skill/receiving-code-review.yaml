@@ -1,0 +1,34 @@
+id: skill-receiving-code-review
+slug: receiving-code-review
+type: skill
+title: Receiving Code Review
+summary: "Workflow skill for evaluating review comments technically, verifying suggested changes against codebase invariants, and avoiding blind acceptance of regressions."
+tags: [code-review, pull-requests, collaboration, quality]
+topics: [code-review]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/receiving-code-review
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/receiving-code-review"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when addressing pull request review feedback before modifying code.
+  - Use when review comments are ambiguous or conflict with existing tests or architecture rules.
+howToGet: |
+  1. Open `skills/receiving-code-review` in `obra/superpowers`.
+  2. Copy the folder into your workspace's agent skills directory.
+  3. Read `SKILL.md` before enabling it.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Published in `obra/superpowers`.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Published in `obra/superpowers`.
+related: [skill-requesting-code-review]
+i18n:
+  vi:
+    title: "Receiving Code Review"
+    summary: "Skill hướng dẫn đánh giá phản hồi code review trên cơ sở kỹ thuật, kiểm chứng thay đổi với hệ thống hiện có thay vì áp dụng mù quáng."

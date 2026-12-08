@@ -1,0 +1,38 @@
+id: mcp-spotify
+slug: spotify
+type: mcp
+title: Spotify Playback & Playlists MCP
+summary: Open-source Spotify MCP server allowing AI assistants to search tracks, inspect listening history, curate playlists, and control playback.
+serverName: io.github.varunneal/spotify-mcp
+requiresAuth: yes
+tags:
+  - spotify
+  - music
+  - playlists
+  - audio
+  - playback
+topics:
+  - audio-music
+  - productivity
+useCases:
+  - Build focus coding playlists by mood, BPM, or genre via natural language.
+  - Control Spotify playback and queue tracks without leaving your AI workspace.
+publisher:
+  name: varunneal
+  url: https://github.com/varunneal
+sourceUrl: https://github.com/varunneal/spotify-mcp
+docsUrl: https://github.com/varunneal/spotify-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Spotify Playback & Playlists MCP
+    summary: MCP server Spotify mã nguồn mở cho phép trợ lý AI tìm bài hát, xem lịch sử nghe nhạc, tạo danh sách phát và điều khiển trình phát nhạc.
+  es:
+    title: Spotify Playback & Playlists MCP
+    summary: Servidor MCP open-source de Spotify que permite buscar pistas, revisar historial de reproducción, crear listas y controlar la reproducción musical.

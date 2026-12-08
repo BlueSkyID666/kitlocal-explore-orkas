@@ -1,0 +1,38 @@
+id: mcp-pixelle-comfyui
+slug: pixelle-comfyui
+type: mcp
+title: Pixelle ComfyUI Multimodal MCP
+summary: Open-source multimodal AIGC MCP server turning ComfyUI image, video, and audio generation workflows into callable MCP tools.
+serverName: io.github.ATH-MaaS/Pixelle-MCP
+requiresAuth: unknown
+tags:
+  - comfyui
+  - image-generation
+  - video
+  - multimodal
+  - aigc
+topics:
+  - image-visual
+  - video-motion
+useCases:
+  - Trigger local ComfyUI Flux/SDXL image pipelines directly from an AI chat.
+  - Batch-generate visual assets and storyboards inside creative workflows.
+publisher:
+  name: ATH-MaaS
+  url: https://github.com/ATH-MaaS
+sourceUrl: https://github.com/ATH-MaaS/Pixelle-MCP
+docsUrl: https://github.com/ATH-MaaS/Pixelle-MCP
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Pixelle ComfyUI Multimodal MCP
+    summary: MCP server đa phương thức mã nguồn mở biến các workflow tạo ảnh, video và âm thanh trên ComfyUI thành MCP tool có thể gọi trực tiếp từ AI agent.
+  es:
+    title: Pixelle ComfyUI Multimodal MCP
+    summary: Servidor MCP multimodal open-source que convierte flujos de generación de imagen, video y audio de ComfyUI en herramientas MCP invocables.

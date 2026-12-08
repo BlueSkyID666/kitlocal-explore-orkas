@@ -1,0 +1,55 @@
+id: mcp-tidb
+slug: tidb
+type: mcp
+title: TiDB Distributed SQL MCP
+summary: MCP server for TiDB distributed MySQL-compatible databases supporting schema exploration and SQL execution across TiDB Cloud and self-hosted clusters.
+serverName: io.github.c4pt0r/mcp-server-tidb
+requiresAuth: unknown
+tags:
+  - tidb
+  - distributed-sql
+  - mysql
+  - htap
+topics:
+  - databases
+  - devops
+useCases:
+  - Explore tables and run HTAP SQL queries on TiDB clusters.
+  - Debug distributed query plans and schemas from coding agents.
+publisher:
+  name: c4pt0r
+  url: https://github.com/c4pt0r
+sourceUrl: https://github.com/c4pt0r/mcp-server-tidb
+docsUrl: https://github.com/c4pt0r/mcp-server-tidb
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/c4pt0r/mcp-server-tidb
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "tidb": {
+            "command": "uv",
+            "args": [
+              "--directory",
+              "/path/to/mcp-server-tidb",
+              "run",
+              "src/main.py"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: TiDB Distributed SQL MCP
+    summary: MCP server cho cơ sở dữ liệu phân tán TiDB tương thích MySQL, hỗ trợ khám phá schema và chạy SQL trên TiDB Cloud lẫn cụm tự vận hành.
+  es:
+    title: TiDB Distributed SQL MCP
+    summary: Servidor MCP para bases de datos distribuidas TiDB compatibles con MySQL, con exploración de esquemas y ejecución SQL en TiDB Cloud y clústeres propios.

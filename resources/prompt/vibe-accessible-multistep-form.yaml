@@ -1,0 +1,91 @@
+id: prompt-vibe-accessible-multistep-form
+slug: vibe-accessible-multistep-form
+type: prompt
+title: Accessible multistep form plan
+summary: Define form steps, validation, focus and error recovery across the client and server.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Define form steps, validation, focus and error recovery across the client and server.
+inputs:
+  - Flow
+  - Inputs
+  - Server failure
+variables:
+  - name: purpose
+    label: Flow
+    kind: select
+    required: true
+    options:
+      - Workshop registration
+      - Equipment loan request
+    defaultValue: Workshop registration
+  - name: fields
+    label: Inputs
+    kind: select
+    required: true
+    options:
+      - Name, email, workshop, access needs
+      - Name, equipment, pickup date and return date
+    defaultValue: Name, email, workshop, access needs
+  - name: failure
+    label: Server failure
+    kind: select
+    required: true
+    options:
+      - The workshop reaches capacity after selection
+      - Equipment becomes unavailable for selected dates
+    defaultValue: The workshop reaches capacity after selection
+template: >
+  Sketch a three-step form with direct labels and predictable state. Validate each step before proceeding
+  and run authoritative validation on the server when submitting. Associate field errors with inputs and
+  use a polite status region for step changes. Provide a focused error summary for server errors and
+  retain entered values when users go back or retry.
+
+
+  Inputs
+
+  Flow: {{purpose}}
+
+  Inputs: {{fields}}
+
+  Server failure: {{failure}}
+
+
+  Return a step map, a validation contract, an error-recovery path and a focused TSX excerpt.
+outputFormat: a step map, a validation contract, an error-recovery path and a focused TSX excerpt.
+examples:
+  - title: Workshop registration
+    values:
+      purpose: Workshop registration
+      fields: Name, email, workshop, access needs
+      failure: The workshop reaches capacity after selection
+    sampleOutput: >-
+      1 Contact: name and email. 2 Workshop: session choice and optional access needs. 3 Review and
+      submit. Move focus to each step heading.
+
+      On capacity error, focus an error summary, link to workshop choice and leave other entries intact.
+      Announce “Step 2 of 3” after navigating back.
+    previewAsset: /explore/previews/vibe-accessible-multistep-form.svg
+  - title: Equipment loan
+    values:
+      purpose: Equipment loan request
+      fields: Name, equipment, pickup date and return date
+      failure: Equipment becomes unavailable for selected dates
+    sampleOutput: "1 Borrower. 2 Equipment and dates: require pickup≤return on client and server. 3 Review.
+      On server conflict show “This item is unavailable for those dates” with a shortcut to the date
+      fields. Preserve the borrower and selected item. Keep inactive steps out of the tab order."
+i18n:
+  vi:
+    title: Thiết kế biểu mẫu nhiều bước dễ tiếp cận
+    summary: Xác định bước nhập, kiểm tra dữ liệu, tiêu điểm và cách xử lý lỗi ở máy khách lẫn máy chủ.

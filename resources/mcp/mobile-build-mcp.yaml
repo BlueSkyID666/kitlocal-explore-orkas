@@ -1,0 +1,55 @@
+id: mcp-mobile-build-mcp
+slug: mobile-build-mcp
+type: mcp
+title: Sentry MobileBuildMCP (Xcode & Android)
+summary: Sentry-maintained MCP server and CLI providing build, simulator, emulator, log inspection, and UI automation tools for iOS and Android coding agents.
+serverName: io.github.getsentry/MobileBuildMCP
+requiresAuth: unknown
+tags:
+  - ios
+  - android
+  - xcode
+  - mobile
+  - sentry
+topics:
+  - testing
+  - debugging
+useCases:
+  - Build, run, and inspect iOS Simulator and Android Emulator apps from coding agents.
+  - Capture crash logs and run mobile test suites inside an autonomous loop.
+publisher:
+  name: getsentry
+  url: https://github.com/getsentry
+sourceUrl: https://github.com/getsentry/MobileBuildMCP
+docsUrl: https://github.com/getsentry/MobileBuildMCP
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/getsentry/MobileBuildMCP
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mobilebuildmcp": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "mobilebuildmcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Sentry MobileBuildMCP (Xcode & Android)
+    summary: MCP server và CLI do Sentry duy trì cung cấp công cụ build, giả lập simulator/emulator, đọc log và kiểm thử UI cho phát triển ứng dụng iOS và Android.
+  es:
+    title: Sentry MobileBuildMCP (Xcode y Android)
+    summary: Servidor MCP y CLI mantenido por Sentry para compilar, controlar simuladores/emuladores, inspeccionar logs y automatizar UI en iOS y Android.

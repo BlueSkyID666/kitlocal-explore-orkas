@@ -1,0 +1,44 @@
+id: tpl-gemini-md-starter
+slug: gemini-md-starter
+type: template
+title: GEMINI.md project context starter
+summary: "Concise GEMINI.md instruction file for Gemini CLI capturing repository commands, architectural boundaries, and verification expectations."
+tags: [gemini-cli, gemini-md, instructions, project-memory]
+topics: [agent-building, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+docsUrl: "https://geminicli.com/docs/cli/gemini-md/"
+related: [plugin-gemini-security-extension, plugin-gemini-code-review-extension]
+templateKind: project-instructions
+fileName: GEMINI.md
+compatibility:
+  - agent: gemini-cli
+    evidenceUrl: https://geminicli.com/docs/cli/gemini-md/
+    note: Gemini CLI automatically loads GEMINI.md files hierarchically from ~/.gemini/ and workspace directories.
+variables:
+  - { name: projectName, label: Project name, kind: text, required: true }
+  - { name: stackSummary, label: Primary stack, kind: text, required: true, defaultValue: "TypeScript, Node.js, PostgreSQL" }
+  - { name: testCommand, label: Test command, kind: text, required: true, defaultValue: "npm test" }
+  - { name: lintCommand, label: Lint & build command, kind: text, required: true, defaultValue: "npm run lint && npm run build" }
+content: |
+  # {{projectName}}
+
+  Stack: {{stackSummary}}.
+
+  ## Verification commands
+  - Tests: `{{testCommand}}`
+  - Lint and build: `{{lintCommand}}`
+
+  Run the commands relevant to changed modules before finishing a task and report the actual output.
+
+  ## Working rules
+  - Inspect existing modules and conventions before introducing new abstractions.
+  - Keep changes scoped to the user request without unrelated formatting diffs.
+  - Never hardcode credentials, tokens, or private endpoints in source files or tests.
+  - Ask before installing new dependencies or modifying deployment configuration.
+i18n:
+  vi:
+    title: "GEMINI.md khởi đầu cho ngữ cảnh dự án"
+    summary: "Tệp hướng dẫn GEMINI.md ngắn gọn cho Gemini CLI mô tả lệnh kiểm tra dự án, ranh giới kiến trúc và yêu cầu xác minh."

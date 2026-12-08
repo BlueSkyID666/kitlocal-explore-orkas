@@ -1,0 +1,50 @@
+id: mcp-rootly-incidents
+slug: rootly-incidents
+type: mcp
+title: Rootly Incident Management MCP
+summary: Official Rootly MCP server for querying active incidents, on-call schedules, timelines, and drafting SRE postmortems inside AI workflows.
+serverName: io.github.rootlyhq/rootly-mcp-server
+requiresAuth: yes
+tags:
+  - rootly
+  - incidents
+  - on-call
+  - sre
+  - postmortem
+topics:
+  - devops
+  - productivity
+useCases:
+  - Pull active incident timelines and action items into Claude or Cursor.
+  - Draft structured SRE postmortems from Rootly incident logs.
+publisher:
+  name: rootlyhq
+  url: https://github.com/rootlyhq
+sourceUrl: https://github.com/rootlyhq/rootly-mcp-server
+docsUrl: https://github.com/rootlyhq/rootly-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/rootlyhq/rootly-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "rootly": {
+            "url": "https://mcp.rootly.com/mcp"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Rootly Incident Management MCP
+    summary: MCP server chính thức của Rootly để tra cứu sự cố đang diễn ra, lịch trực on-call, dòng thời gian xử lý và soạn báo cáo postmortem SRE.
+  es:
+    title: Rootly Incident Management MCP
+    summary: Servidor MCP oficial de Rootly para consultar incidentes activos, turnos de guardia, líneas de tiempo y redactar postmortems SRE en flujos con IA.

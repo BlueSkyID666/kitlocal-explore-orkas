@@ -1,0 +1,34 @@
+id: mcp-imessage-macos
+slug: imessage-macos
+type: mcp
+title: macOS iMessage Query MCP
+summary: Read-safe macOS FastMCP server allowing AI assistants to search local iMessage conversations, attachments, and contact threads.
+serverName: io.github.hannesrudolph/imessage-query-fastmcp-mcp-server
+requiresAuth: unknown
+tags:
+  - imessage
+  - macos
+  - apple
+  - sqlite
+  - messages
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Find shared links, addresses, or dates buried in past iMessage threads.
+  - Summarize recent project chats locally on macOS.
+publisher:
+  name: hannesrudolph
+  url: https://github.com/hannesrudolph
+sourceUrl: https://github.com/hannesrudolph/imessage-query-fastmcp-mcp-server
+docsUrl: https://github.com/hannesrudolph/imessage-query-fastmcp-mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: macOS iMessage Query MCP
+    summary: MCP server FastMCP an toàn trên macOS cho phép trợ lý AI tìm kiếm lịch sử hội thoại iMessage, tệp đính kèm và danh bạ cục bộ.
+  es:
+    title: macOS iMessage Query MCP
+    summary: Servidor FastMCP de lectura segura para macOS que permite a asistentes buscar conversaciones locales de iMessage, adjuntos e hilos de contactos.

@@ -1,0 +1,35 @@
+id: skill-huashu-motion
+slug: huashu-motion
+type: skill
+title: Huashu Motion
+summary: Develop editable motion graphics from a creative brief and use
+  frame-level feedback to steer revisions.
+tags:
+  - motion-graphics
+  - animation
+topics:
+  - video-motion
+publisher:
+  name: alchaincyf
+  url: https://github.com/alchaincyf
+repoUrl: https://github.com/alchaincyf/huashu-motion
+path: skills/huashu-motion
+ref: main
+docsUrl: https://github.com/alchaincyf/huashu-motion/blob/main/skills/huashu-motion/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/alchaincyf/huashu-motion#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You need an explainer with editable timing and want to review specific
+    frames.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Đồ họa chuyển động với Huashu Motion
+    summary: Phát triển đồ họa chuyển động có thể chỉnh sửa từ yêu cầu sáng tạo và
+      góp ý theo từng khung hình.

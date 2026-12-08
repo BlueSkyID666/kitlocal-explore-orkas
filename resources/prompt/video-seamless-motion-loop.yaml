@@ -1,0 +1,106 @@
+id: prompt-video-seamless-motion-loop
+slug: video-seamless-motion-loop
+type: prompt
+title: Seamless motion background loop
+summary: Design a short loop with matching boundary frames and quiet space for overlaid text.
+tags:
+  - video
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+  - Runway Gen-4.5
+purpose: Design a short loop with matching boundary frames and quiet space for overlaid text.
+inputs:
+  - Motion motif
+  - Duration
+  - Quiet area
+  - Palette
+variables:
+  - name: motif
+    label: Motion motif
+    kind: select
+    required: true
+    options:
+      - Three overlapping line rings
+      - A set of floating paper ribbons
+    defaultValue: Three overlapping line rings
+  - name: cycle
+    label: Duration
+    kind: select
+    required: true
+    options:
+      - 4 seconds
+      - 6 seconds
+    defaultValue: 4 seconds
+  - name: placement
+    label: Quiet area
+    kind: select
+    required: true
+    options:
+      - Left third for a web headline
+      - Middle third for a vertical title
+    defaultValue: Left third for a web headline
+  - name: palette
+    label: Palette
+    kind: select
+    required: true
+    options:
+      - Indigo and chalk
+      - Sage and cream
+    defaultValue: Indigo and chalk
+template: >
+  Describe a motion loop with a locked camera, predictable motion and a clear loop boundary. Use matching
+  pose, lighting and velocity at the beginning and end. Put the busiest motion away from the overlay
+  area. Provide a seam check the editor can perform by playing a double repeat.
+
+
+  Inputs
+
+  Motion motif: {{motif}}
+
+  Duration: {{cycle}}
+
+  Quiet area: {{placement}}
+
+  Palette: {{palette}}
+
+
+  Return one generator prompt and a three-point loop verification checklist.
+outputFormat: one generator prompt and a three-point loop verification checklist.
+examples:
+  - title: Indigo rings
+    values:
+      motif: Three overlapping line rings
+      cycle: 4 seconds
+      placement: Left third for a web headline
+      palette: Indigo and chalk
+    sampleOutput: >-
+      4 s: Three fine indigo rings on chalk trace a slow clockwise rotation on the right of a locked
+      frame. Start and end at the same angle and angular speed. Leave the left third still and low
+      contrast.
+
+      Check: boundary angle matches, speed is constant, and the headline zone stays clear.
+    previewAsset: /explore/previews/video-seamless-motion-loop.svg
+  - title: Sage paper
+    values:
+      motif: A set of floating paper ribbons
+      cycle: 6 seconds
+      placement: Middle third for a vertical title
+      palette: Sage and cream
+    sampleOutput: >-
+      6 s: Two cream paper ribbons enter from opposite sides, bend along an oval path and return to their
+      initial pose at a matching speed. Lock the sage background and keep the middle third quiet.
+
+      Check: no seam in position, no exposure drift, and no edge crosses the title zone.
+i18n:
+  vi:
+    title: Vòng lặp nền chuyển động liền mạch
+    summary: Thiết kế vòng lặp ngắn có khung đầu và cuối khớp nhau, chừa vùng thoáng đặt chữ.

@@ -1,0 +1,34 @@
+id: skill-open-seo-audit
+slug: open-seo-audit
+type: skill
+title: SEO audit with Search Console and GA4
+summary: Use first-party search and analytics data to investigate index
+  coverage, weak click-through and declining pages.
+tags:
+  - seo
+  - search-console
+topics:
+  - seo-growth
+publisher:
+  name: Ryze-AI-Adgent
+  url: https://github.com/Ryze-AI-Adgent
+repoUrl: https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills
+path: skills/seo-audit
+ref: main
+docsUrl: https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills/blob/main/skills/seo-audit/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You can connect Search Console and GA4 for the site being audited.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Kiểm tra SEO bằng Search Console và GA4
+    summary: Dùng dữ liệu tìm kiếm và phân tích trực tiếp để rà soát độ phủ lập chỉ
+      mục, tỷ lệ nhấp thấp và trang đang suy giảm.

@@ -1,0 +1,40 @@
+id: tpl-ui-accessibility-rules
+slug: ui-accessibility-rules
+type: template
+title: Frontend accessibility & responsive UI rules
+summary: "Reusable UI quality rules covering WCAG AA contrast, keyboard navigation, semantic landmarks, focus rings, and mobile overflow prevention."
+tags: [accessibility, a11y, frontend, rules, ui]
+topics: [vibe-coding-ui, web-frontend, testing]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-27
+editorialUpdatedAt: 2026-11-27
+related: [skill-web-accessibility-audit, tpl-agents-md-nextjs]
+templateKind: rules
+fileName: rules/ui-accessibility.md
+variables:
+  - { name: componentGlob, label: UI component glob, kind: text, required: true, defaultValue: "src/components/**/*.tsx" }
+  - { name: contrastStandard, label: Contrast target, kind: select, required: true, options: [WCAG 2.2 AA, WCAG 2.2 AAA], defaultValue: "WCAG 2.2 AA" }
+  - { name: minTouchTargetPx, label: Minimum touch target (px), kind: number, required: true, defaultValue: "44" }
+content: |
+  ---
+  description: Accessible, keyboard-safe and responsive UI rules
+  globs: "{{componentGlob}}"
+  ---
+
+  # UI & Accessibility Rules ({{contrastStandard}})
+
+  ## Semantics & keyboard flow
+  - Every interactive element must be a native `<button type="button">`, `<a>`, or form control with an accessible name.
+  - Every `<input>`, `<textarea>`, and select requires an associated `<label>` or `aria-label` plus visible `:focus-visible` outlines.
+  - Scrollable code blocks and wide data tables require `role="region"`, `aria-label`, and `tabIndex={0}`.
+  - Dialogs and drawers must trap/restore focus cleanly and close on `Escape`.
+
+  ## Contrast, touch & motion
+  - Maintain {{contrastStandard}} contrast ratios (at least 4.5:1 for normal text and 3:1 for UI boundaries) in both light and dark themes.
+  - Ensure coarse-pointer touch targets are at least {{minTouchTargetPx}}px tall/wide.
+  - Respect `prefers-reduced-motion` and verify zero horizontal page overflow from 375px mobile up to desktop viewports.
+i18n:
+  vi:
+    title: "Quy tắc trợ năng & giao diện đáp ứng cho Frontend"
+    summary: "Bộ quy tắc chất lượng giao diện dùng lại gồm độ tương phản WCAG AA, điều hướng bàn phím, thẻ ngữ nghĩa và chống tràn ngang trên di động."

@@ -1,0 +1,43 @@
+id: mcp-webflow
+slug: webflow
+type: mcp
+title: Webflow MCP Server
+summary: "Webflow's official MCP server for inspecting sites, managing CMS collections, updating content items, and working with Webflow Designer APIs."
+serverName: com.webflow/mcp-server
+requiresAuth: yes
+tags: [ webflow, cms, web, design, frontend ]
+topics: [ web-frontend, documentation ]
+useCases:
+  - Inspect Webflow CMS collection schemas and bulk-draft structured items from an AI assistant.
+  - Audit site pages, custom domains, and metadata without manually clicking through dashboards.
+publisher: { name: Webflow, url: "https://github.com/webflow" }
+sourceUrl: "https://github.com/webflow/mcp-server"
+docsUrl: "https://github.com/webflow/mcp-server"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/webflow/mcp-server/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-figma, mcp-sanity ]
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: "https://github.com/webflow/mcp-server"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "webflow": {
+            "command": "npx",
+            "args": ["-y", "webflow-mcp-server@latest"],
+            "env": {
+              "WEBFLOW_TOKEN": "<YOUR_WEBFLOW_API_TOKEN>"
+            }
+          }
+        }
+      }
+    note: "Requires a Webflow site or workspace API token configured locally."
+i18n:
+  vi:
+    title: "Webflow MCP Server"
+    summary: "MCP server chính thức của Webflow giúp kiểm tra trang web, quản lý bộ sưu tập CMS và cập nhật nội dung qua API."
+  es:
+    title: Webflow MCP Server
+    summary: Servidor MCP oficial de Webflow para inspeccionar sitios, gestionar colecciones CMS, actualizar elementos de contenido y operar las APIs de Webflow Designer.

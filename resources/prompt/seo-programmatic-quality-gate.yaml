@@ -1,0 +1,71 @@
+id: prompt-seo-programmatic-quality-gate
+slug: seo-programmatic-quality-gate
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Enforce anti-thin-content quality gates for directory pages
+summary: Define measurable uniqueness, intro-copy, and structured data gates
+  before a programmatic collection or tag route becomes indexable (`index` vs
+  `noindex`).
+tags:
+  - seo
+  - programmatic-seo
+  - quality-gate
+topics:
+  - seo-growth
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Prevent thin faceted pages from dragging down site-wide crawl quality.
+whenToUse:
+  - Adding new tag, stack, or filtered category landing pages.
+inputs:
+  - Page template modules and minimum data thresholds.
+variables:
+  - name: templateKind
+    label: Programmatic page type
+    kind: text
+    required: true
+    placeholder: Curated stack / collection pages (/explore/collections/[id])
+  - name: currentFields
+    label: Fields currently rendered
+    kind: textarea
+    required: true
+    placeholder: Title, 2-sentence summary, list of 4–18 resources, JSON-LD
+template: >-
+  Design a strict programmatic SEO quality gate for `{{templateKind}}`.
+
+
+  Current page fields:
+
+  {{currentFields}}
+
+
+  Define: (1) Minimum unique item count + human-written intro word floor before
+  removing `noindex`, (2) Required unique explanatory blocks that cannot be
+  copy-pasted across siblings, and (3) Automated unit test assertions to guard
+  the threshold in CI.
+outputFormat: Concrete indexation checklist + automated test specification.
+examples:
+  - title: Collection page indexation gate
+    values:
+      templateKind: /explore/collections/[id]
+      currentFields: Title, description, 80-150 word editorial intro, >= 4 published resources
+    note: Aligns editorial threshold directly with automated Vitest checks.
+    sampleOutput: >-
+      - **Gate:** Require `resourceIds.length >= 4` (all published) and
+      `wordCount(intro) >= 80`.
+
+      - **CI Test:** Assert every collection in `seed/index.json` satisfies both
+      invariants or fails build.
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Thiết lập tiêu chuẩn chống nội dung mỏng cho trang danh mục tự động
+    summary: Đặt ngưỡng kiểm định chất lượng nội dung tối thiểu trước khi cho phép
+      trang bộ sưu tập hoặc trang thẻ được lập chỉ mục.

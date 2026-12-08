@@ -1,0 +1,48 @@
+id: prompt-database-schema-review
+slug: database-schema-review
+type: prompt
+title: Review a database schema and migration for zero-downtime safety
+summary: Audits SQL DDL and migration scripts for table-locking ALTERs, backward-incompatible column drops, missing foreign-key indexes, data types, and rollback safety.
+tags: [database, sql, migrations, postgres, schema, zero-downtime]
+topics: [code-review, devops]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Prevent production outages caused by long table locks or rolling-deploy schema mismatches during database migrations.
+whenToUse:
+  - Before merging a migration that alters a high-traffic table (`ADD COLUMN`, `ALTER TYPE`, `CREATE INDEX`, `DROP COLUMN`).
+  - Reviewing a new relational schema for normalization, constraints, and multi-tenant isolation.
+inputs:
+  - SQL migration or ORM migration file, database engine/version, and approximate table size.
+variables:
+  - { name: engine, label: Database engine & version, kind: text, required: true, defaultValue: "PostgreSQL 16", placeholder: "e.g. PostgreSQL 16, MySQL 8.0" }
+  - { name: migration, label: Schema or migration SQL, kind: textarea, required: true, placeholder: "Paste SQL DDL or Prisma/Drizzle/Flyway migration" }
+  - { name: traffic, label: Table size & deployment model, kind: text, required: false, placeholder: "e.g. 40M rows, rolling Kubernetes deploy with old and new pods running together" }
+template: |
+  Review this **{{engine}}** schema / migration for correctness and zero-downtime deployment safety.
+  Table size & rollout context: {{traffic}}
+
+  Check:
+  1. **Locking & Table Rewrites**: Operations taking `ACCESS EXCLUSIVE` locks or rewriting tables (non-concurrent index builds, `ALTER COLUMN TYPE`, adding `NOT NULL` without `NOT VALID` constraint + `VALIDATE`, volatile defaults on older engines).
+  2. **Expand-and-Contract Compatibility**: Whether old application instances running during a rolling deploy will break on renamed/dropped columns or newly required columns.
+  3. **Constraints & Data Integrity**: Primary keys, foreign keys (and whether FK columns are indexed), unique constraints, `timestamptz` vs `timestamp`, money/decimal precision, and enum evolution.
+  4. **Backfill & Rollback Plan**: Safe batched backfill script and clear lock/statement timeouts (`lock_timeout`, `statement_timeout`).
+
+  Return a safe multi-step migration plan when a single-step migration is risky.
+
+  ```sql
+  {{migration}}
+  ```
+outputFormat: "Risk verdict, lock/compatibility findings, revised zero-downtime migration phases, and verification SQL."
+examples:
+  - title: Adding a non-null column and index on a large table
+    values:
+      engine: "PostgreSQL 16"
+      traffic: "30M rows in invoices, zero-downtime rolling deploy"
+      migration: "ALTER TABLE invoices ADD COLUMN org_id UUID NOT NULL;\nCREATE INDEX idx_invoices_org ON invoices(org_id);"
+    note: Flags missing default/nullable expand phase and blocking CREATE INDEX instead of CREATE INDEX CONCURRENTLY with lock_timeout.
+i18n:
+  vi:
+    title: "Review lược đồ cơ sở dữ liệu và độ an toàn zero-downtime khi migrate"
+    summary: "Kiểm tra script migration SQL về nguy cơ khóa bảng, xung đột khi rolling deploy, thiếu chỉ mục khóa ngoại và đề xuất lộ trình expand-and-contract."

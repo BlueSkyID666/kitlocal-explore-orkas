@@ -1,0 +1,78 @@
+id: prompt-taste-nextjs-app-router-boundaries
+slug: taste-nextjs-app-router-boundaries
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Enforce Next.js App Router Server vs Client taste rules
+summary: Stop agents from adding 'use client' on layouts, leaking server secrets
+  across props, or duplicating client state from searchParams.
+tags:
+  - taste
+  - nextjs
+  - react
+  - rsc
+topics:
+  - web-frontend
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Keep React Server Components clean, bundle-lean, and strict on data boundaries.
+whenToUse:
+  - Reviewing new App Router routes, interactive dashboards, or layout refactors.
+inputs:
+  - Component tree or diff.
+variables:
+  - name: componentCode
+    label: App Router page or component code
+    kind: textarea
+    required: true
+    placeholder: Paste page.tsx or client component snippet
+template: >-
+  Review this Next.js App Router code against strict RSC & React 19 taste
+  standards:
+
+
+  ```tsx
+
+  {{componentCode}}
+
+  ```
+
+
+  Rules to enforce:
+
+  1. Keep `page.tsx` and data loaders Server Components; push `'use client'`
+  strictly to interactive leaf controls.
+
+  2. Pass serialized minimal view models — never dump full server JSON arrays or
+  secrets into client props.
+
+  3. Derive values during render rather than syncing props into `useEffect` +
+  `useState`.
+
+  4. Never construct public origins from `request.url` behind proxies; use
+  configured site constants.
+outputFormat: Architectural findings ordered by bundle/security impact plus
+  minimal refactored code.
+examples:
+  - title: Slim down a client catalog page
+    values:
+      componentCode: >-
+        'use client';
+
+        export default function Page({ allItems }) { const [q, setQ] =
+        useState(''); return <div>{allItems.length}</div>; }
+    note: Moves layout shell back to RSC and isolates only the search input leaf.
+    sampleOutput: Keep `Page` as an async Server Component, pass only summarized
+      DTOs to `<SearchControls />`, and eliminate `'use client'` at route root.
+related:
+  - prompt-nextjs-boundary-review
+i18n:
+  vi:
+    title: Quy tắc kiến trúc ranh giới Server và Client trong Next.js App Router
+    summary: Ngăn agent gắn 'use client' tràn lan, truyền dữ liệu nhạy cảm qua ranh
+      giới RSC hoặc nhân bản state từ URL.

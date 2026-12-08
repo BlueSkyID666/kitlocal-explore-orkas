@@ -1,0 +1,55 @@
+id: mcp-octagon-markets
+slug: octagon-markets
+type: mcp
+title: Octagon Public & Prediction Markets MCP
+summary: Official Octagon AI MCP server for querying SEC filings, earnings call transcripts, private market deals, and prediction-market intelligence.
+serverName: io.github.OctagonAI/octagon-mcp-server
+requiresAuth: yes
+tags:
+  - octagon
+  - sec-filings
+  - earnings
+  - prediction-markets
+  - finance
+topics:
+  - finance-commerce
+  - crypto-web3
+useCases:
+  - Synthesize earnings call takeaways and SEC risk factors in seconds.
+  - Cross-reference public equity fundamentals with prediction-market probabilities.
+publisher:
+  name: OctagonAI
+  url: https://github.com/OctagonAI
+sourceUrl: https://github.com/OctagonAI/octagon-mcp-server
+docsUrl: https://github.com/OctagonAI/octagon-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/OctagonAI/octagon-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "octagon-markets": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "octagon-mcp"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: Octagon Public & Prediction Markets MCP
+    summary: MCP server chính thức của Octagon AI hỗ trợ truy vấn hồ sơ SEC, biên bản báo cáo tài chính, thương vụ thị trường tư nhân và dữ liệu thị trường dự đoán.
+  es:
+    title: Octagon Public & Prediction Markets MCP
+    summary: Servidor MCP oficial de Octagon AI para consultar reportes de la SEC, transcripciones de resultados, operaciones en mercados privados y mercados de predicción.

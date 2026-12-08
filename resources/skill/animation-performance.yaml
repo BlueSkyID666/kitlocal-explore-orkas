@@ -1,0 +1,34 @@
+id: skill-animation-performance
+slug: animation-performance
+type: skill
+title: Animation performance
+summary: Diagnose dropped frames and choose a browser animation technique that
+  fits the interaction’s performance budget.
+tags:
+  - animation
+  - performance
+topics:
+  - video-motion
+publisher:
+  name: emilkowalski
+  url: https://github.com/emilkowalski
+repoUrl: https://github.com/emilkowalski/skills
+path: skills/animation-performance
+ref: main
+docsUrl: https://github.com/emilkowalski/skills/blob/main/skills/animation-performance/SKILL.md
+license:
+  spdxId: MIT
+  name: MIT
+  url: https://github.com/emilkowalski/skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - A web animation stutters under real rendering or input load.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Hiệu năng chuyển động trên web
+    summary: Chẩn đoán hiện tượng rớt khung hình và chọn kỹ thuật chuyển động phù
+      hợp với ngân sách hiệu năng của tương tác.

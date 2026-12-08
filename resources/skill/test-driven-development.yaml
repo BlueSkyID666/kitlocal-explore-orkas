@@ -1,0 +1,34 @@
+id: skill-test-driven-development
+slug: test-driven-development
+type: skill
+title: Test-Driven Development
+summary: "Agent workflow enforcing red-green-refactor cycles: write a failing automated test for every bugfix or feature before implementing production code."
+tags: [tdd, testing, quality, refactoring, workflow]
+topics: [testing, code-review]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/test-driven-development
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/test-driven-development"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use before implementing a new feature, utility module, or bugfix where regression tests should prove behavior.
+  - Use to keep AI-generated code minimal, testable, and verified after each change.
+howToGet: |
+  1. Open `skills/test-driven-development` in `obra/superpowers`.
+  2. Copy the entire folder into your project's skills directory.
+  3. Review `SKILL.md` to ensure test commands match your repository runner.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Part of `obra/superpowers`.
+related: [skill-systematic-debugging, skill-requesting-code-review]
+i18n:
+  vi:
+    title: "Test-Driven Development"
+    summary: "Quy trình red-green-refactor cho agent: luôn viết bài kiểm thử thất bại trước khi cài đặt tính năng hay sửa lỗi."

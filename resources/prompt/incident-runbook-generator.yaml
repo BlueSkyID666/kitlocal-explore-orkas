@@ -1,0 +1,46 @@
+id: prompt-incident-runbook-generator
+slug: incident-runbook-generator
+type: prompt
+title: Draft an on-call incident runbook for an alert
+summary: Turns an alert rule, service architecture summary, and common failure modes into a concise, actionable on-call runbook with triage commands and rollback steps.
+tags: [sre, incident, runbook, on-call, observability, devops]
+topics: [devops, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Give on-call engineers clear, copy-ready triage and mitigation steps they can follow under pressure at 3 AM.
+whenToUse:
+  - Creating a new production alert or SLO burn-rate monitor that requires a runbook link.
+  - Standardizing ad-hoc troubleshooting notes after resolving an outage.
+inputs:
+  - Alert name and trigger condition, affected service/dependencies, and available metrics/logging tools.
+variables:
+  - { name: alertName, label: Alert name & trigger, kind: text, required: true, placeholder: "e.g. PaymentsApi5xxRateHigh (>2% for 5m)" }
+  - { name: stack, label: Runtime & observability stack, kind: text, required: true, placeholder: "e.g. Kubernetes, PostgreSQL, Redis, Prometheus, Loki" }
+  - { name: context, label: Service behavior & known causes, kind: textarea, required: true, placeholder: "Describe endpoints, upstream dependencies, and recent failure modes" }
+template: |
+  Draft a concise on-call incident runbook for alert: **{{alertName}}**.
+  Stack: {{stack}}
+
+  Structure the runbook so an unfamiliar engineer can act within 5 minutes:
+  1. **User Impact & Severity**: What breaks for customers and when to page secondary owners.
+  2. **First 5 Minutes (Verify & Scope)**: Exact dashboard checks, log queries, and health commands (mark placeholders like `<NAMESPACE>` clearly; never invent real hostnames or secrets).
+  3. **Decision Tree (Top Failure Modes)**: Likely root causes mapped to observable signals and immediate mitigations.
+  4. **Safe Mitigation / Rollback**: Step-by-step rollback, traffic-shedding, or feature-flag kill switch, plus pre-checks before running destructive actions.
+  5. **Recovery Verification & Escalation**: Signals confirming recovery and handoff checklist for postmortem follow-up.
+
+  Service context:
+  {{context}}
+outputFormat: "Ready-to-commit Markdown runbook with clearly marked placeholder variables and copyable triage checklists."
+examples:
+  - title: Elevated 5xx rate on checkout service
+    values:
+      alertName: "Checkout5xxHigh (>1.5% for 5m)"
+      stack: "Kubernetes, Go API, PostgreSQL, Stripe, Grafana"
+      context: "Checkout calls PostgreSQL for inventory lock and Stripe PaymentIntents. Recent deploy enabled stricter connection pool timeouts."
+    note: Generates a structured 5-minute triage checklist separating DB pool saturation from Stripe upstream errors.
+i18n:
+  vi:
+    title: "Soạn runbook xử lý sự cố trực ca (on-call) cho cảnh báo"
+    summary: "Chuyển điều kiện cảnh báo và mô tả dịch vụ thành tài liệu runbook ngắn gọn với bước kiểm tra 5 phút đầu, cây quyết định và quy trình rollback an toàn."

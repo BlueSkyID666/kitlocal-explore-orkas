@@ -1,0 +1,44 @@
+id: tpl-claude-code-slash-command
+slug: claude-code-slash-command
+type: template
+title: Claude Code slash command (.claude/commands/review-pr.md)
+summary: "Reusable project slash command markdown template for Claude Code that scopes git diff review checks, verification gates, and concise finding formats."
+tags: [claude-code, slash-command, code-review, commands]
+topics: [code-review, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+docsUrl: "https://code.claude.com/docs/en/skills"
+related: [tpl-subagent-code-reviewer, plugin-claude-pr-review-toolkit]
+templateKind: agent-config
+fileName: review-pr.md
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://code.claude.com/docs/en/skills
+    note: Markdown files under .claude/commands/ register project-scoped slash commands with $ARGUMENTS support.
+variables:
+  - { name: baseBranch, label: Base git branch, kind: text, required: true, defaultValue: "main" }
+  - { name: checkCommand, label: Verification command, kind: text, required: true, defaultValue: "npm test" }
+  - { name: focusArea, label: Primary audit focus, kind: text, required: true, defaultValue: "correctness, input validation, error handling, and missing tests" }
+content: |
+  ---
+  description: Review current branch changes against {{baseBranch}} before opening a pull request
+  allowed-tools: Bash(git diff:*), Bash(git status:*), Read, Grep, Glob
+  ---
+
+  Inspect all uncommitted or branch diffs against `{{baseBranch}}` (and optional arguments: `$ARGUMENTS`).
+
+  ## Audit priorities
+  Focus on **{{focusArea}}**:
+  1. Check edge cases, boundary validation, and unhandled failure states.
+  2. Flag accidental edits to shared configs, lockfiles, or secrets.
+  3. Confirm changed behavior is exercised by running `{{checkCommand}}` when appropriate.
+
+  ## Report format
+  - List **Blocker**, **Warning**, and **Nit** findings with `file:line`.
+  - Keep summaries factual: cite only observed file paths and command outputs.
+i18n:
+  vi:
+    title: "Lệnh slash review PR cho Claude Code (.claude/commands/review-pr.md)"
+    summary: "Mẫu lệnh slash dùng lại ở cấp dự án cho Claude Code, giới hạn phạm vi kiểm tra git diff, cổng xác minh và định dạng báo cáo ngắn gọn."

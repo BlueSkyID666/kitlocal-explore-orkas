@@ -1,0 +1,69 @@
+id: prompt-refactor-for-readability
+slug: refactor-for-readability
+type: prompt
+title: Refactor for readability without changing behavior
+summary: Proposes small, behavior-preserving refactorings for a function and lists the tests that must still pass.
+tags: [refactoring, clean-code, testing]
+topics: [code-review, testing]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Improve structure while keeping behavior identical and verifiable.
+whenToUse:
+  - A function is hard to read and you want safe, reviewable steps.
+inputs:
+  - The code and the tests that cover it, if any.
+variables:
+  - { name: code, label: Code to refactor, kind: textarea, required: true }
+  - { name: tests, label: Existing tests (optional), kind: textarea, required: false }
+  - { name: language, label: Language, kind: text, required: true, placeholder: "e.g. TypeScript" }
+template: |
+  Refactor this {{language}} code for readability WITHOUT changing behavior.
+  Give a list of small steps, each independently reviewable, with the resulting code for the
+  final step only. Call out any step that could change behavior (ordering, errors, side effects)
+  and the test that would reveal it. If the existing tests are missing or weak, say which
+  characterization tests to write first.
+
+  Code:
+  {{code}}
+
+  Existing tests:
+  {{tests}}
+outputFormat: Steps with risk notes, then the final code.
+examples:
+  - title: "Flatten nested checkout discount conditionals"
+    values:
+      code: |
+        function getDiscountRate(user: { isActive: boolean; plan: string }, total: number): number {
+          if (user.isActive) {
+            if (total >= 100) {
+              if (user.plan === 'pro') {
+                return 0.2;
+              } else {
+                return 0.1;
+              }
+            }
+          }
+          return 0;
+        }
+      tests: "None yet"
+      language: "TypeScript"
+    note: "Demonstrates guard-clause refactoring with explicit characterization test coverage before editing."
+    sampleOutput: |
+      ### Steps
+      1. **Add characterization tests first** (since none exist): assert `(active, pro, 100) -> 0.2`, `(active, free, 100) -> 0.1`, `(active, pro, 99) -> 0`, `(inactive, pro, 500) -> 0`.
+      2. **Extract early returns (`!user.isActive` and `total < 100`):** Flattens nesting without changing boolean short-circuiting.
+         - *Behavior risk:* Low; keep threshold `total < 100` exact (`100` still qualifies for `total >= 100`).
+      3. **Simplify the remaining branch (`user.plan === 'pro' ? 0.2 : 0.1`):** Removes redundant `else`.
+
+      ```ts
+      function getDiscountRate(user: { isActive: boolean; plan: string }, total: number): number {
+        if (!user.isActive || total < 100) return 0;
+        return user.plan === 'pro' ? 0.2 : 0.1;
+      }
+      ```
+i18n:
+  vi:
+    title: "Refactor cho dễ đọc, không đổi hành vi"
+    summary: "Đề xuất các bước refactor nhỏ, giữ nguyên hành vi cho một hàm, kèm danh sách test phải còn đạt."

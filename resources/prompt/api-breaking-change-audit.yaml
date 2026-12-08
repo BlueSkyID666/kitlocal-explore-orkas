@@ -1,0 +1,47 @@
+id: prompt-api-breaking-change-audit
+slug: api-breaking-change-audit
+type: prompt
+title: Audit an API diff for breaking changes
+summary: Compares before-and-after API schemas, TypeScript types, or route diffs to flag wire-level breaking changes, serialization shifts, and client migration steps.
+tags: [api, breaking-changes, semver, openapi, diff, review]
+topics: [code-review, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Prevent accidental client breakages before releasing an API, SDK, or webhook payload update.
+whenToUse:
+  - Reviewing a PR that modifies request/response DTOs, GraphQL types, or OpenAPI specs.
+  - Deciding whether a release needs a major version bump or deprecation window.
+inputs:
+  - A git diff or before/after schema snippet plus the protocol (REST JSON, GraphQL, gRPC, or Webhook).
+variables:
+  - { name: protocol, label: API protocol, kind: select, required: true, options: [REST / JSON, GraphQL, gRPC / Protobuf, Webhook payload], defaultValue: "REST / JSON" }
+  - { name: diff, label: Schema or code diff, kind: textarea, required: true, placeholder: "Paste git diff or before/after contract" }
+  - { name: audience, label: Client type, kind: text, required: false, placeholder: "e.g. external mobile apps on older versions" }
+template: |
+  Audit the following {{protocol}} contract change for backward compatibility.
+  Client profile: {{audience}}
+
+  Classify every change as:
+  - **Breaking**: removed/renamed fields or endpoints, narrowed input types, newly required request fields, widened nullable response fields, changed status/error codes, enum removals, or changed wire formats/units.
+  - **Potentially breaking**: stricter validation, default value changes, sorting/pagination behavior shifts, rate-limit or auth scope tightening.
+  - **Backward-compatible**: additive optional fields, new endpoints, relaxed constraints.
+
+  For every Breaking or Potentially breaking item, propose a non-breaking expand-and-contract migration path (dual-read/dual-write, deprecation headers, or versioned endpoint) and specify the SemVer impact.
+
+  ```diff
+  {{diff}}
+  ```
+outputFormat: "SemVer verdict, categorized change table, expand-and-contract migration steps, and release-note draft."
+examples:
+  - title: Check a JSON response field rename
+    values:
+      protocol: "REST / JSON"
+      audience: "Public iOS/Android clients with 90-day upgrade tail"
+      diff: "-  \"amount\": number;\n+  \"amountCents\": number;\n+  \"currency\": string;"
+    note: Classifies renaming amount -> amountCents as breaking and recommends emitting both fields during deprecation.
+i18n:
+  vi:
+    title: "Kiểm tra thay đổi gây vỡ tương thích (breaking change) của API"
+    summary: "So sánh diff lược đồ hoặc hợp đồng API để phát hiện thay đổi làm hỏng client cũ, đánh giá SemVer và đề xuất lộ trình nâng cấp không gián đoạn."

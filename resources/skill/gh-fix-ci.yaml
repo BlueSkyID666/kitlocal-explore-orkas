@@ -1,0 +1,31 @@
+id: skill-gh-fix-ci
+slug: gh-fix-ci
+type: skill
+title: GitHub Actions CI Fixer
+summary: "Guides coding agents to inspect failing GitHub Actions PR checks via the GitHub CLI, summarize root causes from logs, and propose targeted fixes."
+tags: [github, github-actions, ci, debugging, gh-cli]
+topics: [devops, debugging]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/gh-fix-ci
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/gh-fix-ci/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when a pull request has failing GitHub Actions checks and you want an agent to pull logs with `gh` and diagnose the root cause.
+  - Use when you want a summarized fix plan before editing code to turn CI green.
+howToGet: |
+  1. Ensure GitHub CLI (`gh`) is installed and authenticated.
+  2. Open `skills/.curated/gh-fix-ci` in `openai/skills` and copy it into your skills directory.
+  3. Review `SKILL.md` to verify approval gates before allowing automated edits.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-gh-address-comments, mcp-github, skill-systematic-debugging]
+i18n:
+  vi:
+    title: "GitHub Actions CI Fixer"
+    summary: "Hướng dẫn agent dùng GitHub CLI đọc log các check GitHub Actions bị lỗi trên PR, tóm tắt nguyên nhân gốc và đề xuất cách sửa."

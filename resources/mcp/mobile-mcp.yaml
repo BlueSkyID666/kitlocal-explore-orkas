@@ -1,0 +1,43 @@
+id: mcp-mobile-mcp
+slug: mobile-mcp
+type: mcp
+title: Mobile MCP (iOS & Android Automation)
+summary: Cross-platform Mobile MCP server letting AI agents inspect view hierarchies, tap elements, type text, and automate native iOS and Android apps on simulators or real devices.
+serverName: io.github.mobile-next/mobile-mcp
+requiresAuth: yes
+tags:
+  - mobile
+  - ios
+  - android
+  - simulator
+  - e2e
+topics:
+  - testing
+  - debugging
+useCases:
+  - Run autonomous E2E UI verification on iOS Simulators and Android Emulators.
+  - Inspect native mobile accessibility trees and capture device screenshots.
+publisher:
+  name: mobile-next
+  url: https://github.com/mobile-next
+sourceUrl: https://github.com/mobile-next/mobile-mcp
+docsUrl: https://github.com/mobile-next/mobile-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/mobile-next/mobile-mcp
+    language: bash
+    content: claude mcp add mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest
+i18n:
+  vi:
+    title: Mobile MCP (iOS & Android Automation)
+    summary: MCP server di động đa nền tảng cho phép AI agent xem cây giao diện, nhấn phần tử, nhập văn bản và tự động hóa ứng dụng iOS/Android trên máy ảo lẫn thiết bị thật.
+  es:
+    title: Mobile MCP (Automatización iOS y Android)
+    summary: Servidor MCP multiplataforma para inspeccionar jerarquías de vistas, tocar elementos, escribir texto y automatizar apps nativas iOS y Android en simuladores o dispositivos reales.

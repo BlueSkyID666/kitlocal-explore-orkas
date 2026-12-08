@@ -1,0 +1,53 @@
+id: mcp-godot
+slug: godot-mcp
+type: mcp
+title: Godot MCP Server (Coding-Solo)
+summary: "MIT-licensed MCP server letting coding agents launch the Godot editor, run projects, capture debug output, and create or update .tscn scenes and nodes."
+serverName: "@coding-solo/godot-mcp"
+requiresAuth: no
+tags: [ godot, game-dev, gdscript, local, stdio ]
+topics: [ game-dev, agent-building ]
+useCases:
+  - Launch Godot projects, stream runtime debug logs, and iterate on GDScript errors.
+  - Programmatically create scenes, add nodes, and export mesh libraries.
+publisher: { name: Coding-Solo, url: "https://github.com/Coding-Solo" }
+sourceUrl: "https://github.com/Coding-Solo/godot-mcp"
+docsUrl: "https://github.com/Coding-Solo/godot-mcp#readme"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/Coding-Solo/godot-mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/Coding-Solo/godot-mcp#readme"
+    note: "Requires local Godot Engine binary + Node.js; communicates with Godot via CLI/GDScript."
+related: [ mcp-unity, mcp-blender ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://github.com/Coding-Solo/godot-mcp#readme"
+    language: bash
+    content: |
+      claude mcp add godot -- npx @coding-solo/godot-mcp
+    note: "Requires Godot Engine installed locally (set GODOT_PATH if not in PATH)."
+  - client: Cursor / VS Code
+    evidenceUrl: "https://github.com/Coding-Solo/godot-mcp#readme"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "godot": {
+            "command": "npx",
+            "args": ["@coding-solo/godot-mcp"],
+            "env": {
+              "DEBUG": "true"
+            }
+          }
+        }
+      }
+    note: "Official README stdio configuration using Node.js."
+i18n:
+  vi:
+    title: "Godot MCP Server (Coding-Solo)"
+    summary: "MCP server giấy phép MIT cho phép agent mở Godot Editor, chạy project, đọc log debug và thao tác trực tiếp với scene/node .tscn."
+  es:
+    title: Godot MCP Server (Coding-Solo)
+    summary: Servidor MCP con licencia MIT que permite a agentes abrir el editor de Godot, ejecutar proyectos, capturar logs de depuración y crear o editar escenas .tscn y nodos.

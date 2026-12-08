@@ -1,0 +1,46 @@
+id: prompt-graphql-schema-review
+slug: graphql-schema-review
+type: prompt
+title: Review a GraphQL schema and resolver risks
+summary: Inspects GraphQL SDL types, queries, and mutations for nullability pitfalls, N+1 resolver traps, pagination consistency, error unions, and unbounded query depth.
+tags: [graphql, api, schema, backend, review]
+topics: [code-review, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Keep a GraphQL schema evolvable and resilient against N+1 fan-out and breaking nullability choices.
+whenToUse:
+  - Adding new types, connections, or mutations to a production GraphQL schema.
+  - Auditing a schema before exposing it to mobile or third-party clients.
+inputs:
+  - GraphQL SDL snippet and optional resolver notes.
+variables:
+  - { name: sdl, label: GraphQL SDL schema, kind: textarea, required: true, placeholder: "Paste type / query / mutation SDL" }
+  - { name: pagination, label: Pagination convention, kind: select, required: false, options: [Relay Cursor Connections, Offset / Limit, Not decided yet], defaultValue: "Relay Cursor Connections" }
+template: |
+  Review this GraphQL SDL schema. Preferred pagination convention: {{pagination}}.
+
+  Check for:
+  1. **Nullability**: Non-null fields (`!`) on resolver-backed relations or remote calls that could bubble errors and wipe out parent objects.
+  2. **Mutations**: Dedicated `Input` and `Payload` types, typed domain errors vs top-level `errors`, and idempotency.
+  3. **Pagination & Unbounded Lists**: Lists that can grow unboundedly without cursor pagination or max-limit arguments.
+  4. **N+1 & Cost Risks**: Nested resolvers likely to need DataLoader batching, plus cyclic relations vulnerable to query-depth abuse.
+  5. **Naming & Evolvability**: Consistent IDs, enums, scalar naming, and deprecation readiness.
+
+  Provide concrete SDL improvements and list anything that requires seeing resolver implementations.
+
+  ```graphql
+  {{sdl}}
+  ```
+outputFormat: "Severity-ranked findings followed by a revised SDL snippet."
+examples:
+  - title: Review a mutation returning raw entity
+    values:
+      pagination: "Relay Cursor Connections"
+      sdl: "type Query { posts: [Post!]! }\ntype Mutation { createPost(title: String!, body: String!): Post! }\ntype Post { id: ID! title: String! author: User! comments: [Comment!]! }"
+    note: Flags unbounded lists, non-null author relation, and missing Input/Payload wrapper types on createPost.
+i18n:
+  vi:
+    title: "Review lược đồ GraphQL và rủi ro ở resolver"
+    summary: "Kiểm tra GraphQL SDL về bẫy nullability, truy vấn N+1, phân trang, cấu trúc Payload mutation và giới hạn độ sâu truy vấn."

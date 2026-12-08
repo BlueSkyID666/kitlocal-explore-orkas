@@ -1,0 +1,33 @@
+id: mcp-aws
+slug: aws
+type: mcp
+title: AWS Labs MCP Servers
+summary: "Official modular suite of MCP servers maintained by AWS Labs covering AWS documentation search, architecture guidance, and cloud infrastructure tools."
+serverName: io.github.awslabs/mcp
+requiresAuth: yes
+tags: [ aws, cloud, infrastructure, documentation ]
+topics: [ devops, agent-building ]
+useCases:
+  - Search current AWS service documentation and best practices from an AI coding assistant.
+  - Inspect and plan AWS cloud architectures using modular domain-specific MCP servers.
+publisher: { name: "AWS Labs", url: "https://github.com/awslabs" }
+sourceUrl: "https://github.com/awslabs/mcp"
+docsUrl: "https://awslabs.github.io/mcp/"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/awslabs/mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-amazon-eks, mcp-terraform ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://awslabs.github.io/mcp/"
+    language: bash
+    content: |
+      claude mcp add --transport stdio aws-docs -- uvx awslabs.aws-documentation-mcp-server@latest
+    note: "Requires uv/Python. Consult awslabs.github.io/mcp for the full list of AWS Labs MCP packages."
+i18n:
+  vi:
+    title: "AWS Labs MCP Servers"
+    summary: "Bộ MCP server mô-đun chính thức từ AWS Labs hỗ trợ tra cứu tài liệu AWS, tư vấn kiến trúc và quản lý hạ tầng đám mây."
+  es:
+    title: AWS Labs MCP Servers
+    summary: Suite modular oficial de servidores MCP mantenida por AWS Labs para búsqueda en documentación de AWS, guías de arquitectura y herramientas de infraestructura cloud.

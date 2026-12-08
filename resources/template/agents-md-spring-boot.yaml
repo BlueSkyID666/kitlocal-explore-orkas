@@ -1,0 +1,57 @@
+id: tpl-agents-md-spring-boot
+slug: agents-md-spring-boot
+type: template
+title: AGENTS.md for a Spring Boot service
+summary: "A starting AGENTS.md for a Spring Boot service: build and test commands, layering and transaction rules, and the safety rules agents should follow."
+tags: [agents-md, spring-boot, java, instructions]
+topics: [java-spring, agent-building]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+docsUrl: "https://agents.md/"
+compatibility:
+  - agent: codex
+    evidenceUrl: https://developers.openai.com/codex/guides/agents-md
+    note: OpenAI Codex reads AGENTS.md repository guidance automatically at session start.
+  - agent: github-copilot
+    evidenceUrl: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    note: GitHub Copilot coding agent supports AGENTS.md alongside custom instructions.
+templateKind: agents-md
+fileName: AGENTS.md
+variables:
+  - { name: serviceName, label: Service name, kind: text, required: true }
+  - { name: javaVersion, label: Java version, kind: text, required: true, defaultValue: "21" }
+  - { name: buildTool, label: Build tool, kind: select, required: true, options: [Maven, Gradle], defaultValue: Maven }
+  - { name: buildCommand, label: Build command, kind: text, required: true, defaultValue: "./mvnw -q verify" }
+  - { name: testCommand, label: Test command, kind: text, required: true, defaultValue: "./mvnw -q test" }
+  - { name: basePackage, label: Base package, kind: text, required: true, placeholder: com.example.orders }
+  - { name: extraRules, label: Extra project rules, kind: textarea, required: false }
+content: |
+  # {{serviceName}}: agent guide
+
+  Spring Boot service on Java {{javaVersion}}, built with {{buildTool}}. Base package: `{{basePackage}}`.
+
+  ## Commands
+  - Build and verify: `{{buildCommand}}`
+  - Tests: `{{testCommand}}`
+  Run the tests for the code you changed before declaring a task complete.
+
+  ## Layering
+  - Controllers handle HTTP only: validate input (Bean Validation), call a service, map to a DTO.
+  - Business logic lives in services; transactions are declared on service methods, not controllers.
+  - Never return JPA entities from controllers; use DTOs.
+  - Repositories contain queries only. Watch for N+1 queries and unbounded result sets.
+
+  ## Safety
+  - Do not log secrets, tokens or personal data.
+  - Schema changes go through migrations; never edit applied migrations.
+  - Do not add dependencies, change the Java version or alter security configuration without asking.
+  - Do not commit, push or deploy.
+
+  ## Project-specific rules
+  {{extraRules}}
+i18n:
+  vi:
+    title: "AGENTS.md cho dịch vụ Spring Boot"
+    summary: "AGENTS.md khởi đầu cho dịch vụ Spring Boot: lệnh build/test, quy tắc phân tầng và transaction, cùng các quy tắc an toàn cho agent."

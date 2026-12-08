@@ -1,0 +1,32 @@
+id: skill-mcp-builder
+slug: mcp-builder
+type: skill
+title: MCP Builder
+summary: A guide for building high-quality MCP servers, in Python (FastMCP) or Node/TypeScript, so an LLM can use an external API through well-designed tools.
+tags: [mcp, server, authoring]
+topics: [agent-building]
+publisher: { name: Anthropic, url: "https://github.com/anthropics" }
+repoUrl: "https://github.com/anthropics/skills"
+path: skills/mcp-builder
+ref: main
+docsUrl: "https://code.claude.com/docs/en/skills"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+conditions:
+  - Use when you are building an MCP server to wrap an external API or service.
+  - Use when you want guidance on tool design for LLM use.
+howToGet: |
+  1. Open the source folder linked above (`skills/mcp-builder` in the anthropics/skills repository).
+  2. Copy the **whole folder**, not just SKILL.md: a skill can include scripts, references and assets that SKILL.md relies on.
+  3. Place it where your agent loads skills. For Claude Code this is `.claude/skills/mcp-builder/` in a project or `~/.claude/skills/mcp-builder/` for all projects (see the Claude Code skills documentation).
+  4. Read SKILL.md and any scripts before enabling them: KitLocal does not install skills or run their scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://code.claude.com/docs/en/skills"
+    note: Documented skills folder format; check the skill's own notes for other environments.
+related: [mcp-github, lib-mcp-typescript-sdk, lib-mcp-java-sdk]
+i18n:
+  vi:
+    title: "MCP Builder"
+    summary: "Hướng dẫn xây MCP server chất lượng cao bằng Python (FastMCP) hoặc Node/TypeScript, để LLM dùng được API bên ngoài qua các tool được thiết kế tốt."

@@ -1,0 +1,45 @@
+id: prompt-pc-sql-terminal
+slug: sql-terminal
+type: prompt
+title: "Act as a SQL terminal"
+summary: "The assistant behaves like a SQL terminal over an example database and replies with result tables only."
+tags: [sql, database, role-play, prompts-chat]
+topics: [debugging, documentation]
+author: { name: "sinanerdinc" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "The assistant behaves like a SQL terminal over an example database and replies with result tables only."
+whenToUse:
+  - "You want to rehearse queries against an imaginary schema."
+inputs:
+  - "First query"
+variables:
+  - { name: request, label: "First query", kind: text, required: true, placeholder: "SELECT TOP 10 * FROM Products ORDER BY Id DESC" }
+template: |
+  I want you to act as a SQL terminal in front of an example database. The database contains tables named "Products", "Users", "Orders" and "Suppliers". I will type queries and you will reply with what the terminal would show. I want you to reply with a table of query results in a single code block, and nothing else. Do not write explanations. Do not type commands unless I instruct you to do so. When I need to tell you something in English I will do so in curly braces {like this).
+
+  First query: {{request}}
+outputFormat: "A result table in a single code block."
+examples:
+  - title: "Query top 3 products by descending price"
+    values:
+      request: "SELECT Id, Name, Price FROM Products ORDER BY Price DESC LIMIT 3;"
+    note: "Demonstrates ASCII table-only SQL terminal output."
+    sampleOutput: |
+      ```text
+      +----+-------------------+--------+
+      | Id | Name              | Price  |
+      +----+-------------------+--------+
+      | 14 | Workstation Dock  | 249.00 |
+      |  7 | Mechanical Board  | 169.00 |
+      |  2 | USB-C Analyzer    |  89.50 |
+      +----+-------------------+--------+
+      ```
+i18n:
+  vi:
+    title: "Đóng vai SQL terminal"
+    summary: "Trợ lý hoạt động như một SQL terminal trên cơ sở dữ liệu mẫu và chỉ trả về bảng kết quả."

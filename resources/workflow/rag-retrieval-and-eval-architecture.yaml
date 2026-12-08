@@ -1,0 +1,76 @@
+id: wf-rag-retrieval-and-eval-architecture
+slug: rag-retrieval-and-eval-architecture
+type: workflow
+title: Architect a RAG retrieval pipeline and offline eval set
+summary: Design chunking, vector index metadata, hybrid reranking, and deterministic retrieval/faithfulness evals before shipping a RAG feature.
+tags: [rag, vector-search, evals, chunking]
+topics: [agent-building, documentation]
+useCases:
+  - Designing a new document Q&A or internal knowledge-base search pipeline.
+  - Auditing low recall or hallucinated citations in an existing RAG index.
+  - Establishing an automated retrieval benchmark before tuning chunk size or prompts.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Lock down chunking boundaries, vector store metadata filters, and a repeatable evaluation dataset before wiring RAG responses into production UI.
+prerequisites:
+  - Representative source documents covering Markdown, PDFs, or API reference pages.
+  - A local or staging vector store (such as Qdrant or pgvector) for test indexing.
+steps:
+  - title: Audit chunk boundaries and metadata schema
+    description: Split documents by semantic headings rather than fixed token counts, and attach stable source URLs, section titles, and freshness timestamps to every chunk.
+    resources: [prompt-rag-chunking-retrieval-audit, tpl-adr]
+    checks:
+      - Code blocks and tables are never split mid-block across adjacent chunks.
+      - Every chunk carries a canonical document ID and access-control scope tag.
+  - title: Model index collections and hybrid retrieval
+    description: Configure vector embeddings alongside sparse/keyword filters in Qdrant or PostgreSQL so exact error codes and product identifiers still match.
+    resources: [lib-llama-index, mcp-qdrant, mcp-postgresql]
+    checks:
+      - Queries with exact symbols or error codes return top-5 matches via metadata or BM25 hybrid search.
+      - Multi-tenant or role filters are enforced at query time, never post-LLM.
+  - title: Build a golden retrieval and faithfulness eval suite
+    description: Curate 25+ question-to-source-chunk pairs including unanswerable edge cases to verify both recall@k and refusal behavior.
+    resources: [prompt-llm-eval-rubric-builder, lib-dspy]
+    checks:
+      - At least 20% of eval items test out-of-scope questions expecting an explicit "not found" response.
+      - Retrieval config is captured as versioned JSON alongside expected recall thresholds.
+  - title: Record architecture trade-offs in an ADR
+    description: Document embedding model choice, chunking strategy, re-indexing cadence, and rollback triggers in an Architecture Decision Record.
+    resources: [tpl-adr]
+    checks:
+      - Embedding dimension, distance metric, and re-index trigger are explicitly documented.
+      - Latency and token budget per query fit target p95 SLOs.
+outcome: A reproducible RAG blueprint with metadata-safe retrieval, versioned eval configs, and a signed-off ADR.
+related: [prompt-rag-chunking-retrieval-audit, mcp-qdrant, lib-llama-index]
+body: |
+  ### Common pitfalls & guardrails
+  - **Chunk orphans:** Strip boilerplate headers/footers before embedding, and prepend the parent document title and section breadcrumb to each chunk.
+  - **Silent index drift:** Store `embeddingModel` and `chunkerVersion` inside collection metadata so partial re-indexes fail fast instead of mixing incompatible vectors.
+
+  ```json
+  {
+    "collection": "docs_v2",
+    "chunking": { "strategy": "markdown_heading", "maxTokens": 450, "overlapTokens": 60 },
+    "retrieval": { "mode": "hybrid", "topK": 12, "rerankTopN": 5, "minScore": 0.32 },
+    "evalThresholds": { "recallAt5": 0.85, "citationFaithfulness": 0.92 }
+  }
+  ```
+i18n:
+  vi:
+    title: "Thiết kế kiến trúc RAG retrieval và bộ eval ngoại tuyến"
+    summary: "Chuẩn hóa chiến lược chia chunk, metadata cho vector index, tìm kiếm lai (hybrid) và bộ đánh giá recall/độ trung thực trước khi đưa RAG lên production."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Chunk mất ngữ cảnh:** Loại bỏ header/footer lặp lại trước khi tạo vector và gắn tiêu đề tài liệu cha + heading vào đầu mỗi chunk.
+      - **Lệch phiên bản vector:** Lưu `embeddingModel` và `chunkerVersion` trong metadata collection để phát hiện ngay nếu trộn nhầm vector cũ và mới.
+
+      ```json
+      {
+        "collection": "docs_v2",
+        "chunking": { "strategy": "markdown_heading", "maxTokens": 450, "overlapTokens": 60 },
+        "retrieval": { "mode": "hybrid", "topK": 12, "rerankTopN": 5, "minScore": 0.32 },
+        "evalThresholds": { "recallAt5": 0.85, "citationFaithfulness": 0.92 }
+      }
+      ```

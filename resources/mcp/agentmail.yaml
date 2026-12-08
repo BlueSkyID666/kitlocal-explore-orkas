@@ -1,0 +1,54 @@
+id: mcp-agentmail
+slug: agentmail
+type: mcp
+title: AgentMail Dedicated Agent Inbox MCP
+summary: Purpose-built email MCP server letting AI agents spin up dedicated email inboxes on the fly to send, receive, and parse structured messages.
+serverName: io.github.agentmail-to/agentmail-mcp
+requiresAuth: yes
+tags:
+  - agentmail
+  - email
+  - inboxes
+  - webhooks
+  - automation
+topics:
+  - agent-building
+  - productivity
+useCases:
+  - Give autonomous agents isolated email inboxes separate from personal Gmail.
+  - Receive verification codes, vendor quotes, or webhook digests programmatically.
+publisher:
+  name: agentmail-to
+  url: https://github.com/agentmail-to
+sourceUrl: https://github.com/agentmail-to/agentmail-mcp
+docsUrl: https://github.com/agentmail-to/agentmail-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (uvx)
+    evidenceUrl: https://github.com/agentmail-to/agentmail-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "agentmail": {
+            "command": "uvx",
+            "args": [
+              "agentmail-mcp"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: AgentMail Dedicated Agent Inbox MCP
+    summary: MCP server email thiết kế riêng cho AI agent, cho phép khởi tạo nhanh hộp thư riêng để gửi, nhận và phân tích email tự động.
+  es:
+    title: AgentMail Dedicated Agent Inbox MCP
+    summary: Servidor MCP de correo pensado para agentes de IA que permite crear bandejas dedicadas al instante para enviar, recibir y analizar mensajes estructurados.

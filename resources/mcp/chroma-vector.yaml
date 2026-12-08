@@ -1,0 +1,38 @@
+id: mcp-chroma-vector
+slug: chroma-vector
+type: mcp
+title: Chroma Vector Database MCP
+summary: Official Chroma MCP server giving AI agents semantic vector search, full-text filtering, and persistent document collections backed by ChromaDB.
+serverName: io.github.chroma-core/chroma-mcp
+requiresAuth: yes
+tags:
+  - chroma
+  - vector-db
+  - embeddings
+  - rag
+  - semantic-search
+topics:
+  - databases
+  - agent-building
+useCases:
+  - Store and semantically query RAG document chunks from local or cloud Chroma.
+  - Build persistent embedding collections for agent recall and research.
+publisher:
+  name: chroma-core
+  url: https://github.com/chroma-core
+sourceUrl: https://github.com/chroma-core/chroma-mcp
+docsUrl: https://github.com/chroma-core/chroma-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Chroma Vector Database MCP
+    summary: MCP server chính thức của Chroma cung cấp tìm kiếm vector ngữ nghĩa, lọc toàn văn và quản lý bộ sưu tập tài liệu trên ChromaDB.
+  es:
+    title: Chroma Vector Database MCP
+    summary: Servidor MCP oficial de Chroma que ofrece búsqueda vectorial semántica, filtrado de texto completo y colecciones persistentes respaldadas por ChromaDB.

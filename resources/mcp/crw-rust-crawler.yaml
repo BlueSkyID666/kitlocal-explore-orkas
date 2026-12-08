@@ -1,0 +1,55 @@
+id: mcp-crw-rust-crawler
+slug: crw-rust-crawler
+type: mcp
+title: CRW Rust Web Crawler MCP
+summary: Fast, lightweight Rust alternative to Firecrawl and Tavily providing local web crawling, scraping, and clean Markdown extraction over MCP.
+serverName: io.github.fastcrw/crw
+requiresAuth: yes
+tags:
+  - rust
+  - crawler
+  - scraping
+  - markdown
+  - self-hosted
+topics:
+  - search-web
+  - agent-building
+useCases:
+  - Crawl and convert web pages to Markdown locally with low memory overhead.
+  - Replace hosted scraping APIs in privacy-sensitive agent pipelines.
+publisher:
+  name: fastcrw
+  url: https://github.com/fastcrw
+sourceUrl: https://github.com/fastcrw/crw
+docsUrl: https://github.com/fastcrw/crw
+license:
+  spdxId: AGPL-3.0
+  name: GNU Affero General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/fastcrw/crw
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "crw-rust-crawler": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "crw-mcp"
+            ]
+          }
+        }
+      }
+    note: Verify optional environment variables in the upstream README.
+i18n:
+  vi:
+    title: CRW Rust Web Crawler MCP
+    summary: Giải pháp thay thế Firecrawl/Tavily siêu nhẹ viết bằng Rust cung cấp crawl web, trích xuất dữ liệu và chuyển đổi Markdown sạch qua MCP.
+  es:
+    title: CRW Rust Web Crawler MCP
+    summary: Alternativa rápida y ligera en Rust a Firecrawl y Tavily que ofrece rastreo web local, scraping y extracción limpia a Markdown mediante MCP.

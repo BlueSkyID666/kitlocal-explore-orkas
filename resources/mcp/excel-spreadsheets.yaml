@@ -1,0 +1,43 @@
+id: mcp-excel-spreadsheets
+slug: excel-spreadsheets
+type: mcp
+title: Excel Workbook Automation MCP
+summary: Popular open-source Excel MCP server letting Claude, Cursor, and Codex create, read, format, apply formulas, pivot tables, and charts inside `.xlsx` workbooks.
+serverName: io.github.haris-musa/excel-mcp-server
+requiresAuth: yes
+tags:
+  - excel
+  - xlsx
+  - spreadsheets
+  - formulas
+  - charts
+topics:
+  - productivity
+  - finance-commerce
+useCases:
+  - Generate formatted Excel financial models with live formulas and charts.
+  - Audit existing `.xlsx` spreadsheets, fix broken formulas, and clean tabular data.
+publisher:
+  name: haris-musa
+  url: https://github.com/haris-musa
+sourceUrl: https://github.com/haris-musa/excel-mcp-server
+docsUrl: https://github.com/haris-musa/excel-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/haris-musa/excel-mcp-server
+    language: bash
+    content: claude mcp add excel --scope user -- uvx excel-mcp-server stdio --allow-dir /path/to/workbooks
+i18n:
+  vi:
+    title: Excel Workbook Automation MCP
+    summary: MCP server Excel mã nguồn mở phổ biến giúp Claude, Cursor và Codex tạo, đọc, định dạng, viết công thức, tạo bảng tổng hợp và biểu đồ trực tiếp trên file `.xlsx`.
+  es:
+    title: Excel Workbook Automation MCP
+    summary: Servidor MCP open-source de Excel que permite a Claude, Cursor y Codex crear, leer, formatear y aplicar fórmulas, tablas dinámicas y gráficos en libros .xlsx.

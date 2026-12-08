@@ -1,0 +1,54 @@
+id: mcp-contentful-cms
+slug: contentful-cms
+type: mcp
+title: Contentful Headless CMS MCP
+summary: Official Contentful Management API MCP server for inspecting content types, editing localized entries, managing assets, and publishing releases.
+serverName: io.github.contentful/contentful-mcp-server
+requiresAuth: yes
+tags:
+  - contentful
+  - cms
+  - content-modeling
+  - localization
+topics:
+  - web-frontend
+  - seo-growth
+useCases:
+  - Audit Contentful content models and generate matching TypeScript types.
+  - Update localized landing page copy and draft entries across spaces.
+publisher:
+  name: contentful
+  url: https://github.com/contentful
+sourceUrl: https://github.com/contentful/contentful-mcp-server
+docsUrl: https://github.com/contentful/contentful-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/contentful/contentful-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "contentful": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@contentful/mcp-server"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Contentful Headless CMS MCP
+    summary: MCP server chính thức cho Contentful Management API hỗ trợ kiểm tra content model, chỉnh sửa nội dung đa ngôn ngữ, quản lý tài nguyên và xuất bản.
+  es:
+    title: Contentful Headless CMS MCP
+    summary: Servidor MCP oficial de Contentful Management API para inspeccionar modelos de contenido, editar entradas localizadas, gestionar assets y publicar versiones.

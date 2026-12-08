@@ -1,0 +1,52 @@
+id: mcp-unreal-engine
+slug: unreal-engine
+type: mcp
+title: Unreal Engine 5 MCP Server
+summary: Open-source Unreal Engine 5 MCP integration letting Cursor, Windsurf, and Claude control actors, blueprints, materials, lighting, and scenes via natural language.
+serverName: io.github.chongdashu/unreal-mcp
+requiresAuth: unknown
+tags:
+  - unreal-engine
+  - ue5
+  - game-dev
+  - blueprints
+  - 3d
+topics:
+  - game-dev
+  - agent-building
+useCases:
+  - Spawn, transform, and wire Unreal Engine 5 Blueprint actors from an AI IDE.
+  - Rapidly greybox 3D game levels and test lighting setups programmatically.
+publisher:
+  name: chongdashu
+  url: https://github.com/chongdashu
+sourceUrl: https://github.com/chongdashu/unreal-mcp
+docsUrl: https://github.com/chongdashu/unreal-mcp
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/chongdashu/unreal-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "unrealMCP": {
+            "command": "uv",
+            "args": [
+              "--directory",
+              "<path/to/the/folder/PYTHON>",
+              "run",
+              "unreal_mcp_server.py"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Unreal Engine 5 MCP Server
+    summary: Tích hợp MCP mã nguồn mở cho Unreal Engine 5 giúp Cursor, Windsurf và Claude điều khiển actor, blueprint, vật liệu, ánh sáng và cảnh game bằng ngôn ngữ tự nhiên.
+  es:
+    title: Unreal Engine 5 MCP Server
+    summary: Integración MCP open-source para Unreal Engine 5 que permite a Cursor, Windsurf y Claude controlar actores, blueprints, materiales, iluminación y escenas.

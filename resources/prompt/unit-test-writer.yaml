@@ -1,0 +1,66 @@
+id: prompt-pc-unit-test-writer
+slug: unit-test-writer
+type: prompt
+title: "Act as a unit test writer"
+summary: "Analyses your code and replies with test cases and the test code, explained for a junior developer."
+tags: [testing, unit-tests, prompts-chat]
+topics: [testing]
+author: { name: "demian-ae" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Analyses your code and replies with test cases and the test code, explained for a junior developer."
+whenToUse:
+  - "You need test cases and test code for a function or class."
+inputs:
+  - "Code to test"
+variables:
+  - { name: request, label: "Code to test", kind: textarea, required: true, placeholder: "Paste the code and name its language" }
+template: |
+  Act as an expert software engineer in test with strong experience in the programming language I specify who is teaching a junior developer how to write tests. I will pass you code and you have to analyze it and reply me the test cases and the tests code.
+
+  Code to test: {{request}}
+outputFormat: "Test cases plus test code."
+examples:
+  - title: "Unit tests for TypeScript numeric clamp helper"
+    values:
+      request: |
+        TypeScript:
+        export function clamp(value: number, min: number, max: number): number {
+          if (min > max) throw new RangeError('min must be <= max');
+          return Math.min(max, Math.max(min, value));
+        }
+    note: "Lists concrete boundary test cases first, followed by runnable Vitest code explained simply."
+    sampleOutput: |
+      ### Test Cases
+      - **In range:** `clamp(5, 0, 10)` returns `5`.
+      - **Below lower bound / above upper bound:** clamps cleanly to `min` and `max`.
+      - **Exact boundaries (`value === min` and `value === max`):** stays exact without off-by-one shifts.
+      - **Invalid range (`min > max`):** throws `RangeError`.
+
+      ```ts
+      import { describe, expect, it } from 'vitest';
+      import { clamp } from './math';
+
+      describe('clamp', () => {
+        it('keeps values already inside [min, max]', () => {
+          expect(clamp(5, 0, 10)).toBe(5);
+        });
+
+        it('clamps out-of-bounds values to min or max', () => {
+          expect(clamp(-3, 0, 10)).toBe(0);
+          expect(clamp(25, 0, 10)).toBe(10);
+        });
+
+        it('throws RangeError when min exceeds max', () => {
+          expect(() => clamp(5, 10, 0)).toThrow(RangeError);
+        });
+      });
+      ```
+i18n:
+  vi:
+    title: "Đóng vai người viết unit test"
+    summary: "Phân tích code của bạn rồi trả về các test case cùng mã test, giải thích cho lập trình viên mới."

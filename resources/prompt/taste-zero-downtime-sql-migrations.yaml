@@ -1,0 +1,72 @@
+id: prompt-taste-zero-downtime-sql-migrations
+slug: taste-zero-downtime-sql-migrations
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Enforce expand-and-contract zero-downtime database migration rules
+summary: Prevent destructive column renames, blocking full-table rewrites, or
+  non-concurrent index locks during live deployments.
+tags:
+  - taste
+  - sql
+  - migrations
+  - devops
+topics:
+  - devops
+  - code-review
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Review SQL migrations against rolling-deploy safety before running on
+  production.
+whenToUse:
+  - Modifying columns, constraints, or indexes on active production tables.
+inputs:
+  - Proposed DDL statements and table traffic notes.
+variables:
+  - name: migrationSql
+    label: Proposed SQL migration
+    kind: textarea
+    required: true
+    placeholder: ALTER TABLE orders RENAME COLUMN user TO customer_id;
+template: >-
+  Audit this SQL migration for zero-downtime deployment safety:
+
+
+  ```sql
+
+  {{migrationSql}}
+
+  ```
+
+
+  Standards:
+
+  1. Flag any `ACCESS EXCLUSIVE` lock hazards (`DROP COLUMN`, `RENAME COLUMN`,
+  `ALTER TYPE`, `ADD COLUMN ... NOT NULL` without safe default/backfill).
+
+  2. Split breaking schema updates into safe phases: Expand (nullable column +
+  backfill + dual-write) -> Switch Reads -> Contract.
+
+  3. Require `CONCURRENTLY` (outside transaction) for large table indexes and
+  `NOT VALID` + `VALIDATE CONSTRAINT` for check/FK constraints.
+outputFormat: Risk diagnosis and multi-step expand/contract migration sequence.
+examples:
+  - title: Safe column rename plan
+    values:
+      migrationSql: ALTER TABLE orders RENAME COLUMN user_ref TO account_id;
+    note: Prevents live app queries from failing during rolling deploys.
+    sampleOutput: "Split into: (1) `ADD COLUMN account_id uuid`, backfill in
+      batches, (2) update app to read `COALESCE(account_id, user_ref)` and write
+      both, (3) drop `user_ref` in a later release."
+related:
+  - prompt-generate-migration-plan
+i18n:
+  vi:
+    title: Quy tắc migration cơ sở dữ liệu không gián đoạn theo mô hình
+      expand-contract
+    summary: Tránh đổi tên cột trực tiếp, khóa bảng toàn phần hoặc tạo index chặn
+      ghi khi deploy bản cập nhật đang chạy.

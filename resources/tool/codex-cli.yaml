@@ -1,0 +1,25 @@
+id: tool-codex-cli
+slug: codex-cli
+type: tool
+title: Codex CLI
+summary: OpenAI's open-source coding agent that runs in your terminal.
+tags: [coding-agent, terminal, cli, open-source]
+topics: [agent-building]
+publisher: { name: OpenAI, url: "https://github.com/openai" }
+websiteUrl: "https://github.com/openai/codex"
+docsUrl: "https://github.com/openai/codex"
+jobs: [Agentic coding in a terminal session]
+platforms: [CLI, macOS, Linux, Windows]
+languages: [Multi-language]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+cost:
+  model: freemium
+  evidenceUrl: "https://chatgpt.com/pricing"
+  checkedAt: "2026-12-04"
+  note: "Open-source CLI included across ChatGPT plans (limited Free access, Plus, Pro, Business/Enterprise) or billed pay-as-you-go with an OpenAI API key."
+related: [tpl-agents-md-nextjs]
+i18n:
+  vi:
+    title: "Codex CLI"
+    summary: "Coding agent mã nguồn mở của OpenAI, chạy trong terminal của bạn."

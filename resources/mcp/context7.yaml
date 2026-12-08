@@ -1,0 +1,37 @@
+id: mcp-context7
+slug: context7
+type: mcp
+title: Context7
+summary: An MCP server that fetches current library documentation and code examples into an assistant's context, so answers match the version you use.
+serverName: io.github.upstash/context7
+requiresAuth: unknown
+tags: [ documentation, libraries, context ]
+topics: [ documentation, agent-building ]
+publisher: { name: Upstash, url: "https://github.com/upstash" }
+docsUrl: "https://github.com/upstash/context7"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/upstash/context7/blob/master/LICENSE", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://code.claude.com/docs/en/mcp"
+    language: bash
+    content: |
+      claude mcp add --transport http context7 https://mcp.context7.com/mcp
+    note: "Endpoint taken from the MCP Registry entry; check the server docs for optional API-key settings."
+i18n:
+  vi:
+    title: "Context7"
+    summary: "MCP server đưa tài liệu thư viện và ví dụ code mới nhất vào ngữ cảnh của trợ lý, để câu trả lời khớp với phiên bản bạn đang dùng."
+  es:
+    title: Context7
+    summary: Servidor MCP que incorpora documentación actualizada y ejemplos de código de librerías al contexto del asistente para coincidir con la versión exacta que usas.
+toolsEvidenceUrl: https://github.com/upstash/context7#available-tools
+tools:
+  - name: resolve-library-id
+    access: read
+    note: Resolve a library name into a Context7 library ID.
+  - name: query-docs
+    access: read
+    note: Retrieve versioned library documentation by ID.

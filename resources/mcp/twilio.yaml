@@ -1,0 +1,54 @@
+id: mcp-twilio
+slug: twilio
+type: mcp
+title: Twilio MCP Server
+summary: Twilio Labs' official MCP server connecting AI agents to Twilio APIs including Messaging, Voice, Verify, and OpenAPI specifications.
+serverName: com.twilio/mcp
+requiresAuth: yes
+tags:
+  - twilio
+  - sms
+  - voice
+  - communications
+  - api
+topics:
+  - agent-building
+  - productivity
+useCases:
+  - Inspect Twilio OpenAPI service definitions and test messaging or verification setups in dev accounts.
+  - Query message delivery logs and phone number configurations while troubleshooting webhooks.
+publisher:
+  name: Twilio Labs
+  url: https://github.com/twilio-labs
+sourceUrl: https://github.com/twilio-labs/mcp
+docsUrl: https://github.com/twilio-labs/mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/twilio-labs/mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-stripe
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/twilio-labs/mcp
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "twilio": {
+            "command": "npx",
+            "args": ["-y", "@twilio-alpha/mcp", "<ACCOUNT_SID>/<API_KEY>:<API_SECRET>"]
+          }
+        }
+      }
+    note: Use a dedicated Twilio API Key (not your main Auth Token) and scope services via --services.
+i18n:
+  vi:
+    title: Twilio MCP Server
+    summary: MCP server chính thức của Twilio Labs kết nối AI agent với các dịch vụ Messaging, Voice, Verify và đặc tả OpenAPI của Twilio.
+  es:
+    title: Twilio MCP Server
+    summary: Servidor MCP oficial de Twilio Labs que conecta agentes a las APIs de Twilio, incluyendo Messaging, Voice, Verify y especificaciones OpenAPI.

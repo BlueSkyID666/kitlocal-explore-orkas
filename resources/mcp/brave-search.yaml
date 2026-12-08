@@ -1,0 +1,59 @@
+id: mcp-brave-search
+slug: brave-search
+type: mcp
+title: Brave Search MCP Server
+summary: Brave's official MCP server connecting AI assistants to independent web, news, image, video, and local search via the Brave Search API.
+serverName: com.brave/brave-search-mcp-server
+requiresAuth: yes
+tags:
+  - brave
+  - search
+  - web
+  - privacy
+  - research
+topics:
+  - documentation
+  - agent-building
+  - search-web
+useCases:
+  - Ground AI answers with live search results from Brave's independent web index.
+  - Perform local, news, and web queries inside Claude Code or Cursor using a Brave Search API key.
+publisher:
+  name: Brave
+  url: https://github.com/brave
+sourceUrl: https://github.com/brave/brave-search-mcp-server
+docsUrl: https://github.com/brave/brave-search-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/brave/brave-search-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related:
+  - mcp-exa
+  - mcp-tavily
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/brave/brave-search-mcp-server
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "brave-search": {
+            "command": "npx",
+            "args": ["-y", "@brave/brave-search-mcp-server"],
+            "env": {
+              "BRAVE_API_KEY": "<YOUR_BRAVE_API_KEY>"
+            }
+          }
+        }
+      }
+    note: Requires a Brave Search API subscription key configured in your local client.
+i18n:
+  vi:
+    title: Brave Search MCP Server
+    summary: MCP server chính thức của Brave kết nối trợ lý AI với công cụ tìm kiếm web, tin tức và hình ảnh độc lập qua Brave Search API.
+  es:
+    title: Brave Search MCP Server
+    summary: Servidor MCP oficial de Brave que conecta asistentes de IA con búsquedas independientes en web, noticias, imágenes, video y resultados locales mediante Brave Search API.

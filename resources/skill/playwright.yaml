@@ -1,0 +1,31 @@
+id: skill-playwright
+slug: playwright
+type: skill
+title: Playwright Terminal Browser Automation
+summary: "Terminal-driven browser automation workflow for navigating pages, filling forms, capturing DOM snapshots or screenshots, and debugging live UI flows."
+tags: [playwright, browser, testing, automation, e2e]
+topics: [testing, debugging]
+publisher: { name: "OpenAI", url: "https://github.com/openai" }
+repoUrl: "https://github.com/openai/skills"
+path: skills/.curated/playwright
+ref: main
+docsUrl: "https://github.com/openai/skills/tree/main/skills/.curated/playwright"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/openai/skills/blob/main/skills/.curated/playwright/LICENSE.txt", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use when verifying live web pages, form flows, screenshots, or browser console errors directly from the terminal.
+  - Use as a lightweight CLI alternative when you want reproducible browser inspection steps without opening a separate MCP server.
+howToGet: |
+  1. Open `skills/.curated/playwright` in `openai/skills`.
+  2. Copy the folder into your workspace skills directory.
+  3. Review `SKILL.md` and confirm Playwright browser binaries are installed locally.
+compatibility:
+  - agent: codex
+    evidenceUrl: "https://github.com/openai/skills"
+    note: Curated skill published in `openai/skills`.
+related: [skill-webapp-testing, mcp-playwright]
+i18n:
+  vi:
+    title: "Playwright Terminal Browser Automation"
+    summary: "Quy trình tự động hóa trình duyệt thật từ terminal để mở trang, điền biểu mẫu, chụp màn hình và gỡ lỗi luồng giao diện."

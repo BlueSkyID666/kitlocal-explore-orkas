@@ -1,0 +1,74 @@
+id: prompt-video-direct-documentary-broll
+slug: video-direct-documentary-broll
+type: prompt
+modality: video
+targetModels:
+  - Veo 3.1
+  - Kling 4.0
+  - Runway Gen-4
+title: "Direct video prompt: Naturalistic workshop developer B-roll"
+summary: Paste-ready naturalistic B-roll prompt for video generation models
+  depicting authentic studio atmosphere, realistic hands/tools motion, and
+  restrained color.
+tags:
+  - video
+  - direct-prompt
+  - b-roll
+  - requires-paid-api-key
+topics:
+  - video-motion
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Produce usable naturalistic B-roll clips directly without cheesy neon
+  sci-fi tropes.
+whenToUse:
+  - Creating product launch background clips, founder story cutaways, or calm
+    explainer B-roll.
+inputs:
+  - Scene action, environment, lens look, and ambient light.
+variables:
+  - name: sceneAction
+    label: Visible action in frame
+    kind: text
+    required: true
+    defaultValue: A designer adjusts paper wireframes beside an open laptop running
+      terminal logs
+  - name: environment
+    label: Physical setting
+    kind: text
+    required: true
+    defaultValue: Minimalist daylight timber workspace with potted fern out of focus behind
+  - name: lensMotion
+    label: Lens & motion style
+    kind: select
+    required: true
+    options:
+      - 35mm handheld documentary micro-drift, natural motion cadence
+      - 85mm tripod medium close-up with rack focus to hands
+    defaultValue: 35mm handheld documentary micro-drift, natural motion cadence
+template: "Documentary film shot, 5 seconds, 24fps, natural color grading
+  without oversaturated neon glow. Scene: {{sceneAction}} inside
+  {{environment}}. Camera: {{lensMotion}}, authentic skin tones and subtle
+  ambient daylight shadows through sheer curtains. Calm natural pacing, no
+  surreal distortions, no on-screen captions."
+outputFormat: Direct video generation prompt ready for video models.
+examples:
+  - title: Daylight studio desk cutaway
+    values:
+      sceneAction: A designer adjusts paper wireframes beside an open laptop running
+        terminal logs
+      environment: Minimalist daylight timber workspace with potted fern out of focus behind
+      lensMotion: 35mm handheld documentary micro-drift, natural motion cadence
+    note: Illustrative preview — not model-generated. Intended as direct video-model
+      input.
+    sampleOutput: Warm daylight side-lit studio frame; slow 35mm drift leftward as
+      hands slide a graphite sketch next to a matte silver laptop.
+related:
+  - prompt-video-cinematic-broll
+i18n:
+  vi:
+    title: "Prompt video dùng trực tiếp: Cảnh quay tư liệu thực tế tại bàn làm việc"
+    summary: Prompt chạy thẳng vào model video để tạo cảnh quay B-roll tự nhiên, ánh
+      sáng chân thực và chuyển động tiết chế.

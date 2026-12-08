@@ -1,0 +1,20 @@
+id: lib-ai-sdk
+slug: ai-sdk
+type: library
+title: AI SDK
+summary: A TypeScript toolkit for building AI-powered applications and agents with a unified API across model providers.
+tags: [typescript, llm, react, nextjs]
+topics: [web-frontend, agent-building]
+publisher: { name: Vercel, url: "https://github.com/vercel" }
+websiteUrl: "https://ai-sdk.dev/docs"
+docsUrl: "https://ai-sdk.dev/docs"
+languages: [TypeScript, JavaScript]
+jobs: [Add LLM features to web apps]
+packages: [{ registry: npm, name: ai }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "AI SDK"
+    summary: "Bộ công cụ TypeScript để xây ứng dụng và agent dùng AI với một API thống nhất cho nhiều nhà cung cấp mô hình."

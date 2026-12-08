@@ -1,0 +1,43 @@
+id: mcp-arxiv-papers
+slug: arxiv-papers
+type: mcp
+title: arXiv Research Papers MCP
+summary: Local MCP server for searching arXiv preprints, downloading papers, and reading original LaTeX sections for machine learning and scientific literature review.
+serverName: io.github.blazickjp/arxiv-mcp-server
+requiresAuth: yes
+tags:
+  - arxiv
+  - papers
+  - research
+  - latex
+  - ml
+topics:
+  - documentation
+  - search-web
+useCases:
+  - Search latest AI/ML preprints on arXiv and extract key equations and benchmarks.
+  - Maintain a local library of downloaded research papers accessible to agents.
+publisher:
+  name: blazickjp
+  url: https://github.com/blazickjp
+sourceUrl: https://github.com/blazickjp/arxiv-mcp-server
+docsUrl: https://github.com/blazickjp/arxiv-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/blazickjp/arxiv-mcp-server
+    language: bash
+    content: claude mcp add --transport stdio --scope user arxiv -- uvx arxiv-mcp-server
+i18n:
+  vi:
+    title: arXiv Research Papers MCP
+    summary: MCP server cục bộ chuyên tìm kiếm bài báo arXiv, tải tài liệu và đọc từng phần LaTeX gốc phục vụ nghiên cứu học máy và khoa học.
+  es:
+    title: arXiv Research Papers MCP
+    summary: Servidor MCP local para buscar preprints en arXiv, descargar artículos y leer secciones originales en LaTeX para revisión científica y de ML.

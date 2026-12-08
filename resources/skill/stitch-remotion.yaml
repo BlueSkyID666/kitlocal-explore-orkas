@@ -1,0 +1,34 @@
+id: skill-stitch-remotion
+slug: stitch-remotion
+type: skill
+title: Remotion for Stitch walkthroughs
+summary: Turn a sequence of UI screens into a short walkthrough with a cue sheet
+  for cuts, focus shifts, and explanatory captions.
+tags:
+  - remotion
+  - walkthrough
+topics:
+  - video-motion
+publisher:
+  name: google-labs-code
+  url: https://github.com/google-labs-code
+repoUrl: https://github.com/google-labs-code/stitch-skills
+path: plugins/stitch-build/skills/remotion
+ref: main
+docsUrl: https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-build/skills/remotion/SKILL.md
+license:
+  spdxId: Apache-2.0
+  name: Apache-2.0
+  url: https://github.com/google-labs-code/stitch-skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - You have a Stitch project and want to show the path through a feature.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Dựng video giới thiệu bằng Remotion
+    summary: Dựng video giới thiệu từ chuỗi màn hình UI, có bảng chỉ dẫn cắt cảnh,
+      chuyển điểm nhấn và thêm phụ đề.

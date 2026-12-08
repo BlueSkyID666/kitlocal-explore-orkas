@@ -1,0 +1,43 @@
+id: mcp-openosint
+slug: openosint
+type: mcp
+title: OpenOSINT Security Intelligence MCP
+summary: Open-source OSINT MCP suite wrapping 21 public-source intelligence tools for domain recon, certificate transparency, WHOIS, and threat enrichment.
+serverName: io.github.OpenOSINT/OpenOSINT
+requiresAuth: unknown
+tags:
+  - osint
+  - threat-intel
+  - dns
+  - whois
+  - recon
+topics:
+  - security
+  - search-web
+useCases:
+  - Audit public attack surface, subdomains, and TLS certificates for your organization.
+  - Enrich suspicious IPs and domains during security incident triage.
+publisher:
+  name: OpenOSINT
+  url: https://github.com/OpenOSINT
+sourceUrl: https://github.com/OpenOSINT/OpenOSINT
+docsUrl: https://github.com/OpenOSINT/OpenOSINT
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/OpenOSINT/OpenOSINT
+    language: bash
+    content: claude mcp add openosint -- uvx --from openosint openosint-mcp
+i18n:
+  vi:
+    title: OpenOSINT Security Intelligence MCP
+    summary: Bộ MCP OSINT mã nguồn mở tích hợp 21 công cụ tình báo nguồn mở phục vụ kiểm tra tên miền, chứng chỉ SSL, WHOIS và làm giàu dữ liệu mối đe dọa.
+  es:
+    title: OpenOSINT Security Intelligence MCP
+    summary: Suite MCP open-source de OSINT con 21 herramientas de inteligencia en fuentes abiertas para reconocimiento de dominios, Certificate Transparency, WHOIS y amenazas.

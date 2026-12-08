@@ -1,0 +1,50 @@
+id: mcp-alchemy-web3
+slug: alchemy-web3
+type: mcp
+title: Alchemy Blockchain MCP Server
+summary: Official Alchemy MCP server connecting AI agents to multi-chain blockchain RPCs, token prices, wallet portfolios, NFT metadata, and transfer history.
+serverName: io.github.alchemyplatform/alchemy-mcp-server
+requiresAuth: yes
+tags:
+  - alchemy
+  - ethereum
+  - web3
+  - rpc
+  - nft
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Query multi-chain wallet portfolios, token prices, and historical transfers via Alchemy APIs.
+  - Debug smart contract calls and gas estimates across EVM and Solana networks.
+publisher:
+  name: alchemyplatform
+  url: https://github.com/alchemyplatform
+sourceUrl: https://github.com/alchemyplatform/alchemy-mcp-server
+docsUrl: https://github.com/alchemyplatform/alchemy-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/alchemyplatform/alchemy-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "alchemy": {
+            "url": "https://mcp.alchemy.com/mcp"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Alchemy Blockchain MCP Server
+    summary: MCP server chính thức của Alchemy kết nối AI agent với RPC đa chuỗi, giá token, danh mục ví, metadata NFT và lịch sử chuyển khoản on-chain.
+  es:
+    title: Alchemy Blockchain MCP Server
+    summary: Servidor MCP oficial de Alchemy que conecta agentes de IA a RPC multicadena, precios de tokens, portafolios, metadatos NFT e historial de transferencias.

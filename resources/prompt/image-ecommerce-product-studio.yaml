@@ -1,0 +1,104 @@
+id: prompt-image-ecommerce-product-studio
+slug: image-ecommerce-product-studio
+type: prompt
+title: E-commerce studio product photo brief
+summary: Compose a product-image brief with a fixed camera, set materials, reflections and space for a crop.
+tags:
+  - image
+  - image-visual
+topics:
+  - image-visual
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: image
+targetModels:
+  - FLUX 3 Image
+  - Midjourney V8.2
+  - GPT-Image-2.6 Sunburst
+purpose: Compose a product-image brief with a fixed camera, set materials, reflections and space for a crop.
+inputs:
+  - Product and material
+  - Set
+  - Lighting
+  - Lens
+variables:
+  - name: product
+    label: Product and material
+    kind: select
+    required: true
+    options:
+      - Glazed ceramic tumbler with a cork lid
+      - Translucent blue glass soap bottle
+    defaultValue: Glazed ceramic tumbler with a cork lid
+  - name: background
+    label: Set
+    kind: select
+    required: true
+    options:
+      - Warm paper sweep
+      - Pale mint laminate surface
+    defaultValue: Warm paper sweep
+  - name: light
+    label: Lighting
+    kind: select
+    required: true
+    options:
+      - Large overhead softbox
+      - Diffused strip at camera left
+    defaultValue: Large overhead softbox
+  - name: lens
+    label: Lens
+    kind: select
+    required: true
+    options:
+      - 85 mm full-frame equivalent
+      - 70 mm full-frame equivalent
+    defaultValue: 85 mm full-frame equivalent
+template: >
+  Write an image prompt for a single product frame. Set camera height, focal length and framing before
+  describing materials and the light path. Keep reflections soft where they define the shape. Protect the
+  true silhouette and any reference label proportions. Include an alternate crop that keeps all edges
+  visible.
+
+
+  Inputs
+
+  Product and material: {{product}}
+
+  Set: {{background}}
+
+  Lighting: {{light}}
+
+  Lens: {{lens}}
+
+
+  Return a single image prompt with composition and lighting constraints, followed by a crop note.
+outputFormat: a single image prompt with composition and lighting constraints, followed by a crop note.
+examples:
+  - title: Cork and ceramic
+    values:
+      product: Glazed ceramic tumbler with a cork lid
+      background: Warm paper sweep
+      light: Large overhead softbox
+      lens: 85 mm full-frame equivalent
+    sampleOutput: Glazed off-white tumbler with flat cork lid on a warm paper sweep. 85 mm equivalent,
+      eye-level three-quarter view, with the base fully in frame. Large overhead softbox gives one soft
+      edge reflection; show the transition from glossy ceramic to dry cork. Leave 10% breathing room.
+      Crop square around the full silhouette.
+    previewAsset: /explore/previews/image-ecommerce-product-studio.svg
+  - title: Blue glass bottle
+    values:
+      product: Translucent blue glass soap bottle
+      background: Pale mint laminate surface
+      light: Diffused strip at camera left
+      lens: 70 mm full-frame equivalent
+    sampleOutput: A translucent blue glass soap bottle on pale mint laminate. 70 mm equivalent, camera
+      slightly above label height, with a diffused strip on the left and a dark flag behind the right
+      edge. Keep the pump and base visible and label proportions stable. Use a centered portrait crop
+      with a clean margin.
+i18n:
+  vi:
+    title: Yêu cầu ảnh studio cho thương mại điện tử
+    summary: Soạn yêu cầu ảnh sản phẩm với góc máy, vật liệu, phản xạ và vùng an toàn khi cắt.

@@ -1,0 +1,20 @@
+id: lib-langchain4j
+slug: langchain4j
+type: library
+title: LangChain4j
+summary: "A Java library for building LLM-powered applications: model integrations, chat memory, RAG and tools."
+tags: [java, llm, rag, agents]
+topics: [java-spring, agent-building]
+publisher: { name: LangChain4j, url: "https://github.com/langchain4j" }
+websiteUrl: "https://docs.langchain4j.dev"
+docsUrl: "https://docs.langchain4j.dev"
+languages: [Java]
+jobs: [Integrate LLMs into Java applications]
+packages: [{ registry: maven, name: "dev.langchain4j:langchain4j" }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "LangChain4j"
+    summary: "Thư viện Java để xây ứng dụng dùng LLM: tích hợp mô hình, bộ nhớ hội thoại, RAG và tool."

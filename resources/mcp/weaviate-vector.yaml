@@ -1,0 +1,47 @@
+id: mcp-weaviate-vector
+slug: weaviate-vector
+type: mcp
+title: Weaviate Vector Database MCP
+summary: Official Weaviate MCP server connecting AI clients to Weaviate collections for hybrid semantic search, object retrieval, and multi-tenant RAG.
+serverName: io.github.weaviate/mcp-server-weaviate
+requiresAuth: unknown
+tags:
+  - weaviate
+  - vector-db
+  - hybrid-search
+  - rag
+  - graphql
+topics:
+  - databases
+  - agent-building
+useCases:
+  - Query Weaviate hybrid search collections from Claude Desktop or Cursor.
+  - Inspect vector collection schemas and store structured knowledge items.
+publisher:
+  name: weaviate
+  url: https://github.com/weaviate
+sourceUrl: https://github.com/weaviate/mcp-server-weaviate
+docsUrl: https://github.com/weaviate/mcp-server-weaviate
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/weaviate/mcp-server-weaviate
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "weaviate-vector": {
+            "url": "https://docs.weaviate.io/weaviate/configuration/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Weaviate Vector Database MCP
+    summary: MCP server chính thức của Weaviate kết nối AI client với các collection Weaviate để tìm kiếm ngữ nghĩa hybrid, truy xuất đối tượng và RAG đa tenant.
+  es:
+    title: Weaviate Vector Database MCP
+    summary: Servidor MCP oficial de Weaviate que conecta clientes de IA a colecciones Weaviate para búsqueda semántica híbrida, recuperación de objetos y RAG multi-tenant.

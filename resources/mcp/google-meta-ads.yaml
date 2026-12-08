@@ -1,0 +1,50 @@
+id: mcp-google-meta-ads
+slug: google-meta-ads
+type: mcp
+title: Google Ads, Meta Ads & GA4 MCP
+summary: Popular marketing analytics MCP server unifying Google Ads, Meta (Facebook/Instagram) Ads, and Google Analytics 4 campaign performance and ROAS auditing.
+serverName: io.github.irinabuht12-oss/google-ads-meta-ads-mcp
+requiresAuth: yes
+tags:
+  - google-ads
+  - meta-ads
+  - ga4
+  - marketing
+  - roas
+topics:
+  - seo-growth
+  - agent-building
+useCases:
+  - Compare cross-channel CPA, CTR, and ROAS across Google Ads and Meta Ads.
+  - Spot wasted ad spend and underperforming ad sets via natural language.
+publisher:
+  name: irinabuht12-oss
+  url: https://github.com/irinabuht12-oss
+sourceUrl: https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp
+docsUrl: https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "google-meta-ads-ga4": {
+            "url": "https://connector.get-ryze.ai/mcp"
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Google Ads, Meta Ads & GA4 MCP
+    summary: MCP server phân tích marketing phổ biến hợp nhất Google Ads, Meta Ads (Facebook/Instagram) và Google Analytics 4 để kiểm tra hiệu quả chiến dịch và ROAS.
+  es:
+    title: Google Ads, Meta Ads & GA4 MCP
+    summary: Popular servidor MCP de analítica de marketing que unifica Google Ads, Meta Ads (Facebook/Instagram) y Google Analytics 4 para auditar rendimiento y ROAS.

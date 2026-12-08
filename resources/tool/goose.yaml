@@ -1,0 +1,28 @@
+id: tool-goose
+slug: goose
+type: tool
+title: Goose
+summary: "Open-source local AI agent for the CLI and desktop that automates coding, testing, and workflow tasks using MCP extensions and 85+ LLM providers."
+tags: [coding-agent, cli, desktop, open-source, mcp, local-llm]
+topics: [agent-building, devops]
+publisher: { name: "Agentic AI Foundation (Goose)", url: "https://github.com/aaif-goose" }
+sourceUrl: "https://github.com/aaif-goose/goose"
+websiteUrl: "https://goose-docs.ai/"
+docsUrl: "https://goose-docs.ai/docs/quickstart/"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/aaif-goose/goose/blob/main/LICENSE", source: editorial }
+jobs:
+  - Extensible local coding and automation agent powered by MCP servers and user-chosen models
+platforms: [macOS, Linux, Windows, CLI]
+languages: [Multi-language]
+cost:
+  model: open-source
+  evidenceUrl: "https://github.com/aaif-goose/goose"
+  checkedAt: "2026-11-20"
+  note: Apache-2.0 open-source agent; free to run locally with Ollama or your own LLM provider keys.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-12-03
+related: [tool-opencode, tool-aider, mcp-filesystem]
+i18n:
+  vi:
+    title: "Goose"
+    summary: "Agent AI cục bộ mã nguồn mở cho CLI và desktop, tự động hóa lập trình, kiểm thử và tác vụ kỹ thuật qua tiện ích mở rộng MCP và nhiều nhà cung cấp LLM."

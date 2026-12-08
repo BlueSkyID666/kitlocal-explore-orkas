@@ -1,0 +1,51 @@
+id: mcp-hive-bitcoin-mining
+slug: hive-bitcoin-mining
+type: mcp
+title: Hive Mining Telemetry & Swap MCP
+summary: Mining operations telemetry and Boltz BTC-to-USDC atomic swap broker MCP server for monitoring rigs and automating treasury settlement.
+serverName: io.github.srotzin/hive-mcp-mining
+requiresAuth: unknown
+tags:
+  - bitcoin
+  - mining
+  - telemetry
+  - swap
+  - btc
+topics:
+  - crypto-web3
+  - devops
+useCases:
+  - Query read-only mining rig telemetry, uptime, and hashrate health from an AI assistant.
+  - Inspect atomic BTC-to-USDC settlement quotes for mining revenue management.
+publisher:
+  name: srotzin
+  url: https://github.com/srotzin
+sourceUrl: https://github.com/srotzin/hive-mcp-mining
+docsUrl: https://github.com/srotzin/hive-mcp-mining
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/srotzin/hive-mcp-mining
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "hive-bitcoin-mining": {
+            "url": "https://hive-mcp-gateway.onrender.com/mining/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Hive Mining Telemetry & Swap MCP
+    summary: MCP server giám sát vận hành máy đào (MOS telemetry) kết hợp cầu hoán đổi nguyên tử BTC↔USDC qua Boltz cho quản trị dàn đào.
+  es:
+    title: Hive Mining Telemetry & Swap MCP
+    summary: Servidor MCP de telemetría operativa de minería y bróker de swaps atómicos BTC-a-USDC vía Boltz para monitorear rigs y automatizar liquidaciones de tesorería.

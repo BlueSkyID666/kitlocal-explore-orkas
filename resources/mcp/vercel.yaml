@@ -1,0 +1,31 @@
+id: mcp-vercel
+slug: vercel
+type: mcp
+title: Vercel MCP Server
+summary: "Vercel's official hosted MCP server for inspecting deployments, build logs, projects, domains, and Vercel documentation."
+serverName: com.vercel/mcp
+requiresAuth: yes
+tags: [ vercel, deployments, nextjs, hosting, logs ]
+topics: [ web-frontend, devops ]
+useCases:
+  - Inspect failed Vercel preview builds and deployment logs directly from an AI coding tool.
+  - Look up project configuration, domains, and current Vercel platform docs.
+publisher: { name: Vercel, url: "https://vercel.com" }
+docsUrl: "https://vercel.com/docs/agent-resources/vercel-mcp"
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-next-devtools ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://vercel.com/docs/agent-resources/vercel-mcp"
+    language: bash
+    content: |
+      claude mcp add --transport http vercel https://mcp.vercel.com
+    note: "Authenticates with your Vercel account; supports project-scoped URLs https://mcp.vercel.com/{team}/{project}."
+i18n:
+  vi:
+    title: "Vercel MCP Server"
+    summary: "MCP server chính thức của Vercel giúp kiểm tra bản triển khai, log build, dự án, tên miền và tài liệu nền tảng Vercel."
+  es:
+    title: Vercel MCP Server
+    summary: Servidor MCP oficial alojado por Vercel para inspeccionar despliegues, logs de compilación, proyectos, dominios y documentación oficial de Vercel.

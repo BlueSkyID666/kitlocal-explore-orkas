@@ -1,0 +1,44 @@
+id: mcp-sentry
+slug: sentry
+type: mcp
+title: Sentry MCP Server
+summary: "Sentry's official MCP server for inspecting production errors, stack traces, issues, and release health directly from AI coding tools."
+serverName: io.sentry/mcp
+requiresAuth: yes
+tags: [ sentry, errors, observability, debugging, monitoring ]
+topics: [ debugging, devops ]
+useCases:
+  - Pull recent production error stack traces and breadcrumbs directly into an IDE debugging session.
+  - Triage Sentry issues and correlate regressions with recent releases.
+publisher: { name: Sentry, url: "https://sentry.io" }
+sourceUrl: "https://github.com/getsentry/sentry-mcp"
+docsUrl: "https://docs.sentry.io/product/sentry-mcp/"
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ prompt-debug-stack-trace ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://docs.sentry.io/product/sentry-mcp/"
+    language: bash
+    content: |
+      claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+    note: "Authenticates via Sentry OAuth when first connected. You can also scope the URL to /mcp/{orgSlug}/{projectSlug}."
+  - client: Cursor / VS Code
+    evidenceUrl: "https://docs.sentry.io/product/sentry-mcp/"
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "sentry": {
+            "url": "https://mcp.sentry.dev/mcp"
+          }
+        }
+      }
+    note: "Hosted Streamable HTTP endpoint documented by Sentry; stdio package @sentry/mcp-server is also available."
+i18n:
+  vi:
+    title: "Sentry MCP Server"
+    summary: "MCP server chính thức của Sentry giúp kiểm tra lỗi production, stack trace, issue và trạng thái phát hành ngay trong công cụ AI."
+  es:
+    title: Sentry MCP Server
+    summary: Servidor MCP oficial de Sentry para inspeccionar errores en producción, stack traces, incidencias y salud de lanzamientos directamente desde herramientas de código.

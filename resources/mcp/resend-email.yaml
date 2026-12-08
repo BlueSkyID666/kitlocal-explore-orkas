@@ -1,0 +1,51 @@
+id: mcp-resend-email
+slug: resend-email
+type: mcp
+title: Resend Transactional Email MCP
+summary: Official Resend MCP server for sending transactional emails, scheduling broadcasts, managing audiences, and verifying sender domains.
+serverName: com.resend/mcp
+requiresAuth: yes
+tags:
+  - resend
+  - email
+  - transactional
+  - broadcasts
+  - domains
+topics:
+  - productivity
+  - devops
+useCases:
+  - Send test transactional emails and verify Resend DNS/DKIM domain setup.
+  - Draft and schedule product update broadcasts through Resend APIs.
+publisher:
+  name: resend
+  url: https://github.com/resend
+sourceUrl: https://github.com/resend/resend-mcp
+docsUrl: https://github.com/resend/resend-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/resend/resend-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "resend-email": {
+            "url": "https://mcp.resend.com/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Resend Transactional Email MCP
+    summary: MCP server chính thức của Resend để gửi email giao dịch, lên lịch chiến dịch broadcast, quản lý danh sách người nhận và xác minh tên miền gửi thư.
+  es:
+    title: Resend Transactional Email MCP
+    summary: Servidor MCP oficial de Resend para enviar correos transaccionales, programar envíos masivos, gestionar audiencias y verificar dominios remitentes.

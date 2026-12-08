@@ -1,0 +1,67 @@
+id: wf-api-contract-to-openapi-and-tests
+slug: api-contract-to-openapi-and-tests
+type: workflow
+title: Design a REST API, generate OpenAPI 3.1 & verify contracts
+summary: Review endpoint semantics, generate a clean OpenAPI 3.1 specification, audit diffs for breaking changes, and smoke-test live HTTP contracts.
+tags:
+  - rest-api
+  - openapi
+  - curl
+  - contract-testing
+topics:
+  - code-review
+  - documentation
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Ship predictable REST API changes backed by an accurate OpenAPI 3.1 contract and verified backward compatibility.
+prerequisites:
+  - Draft route handlers or an existing OpenAPI schema to compare against.
+  - A local development server URL for contract smoke tests.
+steps:
+  - title: Review resource modeling and HTTP semantics
+    description: Audit resource naming, status codes, pagination envelopes, idempotency keys, and consistent error responses before freezing routes.
+    resources:
+      - prompt-api-design-review
+    checks:
+      - Error payloads follow a consistent schema without leaking stack traces.
+      - Pagination, filtering, and auth requirements are explicit on every endpoint.
+  - title: Generate and validate the OpenAPI 3.1 document
+    description: Derive an OpenAPI 3.1 YAML specification from your route handlers and DTOs, including realistic request and response examples.
+    resources:
+      - prompt-openapi-from-handler
+    checks:
+      - Every status code returned by handlers is documented in the spec.
+      - Schema validates cleanly as valid YAML with zero unresolved `$ref` pointers.
+  - title: Audit for breaking changes and smoke-test endpoints
+    description: |
+      Diff the new OpenAPI contract against the previous release for breaking field renames or stricter constraints, then run a contract smoke check:
+      ```bash
+      curl -sS -i -H "Accept: application/json" https://api.example.com/v1/orders?limit=10
+      ```
+    resources:
+      - prompt-api-breaking-change-audit
+    checks:
+      - Zero unintentional breaking changes affect existing clients.
+      - Live responses match the documented status codes and content types.
+outcome: A documented, backward-compatible REST API with a validated OpenAPI 3.1 spec and reproducible curl verification checks.
+related:
+  - prompt-api-design-review
+  - prompt-openapi-from-handler
+  - prompt-api-breaking-change-audit
+i18n:
+  vi:
+    title: Thiết kế REST API, sinh OpenAPI 3.1 và kiểm chứng contract
+    summary: Rà soát ngữ nghĩa endpoint, xuất đặc tả OpenAPI 3.1, kiểm tra breaking change trên diff và chạy smoke test HTTP trực tiếp.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Lệch giữa spec và code:** Gắn kiểm tra OpenAPI 3.1 vào quy trình build/test thay vì sửa tay tài liệu rời rạc.
+      - **Thiếu schema cho mã lỗi:** Ghi rõ định dạng trả về của 400, 401, 404, 429 và 500 trên toàn bộ endpoint.
+useCases:
+  - Publishing an accurate OpenAPI 3.1 contract alongside new or updated REST endpoints.
+  - Detecting accidental breaking field renames or narrowed response enums before release.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Spec drift:** Treat OpenAPI 3.1 as a build-tested contract generated or validated against actual route DTOs rather than hand-edited docs.
+  - **Undocumented error envelopes:** Document 400, 401, 404, 429, and 500 payloads consistently across every path.

@@ -1,0 +1,61 @@
+id: prompt-review-spring-boot-api
+slug: review-spring-boot-api
+type: prompt
+title: Review a Spring Boot REST API
+summary: A structured review prompt for Spring Boot controllers and services that checks API design, validation, error handling, security and performance, and returns findings ranked by severity.
+tags: [spring-boot, rest, java, review]
+topics: [java-spring, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Get a senior-reviewer style pass over a Spring Boot endpoint before you open a pull request.
+whenToUse:
+  - You changed or added a controller, service or DTO and want a second pair of eyes.
+  - You inherit an API and need a quick risk map before touching it.
+inputs:
+  - The controller, service and DTO code under review (not the whole repository).
+  - The Spring Boot version and any team conventions that differ from the defaults.
+variables:
+  - { name: code, label: Code under review, kind: textarea, required: true, placeholder: "Paste controller, service and DTO code", description: Include the request/response DTOs so validation can be assessed. }
+  - { name: springBootVersion, label: Spring Boot version, kind: text, required: false, defaultValue: "3.x" }
+  - { name: focus, label: Review focus, kind: select, required: true, options: [All areas, API design, Validation and error handling, Security, Performance and data access], defaultValue: All areas }
+  - { name: conventions, label: Team conventions, kind: textarea, required: false, placeholder: "e.g. we use ProblemDetail for errors, records for DTOs" }
+template: |
+  You are a senior Java engineer reviewing a Spring Boot REST API change.
+
+  Spring Boot version: {{springBootVersion}}
+  Review focus: {{focus}}
+
+  Team conventions (treat as requirements, do not argue with them):
+  {{conventions}}
+
+  Review the code below. For every finding give: severity (blocker / major / minor / nit),
+  the exact location, why it matters, and a concrete fix (code when it is short).
+  Check, as far as the focus allows:
+  - HTTP semantics: status codes, idempotency, resource naming, pagination, versioning.
+  - Input validation: Bean Validation annotations, trusting client IDs, mass assignment.
+  - Error handling: consistent error body, no stack traces or internals leaking.
+  - Security: authentication/authorization on each endpoint, injection, sensitive data in logs.
+  - Data access: N+1 queries, missing transactions, unbounded result sets.
+  - Testability: logic that is hard to unit test, missing test cases worth adding.
+
+  Do not invent code that was not provided. If something cannot be judged from the snippet,
+  list it under "Needs more context" instead of guessing.
+
+  Code:
+  ```java
+  {{code}}
+  ```
+outputFormat: "Markdown: a short summary, then findings grouped by severity (each with location, reason, fix), then a 'Needs more context' list and 3 suggested tests."
+examples:
+  - title: Quick security-focused pass
+    values:
+      focus: Security
+      springBootVersion: "3.3"
+      code: "@RestController\nclass OrderController {\n  @GetMapping(\"/orders/{id}\")\n  Order get(@PathVariable Long id) { return repo.findById(id).orElseThrow(); }\n}"
+    note: The reviewer should flag the missing ownership check on the order id.
+i18n:
+  vi:
+    title: "Review một REST API Spring Boot"
+    summary: "Prompt review có cấu trúc cho controller và service Spring Boot: kiểm tra thiết kế API, validation, xử lý lỗi, bảo mật và hiệu năng, trả về phát hiện xếp theo mức độ nghiêm trọng."

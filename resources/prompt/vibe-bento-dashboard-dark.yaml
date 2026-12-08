@@ -1,0 +1,91 @@
+id: prompt-vibe-bento-dashboard-dark
+slug: vibe-bento-dashboard-dark
+type: prompt
+title: Accessible dark bento dashboard
+summary: Plan a dense dashboard with semantic contrast, predictable grid order and matching loading states.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Plan a dense dashboard with semantic contrast, predictable grid order and matching loading states.
+inputs:
+  - Dashboard
+  - Main question
+  - Layout target
+variables:
+  - name: domain
+    label: Dashboard
+    kind: select
+    required: true
+    options:
+      - Support queues and response times
+      - Warehouse orders and defects
+    defaultValue: Support queues and response times
+  - name: priority
+    label: Main question
+    kind: select
+    required: true
+    options:
+      - Which queue needs help now?
+      - Which zone is missing its target?
+    defaultValue: Which queue needs help now?
+  - name: device
+    label: Layout target
+    kind: select
+    required: true
+    options:
+      - Desktop dashboard with a single-column mobile layout
+      - Wide dashboard with a two-column tablet layout
+    defaultValue: Desktop dashboard with a single-column mobile layout
+template: >
+  Design a dark responsive bento dashboard. Prioritize the input question in the first row and keep
+  source order consistent with visual order. Define surface, contrast and focus tokens with acceptance
+  thresholds. Describe loading skeletons with stable geometry, plus independent empty and error states.
+  Provide a table or written values alongside chart color.
+
+
+  Inputs
+
+  Dashboard: {{domain}}
+
+  Main question: {{priority}}
+
+  Layout target: {{device}}
+
+
+  Return a grid map, semantic tokens, and a TSX contract for the loading, ready and error states.
+outputFormat: a grid map, semantic tokens, and a TSX contract for the loading, ready and error states.
+examples:
+  - title: Support dashboard
+    values:
+      domain: Support queues and response times
+      priority: Which queue needs help now?
+      device: Desktop dashboard with a single-column mobile layout
+    sampleOutput: "Reading order: SLA alert, queue table, opening and closed counts, response-time trace.
+      Stack in this order on mobile. Apply WCAG AA text contrast and a persistent focus ring. Use a fixed
+      table header and five skeleton rows. Caption the chart “Median response, minutes”; repeat the
+      current value next to the axis."
+    previewAsset: /explore/previews/vibe-bento-dashboard-dark.svg
+  - title: Warehouse dashboard
+    values:
+      domain: Warehouse orders and defects
+      priority: Which zone is missing its target?
+      device: Wide dashboard with a two-column tablet layout
+    sampleOutput: "Desktop: top alert and zone comparison span two columns, followed by order totals and
+      defect reasons. Tablet: put related totals side by side in source order. In an empty zone show “No
+      orders in this period”; independently retry the widget on failure. Include target and actual values
+      in a visually adjacent table."
+i18n:
+  vi:
+    title: Dashboard bento nền tối dễ tiếp cận
+    summary: Lên dashboard dày thông tin với độ tương phản phù hợp, thứ tự đọc rõ ràng và skeleton đúng kích
+      thước.

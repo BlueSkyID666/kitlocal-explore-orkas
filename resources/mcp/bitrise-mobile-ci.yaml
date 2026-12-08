@@ -1,0 +1,38 @@
+id: mcp-bitrise-mobile-ci
+slug: bitrise-mobile-ci
+type: mcp
+title: Bitrise Mobile CI/CD MCP Server
+summary: Official Bitrise MCP server enabling AI assistants to trigger mobile builds, inspect build artifacts, review release workflows, and diagnose CI failures.
+serverName: io.github.bitrise-io/bitrise-mcp
+requiresAuth: yes
+tags:
+  - bitrise
+  - mobile
+  - ci-cd
+  - ios
+  - android
+topics:
+  - devops
+  - testing
+useCases:
+  - Inspect failing iOS and Android CI builds on Bitrise.
+  - Retrieve build artifacts, logs, and pipeline metadata for mobile releases.
+publisher:
+  name: bitrise-io
+  url: https://github.com/bitrise-io
+sourceUrl: https://github.com/bitrise-io/bitrise-mcp
+docsUrl: https://github.com/bitrise-io/bitrise-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Bitrise Mobile CI/CD MCP Server
+    summary: MCP server chính thức của Bitrise giúp trợ lý AI kích hoạt build di động, kiểm tra artifact, rà soát quy trình phát hành và gỡ lỗi CI.
+  es:
+    title: Bitrise Mobile CI/CD MCP Server
+    summary: Servidor MCP oficial de Bitrise para lanzar builds móviles, inspeccionar artefactos, revisar flujos de publicación y diagnosticar fallos de CI.

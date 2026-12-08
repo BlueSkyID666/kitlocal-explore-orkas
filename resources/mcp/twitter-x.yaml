@@ -1,0 +1,60 @@
+id: mcp-twitter-x
+slug: twitter-x
+type: mcp
+title: X (Twitter) Search & Post MCP
+summary: MCP server connecting AI clients to X (Twitter) APIs for searching recent posts, monitoring brand mentions, and publishing threads.
+serverName: io.github.EnesCinr/twitter-mcp
+requiresAuth: yes
+tags:
+  - twitter
+  - x
+  - social-media
+  - posts
+  - search
+topics:
+  - search-web
+  - seo-growth
+useCases:
+  - Monitor real-time mentions and developer feedback on X.
+  - Draft and publish launch threads via authenticated X API credentials.
+publisher:
+  name: EnesCinr
+  url: https://github.com/EnesCinr
+sourceUrl: https://github.com/EnesCinr/twitter-mcp
+docsUrl: https://github.com/EnesCinr/twitter-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/EnesCinr/twitter-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "twitter-mcp": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@enescinar/twitter-mcp"
+            ],
+            "env": {
+              "API_KEY": "your_api_key_here",
+              "API_SECRET_KEY": "your_api_secret_key_here",
+              "ACCESS_TOKEN": "your_access_token_here",
+              "ACCESS_TOKEN_SECRET": "your_access_token_secret_here"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: X (Twitter) Search & Post MCP
+    summary: MCP server kết nối AI client với X (Twitter) API để tìm kiếm bài đăng mới nhất, theo dõi lượt nhắc thương hiệu và đăng chuỗi bài viết.
+  es:
+    title: X (Twitter) Search & Post MCP
+    summary: Servidor MCP para las APIs de X (Twitter) orientado a buscar publicaciones recientes, monitorear menciones de marca y publicar hilos.

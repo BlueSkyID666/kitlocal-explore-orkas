@@ -1,0 +1,54 @@
+id: mcp-antv-chart
+slug: antv-chart
+type: mcp
+title: AntV 25+ Visual Charts MCP
+summary: Official AntV visualization MCP server generating 25+ chart types including line, bar, Sankey, treemap, radar, funnel, mindmap, and geographic maps.
+serverName: io.github.antvis/mcp-server-chart
+requiresAuth: unknown
+tags:
+  - antv
+  - charts
+  - data-viz
+  - graphs
+  - bi
+topics:
+  - image-visual
+  - documentation
+useCases:
+  - Turn SQL or CSV outputs directly into publication-ready charts inside AI chats.
+  - Generate funnel, Sankey, and cohort visuals for product and executive reports.
+publisher:
+  name: antvis
+  url: https://github.com/antvis
+sourceUrl: https://github.com/antvis/mcp-server-chart
+docsUrl: https://github.com/antvis/mcp-server-chart
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/antvis/mcp-server-chart
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-server-chart": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@antv/mcp-server-chart"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: AntV 25+ Visual Charts MCP
+    summary: MCP server trực quan hóa chính thức của AntV tạo hơn 25 loại biểu đồ gồm đường, cột, Sankey, treemap, radar, phễu, sơ đồ tư duy và bản đồ địa lý.
+  es:
+    title: AntV 25+ Visual Charts MCP
+    summary: "Servidor MCP oficial de visualización de AntV capaz de generar más de 25 tipos de gráficos: líneas, barras, Sankey, treemap, radar, embudo, mapas mentales y mapas geográficos."

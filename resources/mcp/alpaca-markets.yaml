@@ -1,0 +1,57 @@
+id: mcp-alpaca-markets
+slug: alpaca-markets
+type: mcp
+title: Alpaca Markets Trading MCP
+summary: Official Alpaca MCP server enabling natural-language stock, ETF, crypto, and options market queries plus paper or live portfolio management.
+serverName: io.github.alpacahq/alpaca-mcp-server
+requiresAuth: yes
+tags:
+  - alpaca
+  - stocks
+  - etfs
+  - crypto
+  - paper-trading
+topics:
+  - finance-commerce
+  - crypto-web3
+useCases:
+  - Test algorithmic trading ideas safely against an Alpaca paper-trading account.
+  - Query real-time stock, options, and crypto bars alongside portfolio positions.
+publisher:
+  name: alpacahq
+  url: https://github.com/alpacahq
+sourceUrl: https://github.com/alpacahq/alpaca-mcp-server
+docsUrl: https://github.com/alpacahq/alpaca-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/alpacahq/alpaca-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "alpaca": {
+            "command": "uvx",
+            "args": [
+              "alpaca-mcp-server"
+            ],
+            "env": {
+              "ALPACA_API_KEY": "your_alpaca_api_key",
+              "ALPACA_SECRET_KEY": "your_alpaca_secret_key"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Alpaca Markets Trading MCP
+    summary: MCP server chính thức của Alpaca hỗ trợ tra cứu thị trường cổ phiếu, ETF, crypto, quyền chọn và quản lý danh mục paper-trading hoặc thực tế.
+  es:
+    title: Alpaca Markets Trading MCP
+    summary: Servidor MCP oficial de Alpaca para consultar acciones, ETFs, criptomonedas y opciones en lenguaje natural y gestionar portafolios en paper o real.

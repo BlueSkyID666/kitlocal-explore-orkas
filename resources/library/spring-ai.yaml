@@ -1,0 +1,20 @@
+id: lib-spring-ai
+slug: spring-ai
+type: library
+title: Spring AI
+summary: "Spring's application framework for AI engineering: integrate chat models, embeddings, vector stores and tool calling into Spring Boot applications."
+tags: [spring, llm, java, rag]
+topics: [java-spring, agent-building]
+publisher: { name: Spring, url: "https://github.com/spring-projects" }
+websiteUrl: "https://spring.io/projects/spring-ai"
+docsUrl: "https://spring.io/projects/spring-ai"
+languages: [Java]
+jobs: [Add LLM features to Spring Boot services]
+packages: [{ registry: maven, name: "org.springframework.ai:spring-ai-bom" }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: [prompt-review-spring-boot-api]
+i18n:
+  vi:
+    title: "Spring AI"
+    summary: "Framework ứng dụng của Spring cho kỹ thuật AI: tích hợp chat model, embedding, vector store và gọi tool vào ứng dụng Spring Boot."

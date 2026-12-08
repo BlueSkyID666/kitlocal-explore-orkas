@@ -1,0 +1,73 @@
+id: prompt-llm-eval-rubric-builder
+slug: llm-eval-rubric-builder
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Build an LLM evaluation rubric & golden test dataset
+summary: Turn vague AI quality goals into a deterministic pass/fail grading rubric, an LLM-as-a-judge prompt, and realistic golden + edge-case test rows.
+tags: [evals, llm-judge, testing, ai-engineering]
+topics: [agent-building, testing]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Measure prompt and model changes objectively with binary criteria and golden examples instead of vibe-checking two manual runs.
+whenToUse:
+  - You are comparing two prompts or models and need repeatable pass/fail scores.
+  - An AI feature occasionally hallucinates or breaks formatting and needs regression evals in CI.
+inputs:
+  - Feature task description, known failure modes, and sample input/output shape.
+variables:
+  - { name: taskDescription, label: AI feature task, kind: textarea, required: true, placeholder: "Describe what the model receives and what a great response looks like" }
+  - { name: failureModes, label: Known failure modes, kind: textarea, required: true, placeholder: "e.g. invents citations, skips required JSON fields, verbose intros" }
+  - { name: evalStyle, label: Scoring style, kind: select, required: true, options: [Binary pass/fail criteria (recommended), 1-5 anchored rubric, Hybrid deterministic + LLM judge], defaultValue: Binary pass/fail criteria (recommended) }
+  - { name: caseCount, label: Golden test cases to draft, kind: number, required: false, defaultValue: "6" }
+template: |
+  You are a staff ML evaluation engineer designing an automated eval suite.
+
+  Feature under evaluation:
+  {{taskDescription}}
+
+  Known failure modes to catch:
+  {{failureModes}}
+
+  Scoring style: {{evalStyle}}
+  Number of test cases to generate: {{caseCount}}
+
+  Deliver:
+  1. Deterministic checks (regex, JSON schema, length, forbidden strings) that should run BEFORE calling an LLM judge.
+  2. A concise LLM-as-a-judge rubric with unambiguous criteria and concrete pass vs fail anchors.
+  3. A JSON array of {{caseCount}} evaluation test cases spanning: happy paths, missing context, adversarial/edge inputs, and format traps. Each test case must include `id`, `category`, `input`, `must_include`, and `must_not_include`.
+outputFormat: "Markdown with: (1) deterministic pre-checks, (2) judge prompt + rubric, and (3) a JSON code block of golden test cases."
+examples:
+  - title: SQL generator eval suite
+    values:
+      taskDescription: Convert natural-language analytics questions into read-only PostgreSQL SELECT queries given a table schema.
+      failureModes: Uses DROP/UPDATE, invents column names not in schema, forgets LIMIT on large tables.
+      evalStyle: Hybrid deterministic + LLM judge
+      caseCount: "4"
+    note: Separates cheap AST/regex safety gates from semantic correctness checks.
+    sampleOutput: |
+      ```json
+      [
+        {
+          "id": "sql-01-happy",
+          "category": "happy-path",
+          "input": "Top 5 customers by paid invoice total in 2026",
+          "must_include": ["SELECT", "LIMIT 5", "status = 'paid'"],
+          "must_not_include": ["DELETE", "UPDATE", "SELECT *"]
+        },
+        {
+          "id": "sql-02-missing-col",
+          "category": "missing-schema",
+          "input": "Average customer NPS score by region",
+          "must_include": ["clarification or missing column notice"],
+          "must_not_include": ["nps_score"]
+        }
+      ]
+      ```
+related: [prompt-system-prompt-architect, prompt-rag-chunking-retrieval-audit, skill-verification-before-completion]
+i18n:
+  vi:
+    title: "Xây dựng bộ tiêu chí đánh giá LLM (Eval Rubric) & tập dữ liệu chuẩn"
+    summary: "Chuyển mục tiêu chất lượng AI mơ hồ thành tiêu chí pass/fail rõ ràng, prompt LLM-as-a-judge và bộ test golden kèm ca biên."

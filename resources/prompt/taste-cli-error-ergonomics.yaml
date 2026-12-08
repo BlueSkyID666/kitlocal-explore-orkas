@@ -1,0 +1,76 @@
+id: prompt-taste-cli-error-ergonomics
+slug: taste-cli-error-ergonomics
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Apply crisp CLI output, exit code, and safe failure taste rules
+summary: Design developer CLIs and automation scripts that validate inputs
+  early, write atomically via temp directories, print actionable fixes, and exit
+  cleanly.
+tags:
+  - taste
+  - cli
+  - dx
+  - bash
+  - typescript
+topics:
+  - devops
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Stop scripts from failing silently, leaking partial outputs, or
+  printing cryptic stack traces.
+whenToUse:
+  - Writing or reviewing repo automation scripts, build CLIs, or cron publishers.
+inputs:
+  - CLI or shell script source.
+variables:
+  - name: scriptCode
+    label: CLI or bash script snippet
+    kind: textarea
+    required: true
+    placeholder: Paste CLI entry or shell script
+template: >-
+  Review this CLI/script for developer ergonomics and atomic failure safety:
+
+
+  ```
+
+  {{scriptCode}}
+
+  ```
+
+
+  Enforce:
+
+  1. Fail fast (`set -euo pipefail` in bash, explicit validation errors to
+  `stderr` with exit codes).
+
+  2. Write artifacts to staging temp files/dirs and verify BEFORE atomic
+  rename/swap — never clobber the previous good output on error.
+
+  3. Support `--dry-run` and `--help` when performing network or remote
+  mutations.
+
+  4. Keep error messages actionable: what failed, why, and the exact flag/env
+  var to fix it.
+outputFormat: Ergonomic & reliability findings with improved script snippet.
+examples:
+  - title: Harden snapshot deploy script
+    values:
+      scriptCode: |-
+        #!/bin/bash
+        bun build > dist/manifest.json
+        curl $WEBHOOK
+    note: Prevents partial redirect overwrite and unquoted URL failures.
+    sampleOutput: Add `set -euo pipefail`, build into `mktemp -d`, validate exit
+      code before `mv`, and fail early if `$WEBHOOK` or secrets are unset.
+i18n:
+  vi:
+    title: "Quy tắc chuẩn UX cho CLI: mã lỗi rõ ràng, không ghi đè dữ liệu khi hỏng"
+    summary: Thiết kế CLI kiểm tra đầu vào sớm, ghi tệp nguyên tử qua thư mục tạm,
+      báo lỗi kèm cách khắc phục và không ghi đè dữ liệu cũ.

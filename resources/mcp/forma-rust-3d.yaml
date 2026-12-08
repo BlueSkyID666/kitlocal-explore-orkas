@@ -1,0 +1,55 @@
+id: mcp-forma-rust-3d
+slug: forma-rust-3d
+type: mcp
+title: Forma Headless 3D Engine MCP
+summary: Ultra-light 1.2 MB pure-Rust headless 3D modeling engine built for AI agents with an MCP server for procedural meshes, scenes, and rendering.
+serverName: io.github.wrong-nebula/forma
+requiresAuth: unknown
+tags:
+  - 3d
+  - blender
+  - rust
+  - meshes
+  - procedural
+topics:
+  - game-dev
+  - image-visual
+useCases:
+  - Generate procedural 3D meshes and glTF game assets headlessly in CI or CLI agents.
+  - Prototype 3D product scenes without launching a full desktop Blender instance.
+publisher:
+  name: wrong-nebula
+  url: https://github.com/wrong-nebula
+sourceUrl: https://github.com/wrong-nebula/forma
+docsUrl: https://github.com/wrong-nebula/forma
+license:
+  spdxId: GPL-3.0
+  name: GNU General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/wrong-nebula/forma
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "forma": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "forma-3d"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: Forma Headless 3D Engine MCP
+    summary: Engine dựng hình 3D không cần giao diện viết thuần Rust siêu nhẹ (1,2 MB) thiết kế riêng cho AI agent kèm MCP server tạo mesh, cảnh 3D và render.
+  es:
+    title: Forma Headless 3D Engine MCP
+    summary: Motor de modelado 3D headless en Rust puro de 1.2 MB creado para agentes de IA, con servidor MCP para mallas procedimentales, escenas y renderizado.

@@ -1,0 +1,55 @@
+id: mcp-dynatrace-managed
+slug: dynatrace-managed
+type: mcp
+title: Dynatrace Managed APM MCP
+summary: Official Dynatrace open-source MCP server for self-hosted Dynatrace Managed clusters to inspect problems, entity topology, and APM metrics.
+serverName: io.github.dynatrace-oss/dynatrace-managed-mcp
+requiresAuth: yes
+tags:
+  - dynatrace
+  - apm
+  - problems
+  - metrics
+  - enterprise
+topics:
+  - devops
+  - debugging
+useCases:
+  - Query Dynatrace problem detections and impacted service dependencies.
+  - Inspect APM response time metrics and host health in enterprise environments.
+publisher:
+  name: dynatrace-oss
+  url: https://github.com/dynatrace-oss
+sourceUrl: https://github.com/dynatrace-oss/dynatrace-managed-mcp
+docsUrl: https://github.com/dynatrace-oss/dynatrace-managed-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/dynatrace-oss/dynatrace-managed-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "dynatrace-managed": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@dynatrace-oss/dynatrace-managed-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Dynatrace Managed APM MCP
+    summary: MCP server mã nguồn mở chính thức của Dynatrace cho cụm Dynatrace Managed tự lưu trữ giúp tra cứu sự cố, topology dịch vụ và chỉ số APM.
+  es:
+    title: Dynatrace Managed APM MCP
+    summary: "Servidor MCP open-source oficial de Dynatrace para clústeres Dynatrace Managed autoalojados: inspecciona problemas, topología de entidades y métricas APM."

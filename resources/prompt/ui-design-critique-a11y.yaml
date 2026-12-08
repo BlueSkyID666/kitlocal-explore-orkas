@@ -1,0 +1,58 @@
+id: prompt-ui-design-critique-a11y
+slug: ui-design-critique-a11y
+type: prompt
+modality: code-ui
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Critique a React & Tailwind UI component for craft & a11y
+summary: Audit a UI component for visual hierarchy, light/dark contrast traps, focus-visible states, mobile 375px overflow, and unnecessary visual clutter—returning a minimal Tailwind diff.
+tags: [ui-critique, tailwind, accessibility, react]
+topics: [vibe-coding-ui, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Replace generic AI-looking cards, low-contrast dark pills, and cramped mobile rows with calm, intentional, WCAG AA interface craft.
+whenToUse:
+  - A newly generated React/Tailwind view looks crowded, noisy, or broken in dark mode or on 375px mobile screens.
+  - You want concrete visual hierarchy and accessibility fixes instead of a full rewrite.
+inputs:
+  - The React/Tailwind component code, design token constraints, and the primary user task on screen.
+variables:
+  - { name: componentCode, label: React / Tailwind component code, kind: textarea, required: true, placeholder: "Paste JSX/TSX component markup and classes" }
+  - { name: primaryTask, label: Primary user action on this screen, kind: text, required: true, placeholder: "e.g. Filter a workflow list and copy a runbook in one click" }
+  - { name: aestheticDirection, label: Design posture, kind: select, required: true, options: ["Quiet technical workbench (flat, 1px hairlines, 1 accent)", "Editorial minimalist (generous whitespace, crisp type)", "Compact data-dense pro tool"], defaultValue: "Quiet technical workbench (flat, 1px hairlines, 1 accent)" }
+template: |
+  You are a staff design engineer reviewing a React + Tailwind UI component.
+
+  Primary user task: {{primaryTask}}
+  Design posture: {{aestheticDirection}}
+
+  Component code:
+  ```tsx
+  {{componentCode}}
+  ```
+
+  Critique and improve the component without inventing brand-new dependencies:
+  1. **Visual Hierarchy & Noise:** Flag competing primary CTAs, decorative blobs/gradients, redundant nested card borders, and weak scan paths.
+  2. **Light & Dark Mode Contrast:** Flag contrast failures (e.g., white text on pale accents, invisible active pills on dark tracks, raw hardcoded colors instead of semantic tokens).
+  3. **Keyboard & Accessibility:** Check semantic `<button type="button">` vs clickable `<div>`, visible `:focus-visible` states, `aria-label` on icon buttons, and 12px readable text floor.
+  4. **Mobile 375px Resilience:** Catch uncontained flex rows, missing `min-w-0`, or truncated controls.
+  5. **Refactored Code:** Return a clean, drop-in improved TSX version applying every fix cleanly.
+outputFormat: "Markdown with: (1) Top 5 visual & accessibility fixes ordered by impact, and (2) Clean refactored TSX code block."
+examples:
+  - title: Noisy action card with dark-mode contrast bug
+    values:
+      primaryTask: Copy a prompt snippet or open the full playground
+      aestheticDirection: Quiet technical workbench (flat, 1px hairlines, 1 accent)
+      componentCode: "<div className=\"rounded-2xl bg-gradient-to-r from-indigo-500/20 to-purple-500/20 p-4 shadow-xl\">\n  <div onClick={onOpen} className=\"cursor-pointer font-bold text-lg\">{title}</div>\n  <div className=\"flex gap-2 mt-3\">\n    <button className=\"bg-indigo-400 text-white px-3 py-1 rounded\">Copy</button>\n    <button className=\"bg-indigo-400 text-white px-3 py-1 rounded\">Open</button>\n  </div>\n</div>"
+    note: Removes gradient/shadow bloat, fixes clickable div, fixes low-contrast indigo-400 white text, and separates primary vs secondary CTA.
+    sampleOutput: |
+      ### Top Fixes
+      1. **Hierarchy:** Two identical filled buttons compete; keep **Open** as the single primary action and demote **Copy** to secondary.
+      2. **Contrast & Tokens:** `bg-indigo-400 text-white` fails WCAG AA (`~3.1:1`); switch to semantic `.btn-primary` / `.btn-secondary` tokens.
+      3. **Accessibility:** Replace clickable `<div onClick>` with a real `<button type="button">` or `<Link>` and drop decorative gradient + `shadow-xl`.
+related: [skill-web-accessibility-audit, skill-web-design-guidelines, wf-vibe-code-dashboard-ui]
+i18n:
+  vi:
+    title: "Phản biện & tinh chỉnh UI React/Tailwind về thẩm mỹ và trợ năng"
+    summary: "Rà soát component UI về phân cấp thị giác, lỗi tương phản Light/Dark, focus-visible, tràn ngang mobile 375px và trả về bản TSX gọn gàng."

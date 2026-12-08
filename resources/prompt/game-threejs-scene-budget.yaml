@@ -1,0 +1,78 @@
+id: prompt-game-threejs-scene-budget
+slug: game-threejs-scene-budget
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Plan a Three.js / WebGL scene budget, lighting & instancing spec
+summary: Set hard draw-call, triangle, shadow-caster, and texture-memory budgets
+  so 3D browser games hold 60fps on laptops without thermal throttling.
+tags:
+  - game-dev
+  - threejs
+  - webgl
+  - performance
+topics:
+  - game-dev
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Keep Three.js browser scenes lean and frame-time predictable before
+  adding assets.
+whenToUse:
+  - Architecting a 3D web game, interactive product configurator, or WebGL level.
+inputs:
+  - Scene scope, target hardware, and aesthetic style.
+variables:
+  - name: sceneConcept
+    label: 3D scene description
+    kind: text
+    required: true
+    defaultValue: Low-poly isometric factory island with moving conveyor carts and
+      water reflections
+  - name: targetFps
+    label: Target frame budget
+    kind: select
+    required: true
+    options:
+      - 60fps on integrated laptop GPU (< 80 draw calls)
+      - 60fps mobile WebGL (< 45 draw calls)
+    defaultValue: 60fps on integrated laptop GPU (< 80 draw calls)
+template: >-
+  Create a Three.js performance & rendering architecture spec for:
+  {{sceneConcept}} ({{targetFps}}).
+
+
+  Cover:
+
+  1. Draw-call consolidation strategy (`InstancedMesh` for repeated props,
+  merged static chunks, atlas materials).
+
+  2. Lighting & shadow discipline (1 directional shadow caster, tight shadow
+  camera frustum, baked AO/environment map vs expensive real-time lights).
+
+  3. Disposal checklist (`geometry.dispose()`, `material.dispose()`,
+  `texture.dispose()`) on scene teardown.
+
+  4. `Stats`/renderer `info.render.calls` verification hooks.
+outputFormat: Budget table + concrete Three.js optimization patterns.
+examples:
+  - title: Isometric island budget
+    values:
+      sceneConcept: Stylized isometric harbor with 400 crates, boats, and water shader
+      targetFps: 60fps on integrated laptop GPU (< 80 draw calls)
+    note: Cuts 400 individual crate meshes down to 1 InstancedMesh draw call.
+    sampleOutput: >-
+      - **Instancing:** Collapse 400 crates + 120 trees into 2
+      `THREE.InstancedMesh` buffers.
+
+      - **Shadows:** Keep directional shadow map at `1024x1024` fitted tightly
+      to active camera bounds.
+i18n:
+  vi:
+    title: "Lập ngân sách render Three.js / WebGL: draw call, ánh sáng và instancing"
+    summary: Đặt ngưỡng ngân sách draw call, tam giác, đổ bóng và bộ nhớ texture để
+      game 3D trên trình duyệt chạy mượt 60fps.

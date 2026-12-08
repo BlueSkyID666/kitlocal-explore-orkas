@@ -1,0 +1,314 @@
+[
+  {
+    "repo": "anthropics/skills",
+    "prefix": "skills/",
+    "topics": [
+      "ai",
+      "development",
+      "creative"
+    ],
+    "maxSkills": 24
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "prefix": "skills/",
+    "topics": [
+      "development",
+      "frontend"
+    ],
+    "maxSkills": 12
+  },
+  {
+    "repo": "obra/superpowers",
+    "prefix": "skills/",
+    "topics": [
+      "development",
+      "workflow",
+      "testing"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "openai/skills",
+    "prefix": "skills/",
+    "topics": [
+      "ai",
+      "development",
+      "plugin"
+    ],
+    "maxSkills": 50
+  },
+  {
+    "repo": "huggingface/skills",
+    "prefix": "skills/",
+    "topics": [
+      "ai",
+      "data"
+    ],
+    "maxSkills": 28
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "prefix": "skills/",
+    "topics": [
+      "marketing"
+    ],
+    "maxSkills": 26
+  },
+  {
+    "repo": "latent-spaces/brag",
+    "prefix": "skills/",
+    "topics": [
+      "video",
+      "creative"
+    ],
+    "maxSkills": 4
+  },
+  {
+    "repo": "alchaincyf/huashu-motion",
+    "prefix": "skills/",
+    "topics": [
+      "video",
+      "creative"
+    ],
+    "maxSkills": 4
+  },
+  {
+    "repo": "remotion-dev/skills",
+    "prefix": "skills/",
+    "topics": [
+      "video",
+      "creative"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "smixs/visual-skills",
+    "prefix": "",
+    "topics": [
+      "image",
+      "video",
+      "creative"
+    ],
+    "maxSkills": 4,
+    "author": "Serge Shima"
+  },
+  {
+    "repo": "anthropics/claude-plugins-official",
+    "prefix": "plugins/",
+    "topics": [
+      "plugin",
+      "development"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "cloudflare/skills",
+    "prefix": "skills/",
+    "topics": [
+      "plugin",
+      "development",
+      "frontend"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "supabase/agent-skills",
+    "prefix": "skills/",
+    "topics": [
+      "data",
+      "development"
+    ],
+    "maxSkills": 5
+  },
+  {
+    "repo": "stripe/ai",
+    "prefix": "providers/agent-plugins/plugin/skills/",
+    "topics": [
+      "plugin",
+      "development"
+    ],
+    "maxSkills": 10
+  },
+  {
+    "repo": "shadcn-ui/ui",
+    "prefix": "skills/",
+    "topics": [
+      "frontend",
+      "creative"
+    ],
+    "maxSkills": 4
+  },
+  {
+    "repo": "microsoft/skills",
+    "prefix": ".github/plugins/",
+    "topics": [
+      "plugin",
+      "development",
+      "data"
+    ],
+    "maxSkills": 12
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "prefix": "plugins/",
+    "topics": [
+      "video",
+      "frontend",
+      "image",
+      "creative",
+      "plugin"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "google-gemini/gemini-cli",
+    "prefix": ".gemini/skills/",
+    "topics": [
+      "plugin",
+      "testing",
+      "development"
+    ],
+    "maxSkills": 10
+  },
+  {
+    "repo": "expo/skills",
+    "prefix": "plugins/",
+    "topics": [
+      "frontend",
+      "development",
+      "plugin"
+    ],
+    "maxSkills": 12
+  },
+  {
+    "repo": "addyosmani/web-quality-skills",
+    "prefix": "skills/",
+    "topics": [
+      "frontend",
+      "testing",
+      "marketing"
+    ],
+    "maxSkills": 8
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "prefix": "skills/",
+    "topics": [
+      "frontend",
+      "development",
+      "testing"
+    ],
+    "maxSkills": 10
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "prefix": "skills/",
+    "topics": [
+      "data",
+      "plugin"
+    ],
+    "maxSkills": 8
+  },
+  {
+    "repo": "pbakaus/impeccable",
+    "prefix": ".agents/skills/",
+    "topics": [
+      "frontend",
+      "creative"
+    ],
+    "maxSkills": 6
+  },
+  {
+    "repo": "obsidianmd/obsidian-skills",
+    "prefix": "plugins/",
+    "topics": [
+      "data",
+      "plugin",
+      "docs"
+    ],
+    "maxSkills": 8
+  },
+  {
+    "repo": "emilkowalski/skills",
+    "prefix": "skills/",
+    "topics": [
+      "video",
+      "frontend",
+      "creative"
+    ],
+    "maxSkills": 18
+  },
+  {
+    "repo": "cathrynlavery/diagram-design",
+    "prefix": "skills/",
+    "topics": [
+      "image",
+      "creative"
+    ],
+    "maxSkills": 4
+  },
+  {
+    "repo": "mattpocock/skills",
+    "prefix": "skills/",
+    "topics": [
+      "development",
+      "testing"
+    ],
+    "maxSkills": 12
+  },
+  {
+    "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
+    "prefix": "skills/",
+    "topics": [
+      "marketing"
+    ],
+    "maxSkills": 10
+  },
+  {
+    "repo": "JimLiu/baoyu-skills",
+    "prefix": "skills/",
+    "topics": [
+      "image",
+      "creative",
+      "marketing"
+    ],
+    "maxSkills": 16
+  },
+  {
+    "repo": "cloudflare/security-audit-skill",
+    "prefix": "skills/",
+    "topics": [
+      "security",
+      "development"
+    ],
+    "maxSkills": 4
+  },
+  {
+    "repo": "blader/humanizer",
+    "prefix": "",
+    "topics": [
+      "marketing",
+      "docs"
+    ],
+    "maxSkills": 2
+  },
+  {
+    "repo": "ibelick/skills",
+    "prefix": "skills/",
+    "topics": [
+      "frontend",
+      "creative"
+    ],
+    "maxSkills": 12
+  },
+  {
+    "repo": "jakubkrehel/skills",
+    "prefix": "skills/",
+    "topics": [
+      "frontend",
+      "creative"
+    ],
+    "maxSkills": 12
+  }
+]

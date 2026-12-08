@@ -1,0 +1,43 @@
+id: mcp-1mcp-aggregator
+slug: 1mcp-aggregator
+type: mcp
+title: 1MCP Unified Server Aggregator
+summary: Unified MCP aggregator multiplexing dozens of downstream MCP servers behind one clean endpoint with centralized filtering and config management.
+serverName: io.github.1mcp-app/agent
+requiresAuth: unknown
+tags:
+  - aggregator
+  - gateway
+  - multiplexer
+  - mcp
+  - config
+topics:
+  - agent-building
+  - devops
+useCases:
+  - Combine multiple MCP servers into one endpoint to simplify multi-IDE configs.
+  - Filter exposed tools per project to avoid context-window bloat.
+publisher:
+  name: 1mcp-app
+  url: https://github.com/1mcp-app
+sourceUrl: https://github.com/1mcp-app/agent
+docsUrl: https://github.com/1mcp-app/agent
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/1mcp-app/agent
+    language: bash
+    content: claude mcp add -t http 1mcp "http://127.0.0.1:3050/mcp?app=claude-code"
+i18n:
+  vi:
+    title: 1MCP Unified Server Aggregator
+    summary: Bộ tổng hợp 1MCP gom nhiều MCP server phía sau thành một điểm kết nối duy nhất với quản lý cấu hình và bộ lọc tool tập trung.
+  es:
+    title: 1MCP Unified Server Aggregator
+    summary: Agregador MCP unificado que multiplexa decenas de servidores MCP detrás de un solo endpoint limpio con filtrado y configuración centralizados.

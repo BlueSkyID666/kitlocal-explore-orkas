@@ -1,0 +1,51 @@
+id: mcp-digitalocean
+slug: digitalocean
+type: mcp
+title: DigitalOcean MCP Server
+summary: Official DigitalOcean MCP server enabling AI assistants to manage App Platform deployments, Droplets, databases, and cloud infrastructure.
+serverName: com.digitalocean/mcp
+requiresAuth: yes
+tags:
+  - digitalocean
+  - cloud
+  - droplets
+  - app-platform
+  - infra
+topics:
+  - devops
+  - agent-building
+useCases:
+  - Deploy and monitor DigitalOcean App Platform apps and build logs.
+  - Inspect Droplet regions, sizes, and networking configuration.
+publisher:
+  name: digitalocean-labs
+  url: https://github.com/digitalocean-labs
+sourceUrl: https://github.com/digitalocean-labs/mcp-digitalocean
+docsUrl: https://github.com/digitalocean-labs/mcp-digitalocean
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/digitalocean-labs/mcp-digitalocean
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "digitalocean": {
+            "url": "https://mcp.digitalocean.com/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: DigitalOcean MCP Server
+    summary: MCP server chính thức của DigitalOcean giúp trợ lý AI quản lý App Platform, Droplet, cơ sở dữ liệu và hạ tầng đám mây.
+  es:
+    title: DigitalOcean MCP Server
+    summary: Servidor MCP oficial de DigitalOcean para gestionar despliegues de App Platform, Droplets, bases de datos e infraestructura cloud.

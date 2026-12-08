@@ -1,0 +1,43 @@
+id: mcp-omniget-local
+slug: omniget-local
+type: mcp
+title: OmniGet Local Multi-Agent Bridge MCP
+summary: Local MCP server letting Claude Code, Codex, Cursor, and Gemini CLI harness your computer for local downloads, media processing, and system utilities.
+serverName: io.github.tonhowtf/omniget
+requiresAuth: yes
+tags:
+  - local
+  - desktop
+  - cli
+  - automation
+  - media
+topics:
+  - agent-building
+  - productivity
+useCases:
+  - Bridge local desktop scripts and media download workflows to coding agents.
+  - Run local machine utilities securely without uploading files to cloud APIs.
+publisher:
+  name: tonhowtf
+  url: https://github.com/tonhowtf
+sourceUrl: https://github.com/tonhowtf/omniget
+docsUrl: https://github.com/tonhowtf/omniget
+license:
+  spdxId: GPL-3.0
+  name: GNU General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/tonhowtf/omniget
+    language: bash
+    content: claude mcp add --transport http --scope project omniget http://127.0.0.1:47720/mcp \
+i18n:
+  vi:
+    title: OmniGet Local Multi-Agent Bridge MCP
+    summary: MCP server cục bộ giúp Claude Code, Codex, Cursor và Gemini CLI tận dụng trực tiếp tài nguyên máy tính cho tác vụ tải tệp, xử lý media và tiện ích hệ thống.
+  es:
+    title: OmniGet Local Multi-Agent Bridge MCP
+    summary: Servidor MCP local que permite a Claude Code, Codex, Cursor y Gemini CLI aprovechar tu equipo para descargas locales, procesamiento multimedia y utilidades del sistema.

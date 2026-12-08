@@ -1,0 +1,38 @@
+id: mcp-dbt-labs
+slug: dbt-labs
+type: mcp
+title: dbt Labs Official Analytics MCP
+summary: Official dbt Labs MCP server exposing dbt CLI commands, model lineage, Semantic Layer metrics, and data-warehouse discovery to AI engineers.
+serverName: io.github.dbt-labs/dbt-mcp
+requiresAuth: unknown
+tags:
+  - dbt
+  - data-engineering
+  - sql
+  - semantic-layer
+  - lineage
+topics:
+  - databases
+  - devops
+useCases:
+  - Trace upstream/downstream dbt model lineage before refactoring SQL transformations.
+  - Query governed business KPIs through the dbt Semantic Layer.
+publisher:
+  name: dbt-labs
+  url: https://github.com/dbt-labs
+sourceUrl: https://github.com/dbt-labs/dbt-mcp
+docsUrl: https://github.com/dbt-labs/dbt-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: dbt Labs Official Analytics MCP
+    summary: MCP server chính thức của dbt Labs kết nối lệnh dbt CLI, dòng chảy dữ liệu model lineage, Semantic Layer và khám phá kho dữ liệu cho kỹ sư dữ liệu.
+  es:
+    title: dbt Labs Official Analytics MCP
+    summary: Servidor MCP oficial de dbt Labs que expone comandos de dbt CLI, linaje de modelos, métricas del Semantic Layer y exploración del data warehouse.

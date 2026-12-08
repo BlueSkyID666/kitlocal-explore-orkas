@@ -1,0 +1,39 @@
+id: mcp-blockscout-explorer
+slug: blockscout-explorer
+type: mcp
+title: Blockscout Multi-Chain Explorer MCP
+summary: Official Blockscout open-source MCP server exposing verified smart contract source code, transaction traces, logs, and address analytics across EVM chains.
+serverName: io.github.blockscout/mcp-server
+requiresAuth: yes
+tags:
+  - blockscout
+  - explorer
+  - ethereum
+  - evm
+  - contracts
+topics:
+  - crypto-web3
+  - debugging
+useCases:
+  - Fetch verified contract source code and decoded transaction traces directly into your IDE.
+  - Inspect ERC-20 transfers, internal transactions, and gas usage across L1/L2 chains.
+publisher:
+  name: blockscout
+  url: https://github.com/blockscout
+sourceUrl: https://github.com/blockscout/mcp-server
+docsUrl: https://github.com/blockscout/mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/blockscout/mcp-server
+    language: bash
+    content: claude mcp add --transport http blockscout https://mcp.blockscout.com/mcp \
+i18n:
+  vi:
+    title: Blockscout Multi-Chain Explorer MCP
+    summary: MCP server mã nguồn mở chính thức của Blockscout giúp tra cứu mã nguồn smart contract đã xác minh, trace giao dịch, event log và phân tích địa chỉ trên các chuỗi EVM.
+  es:
+    title: Blockscout Multi-Chain Explorer MCP
+    summary: Servidor MCP open-source oficial de Blockscout que expone código fuente verificado de contratos, trazas de transacciones, logs y analítica de direcciones EVM.

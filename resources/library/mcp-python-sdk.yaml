@@ -1,0 +1,19 @@
+id: lib-mcp-python-sdk
+slug: mcp-python-sdk
+type: library
+title: "MCP Python SDK"
+summary: "The Python SDK maintained in the Model Context Protocol organization: build MCP servers and clients in Python."
+tags: [python, mcp, sdk]
+topics: [agent-building]
+publisher: { name: "Model Context Protocol", url: "https://github.com/modelcontextprotocol" }
+docsUrl: "https://github.com/modelcontextprotocol/python-sdk"
+languages: [Python]
+jobs: [Build MCP servers and clients in Python]
+packages: [{ registry: pypi, name: mcp }]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: "MCP Python SDK"
+    summary: "SDK Python do tổ chức Model Context Protocol duy trì: xây MCP server và client bằng Python."

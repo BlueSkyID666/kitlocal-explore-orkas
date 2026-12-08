@@ -1,0 +1,38 @@
+id: mcp-whatsapp
+slug: whatsapp
+type: mcp
+title: WhatsApp Local Bridge MCP
+summary: Popular local WhatsApp MCP server connecting through your personal WhatsApp account via a local SQLite bridge to search messages, contacts, and send replies.
+serverName: io.github.lharries/whatsapp-mcp
+requiresAuth: unknown
+tags:
+  - whatsapp
+  - messaging
+  - chat
+  - local
+  - media
+topics:
+  - productivity
+  - agent-building
+useCases:
+  - Search historical WhatsApp chats, voice transcripts, and shared files locally.
+  - Draft and send confirmed WhatsApp follow-ups from Claude or Cursor.
+publisher:
+  name: lharries
+  url: https://github.com/lharries
+sourceUrl: https://github.com/lharries/whatsapp-mcp
+docsUrl: https://github.com/lharries/whatsapp-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: WhatsApp Local Bridge MCP
+    summary: MCP server WhatsApp cục bộ rất phổ biến kết nối tài khoản WhatsApp cá nhân qua cầu nối SQLite để tìm kiếm tin nhắn, danh bạ và gửi phản hồi.
+  es:
+    title: WhatsApp Local Bridge MCP
+    summary: Popular servidor MCP local para WhatsApp que conecta tu cuenta mediante un puente SQLite local para buscar mensajes y contactos y enviar respuestas.

@@ -1,0 +1,64 @@
+id: wf-playwright-e2e-visual-qa
+slug: playwright-e2e-visual-qa
+type: workflow
+title: Verify user flows and responsive UI with Playwright
+summary: Automate end-to-end user journeys, verify light/dark and mobile 375px layouts, catch console errors, and stabilize flaky assertions.
+tags:
+  - playwright
+  - e2e
+  - visual-qa
+  - responsive
+topics:
+  - testing
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Validate critical web user journeys across desktop and mobile viewports with zero console errors or horizontal overflow.
+prerequisites:
+  - A running local or preview server URL for the application under test.
+  - Playwright installed locally or accessible via the Playwright MCP server.
+steps:
+  - title: Map critical journeys with semantic locators
+    description: Target elements by accessible roles, labels, and visible text (`getByRole`, `getByLabel`) rather than brittle CSS classes or deep DOM paths.
+    resources:
+      - mcp-playwright
+      - skill-playwright
+    checks:
+      - Tests cover primary user paths plus empty and validation-error states.
+      - Zero arbitrary `waitForTimeout` sleeps are introduced.
+  - title: Check responsive viewports, themes, and console health
+    description: Exercise desktop (1440px) and mobile (375px) widths in both light and dark modes while asserting zero uncaught page errors or horizontal overflow.
+    resources:
+      - skill-webapp-testing
+    checks:
+      - "`document.documentElement.scrollWidth <= window.innerWidth` holds at 375px."
+      - Zero console errors, 4xx/5xx asset failures, or broken images appear.
+  - title: Triage flakiness and run repeat checks
+    description: Run modified specs multiple times in parallel (`--repeat-each=3`) to expose timing races or shared-state leaks before merging.
+    resources:
+      - prompt-flaky-test-triage
+    checks:
+      - Every new or touched spec passes 3 consecutive runs without retries.
+      - Failure traces and screenshots are configured cleanly for CI artifacts.
+outcome: Reliable Playwright end-to-end and responsive UI coverage that catches regressions before users ever see them.
+related:
+  - mcp-playwright
+  - skill-webapp-testing
+  - prompt-flaky-test-triage
+i18n:
+  vi:
+    title: Kiểm chứng luồng người dùng & giao diện responsive bằng Playwright
+    summary: Tự động hóa hành trình người dùng đầu-cuối, kiểm tra bố cục Light/Dark và mobile 375px, bắt lỗi console và triệt tiêu test chập chờn.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Chờ cứng bằng `waitForTimeout()`:** Hãy đợi theo role, text hiển thị hoặc chuyển trạng thái DOM để tránh test chập chờn.
+      - **Bỏ sót lỗi console ngầm:** Luôn gắn kiểm tra `pageerror` và lỗi console trên các luồng E2E trọng yếu.
+useCases:
+  - Adding end-to-end Playwright coverage for multi-step UI flows, modals, and responsive viewports.
+  - Catching console errors, uncaught page exceptions, and broken mobile layouts before release.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Flaky arbitrary sleeps:** Avoid `waitForTimeout()`; assert visible accessible roles, labels, and URL/state transitions instead.
+  - **Silent console errors:** Attach `page.on("pageerror")` and console error assertions to every critical E2E spec.

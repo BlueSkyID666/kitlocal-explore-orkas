@@ -1,0 +1,69 @@
+id: wf-deploy-edge-app-with-preview-checks
+slug: deploy-edge-app-with-preview-checks
+type: workflow
+title: Ship a web app to Vercel or Cloudflare with preview smoke checks
+summary: Validate environment configuration, deploy an isolated preview build, verify HTTP headers and routes with cURL, then promote cleanly to production.
+tags:
+  - vercel
+  - cloudflare
+  - deployment
+  - curl
+topics:
+  - devops
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-12-04
+goal: Promote web releases to edge hosting with zero broken env vars, zero 5xx cold-start surprises, and verified cache and security headers.
+prerequisites:
+  - A passing local production build and access to your Vercel or Cloudflare project.
+  - Staging or preview environment secrets configured in the hosting dashboard.
+steps:
+  - title: Verify build config, runtime targets, and env vars
+    description: Confirm Node versus Edge runtime compatibility, required environment variables, and redirect/header rules before triggering a preview deploy.
+    resources:
+      - skill-deploy-to-vercel
+      - skill-cloudflare-deploy
+    checks:
+      - Local production build succeeds with zero missing env or route warnings.
+      - Server-only secrets are never prefixed with public client prefixes.
+  - title: Deploy an isolated preview and run HTTP smoke checks
+    description: |
+      Publish a preview deployment and verify status codes, security headers, caching directives, and sitemap/robots output directly:
+      ```bash
+      curl -sS -I https://preview.example.com/
+      ```
+    resources:
+      - mcp-vercel
+      - mcp-cloudflare
+    checks:
+      - Critical pages return HTTP 200 with expected `Cache-Control` and security headers.
+      - Preview deployment logs show zero runtime exceptions or failed API routes.
+  - title: Promote to production and confirm rollback path
+    description: Promote the verified artifact to production, re-run the homepage and health-route check, and verify the one-click rollback deployment ID.
+    resources:
+      - skill-verification-before-completion
+    checks:
+      - Production domain serves the new release cleanly across locales.
+      - Previous known-good deployment ID is noted for instant rollback if needed.
+outcome: A verified edge production deployment backed by preview smoke tests and an immediate rollback target.
+related:
+  - skill-deploy-to-vercel
+  - skill-cloudflare-deploy
+  - mcp-vercel
+i18n:
+  vi:
+    title: Triển khai web app lên Vercel / Cloudflare kèm smoke check bản preview
+    summary: Kiểm tra biến môi trường, đẩy bản preview cô lập, xác minh header HTTP và route bằng cURL rồi mới promote lên production an toàn.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Lệch biến môi trường preview:** Đảm bảo bản preview dùng secret staging riêng, không chạm dữ liệu production.
+      - **Vượt giới hạn edge runtime:** Kiểm tra kích thước bundle và API chỉ chạy trên Node trước khi deploy lên edge.
+useCases:
+  - Shipping a Next.js or edge app to Vercel or Cloudflare with automated preview smoke tests.
+  - Verifying environment variables, security headers, and non-200 error handling before promoting to production.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Missing preview env parity:** Confirm preview deployments use isolated staging secrets rather than production credentials or empty fallbacks.
+  - **Untested edge runtime limits:** Check bundle size and Node-only API usage before targeting edge isolates.

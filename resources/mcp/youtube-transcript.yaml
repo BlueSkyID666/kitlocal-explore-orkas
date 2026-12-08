@@ -1,0 +1,55 @@
+id: mcp-youtube-transcript
+slug: youtube-transcript
+type: mcp
+title: YouTube Transcript Extractor MCP
+summary: Fast MCP server extracting timestamped subtitles and transcripts from YouTube videos for summarization, research, and study notes.
+serverName: io.github.kimtaeyoon83/mcp-server-youtube-transcript
+requiresAuth: yes
+tags:
+  - youtube
+  - transcripts
+  - subtitles
+  - video
+  - summarization
+topics:
+  - video-motion
+  - documentation
+useCases:
+  - Summarize long conference talks, tutorials, and podcasts from YouTube URLs.
+  - Extract key code steps and timestamps from developer walkthrough videos.
+publisher:
+  name: kimtaeyoon83
+  url: https://github.com/kimtaeyoon83
+sourceUrl: https://github.com/kimtaeyoon83/mcp-server-youtube-transcript
+docsUrl: https://github.com/kimtaeyoon83/mcp-server-youtube-transcript
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/kimtaeyoon83/mcp-server-youtube-transcript
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "youtube-transcript": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@michaellatman/mcp-get"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: YouTube Transcript Extractor MCP
+    summary: MCP server trích xuất nhanh phụ đề và bản ghi có mốc thời gian từ video YouTube phục vụ tóm tắt nội dung, nghiên cứu và ghi chú học tập.
+  es:
+    title: YouTube Transcript Extractor MCP
+    summary: Servidor MCP rápido que extrae subtítulos y transcripciones con marcas de tiempo de videos de YouTube para resúmenes, investigación y notas de estudio.

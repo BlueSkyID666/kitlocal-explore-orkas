@@ -1,0 +1,51 @@
+id: mcp-burp-suite
+slug: burp-suite
+type: mcp
+title: Burp Suite Official MCP Server
+summary: Official PortSwigger Burp Suite MCP extension connecting AI assistants to Burp Proxy HTTP history, Repeater requests, and authorized web AppSec testing.
+serverName: io.github.PortSwigger/mcp-server
+requiresAuth: unknown
+tags:
+  - burp-suite
+  - portswigger
+  - appsec
+  - http-proxy
+  - pentest
+topics:
+  - security
+  - testing
+useCases:
+  - Analyze captured HTTP requests and response headers from Burp Proxy history.
+  - Assist authorized AppSec reviews by correlating endpoints and auth headers.
+publisher:
+  name: PortSwigger
+  url: https://github.com/PortSwigger
+sourceUrl: https://github.com/PortSwigger/mcp-server
+docsUrl: https://github.com/PortSwigger/mcp-server
+license:
+  spdxId: GPL-3.0
+  name: GNU General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/PortSwigger/mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "burp-suite": {
+            "url": "https://github.com/PortSwigger/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Burp Suite Official MCP Server
+    summary: Tiện ích MCP chính thức của PortSwigger Burp Suite kết nối trợ lý AI với lịch sử HTTP Proxy, Repeater và quy trình kiểm thử bảo mật web được cấp phép.
+  es:
+    title: Burp Suite Official MCP Server
+    summary: Extensión MCP oficial de PortSwigger para Burp Suite que conecta asistentes de IA con el historial HTTP de Proxy, Repeater y pruebas AppSec autorizadas.

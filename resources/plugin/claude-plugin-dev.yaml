@@ -1,0 +1,58 @@
+id: plugin-claude-plugin-dev
+slug: claude-plugin-dev
+type: plugin
+title: Claude Plugin Dev Kit
+summary: Official Anthropic authoring kit for Claude Code plugins bundling 7 skills, 3 subagents, and 1 command with zero runtime hooks or telemetry.
+tags:
+  - plugin-dev
+  - authoring
+  - claude-code
+  - anthropic
+  - plugin
+topics:
+  - agent-building
+  - agent-plugins
+publisher:
+  name: Anthropic
+  url: https://github.com/anthropics
+sourceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev
+docsUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/README.md
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/anthropics/claude-plugins-official/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+status: published
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/.claude-plugin/plugin.json
+    note: Official Claude Code plugin in anthropics/claude-plugins-official.
+agent: claude-code
+repoUrl: https://github.com/anthropics/claude-plugins-official
+ref: main
+manifestPath: plugins/plugin-dev/.claude-plugin/plugin.json
+marketplace: anthropics/claude-plugins-official
+installCommands:
+  - agent: claude-code
+    command: claude plugin install plugin-dev@claude-plugins-official
+    evidenceUrl: https://code.claude.com/docs/en/plugins/install
+contents:
+  skills: 7
+  agents: 3
+  commands: 1
+  hooks: 0
+  mcpServers: 0
+bundledSkillIds: []
+sideEffects:
+  hooks: []
+  telemetry: none
+  network: []
+  optOut: []
+  promoOutput: false
+  evidenceUrl: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev
+i18n:
+  vi:
+    title: Bộ phát triển Plugin Claude
+    summary: Bộ công cụ chính thức của Anthropic để tạo plugin Claude Code, gồm 7 skill, 3 subagent và 1 lệnh về manifest, hook và cấu trúc skill mà không cài hook chạy nền hay telemetry.

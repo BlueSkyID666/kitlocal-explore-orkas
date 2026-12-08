@@ -1,0 +1,35 @@
+id: skill-addyosmani-code-review
+slug: addyosmani-code-review
+type: skill
+title: "Addy Osmani Code Review & Quality"
+summary: "Multi-axis code review skill by Addy Osmani for evaluating pull requests, inline diffs, and human- or agent-written changes before merging."
+tags: [addy-osmani, code-review, quality, pull-requests, diff]
+topics: [code-review, testing]
+publisher: { name: "addyosmani", url: "https://github.com/addyosmani" }
+author: { name: "Addy Osmani", url: "https://github.com/addyosmani" }
+repoUrl: "https://github.com/addyosmani/agent-skills"
+path: skills/code-review-and-quality
+ref: main
+docsUrl: "https://github.com/addyosmani/agent-skills/tree/main/skills/code-review-and-quality"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/addyosmani/agent-skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-07
+editorialUpdatedAt: 2026-12-07
+conditions:
+  - "Use before merging any change to conduct a multi-axis code quality review on code written by a human or coding agent."
+  - "Use when reviewing pull requests or inline pasted diffs across multiple quality dimensions before code enters the main branch."
+howToGet: |
+  1. Install directly with `npx skills add addyosmani/agent-skills --skill code-review-and-quality` or open `skills/code-review-and-quality` in `addyosmani/agent-skills`.
+  2. Copy the full skill folder (including any bundled references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/addyosmani/agent-skills"
+    note: "Published in `addyosmani/agent-skills` (skills/code-review-and-quality)."
+  - agent: codex
+    evidenceUrl: "https://github.com/addyosmani/agent-skills"
+    note: "Published in `addyosmani/agent-skills` (skills/code-review-and-quality)."
+related: [skill-requesting-code-review, skill-receiving-code-review, skill-web-performance-audit]
+i18n:
+  vi:
+    title: "Review mã nguồn đa chiều (Addy Osmani)"
+    summary: "Skill review code đa chiều của Addy Osmani giúp đánh giá pull request, diff dán trực tiếp và mã do người hoặc agent viết trước khi merge."

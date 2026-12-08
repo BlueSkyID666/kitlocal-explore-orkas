@@ -1,0 +1,91 @@
+id: prompt-seo-jsonld-schema-generator
+slug: seo-jsonld-schema-generator
+type: prompt
+modality: code-ui
+targetModels:
+  - Claude 4.5
+  - GPT-5
+  - Gemini 2.5 Pro
+title: Generate validated JSON-LD structured data for product and guide pages
+summary: Produce clean Schema.org JSON-LD blocks strictly matching visible page
+  facts (no fabricated ratings, prices, or review counts).
+tags:
+  - seo
+  - json-ld
+  - schema-org
+topics:
+  - seo-growth
+  - web-frontend
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Emit truthful structured data aligned with Google Search rich result
+  requirements.
+whenToUse:
+  - You are shipping a new article, FAQ, CollectionPage, or SoftwareApplication
+    page.
+inputs:
+  - Page type, canonical URL, visible copy, and factual attributes.
+variables:
+  - name: schemaType
+    label: Primary Schema.org type
+    kind: select
+    required: true
+    options:
+      - SoftwareApplication
+      - TechArticle
+      - CollectionPage
+      - FAQPage
+    defaultValue: SoftwareApplication
+  - name: canonicalUrl
+    label: Canonical URL
+    kind: text
+    required: true
+    placeholder: https://example.com/tools/regex-tester
+  - name: visibleFacts
+    label: Visible page facts
+    kind: textarea
+    required: true
+    placeholder: Title, summary, author, free tier, OS/browser compatibility
+template: >-
+  Generate a valid JSON-LD `<script type="application/ld+json">` object using
+  `@type: "{{schemaType}}"` for `{{canonicalUrl}}`.
+
+
+  Use ONLY these visible facts (never invent `aggregateRating`, review counts,
+  or dates not present):
+
+  {{visibleFacts}}
+
+
+  Include `BreadcrumbList` only if hierarchy items are provided.
+outputFormat: A formatted JSON-LD block followed by a brief field verification checklist.
+examples:
+  - title: Browser tool SoftwareApplication JSON-LD
+    values:
+      schemaType: SoftwareApplication
+      canonicalUrl: https://kitlocal.dev/tools/json-formatter
+      visibleFacts: "Name: JSON Formatter & Validator. Browser-based, free to use
+        ($0), runs client-side with zero account required."
+    note: Omits unverified ratings while declaring Web application category and $0
+      offer.
+    sampleOutput: |-
+      ```json
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "JSON Formatter & Validator",
+        "url": "https://kitlocal.dev/tools/json-formatter",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+      ```
+related:
+  - prompt-technical-seo-geo-page-audit
+i18n:
+  vi:
+    title: Tạo JSON-LD có cấu trúc chuẩn xác cho trang sản phẩm và hướng dẫn
+    summary: Sinh mã JSON-LD Schema.org khớp đúng với nội dung hiển thị trên trang,
+      tuyệt đối không bịa đặt điểm đánh giá.

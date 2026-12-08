@@ -1,0 +1,38 @@
+id: mcp-reddit
+slug: reddit
+type: mcp
+title: Reddit Discussions & Research MCP
+summary: MCP server for fetching trending subreddit posts, full comment trees, and community sentiment for product research and developer feedback.
+serverName: io.github.adhikasp/mcp-reddit
+requiresAuth: unknown
+tags:
+  - reddit
+  - subreddits
+  - research
+  - community
+  - trends
+topics:
+  - search-web
+  - seo-growth
+useCases:
+  - Analyze user pain points and feature requests across relevant subreddits.
+  - Track trending engineering discussions and tool comparisons on Reddit.
+publisher:
+  name: adhikasp
+  url: https://github.com/adhikasp
+sourceUrl: https://github.com/adhikasp/mcp-reddit
+docsUrl: https://github.com/adhikasp/mcp-reddit
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Reddit Discussions & Research MCP
+    summary: MCP server lấy bài viết nổi bật trên các subreddit, toàn bộ cây bình luận và phân tích phản hồi cộng đồng phục vụ nghiên cứu sản phẩm.
+  es:
+    title: Reddit Discussions & Research MCP
+    summary: Servidor MCP para obtener publicaciones en tendencia de subreddits, árboles completos de comentarios y sentimiento comunitario para investigación de producto.

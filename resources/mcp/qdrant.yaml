@@ -1,0 +1,60 @@
+id: mcp-qdrant
+slug: qdrant
+type: mcp
+title: Qdrant MCP Server
+summary: Qdrant's official MCP server adding semantic vector memory and similarity retrieval backed by Qdrant collections and configurable embedding models.
+serverName: tech.qdrant/mcp-server-qdrant
+requiresAuth: unknown
+tags:
+  - qdrant
+  - vector-database
+  - rag
+  - embeddings
+  - memory
+topics:
+  - agent-building
+  - documentation
+  - databases
+useCases:
+  - Store and retrieve semantic engineering snippets, architecture notes, and code memories in Qdrant.
+  - Query existing Qdrant vector collections during RAG debugging and prototyping.
+publisher:
+  name: Qdrant
+  url: https://github.com/qdrant
+sourceUrl: https://github.com/qdrant/mcp-server-qdrant
+docsUrl: https://github.com/qdrant/mcp-server-qdrant
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/qdrant/mcp-server-qdrant/blob/master/LICENSE
+  source: editorial
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-pinecone
+  - mcp-memory
+clientConfigs:
+  - client: Cursor / VS Code
+    evidenceUrl: https://github.com/qdrant/mcp-server-qdrant
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "qdrant": {
+            "command": "uvx",
+            "args": ["mcp-server-qdrant"],
+            "env": {
+              "QDRANT_URL": "http://localhost:6333",
+              "COLLECTION_NAME": "my-collection"
+            }
+          }
+        }
+      }
+    note: Runs locally against Qdrant or Qdrant Cloud (set QDRANT_API_KEY for hosted clusters).
+i18n:
+  vi:
+    title: Qdrant MCP Server
+    summary: MCP server chính thức của Qdrant bổ sung bộ nhớ vector ngữ nghĩa và truy xuất tương đồng dựa trên collection Qdrant.
+  es:
+    title: Qdrant MCP Server
+    summary: Servidor MCP oficial de Qdrant que añade memoria vectorial semántica y recuperación por similitud sobre colecciones Qdrant con modelos de embeddings configurables.

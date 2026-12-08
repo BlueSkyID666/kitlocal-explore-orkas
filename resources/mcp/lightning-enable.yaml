@@ -1,0 +1,54 @@
+id: mcp-lightning-enable
+slug: lightning-enable
+type: mcp
+title: Lightning Enable L402 MCP
+summary: MCP server enabling AI agents to pay L402 paywalls and execute Lightning Network payments with configurable budget controls.
+serverName: io.github.refined-element/lightning-enable-mcp
+requiresAuth: yes
+tags:
+  - bitcoin
+  - lightning
+  - l402
+  - micropayments
+topics:
+  - crypto-web3
+  - agent-building
+useCases:
+  - Pay L402 HTTP 402 endpoints automatically with Bitcoin Lightning.
+  - Manage agent payment allowances across Lightning-enabled services.
+publisher:
+  name: refined-element
+  url: https://github.com/refined-element
+sourceUrl: https://github.com/refined-element/lightning-enable-mcp
+docsUrl: https://github.com/refined-element/lightning-enable-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/refined-element/lightning-enable-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "lightning-enable": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@anthropic-ai/mcpb"
+            ]
+          }
+        }
+      }
+    note: Check upstream README for any required environment variables or API keys.
+i18n:
+  vi:
+    title: Lightning Enable L402 MCP
+    summary: MCP server cho phép AI agent thanh toán API theo chuẩn L402 và thực hiện giao dịch qua mạng Bitcoin Lightning với hạn mức kiểm soát.
+  es:
+    title: Lightning Enable L402 MCP
+    summary: Servidor MCP que permite a agentes de IA pagar paywalls L402 y realizar pagos en Lightning Network con controles configurables de presupuesto.

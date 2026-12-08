@@ -1,0 +1,51 @@
+id: mcp-milvus-vector
+slug: milvus-vector
+type: mcp
+title: Milvus & Zilliz Vector DB MCP
+summary: Official Zilliz MCP server for Milvus enabling hybrid vector and full-text search, collection inspection, and data insertion across billion-scale indexes.
+serverName: io.github.zilliztech/mcp-server-milvus
+requiresAuth: yes
+tags:
+  - milvus
+  - zilliz
+  - vector-db
+  - hybrid-search
+  - rag
+topics:
+  - databases
+  - agent-building
+useCases:
+  - Run hybrid dense/sparse vector queries against Milvus or Zilliz Cloud.
+  - Inspect collection schemas, index metrics, and retrieval quality.
+publisher:
+  name: zilliztech
+  url: https://github.com/zilliztech
+sourceUrl: https://github.com/zilliztech/mcp-server-milvus
+docsUrl: https://github.com/zilliztech/mcp-server-milvus
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/zilliztech/mcp-server-milvus
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "milvus-vector": {
+            "url": "https://github.com/zilliztech/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Milvus & Zilliz Vector DB MCP
+    summary: MCP server chính thức của Zilliz cho Milvus hỗ trợ tìm kiếm vector kết hợp toàn văn, kiểm tra collection và nạp dữ liệu trên chỉ mục quy mô lớn.
+  es:
+    title: Milvus & Zilliz Vector DB MCP
+    summary: Servidor MCP oficial de Zilliz para Milvus con búsqueda híbrida vectorial y de texto completo, inspección de colecciones e inserción a gran escala.

@@ -1,0 +1,33 @@
+id: tpl-pull-request-template
+slug: pull-request-template
+type: template
+title: Pull request template
+summary: A pull request template that asks for intent, scope, verification steps and risk, so reviews start with the right context.
+tags: [pull-request, git, checklist]
+topics: [code-review, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+templateKind: project-instructions
+fileName: PULL_REQUEST_TEMPLATE.md
+variables:
+  - { name: testCommand, label: Test command, kind: text, required: true, defaultValue: "npm test" }
+  - { name: rollback, label: Rollback note, kind: text, required: true, defaultValue: "Revert this pull request." }
+content: |
+  ## Why
+  <!-- The problem or ticket this solves. -->
+
+  ## What changed
+  -
+
+  ## How to verify
+  - [ ] `{{testCommand}}` passes
+  - [ ] Manual check: <!-- steps -->
+
+  ## Risk and rollback
+  Rollback: {{rollback}}
+i18n:
+  vi:
+    title: "Mẫu pull request"
+    summary: "Mẫu pull request hỏi rõ mục đích, phạm vi, cách kiểm chứng và rủi ro để buổi review bắt đầu với đúng ngữ cảnh."

@@ -1,0 +1,34 @@
+id: skill-frameworks-on-cloudflare
+slug: frameworks-on-cloudflare
+type: skill
+title: "Web Frameworks on Cloudflare"
+summary: "Build, migrate, and deploy Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, and SPA web frameworks on Cloudflare Workers cleanly."
+tags: [cloudflare, workers, astro, sveltekit, hono]
+topics: [web-frontend, devops]
+publisher: { name: "Cloudflare", url: "https://github.com/cloudflare" }
+repoUrl: "https://github.com/cloudflare/skills"
+path: skills/frameworks-on-cloudflare
+ref: main
+docsUrl: "https://github.com/cloudflare/skills/tree/main/skills/frameworks-on-cloudflare"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/cloudflare/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when configuring Astro, SvelteKit, React Router, TanStack Start, Nuxt, or Hono for Cloudflare Workers."
+  - "Use when migrating a Vite SPA or full-stack web framework to Cloudflare Workers static assets and bindings."
+howToGet: |
+  1. Install directly with `npx skills add cloudflare/skills --skill frameworks-on-cloudflare` or open `skills/frameworks-on-cloudflare` in `cloudflare/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/frameworks-on-cloudflare)."
+  - agent: codex
+    evidenceUrl: "https://github.com/cloudflare/skills"
+    note: "Published in official `cloudflare/skills` (skills/frameworks-on-cloudflare)."
+related: [skill-nextjs-on-cloudflare, skill-cloudflare-deploy, mcp-cloudflare]
+i18n:
+  vi:
+    title: "Web Frameworks trên Cloudflare"
+    summary: "Xây dựng, chuyển đổi và triển khai Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono và SPA lên Cloudflare Workers chuẩn cấu hình."

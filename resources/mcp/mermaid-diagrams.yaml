@@ -1,0 +1,54 @@
+id: mcp-mermaid-diagrams
+slug: mermaid-diagrams
+type: mcp
+title: Mermaid Diagram Generator MCP
+summary: MCP server for dynamically validating and rendering Mermaid flowcharts, sequence diagrams, Gantt charts, and ERDs to SVG or PNG.
+serverName: io.github.hustcc/mcp-mermaid
+requiresAuth: unknown
+tags:
+  - mermaid
+  - diagrams
+  - svg
+  - png
+  - flowcharts
+topics:
+  - documentation
+  - image-visual
+useCases:
+  - Render architecture and sequence diagrams into crisp SVG/PNG assets for docs.
+  - Validate Mermaid diagram syntax before committing RFCs or READMEs.
+publisher:
+  name: hustcc
+  url: https://github.com/hustcc
+sourceUrl: https://github.com/hustcc/mcp-mermaid
+docsUrl: https://github.com/hustcc/mcp-mermaid
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/hustcc/mcp-mermaid
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-mermaid": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "mcp-mermaid"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Mermaid Diagram Generator MCP
+    summary: MCP server giúp kiểm tra cú pháp và xuất trực tiếp sơ đồ Mermaid (flowchart, sequence, Gantt, ERD) sang ảnh SVG hoặc PNG.
+  es:
+    title: Mermaid Diagram Generator MCP
+    summary: Servidor MCP para validar y renderizar dinámicamente diagramas de flujo, secuencia, Gantt y entidad-relación de Mermaid en formato SVG o PNG.

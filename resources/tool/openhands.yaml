@@ -1,0 +1,28 @@
+id: tool-openhands
+slug: openhands
+type: tool
+title: OpenHands
+summary: "Open-source autonomous software engineering agent and SDK (formerly OpenDevin) capable of editing repositories, running tests in sandboxes, and opening pull requests."
+tags: [coding-agent, autonomous, open-source, sandbox, sdk, mcp]
+topics: [agent-building, devops, testing]
+publisher: { name: OpenHands, url: "https://github.com/OpenHands" }
+sourceUrl: "https://github.com/OpenHands/OpenHands"
+websiteUrl: "https://www.openhands.dev"
+docsUrl: "https://docs.openhands.dev"
+license: { spdxId: MIT, name: "MIT License (core platform & SDK)", url: "https://github.com/OpenHands/OpenHands/blob/main/LICENSE", source: editorial }
+jobs:
+  - Sandboxed autonomous software engineering tasks, issue resolution, and headless agent pipelines
+platforms: [Web, CLI, Docker, Linux, macOS]
+languages: [Multi-language, Python, TypeScript]
+cost:
+  model: open-source
+  evidenceUrl: "https://www.openhands.dev/pricing"
+  checkedAt: "2026-11-20"
+  note: MIT open-source core runs free locally with your own LLM keys; paid Teams and Enterprise tiers add multi-user governance and SSO.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [tool-opencode, tool-goose, mcp-docker]
+i18n:
+  vi:
+    title: "OpenHands"
+    summary: "Nền tảng và SDK agent kỹ thuật phần mềm tự chủ mã nguồn mở (trước là OpenDevin), có thể sửa mã, chạy kiểm thử trong sandbox và tạo pull request."

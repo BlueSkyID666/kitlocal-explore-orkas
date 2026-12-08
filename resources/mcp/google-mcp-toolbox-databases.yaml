@@ -1,0 +1,56 @@
+id: mcp-google-mcp-toolbox-databases
+slug: google-mcp-toolbox-databases
+type: mcp
+title: Google MCP Toolbox for Databases
+summary: Official Google open-source MCP server for databases supporting PostgreSQL, MySQL, BigQuery, AlloyDB, Cloud SQL, Spanner, Neo4j, and SQLite with connection pooling.
+serverName: io.github.googleapis/mcp-toolbox
+requiresAuth: yes
+tags:
+  - google
+  - sql
+  - postgres
+  - bigquery
+  - databases
+topics:
+  - databases
+  - devops
+useCases:
+  - Expose parameterized, read-safe SQL tools across PostgreSQL, MySQL, and BigQuery.
+  - Centralize database authentication, pooling, and OpenTelemetry tracing for AI agents.
+publisher:
+  name: googleapis
+  url: https://github.com/googleapis
+sourceUrl: https://github.com/googleapis/mcp-toolbox
+docsUrl: https://github.com/googleapis/mcp-toolbox
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/googleapis/mcp-toolbox
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "toolbox-postgres": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@toolbox-sdk/server",
+              "--prebuilt=postgres",
+              "--stdio"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Google MCP Toolbox for Databases
+    summary: MCP server mã nguồn mở chính thức từ Google cho cơ sở dữ liệu, hỗ trợ PostgreSQL, MySQL, BigQuery, AlloyDB, Cloud SQL, Spanner, Neo4j và SQLite với connection pooling.
+  es:
+    title: Google MCP Toolbox for Databases
+    summary: Servidor MCP open-source oficial de Google para bases de datos con soporte para PostgreSQL, MySQL, BigQuery, AlloyDB, Cloud SQL, Spanner, Neo4j y SQLite.

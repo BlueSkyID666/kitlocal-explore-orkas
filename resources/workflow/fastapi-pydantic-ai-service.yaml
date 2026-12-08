@@ -1,0 +1,70 @@
+id: wf-fastapi-pydantic-ai-service
+slug: fastapi-pydantic-ai-service
+type: workflow
+title: Build a typed FastAPI + Pydantic AI microservice
+summary: Bootstrap a Python FastAPI service with AGENTS.md rules, Pydantic AI structured agent tools, normalized error envelopes, OpenAPI verification, and smoke tests.
+tags: [python, fastapi, pydantic-ai, rest-api]
+topics: [agent-building, testing]
+useCases:
+  - Building a backend AI microservice in Python with strict Pydantic input/output contracts.
+  - Exposing LLM tool calls behind FastAPI endpoints with predictable validation errors.
+  - Verifying OpenAPI schema output and live HTTP error payloads before deploy.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Ship a Python FastAPI + Pydantic AI endpoint with strict request/response models, dependency-injected tool boundaries, and verified HTTP contracts.
+prerequisites:
+  - Python 3.11+ environment managed with `uv` or `poetry`.
+  - Clear list of read-only vs mutating agent tools and request timeout budgets.
+steps:
+  - title: Establish FastAPI agent rules and current SDK docs
+    description: Add the Python FastAPI `AGENTS.md` template and fetch up-to-date Pydantic AI and FastAPI docs via Context7 so async dependencies stay current.
+    resources: [tpl-agents-md-python-fastapi, mcp-context7, lib-pydantic-ai]
+    checks:
+      - Project structure separates HTTP routers, Pydantic schemas, and agent tool dependencies.
+      - Async I/O routes never block the event loop with synchronous HTTP or DB calls.
+  - title: Design strict tool schemas and normalized error contracts
+    description: Define bounded Pydantic models for every agent tool parameter and normalize 4xx/5xx API responses without leaking internal stack traces.
+    resources: [prompt-agent-tool-schema-designer, prompt-api-error-contract-normalizer]
+    checks:
+      - String fields enforce max lengths, numeric bounds, and explicit enums.
+      - Upstream model timeouts map cleanly to structured 504/503 error envelopes.
+  - title: Generate and audit the OpenAPI schema
+    description: Export the FastAPI OpenAPI document and verify every status code, error model, and content type matches handler behavior.
+    resources: [prompt-openapi-from-handler]
+    checks:
+      - "`/openapi.json` builds cleanly with zero untyped `dict` response schemas."
+      - All documented error responses match the normalized envelope.
+  - title: Run pytest suite and live cURL contract checks
+    description: Execute unit tests with mocked model dependencies, then verify health and validation error payloads against the local Uvicorn server.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Automated `pytest` suite passes for happy paths, validation errors, and timeouts.
+      - Live cURL smoke checks confirm status codes and JSON structure.
+outcome: A typed, test-verified FastAPI + Pydantic AI service with an accurate OpenAPI spec and predictable error handling.
+related: [tpl-agents-md-python-fastapi, lib-pydantic-ai, prompt-api-error-contract-normalizer]
+body: |
+  ### Common pitfalls & guardrails
+  - **Unbounded LLM loops:** Always set `UsageLimits(request_limit=..., total_tokens_limit=...)` and an HTTP request timeout on agent runs.
+  - **Leaky validation errors:** Wrap raw `RequestValidationError` exceptions in a stable error envelope before returning to frontend callers.
+
+  ```bash
+  curl -sS -i -X POST http://127.0.0.1:8000/v1/triage \
+    -H "Content-Type: application/json" \
+    -d '{"ticketId":"TCK-1042","summary":"Checkout webhook returned 502"}'
+  ```
+i18n:
+  vi:
+    title: "Xây dựng microservice FastAPI + Pydantic AI chuẩn kiểu"
+    summary: "Khởi tạo dịch vụ Python FastAPI với tệp AGENTS.md, tool Pydantic AI có schema chặt chẽ, định dạng lỗi thống nhất, kiểm tra OpenAPI và smoke test HTTP."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Vòng lặp agent không giới hạn:** Luôn cấu hình `UsageLimits` và timeout ở tầng HTTP cho mỗi lần chạy agent.
+      - **Rò chi tiết nội bộ khi lỗi validation:** Chuẩn hóa `RequestValidationError` thành cấu trúc JSON thống nhất trước khi trả về client.
+
+      ```bash
+      curl -sS -i -X POST http://127.0.0.1:8000/v1/triage \
+        -H "Content-Type: application/json" \
+        -d '{"ticketId":"TCK-1042","summary":"Checkout webhook returned 502"}'
+      ```

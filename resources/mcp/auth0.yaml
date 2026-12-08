@@ -1,0 +1,48 @@
+id: mcp-auth0
+slug: auth0
+type: mcp
+title: Auth0 MCP Server
+summary: Auth0's official MCP server for inspecting and managing Auth0 applications, resource servers, Actions, logs, and tenant configuration locally.
+serverName: com.auth0/auth0-mcp-server
+requiresAuth: yes
+tags:
+  - auth0
+  - authentication
+  - oauth
+  - security
+  - identity
+topics:
+  - devops
+  - agent-building
+  - security
+useCases:
+  - Inspect Auth0 tenant applications, APIs, and authentication logs while debugging OAuth flows.
+  - Manage Actions and tenant settings using scoped Device Authorization Flow tokens.
+publisher:
+  name: Auth0
+  url: https://github.com/auth0
+sourceUrl: https://github.com/auth0/auth0-mcp-server
+docsUrl: https://auth0.com/docs/get-started/mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  url: https://github.com/auth0/auth0-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related:
+  - mcp-supabase
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://auth0.com/docs/get-started/mcp
+    language: bash
+    content: |
+      npx @auth0/auth0-mcp-server init
+    note: Authenticates via Auth0 Device Authorization Flow and stores tokens in your local OS keychain.
+i18n:
+  vi:
+    title: Auth0 MCP Server
+    summary: MCP server chính thức của Auth0 giúp kiểm tra và quản lý ứng dụng, API, Actions, log xác thực và cấu hình tenant Auth0.
+  es:
+    title: Auth0 MCP Server
+    summary: Servidor MCP oficial de Auth0 para inspeccionar y gestionar localmente aplicaciones, resource servers, Actions, logs y configuración del tenant.

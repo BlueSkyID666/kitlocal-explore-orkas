@@ -1,0 +1,66 @@
+id: wf-terraform-plan-review-and-safe-apply
+slug: terraform-plan-review-and-safe-apply
+type: workflow
+title: Review Terraform plans for blast radius and apply safely
+summary: Inspect Terraform diffs for destructive replacements, IAM privilege escalation, and state drift before running targeted applies and post-apply smoke tests.
+tags: [terraform, iac, cloud, deployment]
+topics: [devops, code-review]
+useCases:
+  - Reviewing infrastructure PRs before applying changes to staging or production cloud accounts.
+  - Catching unexpected `forces replacement` actions on stateful databases or load balancers.
+  - Verifying IAM least-privilege boundaries and post-apply endpoint availability.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Prevent accidental stateful resource destruction and overly permissive IAM changes during Terraform deployments.
+prerequisites:
+  - Clean `terraform plan -out=tfplan` artifact or PR plan comment.
+  - Read-only access to provider docs and target cloud staging environment.
+steps:
+  - title: Inspect every destroy and replacement action in the plan
+    description: Flag any `-` (destroy) or `-/+` (forces replacement) diff on databases, KMS keys, DNS zones, VPC subnets, or stateful volumes.
+    resources: [mcp-terraform, mcp-aws]
+    checks:
+      - Zero stateful resources undergo unexpected `forces replacement` without an explicit migration plan.
+      - State drift items are reconciled before applying unrelated module edits.
+  - title: Audit IAM policies, security groups, and encryption defaults
+    description: Check for wildcard `"*"` actions/resources, public `0.0.0.0/0` ingress on non-edge ports, and unencrypted storage buckets.
+    resources: [skill-security-best-practices, prompt-security-threat-checklist]
+    checks:
+      - IAM roles follow least privilege with explicit resource ARNs and condition keys.
+      - Private databases and internal services block public internet ingress.
+  - title: Apply saved plan with rollback readiness
+    description: Apply the exact reviewed plan file (`terraform apply tfplan`) during a low-traffic window and verify provider outputs.
+    resources: [mcp-terraform]
+    checks:
+      - Applied plan matches the exact reviewed plan hash (no stale plan re-generation).
+      - Remote state lock releases cleanly after completion.
+  - title: Run post-apply health and TLS smoke checks
+    description: Verify provisioned endpoints respond over HTTPS with expected status codes, headers, and routing.
+    resources: [skill-verification-before-completion]
+    checks:
+      - Health endpoint returns HTTP 200 with valid TLS certificate.
+      - Monitoring dashboards confirm steady error rates after rollout.
+outcome: A zero-surprise Terraform apply with audited IAM boundaries, preserved stateful resources, and verified live endpoints.
+related: [mcp-terraform, mcp-aws, skill-security-best-practices]
+body: |
+  ### Common pitfalls & guardrails
+  - **Silent `-/+` replacements:** Renaming a Terraform `for_each` key or changing an immutable RDS attribute destroys and recreates the resource unless `moved {}` blocks or blue/green cutovers are used.
+  - **Stale plan applies:** Always apply the exact saved `tfplan` binary reviewed on the PR rather than re-running `terraform apply -auto-approve`.
+
+  ```bash
+  curl -sS -i --max-time 10 https://api.example.com/healthz
+  ```
+i18n:
+  vi:
+    title: "Kiểm tra Terraform plan, phạm vi ảnh hưởng và apply an toàn"
+    summary: "Rà soát diff Terraform để phát hiện lệnh xóa/thay thế tài nguyên có trạng thái, leo thang quyền IAM và lệch state trước khi apply và kiểm tra endpoint."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Thay thế ngầm `-/+`:** Đổi key trong `for_each` hoặc thuộc tính bất biến của RDS sẽ xóa tạo lại tài nguyên nếu không khai báo khối `moved {}`.
+      - **Apply lệch bản đã review:** Luôn chạy đúng tệp `tfplan` đã duyệt trên PR thay vì chạy lại `terraform apply -auto-approve`.
+
+      ```bash
+      curl -sS -i --max-time 10 https://api.example.com/healthz
+      ```

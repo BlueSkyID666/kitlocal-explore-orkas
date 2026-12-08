@@ -1,0 +1,66 @@
+id: prompt-game-level-balance-playtest
+slug: game-level-balance-playtest
+type: prompt
+modality: text
+targetModels:
+  - Claude 4.5
+  - GPT-5
+title: Design a game progression curve, spawn pacing & playtest rubric
+summary: Model early/mid/late difficulty pacing, economy sinks, and reproducible
+  playtest telemetry metrics to catch unfair spikes or flat mid-game pacing.
+tags:
+  - game-dev
+  - balance
+  - level-design
+  - playtest
+topics:
+  - game-dev
+  - testing
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+purpose: Turn vague game difficulty feedback into tunable formulas and test scenarios.
+whenToUse:
+  - Balancing enemy waves, XP curves, crafting costs, or puzzle difficulty steps.
+inputs:
+  - Core player verb, progression length, and current balance pain points.
+variables:
+  - name: coreLoop
+    label: Core gameplay loop
+    kind: textarea
+    required: true
+    defaultValue: 10-minute roguelite wave defense with turret upgrades every 45 seconds
+  - name: issue
+    label: Balance pain point
+    kind: text
+    required: true
+    defaultValue: Wave 4 spikes too hard unless players rush fire-rate upgrades first
+template: >-
+  Analyze and rebalance this game progression system:
+
+
+  Core loop: {{coreLoop}}
+
+  Observed issue: {{issue}}
+
+
+  Produce: (1) Pacing phases (onboarding tension, decision peak, breather,
+  climax), (2) Concrete tuning formula adjustments (HP/spawn scaling, upgrade
+  cost vs income parity), and (3) Headless simulation sanity checks to run
+  across 100 seeded playthroughs.
+outputFormat: Progression table + tuning formulas + automated simulation assertions.
+examples:
+  - title: Wave 4 difficulty spike fix
+    values:
+      coreLoop: 5-minute browser wave survival with 3 upgrade paths
+      issue: Wave 4 overwhelms non-damage builds
+    note: Rebalances burst spawn timing and introduces an economy breather window.
+    sampleOutput: Cap simultaneous heavy units at 2 until Wave 6, stagger spawn
+      cadence by +400ms, and assert simulated baseline build survives >= 240s
+      across 50 seeds.
+i18n:
+  vi:
+    title: Thiết kế đường cong độ khó, nhịp sinh quái và bộ tiêu chí playtest game
+    summary: Xây dựng đường cong tăng tiến độ khó, cân bằng tài nguyên và chỉ số
+      kiểm thử để phát hiện điểm nghẽn gameplay.

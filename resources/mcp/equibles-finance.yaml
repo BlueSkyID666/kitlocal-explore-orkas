@@ -1,0 +1,51 @@
+id: mcp-equibles-finance
+slug: equibles-finance
+type: mcp
+title: Equibles Self-Hosted Financial MCP
+summary: Self-hosted open-source financial data MCP server designed for AI agents needing structured equity fundamentals, ratios, and market feeds.
+serverName: io.github.daniel3303/Equibles
+requiresAuth: yes
+tags:
+  - finance
+  - stocks
+  - fundamentals
+  - self-hosted
+  - market-data
+topics:
+  - finance-commerce
+  - databases
+useCases:
+  - Query structured stock fundamentals and ratios in a self-hosted financial stack.
+  - Power private investment research agents with reproducible market snapshots.
+publisher:
+  name: daniel3303
+  url: https://github.com/daniel3303
+sourceUrl: https://github.com/daniel3303/Equibles
+docsUrl: https://github.com/daniel3303/Equibles
+license:
+  spdxId: AGPL-3.0
+  name: GNU Affero General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/daniel3303/Equibles
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "equibles-finance": {
+            "url": "https://img.shields.io/badge/MCP"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Equibles Self-Hosted Financial MCP
+    summary: MCP server dữ liệu tài chính mã nguồn mở tự lưu trữ dành cho AI agent cần chỉ số cơ bản doanh nghiệp, tỷ số định giá và dữ liệu thị trường có cấu trúc.
+  es:
+    title: Equibles Self-Hosted Financial MCP
+    summary: Servidor MCP financiero open-source y autoalojado para agentes de IA que necesitan fundamentales bursátiles, ratios financieros y datos de mercado.

@@ -1,0 +1,48 @@
+id: prompt-dockerfile-security-hardening
+slug: dockerfile-security-hardening
+type: prompt
+title: Harden a Dockerfile for security and image size
+summary: Audits a Dockerfile for root execution, unpinned base images, secret leaks in build layers, missing multi-stage builds, and cache invalidation issues.
+tags: [docker, dockerfile, containers, security, devops]
+topics: [devops, code-review]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+purpose: Produce a smaller, reproducible, non-root container image without leaking build secrets into final image layers.
+whenToUse:
+  - Preparing a service container for production deployment or security review.
+  - Investigating oversized Docker images or slow CI rebuilds.
+inputs:
+  - The current Dockerfile, runtime stack, and whether private registries or build-time credentials are used.
+variables:
+  - { name: runtime, label: Target runtime, kind: select, required: true, options: [Node.js / Bun, Python, Go, Java / JVM, Rust, Static Nginx / Caddy], defaultValue: "Node.js / Bun" }
+  - { name: dockerfile, label: Current Dockerfile, kind: textarea, required: true, placeholder: "Paste Dockerfile contents" }
+  - { name: constraints, label: Deployment constraints, kind: text, required: false, placeholder: "e.g. must run on read-only rootfs, arm64 + amd64" }
+template: |
+  Audit this Dockerfile for a {{runtime}} service. Constraints: {{constraints}}.
+
+  Evaluate and report concrete findings for:
+  1. Base image hygiene (digest/version pinning, minimal runtime image such as distroless/slim/alpine trade-offs).
+  2. Least privilege (dedicated non-root USER, file ownership, avoiding unnecessary packages or sudo).
+  3. Secret safety (ARG/ENV exposure, BuildKit `--mount=type=secret`, avoiding copying `.env` or `.git`).
+  4. Multi-stage build separation and layer caching order so dependency installs are cached across source edits.
+  5. Signal handling (exec-form ENTRYPOINT/CMD, graceful shutdown) and `.dockerignore` checklist.
+
+  Return a hardened drop-in Dockerfile and a concise table of changes with rationale. Do not invent application paths not present in the input.
+
+  ```dockerfile
+  {{dockerfile}}
+  ```
+outputFormat: "Risk summary table, hardened Dockerfile, recommended .dockerignore entries, and verification commands."
+examples:
+  - title: Harden a basic Node.js Dockerfile
+    values:
+      runtime: "Node.js / Bun"
+      constraints: "Read-only root filesystem in Kubernetes"
+      dockerfile: "FROM node:latest\nWORKDIR /app\nCOPY . .\nRUN npm install\nEXPOSE 3000\nCMD npm start"
+    note: Flags node:latest, root user, missing multi-stage build, npm install vs npm ci, and shell-form CMD.
+i18n:
+  vi:
+    title: "Gia cố bảo mật và tối ưu kích thước Dockerfile"
+    summary: "Kiểm tra Dockerfile về quyền root, base image chưa ghim phiên bản, rò rỉ secret qua layer, build đa tầng và thứ tự cache."

@@ -1,0 +1,39 @@
+id: mcp-lightning-labs-mcp
+slug: lightning-labs-mcp
+type: mcp
+title: Lightning Labs Agent MCP
+summary: Official Lightning Labs toolkit and MCP server for operating LND nodes, managing Lightning channels, and executing L402 machine-to-machine Bitcoin payments.
+serverName: io.github.lightninglabs/lightning-agent-tools
+requiresAuth: unknown
+tags:
+  - bitcoin
+  - lightning
+  - lnd
+  - l402
+  - payments
+topics:
+  - crypto-web3
+  - devops
+useCases:
+  - Operate LND Lightning nodes, channels, and liquidity routing with AI assistance.
+  - Pay L402-gated APIs autonomously over Bitcoin Lightning.
+publisher:
+  name: lightninglabs
+  url: https://github.com/lightninglabs
+sourceUrl: https://github.com/lightninglabs/lightning-agent-tools
+docsUrl: https://github.com/lightninglabs/lightning-agent-tools
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/lightninglabs/lightning-agent-tools
+    language: bash
+    content: claude mcp add --transport stdio lnc -- npx -y @lightninglabs/lightning-mcp-server
+i18n:
+  vi:
+    title: Lightning Labs Agent MCP
+    summary: Bộ công cụ và MCP server chính thức từ Lightning Labs để vận hành node LND, quản lý kênh Lightning và thanh toán Bitcoin L402 giữa các AI agent.
+  es:
+    title: Lightning Labs Agent MCP
+    summary: Kit y servidor MCP oficial de Lightning Labs para operar nodos LND, gestionar canales Lightning y ejecutar pagos Bitcoin máquina-a-máquina L402.

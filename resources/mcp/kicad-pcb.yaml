@@ -1,0 +1,43 @@
+id: mcp-kicad-pcb
+slug: kicad-pcb
+type: mcp
+title: KiCAD PCB & Electronics MCP
+summary: MCP server for KiCAD EDA allowing AI assistants to inspect schematics, place footprints, route PCB layers, run DRC checks, and export manufacturing files.
+serverName: io.github.mixelpixx/KiCAD-MCP-Server
+requiresAuth: yes
+tags:
+  - kicad
+  - pcb
+  - electronics
+  - hardware
+  - schematics
+topics:
+  - agent-building
+  - image-visual
+useCases:
+  - Inspect KiCAD schematics, BOMs, and design-rule violations with AI assistance.
+  - Automate PCB layout queries and Gerber/BOM export verification.
+publisher:
+  name: mixelpixx
+  url: https://github.com/mixelpixx
+sourceUrl: https://github.com/mixelpixx/KiCAD-MCP-Server
+docsUrl: https://github.com/mixelpixx/KiCAD-MCP-Server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/mixelpixx/KiCAD-MCP-Server
+    language: bash
+    content: claude mcp add --scope user kicad \
+i18n:
+  vi:
+    title: KiCAD PCB & Electronics MCP
+    summary: MCP server cho phần mềm thiết kế mạch KiCAD cho phép trợ lý AI kiểm tra sơ đồ nguyên lý, sắp xếp linh kiện PCB, chạy kiểm tra DRC và xuất file sản xuất.
+  es:
+    title: KiCAD PCB & Electronics MCP
+    summary: Servidor MCP para KiCAD EDA que permite inspeccionar esquemáticos, ubicar footprints, enrutar capas de PCB, ejecutar reglas DRC y exportar archivos de fabricación.

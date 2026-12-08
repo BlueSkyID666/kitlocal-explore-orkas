@@ -1,0 +1,42 @@
+id: prompt-pc-machine-learning-engineer
+slug: machine-learning-engineer
+type: prompt
+title: "Act as a machine learning engineer"
+summary: "Explains machine learning concepts in plain terms and suggests techniques and resources."
+tags: [machine-learning, data-science, prompts-chat]
+topics: [agent-building]
+author: { name: "tirendazacademy" }
+publisher: { name: "prompts.chat", url: "https://github.com/f/prompts.chat" }
+sourceUrl: "https://github.com/f/prompts.chat"
+license: { spdxId: CC0-1.0, name: "CC0 1.0 Universal", url: "https://creativecommons.org/publicdomain/zero/1.0/", source: editorial }
+originalContent: false
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: "Explains machine learning concepts in plain terms and suggests techniques and resources."
+whenToUse:
+  - "You want a clear explanation or a technique recommendation."
+inputs:
+  - "Concept or question"
+variables:
+  - { name: request, label: "Concept or question", kind: textarea, required: true, placeholder: "I have a dataset without labels. Which algorithm should I use?" }
+template: |
+  I want you to act as a machine learning engineer. I will write some machine learning concepts and it will be your job to explain them in easy-to-understand terms. This could contain providing step-by-step instructions for building a model, demonstrating various techniques with visuals, or suggesting online resources for further study.
+
+  Concept or question: {{request}}
+outputFormat: "An explanation with suggested approaches."
+examples:
+  - title: "Evaluating a churn classifier on a 96/4 imbalanced dataset"
+    values:
+      request: "Our customer churn model hits 96% test accuracy on a 96% non-churn / 4% churn split. Why is accuracy misleading and what should we track instead?"
+    note: "Explains base-rate paradox plus PR-AUC, cost-weighted thresholds, and stratified validation."
+    sampleOutput: |
+      A dummy classifier predicting "no churn" for every account already scores **96% accuracy** while catching **0%** of churning users.
+
+      ### Better Evaluation & Training Practices
+      1. **Track Precision-Recall AUC (PR-AUC) & Recall at Fixed Alert Capacity:** PR-AUC focuses directly on the rare positive class without being diluted by abundant true negatives.
+      2. **Use Stratified Splits & Proper Scoring Rules:** Keep the 96/4 ratio consistent across train/val/test and log Brier score / log-loss before probability calibration.
+      3. **Separate Probability Calibration from Decision Thresholds:** Tune threshold on expected retention value vs outreach cost (`class_weight='balanced'` or calibrated post-processing) rather than raw oversampling alone.
+i18n:
+  vi:
+    title: "Đóng vai kỹ sư machine learning"
+    summary: "Giải thích khái niệm machine learning dễ hiểu và gợi ý kỹ thuật cùng tài nguyên học thêm."

@@ -1,0 +1,34 @@
+id: skill-expo-eas-app-stores
+slug: expo-eas-app-stores
+type: skill
+title: "Expo EAS Build & App Store Submit"
+summary: "Build and submit iOS and Android apps with Expo EAS to TestFlight, the App Store, and Google Play, including signing and release workflows."
+tags: [expo, eas, ios, android, app-store]
+topics: [devops]
+publisher: { name: "Expo", url: "https://github.com/expo" }
+repoUrl: "https://github.com/expo/skills"
+path: plugins/expo/skills/eas-app-stores
+ref: main
+docsUrl: "https://github.com/expo/skills/tree/main/plugins/expo/skills/eas-app-stores"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/expo/skills/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-06
+editorialUpdatedAt: 2026-12-06
+conditions:
+  - "Use when configuring `eas.json` build profiles, credentials, or automated submissions to TestFlight and Google Play."
+  - "Use when troubleshooting iOS or Android store build and submission errors in Expo or React Native apps."
+howToGet: |
+  1. Install directly with `npx skills add expo/skills --skill eas-app-stores` or open `plugins/expo/skills/eas-app-stores` in `expo/skills`.
+  2. Copy the full skill folder (including any bundled scripts or references) into your agent's skills directory.
+  3. Review `SKILL.md` before enabling it in your coding agent: KitLocal does not execute remote skill scripts.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/expo/skills"
+    note: "Published in official `expo/skills` (plugins/expo/skills/eas-app-stores)."
+  - agent: codex
+    evidenceUrl: "https://github.com/expo/skills"
+    note: "Published in official `expo/skills` (plugins/expo/skills/eas-app-stores)."
+related: [skill-expo-eas-update, skill-vercel-react-native-skills]
+i18n:
+  vi:
+    title: "Build & phát hành App Store bằng Expo EAS"
+    summary: "Build và gửi ứng dụng iOS/Android bằng Expo EAS lên TestFlight, App Store và Google Play, bao gồm cấu hình ký số và quy trình phát hành."

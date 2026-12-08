@@ -1,0 +1,51 @@
+id: mcp-apache-apisix
+slug: apache-apisix
+type: mcp
+title: Apache APISIX Gateway MCP
+summary: Official Apache APISIX MCP server bridging AI assistants to API gateway routes, upstreams, rate-limiting plugins, and SSL certificates.
+serverName: io.github.api7/apisix-mcp
+requiresAuth: yes
+tags:
+  - apisix
+  - api-gateway
+  - routing
+  - rate-limiting
+  - proxy
+topics:
+  - devops
+  - security
+useCases:
+  - Inspect and configure APISIX routes, upstreams, and rate-limiting plugins.
+  - Audit API gateway security policies and traffic split rules.
+publisher:
+  name: api7
+  url: https://github.com/api7
+sourceUrl: https://github.com/api7/apisix-mcp
+docsUrl: https://github.com/api7/apisix-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/api7/apisix-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "apache-apisix": {
+            "url": "https://github.com/AI-Agent-Hub/mcp"
+          }
+        }
+      }
+    note: Check upstream documentation for authentication or OAuth setup.
+i18n:
+  vi:
+    title: Apache APISIX Gateway MCP
+    summary: MCP server chính thức của Apache APISIX kết nối trợ lý AI với cấu hình route, upstream, plugin giới hạn lưu lượng và chứng chỉ SSL trên API gateway.
+  es:
+    title: Apache APISIX Gateway MCP
+    summary: Servidor MCP oficial de Apache APISIX para conectar asistentes de IA con rutas de API gateway, upstreams, plugins de rate limiting y certificados SSL.

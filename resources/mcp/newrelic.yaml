@@ -1,0 +1,47 @@
+id: mcp-newrelic
+slug: newrelic
+type: mcp
+title: New Relic Observability MCP
+summary: Official New Relic MCP server connecting AI agents to NRQL queries, APM application performance, distributed traces, and alert policies.
+serverName: io.github.newrelic/mcp-server
+requiresAuth: yes
+tags:
+  - newrelic
+  - nrql
+  - apm
+  - logs
+  - alerts
+topics:
+  - devops
+  - debugging
+useCases:
+  - Run NRQL queries to diagnose error-rate regressions and slow database spans.
+  - Inspect active New Relic alert incidents alongside source code.
+publisher:
+  name: newrelic
+  url: https://github.com/newrelic
+sourceUrl: https://github.com/newrelic/mcp-server
+docsUrl: https://github.com/newrelic/mcp-server
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/newrelic/mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "newrelic-server": {
+            "url": "https://docs.newrelic.com/docs/agentic-ai/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: New Relic Observability MCP
+    summary: MCP server chính thức của New Relic kết nối AI agent với truy vấn NRQL, hiệu năng ứng dụng APM, distributed trace và chính sách cảnh báo.
+  es:
+    title: New Relic Observability MCP
+    summary: Servidor MCP oficial de New Relic que conecta agentes con consultas NRQL, rendimiento APM, trazas distribuidas y políticas de alertas.

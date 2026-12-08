@@ -1,0 +1,26 @@
+id: mcp-blender
+slug: blender-mcp
+type: mcp
+title: Blender MCP (Link-Only Reference)
+summary: "External GPL-3.0 MCP integration that connects MCP clients to Blender for local 3D scene scripting via bpy. Link-only listing due to GPL-3.0 license and arbitrary Python execution in Blender."
+serverName: ahujasid/mcp-for-blender
+requiresAuth: no
+tags: [ blender, 3d, game-dev, gpl-3.0, link-only ]
+topics: [ game-dev, image-visual ]
+useCases:
+  - Inspect an external GPL-3.0 Blender integration project and review its security warnings before installing locally.
+publisher: { name: ahujasid, url: "https://github.com/ahujasid" }
+sourceUrl: "https://github.com/ahujasid/mcp-for-blender"
+docsUrl: "https://github.com/ahujasid/mcp-for-blender#readme"
+license: { spdxId: GPL-3.0, name: "GNU General Public License v3.0", url: "https://github.com/ahujasid/mcp-for-blender/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+related: [ mcp-unity, mcp-godot ]
+clientConfigs: []
+i18n:
+  vi:
+    title: "Blender MCP (Tham chiếu liên kết — GPL-3.0)"
+    summary: "Tích hợp MCP mã nguồn mở theo giấy phép GPL-3.0 giúp kết nối client với Blender qua Python bpy cục bộ. Chỉ dẫn liên kết ngoài để giữ tuân thủ GPL-3.0."
+  es:
+    title: Blender MCP (Referencia de solo enlace)
+    summary: Integración MCP externa bajo GPL-3.0 que conecta clientes MCP a Blender para scripting de escenas 3D vía bpy. Listado solo como enlace por su licencia GPL-3.0 y ejecución Python.

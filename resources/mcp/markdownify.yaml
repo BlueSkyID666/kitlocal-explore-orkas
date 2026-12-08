@@ -1,0 +1,43 @@
+id: mcp-markdownify
+slug: markdownify
+type: mcp
+title: Markdownify Universal Converter MCP
+summary: Open-source MCP server converting PDFs, images, audio, Office documents, web pages, and YouTube videos into clean Markdown text.
+serverName: io.github.zcaceres/markdownify-mcp
+requiresAuth: unknown
+tags:
+  - markdown
+  - pdf
+  - docx
+  - youtube
+  - converter
+topics:
+  - documentation
+  - productivity
+useCases:
+  - Normalize heterogeneous PDFs, slides, and web links into Markdown knowledge bases.
+  - Feed clean converted text into coding agents without manual copy-paste.
+publisher:
+  name: zcaceres
+  url: https://github.com/zcaceres
+sourceUrl: https://github.com/zcaceres/markdownify-mcp
+docsUrl: https://github.com/zcaceres/markdownify-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/zcaceres/markdownify-mcp
+    language: bash
+    content: claude mcp add markdownify -e MD_ALLOWED_PATHS="$HOME/Documents" -- npx -y mcp-markdownify-server
+i18n:
+  vi:
+    title: Markdownify Universal Converter MCP
+    summary: MCP server mã nguồn mở chuyển đổi PDF, hình ảnh, âm thanh, tài liệu Office, trang web và video YouTube sang văn bản Markdown gọn sạch.
+  es:
+    title: Markdownify Universal Converter MCP
+    summary: Servidor MCP open-source que convierte archivos PDF, imágenes, audio, documentos Office, páginas web y videos de YouTube en Markdown limpio.

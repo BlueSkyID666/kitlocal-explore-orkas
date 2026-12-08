@@ -1,0 +1,34 @@
+id: mcp-mongodb
+slug: mongodb
+type: mcp
+title: MongoDB MCP Server
+summary: "MongoDB's MCP server: lets an AI assistant query and work with MongoDB deployments through tools."
+serverName: io.github.mongodb-js/mongodb-mcp-server
+requiresAuth: unknown
+tags:
+  - database
+  - mongodb
+  - data
+topics:
+  - agent-building
+  - devops
+  - databases
+publisher:
+  name: MongoDB
+  url: https://github.com/mongodb-js
+docsUrl: https://github.com/mongodb-js/mongodb-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/mongodb-js/mongodb-mcp-server/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: []
+i18n:
+  vi:
+    title: MongoDB MCP Server
+    summary: "MCP server của MongoDB: cho trợ lý AI truy vấn và làm việc với các triển khai MongoDB thông qua tool."
+  es:
+    title: MongoDB MCP Server
+    summary: Servidor MCP oficial de MongoDB que permite a un asistente de IA consultar y trabajar con despliegues MongoDB mediante herramientas.

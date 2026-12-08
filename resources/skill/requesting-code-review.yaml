@@ -1,0 +1,34 @@
+id: skill-requesting-code-review
+slug: requesting-code-review
+type: skill
+title: Requesting Code Review
+summary: "Checklist skill teaching coding agents how to run pre-review verification, summarize diff intent, and invoke a focused review pass before merging work."
+tags: [code-review, pull-requests, quality, git]
+topics: [code-review, agent-building]
+publisher: { name: "Obra Superpowers", url: "https://github.com/obra" }
+repoUrl: "https://github.com/obra/superpowers"
+path: skills/requesting-code-review
+ref: main
+docsUrl: "https://github.com/obra/superpowers/tree/main/skills/requesting-code-review"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/obra/superpowers/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+conditions:
+  - Use after finishing a feature branch or major refactor before opening a pull request.
+  - Use to organize clear diff summaries and risk checklists for human or agent reviewers.
+howToGet: |
+  1. Open `skills/requesting-code-review` in `obra/superpowers`.
+  2. Copy the folder into your local skills directory.
+  3. Inspect `SKILL.md` and customize any project-specific checks.
+compatibility:
+  - agent: claude-code
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Published in `obra/superpowers`.
+  - agent: codex
+    evidenceUrl: "https://github.com/obra/superpowers"
+    note: Published in `obra/superpowers`.
+related: [skill-receiving-code-review, prompt-pr-description]
+i18n:
+  vi:
+    title: "Requesting Code Review"
+    summary: "Skill hướng dẫn agent tự kiểm tra trước khi review, tóm tắt mục đích diff và chuẩn bị yêu cầu review rõ ràng trước khi merge."

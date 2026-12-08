@@ -1,0 +1,55 @@
+id: wf-debug-production-incident
+slug: debug-production-incident
+type: workflow
+title: Work through a production incident and write it up
+summary: "From the first error trace to a blameless postmortem: stabilize, diagnose with ranked hypotheses, then document what happened and what to change."
+tags:
+  - incident
+  - debugging
+  - postmortem
+topics:
+  - devops
+  - debugging
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+goal: Restore service, find the likely cause with evidence, and leave the team with concrete follow-ups.
+prerequisites:
+  - Access to logs and the recent change history.
+steps:
+  - title: Stabilize first
+    description: Stop the bleeding (rollback, feature flag, scale) before investigating. Record timestamps as you go.
+    resources: []
+    checks:
+      - Customer impact has stopped or is contained.
+  - title: Diagnose with hypotheses
+    description: Feed the stack trace and what changed into the diagnosis prompt, then run the quickest check for each hypothesis.
+    resources:
+      - prompt-debug-stack-trace
+    checks:
+      - At least one hypothesis is confirmed or ruled out with evidence.
+  - title: Write the postmortem draft
+    description: Use the timeline you recorded to draft a blameless postmortem, then refine it with the team.
+    resources:
+      - prompt-blameless-postmortem
+    checks:
+      - Every action item has a type; owners and due dates are assigned by humans.
+outcome: A resolved incident and a postmortem draft with action items.
+related:
+  - prompt-debug-stack-trace
+i18n:
+  vi:
+    title: Xử lý sự cố production và viết tổng kết
+    summary: "Từ stack trace đầu tiên đến postmortem không đổ lỗi: ổn định hệ thống, chẩn đoán bằng giả thuyết xếp hạng, rồi ghi lại điều đã xảy ra và cần thay đổi."
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **Đoán mò khi đang gấp:** Xếp hạng giả thuyết dựa trên log theo mốc thời gian và các lần deploy gần nhất trước khi sửa cấu hình.
+      - **Postmortem đổ lỗi hoặc suy đoán số liệu:** Chỉ ghi mốc thời gian đã xác nhận và phân loại đầu việc rõ `prevent` / `detect` / `mitigate`.
+useCases:
+  - Triaging a live outage or error spike with structured evidence instead of guesswork.
+  - Writing an accurate blameless postmortem with concrete prevention tasks.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Guessing root cause under pressure:** Rank hypotheses against timestamped logs and recent deploys before rolling config changes.
+  - **Postmortems with blame or fake numbers:** Record only verified timestamps and assign action items as `prevent` / `detect` / `mitigate`.

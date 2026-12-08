@@ -1,0 +1,81 @@
+id: prompt-blameless-postmortem
+slug: blameless-postmortem
+type: prompt
+title: Draft a blameless incident postmortem
+summary: "Structures a postmortem draft from your incident timeline and facts: impact, timeline, contributing factors, what went well, and concrete follow-up actions with owners left for you to assign."
+tags: [incident, postmortem, sre]
+topics: [devops, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+purpose: Turn raw incident notes into a consistent, blameless document you can refine with the team.
+whenToUse:
+  - An incident is resolved and you need a first draft of the review document.
+inputs:
+  - Timestamped events, customer or system impact, detection and mitigation steps.
+variables:
+  - { name: timeline, label: Timeline of events, kind: textarea, required: true, placeholder: "10:02 alert fired ..." }
+  - { name: impact, label: Impact, kind: textarea, required: true }
+  - { name: severity, label: Severity, kind: select, required: true, options: [SEV1, SEV2, SEV3, SEV4], defaultValue: SEV2 }
+template: |
+  Draft a blameless postmortem. Severity: {{severity}}.
+
+  Rules: describe systems and decisions, never blame people; use only the facts given; mark any
+  inference as "hypothesis"; leave owners and due dates as "TBD" for the team to fill in.
+
+  Sections: Summary · Impact · Timeline (as given, cleaned up) · Detection and response ·
+  Contributing factors (technical and process) · What went well · What went poorly ·
+  Action items (each with type: prevent / detect / mitigate, owner: TBD, due: TBD).
+
+  Impact:
+  {{impact}}
+
+  Timeline:
+  {{timeline}}
+outputFormat: Markdown with the sections above.
+examples:
+  - title: "Redis connection pool exhaustion during API deploy"
+    values:
+      timeline: |
+        14:02 UTC Rolling deploy v2.41 started across 12 API pods.
+        14:05 UTC P99 checkout latency crossed 4.2s; 504 alert fired in PagerDuty.
+        14:07 UTC On-call engineer inspected Redis metrics (maxclients 10,000 reached).
+        14:11 UTC Rolled back deploy to v2.40; active connections dropped to 1,800.
+        14:14 UTC Error rate returned to baseline (< 0.1%).
+      impact: "12 minutes of elevated HTTP 504 errors (~18% of checkout requests failed)."
+      severity: "SEV2"
+    note: "Demonstrates factual timeline cleanup, system-focused contributing factors, and unassigned TBD actions."
+    sampleOutput: |
+      ## Summary
+      Between 14:02 and 14:14 UTC, rolling out `v2.41` saturated the shared Redis `maxclients` limit (10,000), causing ~18% of checkout requests to time out with HTTP 504 until rollback to `v2.40` restored capacity.
+
+      ## Impact
+      - **Duration:** 12 minutes (14:02–14:14 UTC) · **Severity:** SEV2
+      - **User impact:** ~18% of checkout requests returned HTTP 504.
+
+      ## Timeline
+      - **14:02 UTC** — Rolling deploy `v2.41` began (12 pods).
+      - **14:05 UTC** — P99 checkout latency exceeded 4.2s; PagerDuty 504 alert fired.
+      - **14:07 UTC** — On-call observed Redis `maxclients` (10,000) exhausted.
+      - **14:11 UTC** — Initiated rollback to `v2.40`; connections dropped to 1,800.
+      - **14:14 UTC** — Recovery confirmed (< 0.1% errors).
+
+      ## Detection and response
+      Alerting detected latency 3 minutes after rollout started; diagnosis and rollback took 6 minutes.
+
+      ## Contributing factors
+      - *Hypothesis:* `v2.41` opened additional Redis connections per worker without global pool capping across rolling pods.
+      - Process: Canary rollout did not alert on Redis connection utilization before full fleet promotion.
+
+      ## What went well / What went poorly
+      - **Well:** Automated PagerDuty alert fired within 3 minutes; clean 3-minute rollback.
+      - **Poorly:** Shared Redis connection ceiling lacked per-pod saturation headroom during rolling overlaps.
+
+      ## Action items
+      - `[prevent]` Cap Redis client pool size per pod and enforce connection reuse (**Owner:** TBD, **Due:** TBD).
+      - `[detect]` Add canary gate on Redis connection saturation >= 70% (**Owner:** TBD, **Due:** TBD).
+i18n:
+  vi:
+    title: "Soạn postmortem sự cố không đổ lỗi"
+    summary: "Dựng bản nháp postmortem từ timeline và dữ kiện sự cố: tác động, diễn biến, yếu tố góp phần, điểm tốt và hành động tiếp theo (owner để bạn gán)."

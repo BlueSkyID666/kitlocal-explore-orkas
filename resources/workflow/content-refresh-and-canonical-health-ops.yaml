@@ -1,0 +1,88 @@
+id: wf-content-refresh-and-canonical-health-ops
+slug: content-refresh-and-canonical-health-ops
+type: workflow
+title: Run recurring SEO content refresh & canonical health checks
+summary: Audit decaying pages, canonical/hreflang parity, internal link equity, and JSON-LD structured data on a scheduled cadence without shipping thin content.
+tags: [seo, canonical, json-ld, content-refresh]
+topics: [seo-growth, web-frontend]
+useCases:
+  - Running monthly maintenance on documentation, landing pages, or localized tool hubs.
+  - Catching broken canonical tags, orphan pages, or stale schema markup after route refactors.
+  - Prioritizing high-impression / low-CTR pages for focused content refreshes.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Keep organic landing pages crawlable, canonically consistent across locales, internally cross-linked, and backed by valid JSON-LD.
+prerequisites:
+  - List of target landing URLs, sitemaps, or Search Console performance export.
+  - Local or staging app build for inspecting rendered HTML head tags.
+steps:
+  - title: Audit crawlability, canonicals, and hreflang parity
+    description: Inspect rendered `<link rel="canonical">`, `hreflang` pairs, `robots.txt`, and `sitemap.xml` coverage for missing or conflicting directives.
+    resources: [prompt-seo-crawl-canonical-checker, skill-open-seo-audit]
+    checks:
+      - Every indexable page points canonical to itself (never a fallback/root page) and appears in `sitemap.xml`.
+      - All `hreflang` alternates are bidirectional and match `x-default`.
+  - title: Prioritize decaying pages and strengthen internal links
+    description: Identify pages losing impressions or sitting orphaned beyond 3 clicks, and map descriptive anchor links from high-authority hubs.
+    resources: [prompt-seo-content-refresh-plan, prompt-seo-internal-link-architect]
+    checks:
+      - Refresh edits update real workflows, examples, and timestamps—never keyword-stuffed fluff.
+      - Every target page has contextual internal links with descriptive anchor text.
+  - title: Validate JSON-LD structured data against visible page facts
+    description: Generate or update JSON-LD schema matching visible page titles, breadcrumbs, and FAQs without inventing unsupported ratings or prices.
+    resources: [prompt-seo-jsonld-schema-generator, skill-ai-seo]
+    checks:
+      - JSON-LD parses as valid JSON with `@context` and `@type` matching visible UI content.
+      - Zero fabricated `aggregateRating` or unsupported claim fields exist.
+  - title: Schedule weekly crawl hygiene check
+    description: Run automated link/canonical/sitemap checks on a recurring Monday `0 6 * * 1` cron cadence so regressions are caught early.
+    resources: [skill-open-seo-audit]
+    checks:
+      - Cron schedule (`0 6 * * 1`) is verified against off-peak UTC maintenance windows.
+      - Broken canonicals or 4xx internal links alert owners before next release.
+outcome: Healthy canonical/hreflang parity, refreshed high-value pages, validated JSON-LD, and scheduled crawl hygiene monitoring.
+related: [prompt-seo-crawl-canonical-checker, prompt-seo-jsonld-schema-generator, skill-open-seo-audit]
+body: |
+  ### Common pitfalls & guardrails
+  - **Self-contradictory signals:** Never mix `noindex` with an entry in `sitemap.xml`, or point canonicals from distinct localized pages back to `/en/`.
+  - **Unverified schema:** Only emit JSON-LD fields whose exact values are visible on the rendered page.
+
+  ```json
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Canonical and Hreflang Hygiene Checklist",
+    "inLanguage": "en",
+    "url": "https://example.com/guides/canonical-hygiene",
+    "dateModified": "2026-12-04"
+  }
+  ```
+
+  ```cron
+  0 6 * * 1
+  ```
+i18n:
+  vi:
+    title: "Vận hành làm mới nội dung SEO & kiểm tra sức khỏe canonical định kỳ"
+    summary: "Kiểm tra trang suy giảm thứ hạng, đối chiếu canonical/hreflang, tối ưu liên kết nội bộ và xác thực JSON-LD theo lịch định kỳ mà không nhồi nhét nội dung."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Tín hiệu mâu thuẫn:** Không đưa URL gắn `noindex` vào `sitemap.xml`, và không trỏ canonical của mọi trang đa ngôn ngữ về bản tiếng Anh nếu trang đó có nội dung bản địa hóa riêng.
+      - **Schema không khớp giao diện:** Mọi trường trong JSON-LD phải phản ánh đúng nội dung hiển thị trên trang.
+
+      ```json
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Canonical and Hreflang Hygiene Checklist",
+        "inLanguage": "en",
+        "url": "https://example.com/guides/canonical-hygiene",
+        "dateModified": "2026-12-04"
+      }
+      ```
+
+      ```cron
+      0 6 * * 1
+      ```

@@ -1,0 +1,33 @@
+id: mcp-amazon-eks
+slug: amazon-eks
+type: mcp
+title: Amazon EKS MCP Server
+summary: "AWS Labs MCP server for Amazon EKS and Kubernetes clusters: inspect cluster state, pod logs, services, and generate deployment manifests."
+serverName: io.github.awslabs/eks-mcp-server
+requiresAuth: yes
+tags: [ kubernetes, eks, aws, containers, devops ]
+topics: [ devops, debugging ]
+useCases:
+  - Retrieve live Kubernetes pod logs and cluster status while troubleshooting EKS workloads.
+  - Inspect Deployments, Services, and manifests with scoped AWS IAM credentials.
+publisher: { name: "AWS Labs", url: "https://github.com/awslabs" }
+sourceUrl: "https://github.com/awslabs/mcp/tree/main/src/eks-mcp-server"
+docsUrl: "https://github.com/awslabs/mcp/blob/main/src/eks-mcp-server/README.md"
+license: { spdxId: Apache-2.0, name: "Apache License 2.0", url: "https://github.com/awslabs/mcp/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-12-05
+editorialUpdatedAt: 2026-12-05
+related: [ mcp-aws, mcp-docker ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://github.com/awslabs/mcp/blob/main/src/eks-mcp-server/README.md"
+    language: bash
+    content: |
+      claude mcp add --transport stdio amazon-eks -- uvx awslabs.eks-mcp-server@latest
+    note: "Requires AWS credentials with EKS permissions; keep write operations disabled unless explicitly needed."
+i18n:
+  vi:
+    title: "Amazon EKS MCP Server"
+    summary: "MCP server của AWS Labs cho Amazon EKS và Kubernetes: kiểm tra trạng thái cụm, xem log pod, service và sinh manifest triển khai."
+  es:
+    title: Amazon EKS MCP Server
+    summary: "Servidor MCP de AWS Labs para clústeres Amazon EKS y Kubernetes: inspecciona el estado del clúster, logs de pods, servicios y genera manifiestos de despliegue."

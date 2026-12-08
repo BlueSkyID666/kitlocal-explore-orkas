@@ -1,0 +1,51 @@
+id: mcp-mempalace-memory
+slug: mempalace-memory
+type: mcp
+title: MemPalace Open AI Memory MCP
+summary: High-benchmark open-source AI memory system and MCP server providing structured, free, local-first long-term memory across coding sessions and agents.
+serverName: io.github.MemPalace/mempalace
+requiresAuth: yes
+tags:
+  - memory
+  - rag
+  - local
+  - episodic-memory
+  - benchmarks
+topics:
+  - agent-building
+  - databases
+useCases:
+  - Persist architectural decisions, user preferences, and project facts across sessions.
+  - Share structured long-term memory between Claude Code, Cursor, and Codex.
+publisher:
+  name: MemPalace
+  url: https://github.com/MemPalace
+sourceUrl: https://github.com/MemPalace/mempalace
+docsUrl: https://github.com/MemPalace/mempalace
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/MemPalace/mempalace
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mempalace": {
+            "url": "https://mempalaceofficial.com/reference/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: MemPalace Open AI Memory MCP
+    summary: Hệ thống bộ nhớ dài hạn cho AI mã nguồn mở đạt điểm benchmark cao kèm MCP server, hoạt động miễn phí và ưu tiên lưu trữ cục bộ xuyên suốt các phiên làm việc.
+  es:
+    title: MemPalace Open AI Memory MCP
+    summary: Sistema open-source de memoria para IA de alto rendimiento y servidor MCP que ofrece memoria estructurada local-first a largo plazo entre sesiones y agentes.

@@ -1,0 +1,92 @@
+id: prompt-vibe-micro-interaction-component
+slug: vibe-micro-interaction-component
+type: prompt
+title: Motion-safe interactive component
+summary: Design a small interaction with keyboard operation, persistent focus and a static reduced-motion
+  response.
+tags:
+  - code-ui
+  - vibe-coding-ui
+topics:
+  - vibe-coding-ui
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Design a small interaction with keyboard operation, persistent focus and a static reduced-motion
+  response.
+inputs:
+  - Component
+  - Motion cue
+  - Feedback
+variables:
+  - name: component
+    label: Component
+    kind: select
+    required: true
+    options:
+      - Expandable shipping details
+      - A favorite toggle on a saved item
+    defaultValue: Expandable shipping details
+  - name: motion
+    label: Motion cue
+    kind: select
+    required: true
+    options:
+      - Subtle chevron rotation
+      - Short icon fade
+    defaultValue: Subtle chevron rotation
+  - name: feedback
+    label: Feedback
+    kind: select
+    required: true
+    options:
+      - Shipping details opened
+      - Saved to favorites
+    defaultValue: Shipping details opened
+template: >
+  Build the component with one authoritative state and native keyboard behavior. Keep focus on the
+  triggering control when content changes. Use aria-expanded and a disclosure region for expandable
+  details, or aria-pressed for a reversible toggle. Provide a static change under prefers-reduced-motion
+  and avoid announcing redundant state changes.
+
+
+  Inputs
+
+  Component: {{component}}
+
+  Motion cue: {{motion}}
+
+  Feedback: {{feedback}}
+
+
+  Return a TSX component, a small CSS block and a keyboard and reduced-motion checklist.
+outputFormat: a TSX component, a small CSS block and a keyboard and reduced-motion checklist.
+examples:
+  - title: Shipping disclosure
+    values:
+      component: Expandable shipping details
+      motion: Subtle chevron rotation
+      feedback: Shipping details opened
+    sampleOutput: Use a native button with aria-expanded and aria-controls. Enter and Space toggle the
+      shipping details. Keep focus on the button. Rotate its chevron over 140 ms. Under reduced motion,
+      rotate it instantly. Mark the chevron aria-hidden and rely on the expanded state for assistive
+      technology.
+    previewAsset: /explore/previews/vibe-micro-interaction-component.svg
+  - title: Favorite toggle
+    values:
+      component: A favorite toggle on a saved item
+      motion: Short icon fade
+      feedback: Saved to favorites
+    sampleOutput: Use a button named “Favorite” with aria-pressed. Keep the label stable across states;
+      switch from outline to filled star as a second state cue. Fade the glyph in over 120 ms, with
+      transition disabled for reduced motion. Test a rapid double click and the Space key.
+i18n:
+  vi:
+    title: Thành phần tương tác hỗ trợ giảm chuyển động
+    summary: Thiết kế tương tác nhỏ dùng được bằng bàn phím, giữ tiêu điểm và có phản hồi tĩnh khi giảm
+      chuyển động.

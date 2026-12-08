@@ -1,0 +1,62 @@
+id: prompt-rag-chunking-retrieval-audit
+slug: rag-chunking-retrieval-audit
+type: prompt
+modality: text
+targetModels: [Claude 4.5, GPT-5, Gemini 2.5 Pro]
+title: Audit a RAG chunking, retrieval & citation pipeline
+summary: Diagnose why a Retrieval-Augmented Generation pipeline misses relevant facts or hallucinates, with concrete fixes for chunking, hybrid search, reranking, and grounding.
+tags: [rag, embeddings, search, llm-debugging]
+topics: [agent-building, debugging]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-26
+editorialUpdatedAt: 2026-11-26
+purpose: Isolate whether a RAG failure happens during ingestion/chunking, retrieval ranking, or final synthesis instead of blindly swapping embedding models.
+whenToUse:
+  - Retrieved chunks miss exact identifiers, code symbols, tables, or policy clauses.
+  - Answers sound fluent but cite the wrong source or mix stale and fresh documents.
+inputs:
+  - Document types, current chunking/embedding/search settings, and 1–3 failing query examples.
+variables:
+  - { name: corpusType, label: Document corpus type, kind: select, required: true, options: [Technical docs & Markdown, PDFs with tables & charts, Source code repositories, Support tickets & knowledge base], defaultValue: Technical docs & Markdown }
+  - { name: currentPipeline, label: Current chunking & retrieval setup, kind: textarea, required: true, placeholder: "e.g. 1000-char fixed chunks, dense cosine top-5, no reranker" }
+  - { name: failingQueries, label: Failing query examples & symptoms, kind: textarea, required: true, placeholder: "List queries where recall failed or answers hallucinated" }
+template: |
+  You are a principal search and RAG engineer diagnosing retrieval quality issues.
+
+  Corpus type: {{corpusType}}
+
+  Current pipeline configuration:
+  {{currentPipeline}}
+
+  Observed failing queries and symptoms:
+  {{failingQueries}}
+
+  Diagnose the pipeline layer by layer:
+  1. **Root-cause split:** Classify each symptom as Ingestion/Chunking, Retrieval Recall, Ranking Precision, or Generation Grounding.
+  2. **Chunking strategy:** Recommend structure-aware splitting, metadata fields (headings, doc date, section path), and overlap settings tailored to {{corpusType}}.
+  3. **Retrieval & reranking:** Propose specific hybrid (BM25 + dense), query rewriting, or cross-encoder reranking upgrades—only where justified by the symptoms.
+  4. **Citation grounding:** Provide a compact synthesis rule that forces inline source IDs and explicit abstention when context is insufficient.
+  5. **Measurement plan:** Define the 3 metrics (e.g., Recall@k, MRR, Faithfulness) to benchmark before and after.
+outputFormat: "Structured Markdown with layer-by-layer diagnosis, prioritized changes ranked by impact/effort, and a concise benchmark checklist."
+examples:
+  - title: Docs RAG missing exact CLI flags
+    values:
+      corpusType: Technical docs & Markdown
+      currentPipeline: 1200-char fixed character splitter, OpenAI text-embedding-3-small, dense top-4 cosine search, no metadata filters.
+      failingQueries: "Query '--max-requests flag default' returns unrelated overview paragraphs instead of the CLI reference table."
+    note: Highlights why dense-only search struggles with exact flag tokens and fixed splits cut Markdown tables in half.
+    sampleOutput: |
+      ### Root-Cause Diagnosis
+      - **Retrieval Recall (Primary):** Dense embeddings compress exact CLI flags like `--max-requests` into generic "CLI option" vectors; without lexical BM25 fusion, exact-match flags lose to prose paragraphs.
+      - **Chunking (Secondary):** Fixed 1200-character splits sever Markdown tables from their header rows, stripping column semantics.
+
+      ### Prioritized Fixes
+      1. **Switch to Markdown heading + table-preserving chunking** (prepend `H1 > H2 > H3` breadcrumb metadata to every chunk).
+      2. **Enable Hybrid Search (BM25 + Dense via Reciprocal Rank Fusion)** so exact flag names rank in top-3.
+      3. **Add top-20 -> top-5 cross-encoder reranking** before passing context to generation.
+related: [prompt-llm-eval-rubric-builder, lib-llama-index, mcp-qdrant]
+i18n:
+  vi:
+    title: "Đánh giá pipeline RAG: Chunking, Truy hồi (Retrieval) & Trích dẫn"
+    summary: "Chẩn đoán lý do hệ thống RAG bỏ sót dữ kiện hoặc bịa nguồn, đưa giải pháp cụ thể cho tách chunk theo cấu trúc, hybrid search và reranking."

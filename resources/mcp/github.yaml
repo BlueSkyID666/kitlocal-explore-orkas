@@ -1,0 +1,70 @@
+id: mcp-github
+slug: github
+type: mcp
+title: GitHub MCP Server
+summary: "GitHub's MCP server: lets an AI assistant work with repositories, issues, pull requests and workflows through tools."
+serverName: io.github.github/github-mcp-server
+requiresAuth: yes
+tags: [ github, repositories, issues, pull-requests ]
+topics: [ agent-building, code-review ]
+publisher: { name: GitHub, url: "https://github.com/github" }
+docsUrl: "https://github.com/github/github-mcp-server"
+license: { spdxId: MIT, name: "MIT License", url: "https://github.com/github/github-mcp-server/blob/main/LICENSE", source: editorial }
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related: [ prompt-pr-description ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://code.claude.com/docs/en/mcp"
+    language: bash
+    content: |
+      claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer <YOUR_GITHUB_PAT>"
+    note: "Replace the placeholder with your own token. KitLocal never asks for or stores it. Endpoint taken from the MCP Registry entry."
+i18n:
+  vi:
+    title: "GitHub MCP Server"
+    summary: "MCP server của GitHub: cho trợ lý AI làm việc với repository, issue, pull request và workflow thông qua các tool."
+  es:
+    title: GitHub MCP Server
+    summary: Servidor MCP oficial de GitHub que permite al asistente trabajar con repositorios, issues, pull requests y flujos de trabajo mediante herramientas.
+toolsEvidenceUrl: https://github.com/github/github-mcp-server#tools
+tools:
+  - name: get_file_contents
+    access: read
+    note: Get contents of a repository file or directory.
+  - name: list_commits
+    access: read
+    note: List commits on a repository branch.
+  - name: search_code
+    access: read
+    note: Search source code across GitHub repositories.
+  - name: search_repositories
+    access: read
+    note: Search GitHub repositories.
+  - name: list_issues
+    access: read
+    note: List repository issues with filters.
+  - name: list_pull_requests
+    access: read
+    note: List pull requests in a repository.
+  - name: pull_request_read
+    access: read
+    note: Read details, diffs, and comments of a pull request.
+  - name: create_or_update_file
+    access: write
+    note: Create or update a single file on a branch.
+  - name: push_files
+    access: write
+    note: Push multiple files in a single commit.
+  - name: create_branch
+    access: write
+    note: Create a new Git branch in a repository.
+  - name: issue_write
+    access: write
+    note: Create or update an issue.
+  - name: create_pull_request
+    access: write
+    note: Open a new pull request.
+  - name: merge_pull_request
+    access: write
+    note: Merge an open pull request.

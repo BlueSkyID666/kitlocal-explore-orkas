@@ -1,0 +1,26 @@
+id: tool-amp
+slug: amp
+type: tool
+title: Amp
+summary: "Agentic coding tool for CLI and editors originally incubated at Sourcegraph, supporting isolated agent workspaces, thread sharing, and BYOK or hosted usage."
+tags: [coding-agent, cli, ide, team, mcp]
+topics: [agent-building, code-review]
+publisher: { name: "Amp Frontier", url: "https://ampcode.com" }
+websiteUrl: "https://ampcode.com"
+docsUrl: "https://ampcode.com/manual"
+jobs:
+  - Autonomous coding sessions in CLI and editors with shareable threads and sandboxed workspaces
+platforms: [CLI, VS Code, macOS, Linux, Windows]
+languages: [Multi-language]
+cost:
+  model: freemium
+  evidenceUrl: "https://ampcode.com/pricing"
+  checkedAt: "2026-11-20"
+  note: Free Hobby tier supports self-hosted runners and external model keys; paid tiers add managed cloud workspace minutes and enterprise controls.
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [tool-claude-code, tool-codex-cli]
+i18n:
+  vi:
+    title: "Amp"
+    summary: "Công cụ lập trình dạng agent cho CLI và trình soạn thảo, hỗ trợ môi trường chạy cô lập, chia sẻ luồng làm việc nhóm và dùng khóa API riêng hoặc gói lưu trữ."

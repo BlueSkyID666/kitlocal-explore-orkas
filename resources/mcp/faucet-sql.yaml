@@ -1,0 +1,43 @@
+id: mcp-faucet-sql
+slug: faucet-sql
+type: mcp
+title: Faucet SQL-to-MCP Server
+summary: Open-source single-binary server turning any SQL database into an instant REST API and governed MCP endpoint with role-based access control.
+serverName: io.github.faucetdb/faucet
+requiresAuth: yes
+tags:
+  - sql
+  - rest-api
+  - database
+  - rbac
+  - single-binary
+topics:
+  - databases
+  - devops
+useCases:
+  - Stand up a governed MCP interface in front of PostgreSQL, MySQL, or SQLite in seconds.
+  - Enforce per-table read/write permissions for AI agents.
+publisher:
+  name: faucetdb
+  url: https://github.com/faucetdb
+sourceUrl: https://github.com/faucetdb/faucet
+docsUrl: https://github.com/faucetdb/faucet
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/faucetdb/faucet
+    language: bash
+    content: claude mcp add --transport http faucet http://localhost:8080/mcp \
+i18n:
+  vi:
+    title: Faucet SQL-to-MCP Server
+    summary: Server mã nguồn mở dạng file nhị phân duy nhất biến mọi cơ sở dữ liệu SQL thành REST API và MCP endpoint có kiểm soát quyền RBAC.
+  es:
+    title: Faucet SQL-to-MCP Server
+    summary: Servidor open-source en un solo binario que convierte cualquier base de datos SQL en una API REST instantánea y un endpoint MCP con control de acceso por roles.

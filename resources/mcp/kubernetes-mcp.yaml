@@ -1,0 +1,55 @@
+id: mcp-kubernetes-mcp
+slug: kubernetes-mcp
+type: mcp
+title: Kubernetes & OpenShift MCP Server
+summary: Fast Go-based MCP server for Kubernetes and OpenShift clusters supporting pods, logs, events, deployments, Helm charts, and multi-cluster kubeconfigs.
+serverName: io.github.containers/kubernetes-mcp-server
+requiresAuth: yes
+tags:
+  - kubernetes
+  - k8s
+  - openshift
+  - helm
+  - containers
+topics:
+  - devops
+  - debugging
+useCases:
+  - Inspect CrashLoopBackOff pods, container logs, and Kubernetes events during incidents.
+  - Manage Helm releases and audit cluster workloads across namespaces.
+publisher:
+  name: containers
+  url: https://github.com/containers
+sourceUrl: https://github.com/containers/kubernetes-mcp-server
+docsUrl: https://github.com/containers/kubernetes-mcp-server
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npm)
+    evidenceUrl: https://github.com/containers/kubernetes-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "kubernetes-mcp": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "kubernetes-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Package published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Kubernetes & OpenShift MCP Server
+    summary: MCP server viết bằng Go cho cụm Kubernetes và OpenShift hỗ trợ xem pod, log, event, deployment, Helm chart và nhiều kubeconfig cùng lúc.
+  es:
+    title: Kubernetes & OpenShift MCP Server
+    summary: Servidor MCP rápido en Go para clústeres Kubernetes y OpenShift compatible con pods, logs, eventos, despliegues, charts Helm y kubeconfigs multiclúster.

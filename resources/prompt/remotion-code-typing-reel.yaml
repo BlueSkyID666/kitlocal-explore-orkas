@@ -1,0 +1,94 @@
+id: prompt-remotion-code-typing-reel
+slug: remotion-code-typing-reel
+type: prompt
+title: Remotion code typing reel
+summary: Reveal syntax-highlighted code on a frame schedule with a deterministic cursor and readable hold.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Reveal syntax-highlighted code on a frame schedule with a deterministic cursor and readable hold.
+inputs:
+  - Code sample
+  - Typing pace
+  - Theme
+variables:
+  - name: snippet
+    label: Code sample
+    kind: select
+    required: true
+    options:
+      - "TypeScript: const total = prices.reduce((sum, price) => sum + price, 0);"
+      - "Python: total = sum(prices)"
+    defaultValue: "TypeScript: const total = prices.reduce((sum, price) => sum + price, 0);"
+  - name: beat
+    label: Typing pace
+    kind: select
+    required: true
+    options:
+      - One visible character every two frames
+      - One visible character per frame
+    defaultValue: One visible character every two frames
+  - name: theme
+    label: Theme
+    kind: select
+    required: true
+    options:
+      - Light editor with cobalt accents
+      - Dark editor with mint accents
+    defaultValue: Light editor with cobalt accents
+template: >
+  Build a Remotion scene that draws the editor entrance with spring and interpolates its opacity.
+  Determine visible characters from useCurrentFrame and a fixed typing pace. Tokenize the whole source
+  once outside frame rendering and reveal text inside tokens without reflow. Keep the cursor aligned with
+  glyphs and hold the finished code long enough to read.
+
+
+  Inputs
+
+  Code sample: {{snippet}}
+
+  Typing pace: {{beat}}
+
+  Theme: {{theme}}
+
+
+  Return a deterministic timeline, the React scene and a check for the last visible character.
+outputFormat: a deterministic timeline, the React scene and a check for the last visible character.
+examples:
+  - title: TypeScript reduce reel
+    values:
+      snippet: "TypeScript: const total = prices.reduce((sum, price) => sum + price, 0);"
+      beat: One visible character every two frames
+      theme: Light editor with cobalt accents
+    sampleOutput: >-
+      Frames 0–17: editor springs in. At frame 18, start revealing one character every two frames. Hold
+      the full line for 45 frames after the final glyph.
+
+      const shown = Math.min(source.length, Math.max(0, Math.floor((frame - 18) / 2)));
+
+      Slice each syntax token at the remaining character budget and draw the cursor after the last glyph.
+    previewAsset: /explore/previews/remotion-code-typing-reel.svg
+  - title: Python sum reel
+    values:
+      snippet: "Python: total = sum(prices)"
+      beat: One visible character per frame
+      theme: Dark editor with mint accents
+    sampleOutput: >-
+      Frames 0–11: fade in the dark shell. Frames 12–30: reveal “total = sum(prices)” one visible
+      character per frame. Hold 36 more frames with a steady mint cursor.
+
+      Check frame 29 shows the closing parenthesis and the editor width never changes.
+i18n:
+  vi:
+    title: Video gõ mã với Remotion
+    summary: Hiện mã được tô cú pháp theo số khung hình, với con trỏ có thể tái lập và đủ thời gian đọc.

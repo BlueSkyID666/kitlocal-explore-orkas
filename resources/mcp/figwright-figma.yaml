@@ -1,0 +1,54 @@
+id: mcp-figwright-figma
+slug: figwright-figma
+type: mcp
+title: Figwright Two-Way Figma MCP
+summary: Free open-source two-way Figma MCP server enabling AI coding agents to both read Figma designs into framework-aware code and create/update Figma nodes.
+serverName: io.github.awdr74100/figwright
+requiresAuth: unknown
+tags:
+  - figma
+  - two-way
+  - design-systems
+  - ui
+  - free
+topics:
+  - vibe-coding-ui
+  - image-visual
+useCases:
+  - Read Figma component trees into React/Vue code and push layout updates back.
+  - Audit design-token consistency between Figma files and frontend codebases.
+publisher:
+  name: awdr74100
+  url: https://github.com/awdr74100
+sourceUrl: https://github.com/awdr74100/figwright
+docsUrl: https://github.com/awdr74100/figwright
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/awdr74100/figwright
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "figwright": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "@figwright/mcp@latest"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Figwright Two-Way Figma MCP
+    summary: MCP server Figma hai chiều miễn phí mã nguồn mở cho phép coding agent vừa đọc thiết kế Figma thành code vừa tạo và chỉnh sửa trực tiếp các node trên Figma.
+  es:
+    title: Figwright Two-Way Figma MCP
+    summary: Servidor MCP open-source bidireccional de Figma para leer diseños hacia código adaptado al framework y crear o actualizar nodos directamente en Figma.

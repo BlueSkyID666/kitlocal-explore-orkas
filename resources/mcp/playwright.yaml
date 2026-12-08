@@ -1,0 +1,81 @@
+id: mcp-playwright
+slug: playwright
+type: mcp
+title: Playwright MCP
+summary: "Browser automation for AI assistants through Playwright: navigate pages, interact with elements and read page state."
+serverName: io.github.microsoft/playwright-mcp
+requiresAuth: unknown
+tags:
+  - playwright
+  - browser
+  - automation
+  - testing
+topics:
+  - testing
+  - web-frontend
+  - search-web
+publisher:
+  name: Microsoft
+  url: https://github.com/microsoft
+docsUrl: https://github.com/microsoft/playwright-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  url: https://github.com/microsoft/playwright-mcp/blob/main/LICENSE
+  source: editorial
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+related:
+  - skill-webapp-testing
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: https://code.claude.com/docs/en/mcp
+    language: bash
+    content: |
+      claude mcp add --transport stdio playwright -- npx -y @playwright/mcp
+    note: Package name taken from the MCP Registry entry; requires Node.js.
+i18n:
+  vi:
+    title: Playwright MCP
+    summary: "Tự động hóa trình duyệt cho trợ lý AI qua Playwright: mở trang, tương tác với phần tử và đọc trạng thái trang."
+  es:
+    title: Playwright MCP
+    summary: "Automatización de navegador para asistentes de IA mediante Playwright: navega páginas, interactúa con elementos y lee el estado de la interfaz."
+toolsEvidenceUrl: https://github.com/microsoft/playwright-mcp#tools
+tools:
+  - name: browser_snapshot
+    access: read
+    note: Capture accessibility snapshot of the active page (read-only).
+  - name: browser_take_screenshot
+    access: read
+    note: Capture screenshot image of viewport or element (read-only).
+  - name: browser_console_messages
+    access: read
+    note: Read browser console messages (read-only).
+  - name: browser_network_requests
+    access: read
+    note: List network requests observed on the page (read-only).
+  - name: browser_navigate
+    access: write
+    note: Navigate the active page to a URL.
+  - name: browser_click
+    access: write
+    note: Click on a targeted page element.
+  - name: browser_fill_form
+    access: write
+    note: Fill multiple form fields on the page.
+  - name: browser_type
+    access: write
+    note: Type text into an editable element.
+  - name: browser_file_upload
+    access: write
+    note: Upload local files through a file input.
+  - name: browser_evaluate
+    access: exec
+    note: Evaluate JavaScript expression on page or element.
+  - name: browser_run_code_unsafe
+    access: exec
+    note: Run arbitrary Playwright code snippet.
+  - name: browser_close
+    access: write
+    note: Close the browser and open tabs.

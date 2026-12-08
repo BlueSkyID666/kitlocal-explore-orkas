@@ -1,0 +1,49 @@
+id: mcp-zapier
+slug: zapier
+type: mcp
+title: Zapier MCP Server
+summary: Zapier's official hosted MCP gateway exposing configured actions across thousands of SaaS apps without sharing individual app API keys with the model.
+serverName: com.zapier/mcp
+requiresAuth: yes
+tags:
+  - zapier
+  - automation
+  - integrations
+  - workflows
+  - saas
+topics:
+  - agent-building
+  - productivity
+useCases:
+  - Trigger pre-approved SaaS automations across email, spreadsheets, calendars, and CRMs from an AI agent.
+  - Keep third-party OAuth credentials isolated inside Zapier rather than passing keys into local configs.
+publisher:
+  name: Zapier
+  url: https://github.com/zapier
+sourceUrl: https://github.com/zapier/mcp
+docsUrl: https://zapier.com/mcp
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related:
+  - mcp-hubspot
+  - mcp-notion
+clientConfigs:
+  - client: MCP Client (Remote)
+    evidenceUrl: https://github.com/zapier/mcp
+    language: json
+    content: |
+      {
+        "mcpServers": {
+          "zapier": {
+            "url": "https://mcp.zapier.com/api/v1/connect"
+          }
+        }
+      }
+    note: Generate and scope your Zapier MCP connection inside mcp.zapier.com.
+i18n:
+  vi:
+    title: Zapier MCP Server
+    summary: Cổng MCP chính thức của Zapier kết nối các hành động đã cấp quyền trên hàng nghìn ứng dụng SaaS mà không lộ khóa API riêng lẻ.
+  es:
+    title: Zapier MCP Server
+    summary: Gateway MCP oficial alojado por Zapier que expone acciones configuradas en miles de apps SaaS sin compartir claves API individuales con el modelo.

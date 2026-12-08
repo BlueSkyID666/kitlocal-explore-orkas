@@ -1,0 +1,38 @@
+id: mcp-yahoo-finance
+slug: yahoo-finance
+type: mcp
+title: Yahoo Finance Market Data MCP
+summary: Zero-API-key Yahoo Finance MCP server providing historical OHLCV prices, company financials, analyst recommendations, options chains, and market news.
+serverName: io.github.Alex2Yang97/yahoo-finance-mcp
+requiresAuth: unknown
+tags:
+  - yahoo-finance
+  - stocks
+  - etfs
+  - news
+  - no-auth
+topics:
+  - finance-commerce
+  - search-web
+useCases:
+  - Fetch historical stock prices, dividends, and earnings calendars without API keys.
+  - Pull company news and valuation ratios into quick equity research notes.
+publisher:
+  name: Alex2Yang97
+  url: https://github.com/Alex2Yang97
+sourceUrl: https://github.com/Alex2Yang97/yahoo-finance-mcp
+docsUrl: https://github.com/Alex2Yang97/yahoo-finance-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Yahoo Finance Market Data MCP
+    summary: MCP server Yahoo Finance không cần API key cung cấp giá lịch sử OHLCV, báo cáo tài chính doanh nghiệp, khuyến nghị phân tích, chuỗi quyền chọn và tin thị trường.
+  es:
+    title: Yahoo Finance Market Data MCP
+    summary: Servidor MCP de Yahoo Finance sin clave API que brinda precios históricos OHLCV, estados financieros, recomendaciones de analistas, cadenas de opciones y noticias.

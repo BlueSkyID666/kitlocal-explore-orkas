@@ -1,0 +1,89 @@
+id: prompt-remotion-audiogram-captions
+slug: remotion-audiogram-captions
+type: prompt
+title: Remotion audiogram with word highlights
+summary: Synchronize a waveform and readable captions with word timestamps from a podcast clip.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Synchronize a waveform and readable captions with word timestamps from a podcast clip.
+inputs:
+  - Word timings
+  - Caption layout
+  - Canvas
+variables:
+  - name: words
+    label: Word timings
+    kind: select
+    required: true
+    options:
+      - Remember 0.0–0.5; the 0.5–0.7; small 0.7–1.0; steps 1.0–1.4
+      - Take 0.0–0.3; the 0.3–0.5; next 0.5–0.8; turn 0.8–1.2
+    defaultValue: Remember 0.0–0.5; the 0.5–0.7; small 0.7–1.0; steps 1.0–1.4
+  - name: density
+    label: Caption layout
+    kind: select
+    required: true
+    options:
+      - One line with word underline
+      - Two lines with word background
+    defaultValue: One line with word underline
+  - name: channel
+    label: Canvas
+    kind: select
+    required: true
+    options:
+      - Vertical 1080 × 1920
+      - Square 1080 × 1080
+    defaultValue: Vertical 1080 × 1920
+template: >
+  Write a Remotion audiogram scene from a local audio asset and word timestamps. Convert ms boundaries to
+  frames using composition fps and use half-open intervals, so only one word can be active. Keep lines
+  stable before and after the highlight. Use static waveform samples or a deterministic amplitude
+  function and keep caption contrast high.
+
+
+  Inputs
+
+  Word timings: {{words}}
+
+  Caption layout: {{density}}
+
+  Canvas: {{channel}}
+
+
+  Return a caption data structure, a TSX component and caption sync checks at the start and final
+  boundary.
+outputFormat: a caption data structure, a TSX component and caption sync checks at the start and final boundary.
+examples:
+  - title: Small steps audiogram
+    values:
+      words: Remember 0.0–0.5; the 0.5–0.7; small 0.7–1.0; steps 1.0–1.4
+      density: One line with word underline
+      channel: Vertical 1080 × 1920
+    sampleOutput: "Words at 30 fps: Remember [0,15), the [15,21), small [21,30), steps [30,42). Keep the
+      whole phrase visible; underline the word at the current frame and clear it after frame 41. Place
+      the waveform above the caption with 120 px side margins."
+    previewAsset: /explore/previews/remotion-audiogram-captions.svg
+  - title: Next turn audio
+    values:
+      words: Take 0.0–0.3; the 0.3–0.5; next 0.5–0.8; turn 0.8–1.2
+      density: Two lines with word background
+      channel: Square 1080 × 1080
+    sampleOutput: Use [0,9), [9,15), [15,24), [24,36) at 30 fps. Break after “the” so the bottom line stays
+      “next turn”. Put an opaque high-contrast fill behind the current word. At frame 36 preserve the
+      sentence with no highlighted word.
+i18n:
+  vi:
+    title: Audiogram Remotion tô sáng từng từ
+    summary: Đồng bộ dạng sóng và phụ đề dễ đọc với mốc thời gian từng từ của đoạn podcast.

@@ -1,0 +1,34 @@
+id: skill-stitch-design-md
+slug: stitch-design-md
+type: skill
+title: Design tokens from Stitch
+summary: Turn product screens into a DESIGN.md reference that records design
+  decisions, recurring component roles and styling constraints.
+tags:
+  - design-tokens
+  - stitch
+topics:
+  - vibe-coding-ui
+publisher:
+  name: google-labs-code
+  url: https://github.com/google-labs-code
+repoUrl: https://github.com/google-labs-code/stitch-skills
+path: plugins/stitch-utilities/skills/design-md
+ref: main
+docsUrl: https://github.com/google-labs-code/stitch-skills/blob/main/plugins/stitch-utilities/skills/design-md/SKILL.md
+license:
+  spdxId: Apache-2.0
+  name: Apache-2.0
+  url: https://github.com/google-labs-code/stitch-skills#license
+  source: editorial
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+conditions:
+  - Your agent needs shared design rules before extending a prototype.
+howToGet: Open the source folder, review SKILL.md and any companion files, then
+  add the whole folder using your agent’s skills directory.
+i18n:
+  vi:
+    title: Trích xuất design token từ Stitch
+    summary: Chuyển các màn hình sản phẩm thành DESIGN.md ghi quyết định thiết kế,
+      vai trò của thành phần và ràng buộc trình bày.

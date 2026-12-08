@@ -1,0 +1,43 @@
+id: mcp-victorialogs
+slug: victorialogs
+type: mcp
+title: VictoriaLogs Log Search MCP
+summary: Official VictoriaLogs MCP server letting AI agents search structured logs using LogsQL, aggregate error bursts, and inspect log streams.
+serverName: io.github.VictoriaMetrics/mcp-victorialogs
+requiresAuth: yes
+tags:
+  - victorialogs
+  - logs
+  - logsql
+  - observability
+  - sre
+topics:
+  - devops
+  - debugging
+useCases:
+  - Run LogsQL queries to isolate root-cause error stacks after a deployment.
+  - Summarize log volume anomalies and top failing endpoints.
+publisher:
+  name: VictoriaMetrics
+  url: https://github.com/VictoriaMetrics
+sourceUrl: https://github.com/VictoriaMetrics/mcp-victorialogs
+docsUrl: https://github.com/VictoriaMetrics/mcp-victorialogs
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: Claude Code CLI
+    evidenceUrl: https://github.com/VictoriaMetrics/mcp-victorialogs
+    language: bash
+    content: claude mcp add victorialogs -- /path/to/mcp-victorialogs \
+i18n:
+  vi:
+    title: VictoriaLogs Log Search MCP
+    summary: MCP server chính thức của VictoriaLogs giúp AI agent tìm kiếm log có cấu trúc bằng LogsQL, tổng hợp đợt lỗi và kiểm tra luồng log.
+  es:
+    title: VictoriaLogs Log Search MCP
+    summary: Servidor MCP oficial de VictoriaLogs para buscar logs estructurados con LogsQL, agregar picos de errores e inspeccionar flujos de registros.

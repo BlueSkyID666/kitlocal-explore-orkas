@@ -1,0 +1,61 @@
+id: mcp-atlassian-jira-confluence
+slug: atlassian-jira-confluence
+type: mcp
+title: Atlassian Jira & Confluence Open MCP
+summary: Widely used open-source MCP server for both Atlassian Cloud and self-hosted Data Center/Server Jira and Confluence instances.
+serverName: io.github.sooperset/mcp-atlassian
+requiresAuth: yes
+tags:
+  - jira
+  - confluence
+  - atlassian
+  - self-hosted
+  - issues
+topics:
+  - productivity
+  - documentation
+useCases:
+  - Search Confluence spaces and pull Jira sprint tickets directly into your coding agent.
+  - Update issue transitions, comments, and technical wiki docs across self-hosted Atlassian.
+publisher:
+  name: sooperset
+  url: https://github.com/sooperset
+sourceUrl: https://github.com/sooperset/mcp-atlassian
+docsUrl: https://github.com/sooperset/mcp-atlassian
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/sooperset/mcp-atlassian
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "mcp-atlassian": {
+            "command": "uvx",
+            "args": [
+              "mcp-atlassian"
+            ],
+            "env": {
+              "JIRA_URL": "https://your-company.atlassian.net",
+              "JIRA_USERNAME": "your.email@company.com",
+              "JIRA_API_TOKEN": "your_api_token",
+              "CONFLUENCE_URL": "https://your-company.atlassian.net/wiki",
+              "CONFLUENCE_USERNAME": "your.email@company.com",
+              "CONFLUENCE_API_TOKEN": "your_api_token"
+            }
+          }
+        }
+      }
+i18n:
+  vi:
+    title: Atlassian Jira & Confluence Open MCP
+    summary: MCP server mã nguồn mở phổ biến hỗ trợ cả Atlassian Cloud lẫn Jira và Confluence Data Center/Server tự vận hành.
+  es:
+    title: Atlassian Jira & Confluence Open MCP
+    summary: Servidor MCP open-source muy utilizado compatible con Atlassian Cloud y despliegues autoalojados de Jira y Confluence Data Center/Server.

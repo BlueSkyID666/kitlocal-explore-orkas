@@ -1,0 +1,51 @@
+id: mcp-pydantic-logfire
+slug: pydantic-logfire
+type: mcp
+title: Pydantic Logfire Telemetry MCP
+summary: Official Pydantic Logfire MCP server giving AI coding agents direct access to OpenTelemetry traces, exceptions, and SQL queries over production telemetry.
+serverName: io.github.pydantic/logfire-mcp
+requiresAuth: unknown
+tags:
+  - logfire
+  - pydantic
+  - opentelemetry
+  - traces
+  - python
+topics:
+  - debugging
+  - devops
+useCases:
+  - Inspect real OpenTelemetry spans and Python exceptions from Logfire while fixing bugs.
+  - Query slow API routes and AI agent traces with SQL.
+publisher:
+  name: pydantic
+  url: https://github.com/pydantic
+sourceUrl: https://github.com/pydantic/logfire-mcp
+docsUrl: https://github.com/pydantic/logfire-mcp
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/pydantic/logfire-mcp
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "logfire": {
+            "url": "https://logfire.pydantic.dev/docs/how-to-guides/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: Pydantic Logfire Telemetry MCP
+    summary: MCP server chính thức của Pydantic Logfire cấp quyền cho coding agent truy vấn trace OpenTelemetry, ngoại lệ lỗi và chạy SQL trực tiếp trên dữ liệu telemetry.
+  es:
+    title: Pydantic Logfire Telemetry MCP
+    summary: Servidor MCP oficial de Pydantic Logfire que ofrece acceso directo a trazas OpenTelemetry, excepciones y consultas SQL sobre telemetría de producción.

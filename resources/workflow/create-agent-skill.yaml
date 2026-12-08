@@ -1,0 +1,54 @@
+id: wf-create-agent-skill
+slug: create-agent-skill
+type: workflow
+title: Create and test your own Agent Skill
+summary: A workflow for turning a repeated task into an Agent Skill, including testing whether the skill actually triggers and helps.
+tags:
+  - agent-skills
+  - authoring
+  - workflow
+topics:
+  - agent-building
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+goal: Package a repeated task as a skill that an agent loads at the right moment, and check that it works.
+prerequisites:
+  - An agent environment that supports skills (see the skill's compatibility notes).
+  - A task you have done by hand at least a few times.
+steps:
+  - title: Study the Skill Creator skill
+    description: Read the Skill Creator source, including its scripts and references, before using it.
+    resources:
+      - skill-skill-creator
+    checks:
+      - You reviewed any scripts it includes before running them.
+  - title: Draft the skill
+    description: Write a clear description (when to use it) and the instructions, keeping extra material in separate reference files.
+    resources: []
+    checks:
+      - The description says both what the skill does and when to use it.
+  - title: Test triggering and quality
+    description: Try realistic prompts that should and should not trigger the skill, and compare results with and without it.
+    resources: []
+    checks:
+      - It triggers on the intended requests and stays quiet otherwise.
+outcome: A tested skill folder ready to share with your team.
+related:
+  - skill-skill-creator
+i18n:
+  vi:
+    title: Tạo và kiểm thử Agent Skill của riêng bạn
+    summary: Quy trình biến một việc lặp lại thành Agent Skill, gồm kiểm tra skill có được kích hoạt đúng lúc và thực sự hữu ích hay không.
+    body: |-
+      ### Lỗi thường gặp & rào chắn
+      - **SKILL.md quá dài:** Giữ tệp gốc tập trung vào điều kiện kích hoạt và các bước cốt lõi; tách bảng tham chiếu dài sang tệp phụ.
+      - **Thiếu test phủ định:** Kiểm tra xem skill có bị kích hoạt nhầm trên các yêu cầu không liên quan hay không.
+useCases:
+  - Packaging a multi-step engineering checklist into a reusable SKILL.md folder.
+  - Testing whether an agent triggers a skill on real user phrasing without false positives.
+body: |-
+  ### Common pitfalls & guardrails
+  - **Bloated SKILL.md:** Keep the root `SKILL.md` focused on triggers, workflow steps, and guardrails; offload long templates or reference specs into subfiles.
+  - **Missing negative tests:** Verify the skill does not hijack unrelated prompts with overlapping keywords.

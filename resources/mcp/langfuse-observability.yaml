@@ -1,0 +1,51 @@
+id: mcp-langfuse-observability
+slug: langfuse-observability
+type: mcp
+title: Langfuse LLM Observability MCP
+summary: Official Langfuse MCP server for inspecting LLM traces, prompt versions, evaluation scores, and open-source agent observability documentation.
+serverName: com.langfuse/docs
+requiresAuth: unknown
+tags:
+  - langfuse
+  - llm-observability
+  - traces
+  - evals
+  - prompts
+topics:
+  - agent-building
+  - debugging
+useCases:
+  - Inspect LLM token latency, cost breakdowns, and eval runs inside Langfuse.
+  - Query Langfuse SDK patterns for tracing OpenAI, Anthropic, and Gemini agents.
+publisher:
+  name: langfuse
+  url: https://github.com/langfuse
+sourceUrl: https://github.com/langfuse/langfuse-docs
+docsUrl: https://github.com/langfuse/langfuse-docs
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/langfuse/langfuse-docs
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "langfuse-observability": {
+            "url": "https://langfuse.com/api/mcp"
+          }
+        }
+      }
+    note: Remote MCP endpoint published on the Official MCP Registry.
+i18n:
+  vi:
+    title: Langfuse LLM Observability MCP
+    summary: MCP server chính thức của Langfuse hỗ trợ kiểm tra trace LLM, phiên bản prompt, điểm đánh giá eval và tài liệu giám sát AI agent mã nguồn mở.
+  es:
+    title: Langfuse LLM Observability MCP
+    summary: Servidor MCP oficial de Langfuse para inspeccionar trazas de LLMs, versiones de prompts, puntuaciones de evaluación y documentación de observabilidad.

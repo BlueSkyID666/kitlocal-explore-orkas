@@ -1,0 +1,38 @@
+id: mcp-kokoro-tts
+slug: kokoro-tts
+type: mcp
+title: Kokoro Local Text-to-Speech MCP
+summary: Local neural text-to-speech MCP server powered by Kokoro-82M for fast, natural voice generation and MP3/WAV narration without cloud TTS fees.
+serverName: io.github.mberg/kokoro-tts-mcp
+requiresAuth: yes
+tags:
+  - kokoro
+  - tts
+  - speech
+  - audio
+  - local
+topics:
+  - audio-music
+  - agent-building
+useCases:
+  - Generate natural English voiceovers for product demos and walkthroughs locally.
+  - Add spoken notifications or reading aloud to desktop AI workflows.
+publisher:
+  name: mberg
+  url: https://github.com/mberg
+sourceUrl: https://github.com/mberg/kokoro-tts-mcp
+docsUrl: https://github.com/mberg/kokoro-tts-mcp
+license:
+  spdxId: Apache-2.0
+  name: Apache License 2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Kokoro Local Text-to-Speech MCP
+    summary: MCP server tổng hợp giọng nói cục bộ dùng mô hình Kokoro-82M cho chất giọng tự nhiên, tốc độ cao và xuất file âm thanh mà không tốn phí TTS đám mây.
+  es:
+    title: Kokoro Local Text-to-Speech MCP
+    summary: Servidor MCP local de síntesis de voz neuronal impulsado por Kokoro-82M para generar narración rápida y natural en MP3/WAV sin costos de TTS en la nube.

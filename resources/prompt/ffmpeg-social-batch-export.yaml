@@ -1,0 +1,106 @@
+id: prompt-ffmpeg-social-batch-export
+slug: ffmpeg-social-batch-export
+type: prompt
+title: FFmpeg social batch export plan
+summary: Plan per-file vertical crops, burned captions and loudness normalization for MP4 and WebM.
+tags:
+  - code-ui
+  - video-motion
+topics:
+  - video-motion
+author: OmniKit
+originalContent: true
+publishedAt: 2026-11-22
+editorialUpdatedAt: 2026-11-22
+modality: code-ui
+targetModels:
+  - GPT-6.2 Sol
+  - GPT-6.2 Astra
+purpose: Plan per-file vertical crops, burned captions and loudness normalization for MP4 and WebM.
+inputs:
+  - Source and subtitles
+  - Crop preference
+  - Formats
+  - Loudness
+variables:
+  - name: source
+    label: Source and subtitles
+    kind: select
+    required: true
+    options:
+      - 1920×1080 interview plus interview.srt
+      - 3840×2160 workshop plus workshop.srt
+    defaultValue: 1920×1080 interview plus interview.srt
+  - name: crop
+    label: Crop preference
+    kind: select
+    required: true
+    options:
+      - Center speaker
+      - Keep speaker in left third
+    defaultValue: Center speaker
+  - name: targets
+    label: Formats
+    kind: select
+    required: true
+    options:
+      - MP4 (H.264/AAC) and WebM (VP9/Opus)
+      - MP4 (H.264/AAC)
+    defaultValue: MP4 (H.264/AAC) and WebM (VP9/Opus)
+  - name: limit
+    label: Loudness
+    kind: select
+    required: true
+    options:
+      - −14 LUFS, −1.5 dBTP
+      - −14 LUFS, −2 dBTP
+    defaultValue: −14 LUFS, −1.5 dBTP
+template: >
+  Design a batch pipeline with one command per output. Resolve the 9:16 crop from probed dimensions and
+  the requested subject position; keep integer, even crop values. Burn SRT after scaling to 1080×1920 and
+  show a two-pass loudnorm workflow with placeholders for measurements that must come from pass one.
+  Quote paths safely and avoid replacing the source files.
+
+
+  Inputs
+
+  Source and subtitles: {{source}}
+
+  Crop preference: {{crop}}
+
+  Formats: {{targets}}
+
+  Loudness: {{limit}}
+
+
+  Return a probe checklist, paste-ready command templates that identify measured placeholders, and output
+  checks using ffprobe.
+outputFormat: a probe checklist, paste-ready command templates that identify measured placeholders, and
+  output checks using ffprobe.
+examples:
+  - title: Center interview
+    values:
+      source: 1920×1080 interview plus interview.srt
+      crop: Center speaker
+      targets: MP4 (H.264/AAC) and WebM (VP9/Opus)
+      limit: −14 LUFS, −1.5 dBTP
+    sampleOutput: Probe the input and subtitle timestamps. Crop about 608×1080 around x=656, then scale to
+      1080×1920 and burn interview.srt. Measure loudness with
+      loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json; feed measured_I, measured_TP, measured_LRA,
+      measured_thresh and offset into pass two. Encode H.264/AAC and VP9/Opus in separate output files.
+      Verify 1080×1920 and check measured loudness on the exports.
+    previewAsset: /explore/previews/ffmpeg-social-batch-export.svg
+  - title: Workshop cut
+    values:
+      source: 3840×2160 workshop plus workshop.srt
+      crop: Keep speaker in left third
+      targets: MP4 (H.264/AAC)
+      limit: −14 LUFS, −2 dBTP
+    sampleOutput: Find the left-third speaker in a thumbnail before setting x. Start with a 1216×2160 crop
+      and constrain x to [0,2624]. Scale, render workshop.srt, then normalize to −14 LUFS and −2 dBTP
+      using the values from a measurement pass. Deliver a yuv420p H.264/AAC MP4 with faststart and verify
+      subtitle safe margins on a phone.
+i18n:
+  vi:
+    title: Lập quy trình xuất video mạng xã hội bằng FFmpeg
+    summary: Lên phương án cắt dọc từng tệp, ghi phụ đề trực tiếp và chuẩn hóa âm lượng cho MP4 và WebM.

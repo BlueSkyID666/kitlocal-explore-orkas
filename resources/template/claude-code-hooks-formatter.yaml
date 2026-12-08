@@ -1,0 +1,43 @@
+id: tpl-claude-code-hooks-formatter
+slug: claude-code-hooks-formatter
+type: template
+title: Claude Code PostToolUse formatter hook (.claude/settings.json)
+summary: "A clean .claude/settings.json hook configuration that runs Prettier or another code formatter automatically after Claude Code finishes Edit or Write tool calls."
+tags: [claude-code, hooks, settings, prettier, formatter]
+topics: [agent-building, web-frontend]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-03
+editorialUpdatedAt: 2026-12-03
+docsUrl: "https://code.claude.com/docs/en/hooks"
+related: [tpl-claude-md-starter, plugin-claude-hookify, plugin-claude-security-guidance]
+templateKind: agent-config
+fileName: settings.json
+compatibility:
+  - agent: claude-code
+    evidenceUrl: https://code.claude.com/docs/en/hooks
+    note: Standard .claude/settings.json PostToolUse matcher syntax for Edit and Write tools.
+variables:
+  - { name: toolMatcher, label: Tool matcher pattern, kind: text, required: true, defaultValue: "Edit|Write" }
+  - { name: formatCommand, label: Formatter command, kind: text, required: true, defaultValue: "npx prettier --write" }
+  - { name: fileExtensions, label: Target extensions regex, kind: text, required: true, defaultValue: "\\.(ts|tsx|js|jsx|json|css|md)$" }
+content: |
+  {
+    "hooks": {
+      "PostToolUse": [
+        {
+          "matcher": "{{toolMatcher}}",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "jq -r '.tool_input.file_path // empty' | grep -E '{{fileExtensions}}' | xargs -r {{formatCommand}}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+i18n:
+  vi:
+    title: "Hook tự động format cho Claude Code (.claude/settings.json)"
+    summary: "Mẫu cấu hình hook PostToolUse trong .claude/settings.json giúp tự động chạy Prettier hoặc bộ định dạng mã sau khi Claude Code gọi Edit hoặc Write."

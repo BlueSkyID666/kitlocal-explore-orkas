@@ -1,0 +1,56 @@
+id: mcp-ghidramcp
+slug: ghidramcp
+type: mcp
+title: GhidraMCP Reverse Engineering Server
+summary: Leading Ghidra MCP plugin and server enabling AI assistants to decompile functions, rename symbols, inspect cross-references, and analyze binaries interactively.
+serverName: io.github.LaurieWired/GhidraMCP
+requiresAuth: unknown
+tags:
+  - ghidra
+  - reverse-engineering
+  - binary
+  - decompiler
+  - malware-analysis
+topics:
+  - security
+  - debugging
+useCases:
+  - Decompile and annotate stripped binaries with AI-assisted function naming.
+  - Trace suspicious API calls and data structures during malware or firmware analysis.
+publisher:
+  name: LaurieWired
+  url: https://github.com/LaurieWired
+sourceUrl: https://github.com/LaurieWired/GhidraMCP
+docsUrl: https://github.com/LaurieWired/GhidraMCP
+license:
+  spdxId: Apache-2.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (stdio)
+    evidenceUrl: https://github.com/LaurieWired/GhidraMCP
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "ghidra": {
+            "command": "uvx",
+            "args": [
+              "--from",
+              "git+https://github.com/LaurieWired/GhidraMCP",
+              "ghidra-mcp",
+              "--ghidra-server",
+              "http://127.0.0.1:8080/"
+            ]
+          }
+        }
+      }
+i18n:
+  vi:
+    title: GhidraMCP Reverse Engineering Server
+    summary: Plugin và MCP server hàng đầu cho Ghidra giúp trợ lý AI dịch ngược hàm, đổi tên ký hiệu, kiểm tra tham chiếu chéo và phân tích tệp nhị phân tương tác.
+  es:
+    title: GhidraMCP Reverse Engineering Server
+    summary: Plugin y servidor MCP líder para Ghidra que permite a asistentes de IA descompilar funciones, renombrar símbolos, inspeccionar referencias cruzadas y analizar binarios.

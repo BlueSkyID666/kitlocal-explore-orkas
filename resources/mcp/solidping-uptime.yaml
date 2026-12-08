@@ -1,0 +1,51 @@
+id: mcp-solidping-uptime
+slug: solidping-uptime
+type: mcp
+title: SolidPing Uptime Monitoring MCP
+summary: Modern self-hosted uptime monitoring platform with REST API and MCP server for multi-region HTTP checks, SSL expiry alerts, and outage timelines.
+serverName: io.github.fclairamb/solidping
+requiresAuth: unknown
+tags:
+  - uptime
+  - monitoring
+  - status-page
+  - alerts
+  - self-hosted
+topics:
+  - devops
+  - debugging
+useCases:
+  - Check multi-region endpoint availability and response latencies from an MCP client.
+  - Configure HTTP uptime monitors and inspect recent downtime incidents.
+publisher:
+  name: fclairamb
+  url: https://github.com/fclairamb
+sourceUrl: https://github.com/fclairamb/solidping
+docsUrl: https://github.com/fclairamb/solidping
+license:
+  spdxId: AGPL-3.0
+  name: GNU Affero General Public License v3.0
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (Remote HTTP)
+    evidenceUrl: https://github.com/fclairamb/solidping
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "solidping": {
+            "url": "https://solidping.io/docs/features/mcp"
+          }
+        }
+      }
+    note: Verify authentication steps in the upstream documentation.
+i18n:
+  vi:
+    title: SolidPing Uptime Monitoring MCP
+    summary: Nền tảng giám sát uptime tự lưu trữ hiện đại kèm REST API và MCP server hỗ trợ kiểm tra HTTP đa vùng, cảnh báo hết hạn SSL và lịch sử sự cố.
+  es:
+    title: SolidPing Uptime Monitoring MCP
+    summary: Plataforma moderna y autoalojada de monitoreo de disponibilidad con API REST y servidor MCP para chequeos HTTP multirregión, alertas SSL y líneas de tiempo.

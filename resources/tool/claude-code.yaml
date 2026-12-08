@@ -1,0 +1,25 @@
+id: tool-claude-code
+slug: claude-code
+type: tool
+title: Claude Code
+summary: Anthropic's agentic coding tool that works in your terminal and codebase.
+tags: [coding-agent, terminal, cli]
+topics: [agent-building]
+publisher: { name: Anthropic, url: "https://github.com/anthropics" }
+websiteUrl: "https://code.claude.com/docs"
+docsUrl: "https://code.claude.com/docs"
+jobs: [Agentic coding in a terminal session]
+platforms: [CLI, macOS, Linux, Windows, VS Code, JetBrains]
+languages: [Multi-language]
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-12-04
+cost:
+  model: paid
+  evidenceUrl: "https://claude.com/pricing"
+  checkedAt: "2026-12-04"
+  note: "Included with paid Claude Pro, Max, Team, and Enterprise subscriptions (not on the Free tier) or billed pay-per-token via a Claude Console API key."
+related: [mcp-github, skill-skill-creator, tpl-claude-md-starter]
+i18n:
+  vi:
+    title: "Claude Code"
+    summary: "Công cụ lập trình dạng agent của Anthropic, làm việc trong terminal và codebase của bạn."

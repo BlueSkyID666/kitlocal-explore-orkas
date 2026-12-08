@@ -1,0 +1,38 @@
+id: mcp-redis-cloud
+slug: redis-cloud
+type: mcp
+title: Redis Cloud Management MCP
+summary: Official Redis Cloud MCP server for managing Redis Cloud subscriptions, provisioning databases, and checking cluster status in natural language.
+serverName: io.github.redis/mcp-redis-cloud
+requiresAuth: yes
+tags:
+  - redis
+  - redis-cloud
+  - cache
+  - cloud
+  - provisioning
+topics:
+  - databases
+  - devops
+useCases:
+  - Create, scale, and inspect Redis Cloud databases across AWS, GCP, and Azure.
+  - Audit Redis Cloud subscription plans, regions, and active endpoints.
+publisher:
+  name: redis
+  url: https://github.com/redis
+sourceUrl: https://github.com/redis/mcp-redis-cloud
+docsUrl: https://github.com/redis/mcp-redis-cloud
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+i18n:
+  vi:
+    title: Redis Cloud Management MCP
+    summary: MCP server chính thức cho Redis Cloud giúp quản lý gói dịch vụ, khởi tạo database và kiểm tra trạng thái cụm bằng ngôn ngữ tự nhiên.
+  es:
+    title: Redis Cloud Management MCP
+    summary: Servidor MCP oficial de Redis Cloud para gestionar suscripciones, aprovisionar bases de datos y comprobar el estado del clúster en lenguaje natural.

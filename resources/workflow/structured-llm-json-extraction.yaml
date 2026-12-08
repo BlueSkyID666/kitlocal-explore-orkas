@@ -1,0 +1,86 @@
+id: wf-structured-llm-json-extraction
+slug: structured-llm-json-extraction
+type: workflow
+title: Build deterministic structured JSON extraction with LLMs
+summary: Design strict JSON Schemas, wire Instructor or Vercel AI SDK structured outputs, handle validation retries, and evaluate extraction accuracy on edge cases.
+tags: [structured-outputs, json-schema, ai-sdk, evals]
+topics: [agent-building, web-frontend]
+useCases:
+  - Extracting typed entities, invoices, or classification labels from messy unstructured text.
+  - Replacing brittle regex/JSON.parse prompt hacks with schema-enforced LLM outputs.
+  - Testing refusal and missing-field handling when source text omits required facts.
+author: KitLocal
+originalContent: true
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+goal: Produce schema-valid, non-hallucinated JSON payloads from unstructured inputs with explicit nullable fields and automated accuracy checks.
+prerequisites:
+  - 15+ realistic messy input samples including partial, ambiguous, or empty inputs.
+  - Chosen runtime library (`ai` SDK for TypeScript or `instructor` for Python).
+steps:
+  - title: Design a tight, nullable-aware JSON Schema
+    description: Model required vs nullable fields explicitly so the model returns `null` instead of fabricating missing dates, prices, or IDs.
+    resources: [prompt-agent-tool-schema-designer]
+    checks:
+      - Every optional or often-missing field allows `null` rather than forcing guesses.
+      - Enums and string formats are documented directly in field `description`s.
+  - title: Wire structured output generation and retry bounds
+    description: Implement schema-enforced extraction using Vercel AI SDK (`generateObject` / `Output.object`) or Instructor with bounded validation retries.
+    resources: [lib-ai-sdk, lib-instructor, mcp-context7]
+    checks:
+      - "`additionalProperties: false` is enforced on every nested object."
+      - Retries on schema mismatch are capped (e.g., max 2) with clear fallback error handling.
+  - title: Benchmark extraction accuracy against messy fixtures
+    description: Score field-level exactness, null-handling discipline, and latency across clean and malformed sample documents.
+    resources: [prompt-llm-eval-rubric-builder]
+    checks:
+      - Zero fabricated values appear when required facts are absent from source text.
+      - Schema validates cleanly against sample fixtures with zero type coercions.
+  - title: Lock contract tests in CI
+    description: Save golden input-to-JSON fixtures and verify schema changes never break downstream consumers.
+    resources: [skill-verification-before-completion]
+    checks:
+      - All schema fixtures parse cleanly with strict validation enabled.
+      - Downstream consumers handle `null` fields gracefully without crashing.
+outcome: A schema-enforced LLM extraction pipeline with tested null discipline and zero brittle string parsing.
+related: [lib-instructor, lib-ai-sdk, prompt-agent-tool-schema-designer]
+body: |
+  ### Common pitfalls & guardrails
+  - **Forced hallucination:** Marking fields non-nullable when documents frequently omit them forces the model to guess values. Always prefer `["string", "null"]` for uncertain extractions.
+  - **Open-ended objects:** Always disallow unknown properties (`additionalProperties: false`) so strict-mode provider endpoints accept your schema.
+
+  ```json
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["vendorName", "invoiceNumber", "totalCents", "currency"],
+    "properties": {
+      "vendorName": { "type": "string", "minLength": 1 },
+      "invoiceNumber": { "type": ["string", "null"] },
+      "totalCents": { "type": ["integer", "null"], "minimum": 0 },
+      "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "VND"] }
+    }
+  }
+  ```
+i18n:
+  vi:
+    title: "Xây dựng luồng trích xuất JSON có cấu trúc ổn định từ LLM"
+    summary: "Thiết kế JSON Schema chặt chẽ, tích hợp structured output bằng Instructor hoặc Vercel AI SDK, giới hạn retry validation và chấm điểm độ chính xác trên dữ liệu nhiễu."
+    body: |
+      ### Lỗi thường gặp & rào chắn
+      - **Ép model bịa dữ liệu:** Nếu tài liệu đầu vào có thể thiếu ngày tháng hoặc số hóa đơn mà schema không cho phép `null`, model sẽ tự đoán giá trị sai.
+      - **Thiếu `additionalProperties: false`:** Các API structured output ở chế độ strict yêu cầu khóa thuộc tính phụ trên mọi object lồng nhau.
+
+      ```json
+      {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vendorName", "invoiceNumber", "totalCents", "currency"],
+        "properties": {
+          "vendorName": { "type": "string", "minLength": 1 },
+          "invoiceNumber": { "type": ["string", "null"] },
+          "totalCents": { "type": ["integer", "null"], "minimum": 0 },
+          "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "VND"] }
+        }
+      }
+      ```

@@ -1,0 +1,55 @@
+id: mcp-xcode-mcp
+slug: xcode-mcp
+type: mcp
+title: Xcode MCP Server
+summary: MCP server for macOS Xcode workspaces enabling coding agents to build targets, run Swift/XCTest suites, inspect schemes, and read compiler diagnostics.
+serverName: io.github.r-huijts/xcode-mcp-server
+requiresAuth: unknown
+tags:
+  - xcode
+  - swift
+  - ios
+  - macos
+  - apple
+topics:
+  - debugging
+  - testing
+useCases:
+  - Compile SwiftUI and UIKit projects and fix Xcode build errors automatically.
+  - Execute XCTest test suites and inspect simulator diagnostics.
+publisher:
+  name: r-huijts
+  url: https://github.com/r-huijts
+sourceUrl: https://github.com/r-huijts/xcode-mcp-server
+docsUrl: https://github.com/r-huijts/xcode-mcp-server
+license:
+  spdxId: MIT
+  name: MIT License
+  source: editorial
+publishedAt: 2026-12-04
+editorialUpdatedAt: 2026-12-04
+related: []
+clientConfigs:
+  - client: MCP Client (npx)
+    evidenceUrl: https://github.com/r-huijts/xcode-mcp-server
+    language: json
+    content: |-
+      {
+        "mcpServers": {
+          "xcode": {
+            "command": "npx",
+            "args": [
+              "-y",
+              "xcode-mcp-server"
+            ]
+          }
+        }
+      }
+    note: Package verified on npm; review upstream README for any environment variables.
+i18n:
+  vi:
+    title: Xcode MCP Server
+    summary: MCP server cho Xcode trên macOS giúp coding agent build target, chạy bài test Swift/XCTest, kiểm tra scheme và đọc lỗi biên dịch.
+  es:
+    title: Xcode MCP Server
+    summary: Servidor MCP para espacios de trabajo Xcode en macOS que permite compilar targets, ejecutar suites Swift/XCTest, inspeccionar esquemas y leer diagnósticos del compilador.

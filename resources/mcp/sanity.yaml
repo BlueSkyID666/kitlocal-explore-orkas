@@ -1,0 +1,32 @@
+id: mcp-sanity
+slug: sanity
+type: mcp
+title: Sanity MCP Server
+summary: "Sanity's official MCP server for querying Sanity Content Lake with GROQ, inspecting schemas, patching draft documents, and reading Sanity docs."
+serverName: io.sanity/mcp
+requiresAuth: yes
+tags: [ sanity, cms, groq, content, headless ]
+topics: [ web-frontend, documentation ]
+useCases:
+  - Author and validate GROQ queries against real Sanity dataset schemas from your editor.
+  - Inspect content types and manage structured draft documents without leaving the IDE.
+publisher: { name: Sanity, url: "https://github.com/sanity-io" }
+sourceUrl: "https://github.com/sanity-io"
+docsUrl: "https://www.sanity.io/docs/ai/mcp-server"
+publishedAt: 2026-11-20
+editorialUpdatedAt: 2026-11-20
+related: [ mcp-webflow, mcp-next-devtools ]
+clientConfigs:
+  - client: Claude Code
+    evidenceUrl: "https://www.sanity.io/docs/ai/mcp-server"
+    language: bash
+    content: |
+      claude mcp add --transport http sanity https://mcp.sanity.io
+    note: "Uses Sanity OAuth authentication; check sanity.io/docs for dataset and token permissions."
+i18n:
+  vi:
+    title: "Sanity MCP Server"
+    summary: "MCP server chính thức của Sanity giúp chạy truy vấn GROQ trên Content Lake, kiểm tra schema và chỉnh sửa bản nháp nội dung."
+  es:
+    title: Sanity MCP Server
+    summary: Servidor MCP oficial de Sanity para consultar Sanity Content Lake con GROQ, inspeccionar esquemas, actualizar borradores y leer documentación de Sanity.

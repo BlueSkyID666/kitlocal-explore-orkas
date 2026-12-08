@@ -1,0 +1,41 @@
+id: tpl-incident-report
+slug: incident-report
+type: template
+title: Incident report
+summary: A blameless incident report skeleton with impact, timeline, contributing factors and follow-up actions with owners.
+tags: [incident, postmortem, sre]
+topics: [devops, documentation]
+author: KitLocal
+originalContent: true
+publishedAt: 2026-11-15
+editorialUpdatedAt: 2026-11-15
+templateKind: project-instructions
+fileName: docs/incidents/INCIDENT-REPORT.md
+variables:
+  - { name: title, label: Incident title, kind: text, required: true }
+  - { name: severity, label: Severity, kind: select, required: true, options: [SEV1, SEV2, SEV3], defaultValue: SEV2 }
+content: |
+  # Incident: {{title}}
+
+  Severity: {{severity}}
+
+  ## Impact
+  Who was affected, for how long, and how it was measured.
+
+  ## Timeline (UTC)
+  - HH:MM — detection
+  - HH:MM — mitigation
+  - HH:MM — resolution
+
+  ## Contributing factors
+  Describe conditions, not people.
+
+  ## What went well / what did not
+
+  ## Action items
+  | Action | Owner | Due |
+  | ------ | ----- | --- |
+i18n:
+  vi:
+    title: "Báo cáo sự cố"
+    summary: "Khung báo cáo sự cố không đổ lỗi gồm tác động, dòng thời gian, yếu tố góp phần và đầu việc có người phụ trách."
