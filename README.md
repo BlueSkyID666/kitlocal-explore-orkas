@@ -3,7 +3,7 @@
 [![Explore Live](https://img.shields.io/badge/Live%20Catalog-kitlocal.dev%2Fexplore-2548e0?style=flat-square)](https://kitlocal.dev/explore)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-16a34a?style=flat-square)](./CONTRIBUTING.md)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-db2777?style=flat-square&logo=githubsponsors)](https://github.com/sponsors/duc99nd)
-[![Support KitLocal](https://img.shields.io/badge/Support-kitlocal.dev%2Fsupport-1f41d8?style=flat-square)](https://kitlocal.dev/support)
+[![Support KitLocal](https://img.shields.io/badge/Support-kitlocal.dev%2Fsupport-1f41d8?style=flat-square)](https://kitlocal.dev/sponsor)
 
 This public repository holds the curated, daily-synced dataset that powers **[KitLocal Explore](https://kitlocal.dev/explore)** — an open directory of high-signal **MCP servers, Agent Skills, AI prompts, coding tools, SDKs/libraries, templates, plugins, and engineering workflows**.
 
@@ -55,7 +55,7 @@ See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full schema guidelines and exam
 If KitLocal saves you time — or your team wants to reach developers ethically — consider supporting the project:
 
 - **GitHub Sponsors (Global · 0% personal fee):** [github.com/sponsors/duc99nd](https://github.com/sponsors/duc99nd)
-- **Individual Support (GitHub Sponsors & instant Vietnam VietQR):** [kitlocal.dev/support](https://kitlocal.dev/support)
+- **Individual Support (GitHub Sponsors & instant Vietnam VietQR):** [kitlocal.dev/sponsor](https://kitlocal.dev/sponsor)
 - **Company Sponsorships (1 static, cookie-free HTML card):** [kitlocal.dev/advertise](https://kitlocal.dev/advertise)
 - **Contribute for free:** Open a [Pull Request](./CONTRIBUTING.md) or [Issue](https://github.com/duc99nd/kitlocal-explore-data/issues/new/choose) right here
 - **Contact:** `contact@kitlocal.dev`

@@ -70,5 +70,5 @@ Every PR is reviewed for accuracy, working links, and clean schema validation. O
 KitLocal and this open catalog are maintained independently and stay free to use:
 
 - **GitHub Sponsors:** [github.com/sponsors/duc99nd](https://github.com/sponsors/duc99nd)
-- **Support page (GitHub Sponsors & VietQR):** [kitlocal.dev/support](https://kitlocal.dev/support)
+- **Support page (GitHub Sponsors & VietQR):** [kitlocal.dev/sponsor](https://kitlocal.dev/sponsor)
 - **Company sponsorships:** [kitlocal.dev/advertise](https://kitlocal.dev/advertise)
